@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": false,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "baseUrl": "src",
+    "paths": {
+      "@/interfaces": ["interfaces"],
+      "@/interfaces/*": ["interfaces/*"],
+      "@/enums": ["enums"],
+      "@/enums/*": ["enums/*"],
+      "@/molecules": ["components/molecules"],
+      "@/organisms": ["components/organisms"],
+      "@/pages": ["components/pages"],
+      "@/hooks": ["hooks"],
+      "@/utils": ["utils"],
+      "@/constants": ["constants"],
+      "@/containers": ["containers"],
+      "@/stores": ["stores"],
+      "@/urls": ["urls.ts"],
+      "@/services": ["services"]
+    }
+  },
+  "include": ["src"]
+}

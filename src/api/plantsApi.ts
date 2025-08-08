@@ -3,22 +3,23 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 // import { PLANTS_URL } from "@/common/constants";
 // import { buildUpPlantPageUrl, buildUpNoteUrl } from "@/common/utils/urlUtils";
 import { buildUpNoteUrl } from "@/utils";
-import { plantsService } from "@/services";
+// import { plantsService } from "@/api";
+import { plantsService } from "./services";
 
 import { ELoadingState } from "@/enums";
 import { PLANTS_URL } from "@/urls";
 
-import { IPlantsStoreState } from "@/interfaces/IStore";
+import type { IPlantsStoreState } from "@/interfaces";
 import type {
-  IReadPlantDto,
-  IUpdatePlantDto,
-  IDeletePlantDto,
+  ICreateNoteDto,
   ICreatePlantForm,
+  IDeleteNoteDto,
+  IDeletePlantDto,
   IExportPlantDto,
   IPlant,
-  ICreateNoteDto,
+  IReadPlantDto,
   IUpdateNoteDto,
-  IDeleteNoteDto,
+  IUpdatePlantDto,
 } from "@/interfaces";
 
 export const plantsApi = createApi({

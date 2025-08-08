@@ -1,19 +1,27 @@
-import { authTransport } from "@/common/api";
-import {
-  buildUpPlantIdApiUrl,
-  PLANTS_API_URL,
-  CREATE_PLANT_API_URL,
-  buildUpUpdatePlantApiUrl,
-  buildUpDeletePlantApiUrl,
-  buildUpCreateNoteApiUrl,
-  buildUpUpdateNoteApiUrl,
-  buildUpDeleteNoteApiUrl,
-  buildUpExportPlantApiUrl,
-} from "@/common/constants/apiUrls";
+// import { authTransport } from "@/common/api";
+// import {authTran}
+// import {
+//   buildUpPlantIdApiUrl,
+//   PLANTS_API_URL,
+//   CREATE_PLANT_API_URL,
+//   buildUpUpdatePlantApiUrl,
+//   buildUpDeletePlantApiUrl,
+//   buildUpCreateNoteApiUrl,
+//   buildUpUpdateNoteApiUrl,
+//   buildUpDeleteNoteApiUrl,
+//   buildUpExportPlantApiUrl,
+// } from "@/common/constants/apiUrls";
 
-import { IPlantsService } from "@/interfaces/IPlantsService";
-import { IPlant, ICreatePlantDto } from "@/interfaces/IPlant";
-import { INote, INoteForm, INoteFormWithReadyPhotos } from "@/interfaces/INote";
+// import {buildUpDeleteNoteApiUrl}
+
+import type {
+  IPlantsService,
+  INote,
+  INoteForm,
+  INoteFormWithReadyPhotos,
+  IPlant,
+  ICreatePlantDto,
+} from "@/interfaces";
 
 export const plantsService: IPlantsService = {
   readPlant: (plantId = "") =>

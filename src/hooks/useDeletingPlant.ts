@@ -1,14 +1,14 @@
 import { useCallback } from "react";
 import { useSelector } from "react-redux";
 
-import { useDispatch } from "../../common/stores";
+import { useDispatch } from "@/hooks";
 import {
   // deletePlant as deletePlantThunk,
   resetDeletingPlantIdAction,
   setDeletingPlantIdAction,
-} from "../stores";
+} from "@/store";
 
-import { useDeletePlantMutation } from "../api/plantsApi";
+import { useDeletePlantMutation } from "@/api";
 
 // import { IStoreState } from "@/interfaces/IStore";
 import { type IStoreState } from "@/interfaces/IStore";

@@ -37,3 +37,10 @@ export interface IUserCreateResponseDto {
 
 export interface IAuthor extends IPublicUserData {}
 export interface IGrower extends IPublicUserData {}
+
+export interface IUserService {
+  createUser: (
+    payload: IUserCreateRequestDto
+  ) => Promise<IUserCreateResponseDto>;
+  updateUser: (payload: IUserUpdateRequestDto) => Promise<void>;
+}

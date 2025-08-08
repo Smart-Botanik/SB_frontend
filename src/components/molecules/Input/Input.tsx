@@ -1,6 +1,6 @@
-import { red } from '@ant-design/colors';
+import { red } from "@ant-design/colors";
 
-import { Input as AntdInput, InputProps, Typography } from 'antd';
+import { Input as AntdInput, type InputProps, Typography } from "antd";
 
 interface IInputProps extends InputProps {
   error?: string | boolean;
@@ -11,7 +11,7 @@ export const Input: React.FC<IInputProps> = ({ error, ...props }) => {
     return (
       <div>
         <AntdInput
-          status={error ? 'error' : ''}
+          status={error ? "error" : ""}
           style={{
             color: red[5],
           }}

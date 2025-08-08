@@ -1,14 +1,20 @@
-import React from 'react';
-import { Navigate, RouteProps } from 'react-router-dom';
+import React from "react";
+import { Navigate, type RouteProps } from "react-router-dom";
 
-import { AUTH_PAGE } from '../../constants';
-import { useUser } from '../../../users/hooks';
+// import { AUTH_PAGE } from '@/constants';
+// import {}
+// import { useUser } from '../../../users/hooks';
+
+import { AUTH_PAGE } from "@/urls";
+import { useAuth } from "@/hooks";
 
 export const PrivateRoute: React.FC<RouteProps> = ({ children }) => {
-  const { getUserState } = useUser();
-  const { isLogging, tokens } = getUserState();
+  const { isLoggedIn } = useAuth();
 
-  const isLoggedIn = true;
+  const isLogging = false;
+  const tokens = {
+    accessToken: "",
+  };
 
   return isLoggedIn || isLogging || tokens.accessToken ? (
     <>

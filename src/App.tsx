@@ -4,11 +4,12 @@ import { Provider } from "react-redux";
 import { NavigateToPlantsPage, PrivateRoute } from "@/molecules";
 import { CreatePlantForm } from "@/organisms";
 import { PlantPage, PlantsPage, ReportPlantPage } from "@/pages";
+import { LoginPageContainer } from "@/containers";
 
-import { store } from "@/stores";
-
+import { store } from "@/store";
 import {
   ACCOUNT_URL,
+  AUTH_PAGE_URL,
   COMMON_NOTE_URL,
   CREATE_NOTE_URL,
   CREATE_PLANT_URL,
@@ -20,7 +21,7 @@ import {
   PLANT_URL,
   PLANTS_URL,
   REPORT_PLANT_PAGE_URL,
-} from "./urls";
+} from "@/urls";
 
 import "./App.css";
 
@@ -29,6 +30,7 @@ function App() {
     <Provider store={store}>
       <Router>
         <Routes>
+          <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
           <Route path={CREATE_PLANT_URL} element={<CreatePlantForm />} />
           <Route path={ACCOUNT_URL + "/*"} element={<div>123</div>} />
           <Route path={INDEX_PAGE} element={<NavigateToPlantsPage />} />

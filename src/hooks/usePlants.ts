@@ -1,20 +1,22 @@
+// import { useEffect } from "react";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 
-import { useUser } from "../../users/hooks";
-import { useReadPlantsQuery } from "../api/plantsApi";
-import { useDispatch } from "../../common/stores";
+// import { useUser } from "../../users/hooks";
+import { useReadPlantsQuery } from "@/api";
+// import { useDispatch } from "../../common/stores";
+// import { useDispatch } from "./useDispatch";
 
-import { IStoreState } from "../../../interfaces/IStore";
+// import type { IStoreState } from "@/interfaces";
 // import { ELoadingState } from "../../../interfaces/ILoading";
-import { ELoadingState } from "@/enums/ELoadingState";
+// import { ELoadingState } from "@/enums/ELoadingState";
 
 export const usePlants = () => {
-  const { getUserState } = useUser();
-  const { id } = getUserState();
+  // const { getUserState } = useUser();
+  // const { id } = getUserState();
   // const dispatch = useDispatch();
   // const { useLazyReadPlantsQuery } =
-  const { data: plants, isLoading, isSuccess } = useReadPlantsQuery(id);
+  const { data: plants, isLoading, isSuccess } = useReadPlantsQuery("");
 
   // plants.data
 

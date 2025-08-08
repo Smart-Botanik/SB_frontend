@@ -1,6 +1,6 @@
 import { calcDayCount, getDayCountLabel } from "./calcDayCount";
 
-import { IPlant, IPhoto, INote } from "@/interfaces";
+import type { IPlant, IPhoto, INote } from "@/interfaces";
 
 export const makePlantGallery = (plant?: IPlant) => {
   if (plant) {

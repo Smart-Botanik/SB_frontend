@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Input,
   Typography,
@@ -7,25 +7,23 @@ import {
   Dropdown,
   Button,
   Space,
-} from 'antd';
-import dayjs from 'dayjs';
+} from "antd";
+import dayjs from "dayjs";
 import {
   BookOutlined,
   DeleteOutlined,
   EditOutlined,
   ExportOutlined,
   SettingOutlined,
-} from '@ant-design/icons';
+} from "@ant-design/icons";
 
-import { DATE_FORMAT } from '../../../common/constants';
+// import { DATE_FORMAT } from '../../../common/constants';
+import { DATE_FORMAT } from "@/constants";
 
-import { IPlant } from '../../../../interfaces/IPlant';
-import {
-  calcDayCount,
-  getDayCountLabel,
-} from '../../../common/utils/calcDayCount';
-import { useAppRouter } from '../../../common/hooks';
-import { usePlant } from '../../hooks/usePlant';
+import { calcDayCount, getDayCountLabel } from "@/utils";
+import { useAppRouter, usePlant } from "@/hooks";
+
+import type { IPlant } from "@/interfaces";
 
 interface IViewCommonPlantInfoProps {
   plant?: IPlant;
@@ -34,27 +32,27 @@ interface IViewCommonPlantInfoProps {
 export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
   plant,
 }) => {
-  const { goToViewPlantPage, switchReportPage } = useAppRouter();
+  const { goToViewPlantPage, goToReportPage } = useAppRouter();
   const { plantId } = usePlant();
 
   return (
     <div
       style={{
-        width: '100%',
+        width: "100%",
       }}
     >
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '10px',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: "10px",
         }}
       >
         <Typography.Title
           level={2}
           style={{
-            fontSize: '24px',
+            fontSize: "24px",
             margin: 0,
           }}
         >
@@ -65,31 +63,31 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
           menu={{
             items: [
               {
-                label: 'фывфыв',
-                key: '1',
+                label: "фывфыв",
+                key: "1",
                 icon: <EditOutlined />,
-                onClick: () => switchReportPage(),
+                onClick: () => goToReportPage(plantId!),
               },
               {
-                label: 'Экспорт в JSON',
-                key: '2',
+                label: "Экспорт в JSON",
+                key: "2",
                 icon: <ExportOutlined />,
                 //   onClick: exportPlant,
               },
               {
                 label: 'Режим "По дням"',
-                key: '3',
+                key: "3",
                 icon: <BookOutlined />,
                 onClick: () => goToViewPlantPage(),
               },
               {
-                label: 'Удалить',
-                key: '4',
+                label: "Удалить",
+                key: "4",
                 icon: <DeleteOutlined />,
               },
             ],
           }}
-          trigger={['click']}
+          trigger={["click"]}
         >
           <Button>
             <Space>
@@ -102,14 +100,14 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
 
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          marginBottom: '10px',
+          display: "flex",
+          alignItems: "center",
+          marginBottom: "10px",
         }}
       >
         <Typography.Paragraph
           style={{
-            fontSize: '16px',
+            fontSize: "16px",
             margin: 0,
           }}
         >
@@ -119,9 +117,9 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
       {plant?.description && (
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            marginBottom: '10px',
+            display: "flex",
+            alignItems: "center",
+            marginBottom: "10px",
           }}
         >
           <Input.TextArea value={plant.description} rows={8} bordered={false} />
@@ -132,12 +130,12 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
         <Image.PreviewGroup>
           <div
             style={{
-              display: 'flex',
+              display: "flex",
             }}
           >
             {plant.photos.length &&
               plant.photos.map((photo) => (
-                <div style={{ margin: '4px' }} key={photo.uid}>
+                <div style={{ margin: "4px" }} key={photo.uid}>
                   <Image width={100} src={photo.url} />
                 </div>
               ))}
@@ -152,22 +150,22 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
         return (
           <div
             style={{
-              marginBottom: '54px',
+              marginBottom: "54px",
             }}
           >
             <Typography.Title
               level={5}
               style={{
-                margin: '0px 0',
+                margin: "0px 0",
               }}
             >
               {getDayCountLabel(dayCount)}
-              {note.title && '-' + note.title}
+              {note.title && "-" + note.title}
             </Typography.Title>
 
             <Typography
               style={{
-                marginBottom: '8px',
+                marginBottom: "8px",
               }}
             >
               {dayjs(note.created).format(DATE_FORMAT)}
@@ -175,8 +173,8 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
 
             <Typography.Paragraph
               style={{
-                marginBottom: '8px',
-                whiteSpace: 'pre-wrap',
+                marginBottom: "8px",
+                whiteSpace: "pre-wrap",
               }}
             >
               {note.description}
@@ -185,12 +183,12 @@ export const ViewCommonPlantInfo: React.FC<IViewCommonPlantInfoProps> = ({
               <Image.PreviewGroup>
                 <div
                   style={{
-                    display: 'flex',
+                    display: "flex",
                   }}
                 >
                   {note.photos &&
                     note.photos.map((photo) => (
-                      <div style={{ margin: '4px' }} key={photo.uid}>
+                      <div style={{ margin: "4px" }} key={photo.uid}>
                         <Image width={100} src={photo.url} />
                       </div>
                     ))}

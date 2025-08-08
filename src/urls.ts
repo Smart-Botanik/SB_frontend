@@ -1,7 +1,24 @@
-export const INDEX_PAGE = "/";
+import { EAuthForm } from "@/enums";
 
-// account
+// index
+export const INDEX_PAGE = "/";
+export const API_PREFIX_URL = "/api";
+
+// auth
+export const AUTH_PAGE = "/auth";
+export const AUTH_PAGE_URL = AUTH_PAGE + "/:formType?";
+export const AUTHRORIZATION_URL = AUTH_PAGE + "/" + EAuthForm.AUTHORIZATION;
+export const SIGN_UP_PAGE_FULL_URL = AUTH_PAGE + "/" + EAuthForm.REGISTRATION;
+export const SIGN_IN_WITH_EMAIL_URL = API_PREFIX_URL + "/auth/signInByEmail";
+export const SIGN_IN_WITH_LOGIN = API_PREFIX_URL + "/auth/signInByLogin";
+export const GET_USER_BY_TOKEN_URL = API_PREFIX_URL + "/auth/userByToken";
+export const REFRESH_TOKEN_URL = API_PREFIX_URL + "/auth/refreshToken";
+
+// user, account
 export const ACCOUNT_URL = "/account";
+export const REGISTRATION_URL = API_PREFIX_URL + "/auth/local/register";
+export const CREATE_USER_URL = API_PREFIX_URL + "/users/create";
+export const EDIT_USER_URL = API_PREFIX_URL + "/users/edit-user";
 
 // plants
 export const PLANTS_URL = "/plants";
@@ -17,3 +34,6 @@ export const COMMON_NOTE_URL = PLANT_URL + "/note";
 export const NOTE_URL = COMMON_NOTE_URL + "/:noteId";
 export const CREATE_NOTE_URL = COMMON_NOTE_URL + "/create";
 export const EDIT_NOTE_URL = NOTE_URL + "/edit";
+
+export const REFRESH_TOKEN_LOCAL_STORAGE_KEY =
+  "REFRESH_TOKEN_LOCAL_STORAGE_KEY";

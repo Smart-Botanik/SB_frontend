@@ -2,12 +2,14 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import { commonSlice } from "./commonSlice";
 import { plantsSlice } from "./plantsSlice";
+import { userSlice } from "./userSlice";
 import { plantsApi } from "../api";
 
 export const store = configureStore({
   reducer: {
     [commonSlice.reducerPath]: commonSlice.reducer,
     [plantsSlice.reducerPath]: plantsSlice.reducer,
+    [userSlice.reducerPath]: userSlice.reducer,
     // user: persistedUserReducer,
     // переработать теги
     // plantTags: plantTagsSlice.reducer,

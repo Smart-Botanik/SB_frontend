@@ -1,4 +1,4 @@
-import type { ILoginForm, ITokens } from "@/interfaces";
+import type { ILoginForm, ITokens, ILoggedUser } from "@/interfaces";
 import type { IHttpTransportOptions } from "./IHttpTransportOptions";
 import type { ITokensResponse } from "./ITokenResponse";
 
@@ -9,7 +9,7 @@ export interface IAuthTransport {
   logout(): void;
   updateToken(refreshToken: string): Promise<ITokensResponse>;
   getToken(): ITokens;
-  // userByToken(): Promise<IUserData>;
+  userByToken(): Promise<ILoggedUser>;
   onRefreshToken(listener: () => void): () => void;
   setTokens(tokens: ITokens): void;
 

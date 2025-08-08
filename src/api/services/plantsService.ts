@@ -1,4 +1,4 @@
-// import { authTransport } from "@/common/api";
+import { authTransport } from "@/api";
 // import {authTran}
 // import {
 //   buildUpPlantIdApiUrl,

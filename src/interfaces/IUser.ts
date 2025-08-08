@@ -3,7 +3,7 @@ interface IUserData {
   username: string;
 }
 
-export interface IPublicUserData extends IUserData {
+export interface ILoggedUser extends IUserData {
   id: string;
   avatarSrc?: string;
   createdAt: string;
@@ -14,7 +14,7 @@ export interface IRegistrationForm extends IUserData {
   repeatedPassword: string;
 }
 
-export interface ILoginForm extends IUserData {
+export interface ILoginForm extends Pick<IUserData, "username"> {
   password: string;
 }
 
@@ -23,7 +23,7 @@ export interface IUserUpdateRequestDto extends IUserData {
   oldPassword: string;
 }
 
-export interface IUserCreateRequestDto extends ILoginForm {}
+export interface IUserCreateRequestDto extends IRegistrationForm {}
 
 export interface IUserCreateResponseDto {
   jwt: string;
@@ -35,8 +35,9 @@ export interface IUserCreateResponseDto {
   };
 }
 
-export interface IAuthor extends IPublicUserData {}
-export interface IGrower extends IPublicUserData {}
+// сущности другого порядка, в случае создания гровер борда или комментариев
+// export interface IAuthor extends ILoggedUser {}
+// export interface IGrower extends ILoggedUser {}
 
 export interface IUserService {
   createUser: (

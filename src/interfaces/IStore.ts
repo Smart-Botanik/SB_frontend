@@ -1,6 +1,6 @@
 import type { IPlant } from "./IPlant";
 import type { ILoadingStatus } from "./ILoading";
-import type { IPublicUserData } from "./IUser";
+import type { ILoggedUser } from "./IUser";
 import type { ITag } from "./ITag";
 import type { ICommonStore } from "./ICommonStore";
 
@@ -24,7 +24,7 @@ export interface IPlantsStoreState {
 }
 
 export interface IUserStoreState {
-  userData?: IPublicUserData | null;
+  userData?: ILoggedUser | null;
   creating: ILoadingStatus;
   editing: ILoadingStatus;
   logging: ILoadingStatus;

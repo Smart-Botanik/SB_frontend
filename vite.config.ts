@@ -18,8 +18,10 @@ export default defineConfig({
       "@/services": path.resolve(__dirname, "./src/api/services"),
       "@/api": path.resolve(__dirname, "./src/api"),
       "@/enums": path.resolve(__dirname, "./src/enums"),
+      "@/mocks": path.resolve(__dirname, "./src/api/dev/mocks.ts"),
       "@/constants": path.resolve(__dirname, "./src/constants"),
       "@/interfaces": path.resolve(__dirname, "./src/interfaces"),
     },
   },
+  define: { global: "window" },
 });

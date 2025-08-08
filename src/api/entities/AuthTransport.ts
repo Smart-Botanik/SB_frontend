@@ -1,11 +1,11 @@
 import type { InternalAxiosRequestConfig } from "axios";
 
 import { HttpStatus } from "@/enums";
-
 import {
   SIGN_IN_WITH_LOGIN,
   REFRESH_TOKEN_URL,
   REFRESH_TOKEN_LOCAL_STORAGE_KEY,
+  GET_USER_BY_TOKEN_URL,
 } from "@/urls";
 
 import type {
@@ -14,7 +14,7 @@ import type {
   IHttpTransportOptions,
   ITokensResponse,
 } from "../interfaces";
-import type { ITokens, ILoginForm } from "@/interfaces";
+import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
 
 interface IAuthTransportOptions {
   httpTransport: IHttpTransport;
@@ -61,9 +61,9 @@ export class AuthTransport implements IAuthTransport {
       );
   }
 
-  // userByToken() {
-  //   return this.get<IUserData>(GET_USER_BY_TOKEN_URL);
-  // }
+  userByToken() {
+    return this.get<ILoggedUser>(GET_USER_BY_TOKEN_URL);
+  }
 
   updateToken(refreshToken: string): Promise<ITokensResponse> {
     return this.client.post<ITokensResponse, { refreshToken: string }>(

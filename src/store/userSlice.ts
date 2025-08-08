@@ -1,8 +1,4 @@
-import {
-  createSlice,
-  createAsyncThunk,
-  type PayloadAction,
-} from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { omit } from "lodash";
 
 import { userService } from "@/services";
@@ -13,10 +9,13 @@ import type {
   IUserUpdateRequestDto,
   ILoginForm,
   IRegistrationForm,
-  IPublicUserData,
+  ITokens,
+  ILoggedUser,
 } from "@/interfaces";
 
 import { ELoadingState } from "@/enums";
+import { authTransport } from "@/api";
+import { loggedUserMock, tokensMock } from "@/mocks";
 
 const initialState: IUserStoreState = {
   userData: null,
@@ -37,12 +36,15 @@ const initialState: IUserStoreState = {
 
 export const userLogin = createAsyncThunk(
   "user/login",
-  async (loginPayload: ILoginForm, thunkApi) => {
+  async (loginPayload: ILoginForm) => {
     try {
       // const tokens = await authTransport.login(loginPayload);
-      // authTransport.setTokens(tokens);
+      const tokens: ITokens = tokensMock;
+      authTransport.setTokens(tokens);
       // const user = await authTransport.userByToken();
-      // return user;
+      const user: ILoggedUser = loggedUserMock;
+
+      return user;
     } catch (e) {
       const error = e as IAxiosError;
       const message = error.response?.data.message || "";
@@ -54,15 +56,22 @@ export const userLogin = createAsyncThunk(
   }
 );
 
+export const loginByToken = createAsyncThunk("user/userByToken", async () => {
+  const user = authTransport.userByToken();
+
+  return user;
+});
+
 export const userRegistration = createAsyncThunk(
   "user/registration",
   async ({ repeatedPassword, ...createUserPayload }: IRegistrationForm) => {
     try {
-      const {
-        user: { id, createdAt, email, username },
-      } = await userService.createUser(createUserPayload);
+      const loggedData: ILoggedUser = loggedUserMock;
+      // const {
+      //   user: { id, createdAt, email, username },
+      // } = await userService.createUser(createUserPayload);
 
-      return { id, createdAt, email, username };
+      return loggedData;
     } catch (e) {
       const error = e as IAxiosError;
       const message = error.response?.data.message || "";
@@ -88,11 +97,8 @@ export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setUser: (
-      state: IUserStoreState,
-      action: PayloadAction<IPublicUserData>
-    ) => {
-      state.userData = action.payload;
+    clearUser: (state) => {
+      state.userData = null;
     },
   },
   extraReducers: (builder) => {
@@ -102,14 +108,26 @@ export const userSlice = createSlice({
       })
       .addCase(userLogin.fulfilled, (state, action) => {
         state.logging.status = ELoadingState.SUCCEEDED;
-        // state.userData = action.payload;
+        state.userData = action.payload;
       })
       .addCase(userLogin.rejected, (state, action) => {
         state.logging.status = ELoadingState.FAILED;
         state.logging.errorMessage = action.error.message;
       })
 
-      .addCase(userRegistration.pending, (state, action) => {
+      .addCase(loginByToken.pending, (state) => {
+        state.logging.status = ELoadingState.PENDING;
+      })
+      .addCase(loginByToken.fulfilled, (state, action) => {
+        state.logging.status = ELoadingState.SUCCEEDED;
+
+        state.userData = action.payload;
+      })
+      .addCase(loginByToken.rejected, (state) => {
+        state.logging.status = ELoadingState.FAILED;
+      })
+
+      .addCase(userRegistration.pending, (state) => {
         state.creating.status = ELoadingState.PENDING;
       })
       .addCase(userRegistration.fulfilled, (state, action) => {

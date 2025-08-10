@@ -5,6 +5,7 @@ import classNames from "classnames";
 import dayjs from "dayjs";
 
 import { NoteForm, PlantForm } from "@/organisms";
+import { AppLayout } from "@/templates";
 
 import { useAppRouter, usePlant } from "@/hooks";
 import { calcDayCount } from "@/utils";
@@ -35,7 +36,7 @@ export const PlantPage: React.FC = () => {
   }, [goToPlantsPage, plantId]);
 
   return (
-    <div>
+    <AppLayout>
       <Breadcrumb
         style={{
           padding: "0 8px 8px",
@@ -66,6 +67,7 @@ export const PlantPage: React.FC = () => {
             footer={
               <Button
                 block
+                color="green"
                 type="text"
                 className={css.addButton}
                 onClick={() => goToCreateNotePage()}
@@ -111,6 +113,6 @@ export const PlantPage: React.FC = () => {
           {isNotePage && <NoteForm />}
         </Col>
       </Row>
-    </div>
+    </AppLayout>
   );
 };

@@ -1,10 +1,16 @@
 .cardSkeleton {
-    width: 100% !important;
-    height: 160px;
+  width: 100% !important;
+  height: 160px;
 }
 
 .plantItem {
-    &:not(:last-child) {
-        margin-bottom: 18px;
-    }
+  &:not(:last-child) {
+    margin-bottom: 18px;
+  }
+}
+
+.addBtnWrapper {
+  display: flex;
+  justify-content: start;
+  margin-bottom: 16px;
 }

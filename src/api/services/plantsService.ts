@@ -1,27 +1,14 @@
 import { authTransport } from "@/api";
-// import {authTran}
-// import {
-//   buildUpPlantIdApiUrl,
-//   PLANTS_API_URL,
-//   CREATE_PLANT_API_URL,
-//   buildUpUpdatePlantApiUrl,
-//   buildUpDeletePlantApiUrl,
-//   buildUpCreateNoteApiUrl,
-//   buildUpUpdateNoteApiUrl,
-//   buildUpDeleteNoteApiUrl,
-//   buildUpExportPlantApiUrl,
-// } from "@/common/constants/apiUrls";
 
-// import {buildUpDeleteNoteApiUrl}
+import {
+  buildUpDeletePlantApiUrl,
+  buildUpExportPlantApiUrl,
+  buildUpPlantIdApiUrl,
+  buildUpUpdatePlantApiUrl,
+} from "@/utils";
+import { CREATE_PLANT_API_URL, PLANTS_API_URL } from "@/urls";
 
-import type {
-  IPlantsService,
-  INote,
-  INoteForm,
-  INoteFormWithReadyPhotos,
-  IPlant,
-  ICreatePlantDto,
-} from "@/interfaces";
+import type { IPlantsService, IPlant, ICreatePlantDto } from "@/interfaces";
 
 export const plantsService: IPlantsService = {
   readPlant: (plantId = "") =>
@@ -38,7 +25,8 @@ export const plantsService: IPlantsService = {
       plants.map((plant) => ({
         ...plant,
         id: plant.id + "",
-        notes: plant.notes.map((note) => ({ ...note, id: note.id + "" })),
+        notes:
+          plant.notes?.map((note) => ({ ...note, id: note.id + "" })) || [],
       }))
     ),
   createPlant: (createPlantDto: ICreatePlantDto) =>
@@ -77,18 +65,4 @@ export const plantsService: IPlantsService = {
 
       // return res.blob();
     }),
-
-  createNote: (plantId: string, data: INoteForm) =>
-    authTransport
-      .put<INote, INoteFormWithReadyPhotos>(buildUpCreateNoteApiUrl(plantId), {
-        ...data,
-        photos: data.photos?.map(({ uid, ...photo }) => photo),
-      })
-      .then((note) => ({ ...note, id: note.id + "" })),
-  updateNote: (plantId: string, noteData: INote) =>
-    authTransport
-      .patch<INote>(buildUpUpdateNoteApiUrl(plantId, noteData.id), noteData)
-      .then((note) => ({ ...note, id: note.id + "" })),
-  deleteNote: (plantId: string, noteId: string) =>
-    authTransport.delete(buildUpDeleteNoteApiUrl(plantId, noteId)),
 };

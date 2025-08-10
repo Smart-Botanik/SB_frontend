@@ -7,8 +7,10 @@ import {
   GET_USER_BY_TOKEN_URL,
   SIGN_IN_WITH_EMAIL_URL,
   SIGN_IN_WITH_LOGIN,
+  PLANTS_API_URL,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
+import { generatePlants } from "@/examples";
 
 export const setupDevServer = () => {
   Polly.register(FetchAdapter);
@@ -32,5 +34,10 @@ export const setupDevServer = () => {
 
   server.get(GET_USER_BY_TOKEN_URL).intercept((req, res) => {
     res.status(200).json(loggedUserMock);
+  });
+
+  // plants
+  server.get(PLANTS_API_URL).intercept((req, res) => {
+    res.status(200).json(generatePlants(10));
   });
 };

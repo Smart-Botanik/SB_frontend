@@ -9,3 +9,4 @@ export type * from "./IStore";
 export type * from "./ITag";
 export type * from "./ITokens";
 export type * from "./IUser";
+export type * from "./INotesService";

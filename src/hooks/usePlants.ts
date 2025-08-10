@@ -38,6 +38,8 @@ export const usePlants = () => {
   //   }
   // }, [dispatch, id]);
 
+  console.log("plants", plants);
+
   return {
     plants,
     isLoading,

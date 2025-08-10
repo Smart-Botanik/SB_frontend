@@ -1,24 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// import { PLANTS_URL } from "@/common/constants";
-// import { buildUpPlantPageUrl, buildUpNoteUrl } from "@/common/utils/urlUtils";
-import { buildUpNoteUrl } from "@/utils";
-// import { plantsService } from "@/api";
-import { plantsService } from "./services";
+import { plantsService } from "@/services";
 
-import { ELoadingState } from "@/enums";
-import { PLANTS_URL } from "@/urls";
-
-import type { IPlantsStoreState } from "@/interfaces";
 import type {
-  ICreateNoteDto,
   ICreatePlantForm,
-  IDeleteNoteDto,
   IDeletePlantDto,
-  IExportPlantDto,
   IPlant,
   IReadPlantDto,
-  IUpdateNoteDto,
   IUpdatePlantDto,
 } from "@/interfaces";
 
@@ -29,10 +17,19 @@ export const plantsApi = createApi({
   endpoints: (build) => ({
     readPlants: build.query<IPlant[], string>({
       queryFn: async (userId: string) => {
+        console.log("readPlants");
         return plantsService
           .readPlants()
-          .then((data) => ({ data }))
-          .catch((error) => ({ error }));
+          .then((data) => {
+            console.log("data", data);
+
+            return { data };
+          })
+          .catch((error) => {
+            console.error(error);
+            console.log("thrown");
+            return { error };
+          });
       },
       providesTags: (result) =>
         result

@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       "@/molecules": path.resolve(__dirname, "./src/components/molecules"),
       "@/organisms": path.resolve(__dirname, "./src/components/organisms"),
+      "@/templates": path.resolve(__dirname, "./src/components/templates"),
       "@/pages": path.resolve(__dirname, "./src/components/pages"),
       "@/containers": path.resolve(__dirname, "./src/containers"),
       "@/store": path.resolve(__dirname, "./src/store"),
@@ -19,6 +20,7 @@ export default defineConfig({
       "@/api": path.resolve(__dirname, "./src/api"),
       "@/enums": path.resolve(__dirname, "./src/enums"),
       "@/mocks": path.resolve(__dirname, "./src/api/dev/mocks.ts"),
+      "@/examples": path.resolve(__dirname, "./src/api/dev/examples"),
       "@/constants": path.resolve(__dirname, "./src/constants"),
       "@/interfaces": path.resolve(__dirname, "./src/interfaces"),
     },

@@ -26,6 +26,7 @@
     "paths": {
       "@/molecules": ["components/molecules"],
       "@/organisms": ["components/organisms"],
+      "@/templates": ["components/templates"],
       "@/pages": ["components/pages"],
       "@/containers": ["containers"],
       "@/store": ["store"],
@@ -38,6 +39,7 @@
       "@/enums": ["enums"],
       "@/enums/*": ["enums/*"],
       "@/mocks": ["api/dev/mocks.ts"],
+      "@/examples": ["api/dev/examples"],
       "@/constants": ["constants"],
       "@/interfaces": ["interfaces"],
       "@/interfaces/*": ["interfaces/*"],

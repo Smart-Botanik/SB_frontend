@@ -5,13 +5,13 @@ import classNames from "classnames";
 import { FileAddFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
 
+import { AppLayout } from "@/templates";
+
 import { DATE_FORMAT } from "@/constants";
 import { buildUpPlantPageUrl, countTags } from "@/utils";
 import { useAppRouter, usePlants } from "@/hooks";
 
-import css from "./PlantsPage.module.scss";
-
-const CONTAINER_WIDTH = 640;
+import styles from "./PlantsPage.module.scss";
 
 const PlantsLoading: React.FC = () => {
   const items = new Array(3).fill(null);
@@ -21,7 +21,7 @@ const PlantsLoading: React.FC = () => {
       {items.map((item, index) => (
         <Skeleton.Node
           key={index}
-          className={classNames(css.cardSkeleton, css.plantItem)}
+          className={classNames(styles.cardSkeleton, styles.plantItem)}
           style={{
             height: "160px",
           }}
@@ -36,44 +36,41 @@ export const PlantsPage = () => {
   const { goToCreatePlantPage } = useAppRouter();
 
   return (
-    <div
-      style={{
-        margin: "0 auto",
-        width: CONTAINER_WIDTH + "px",
-      }}
-    >
-      <div
-        style={{
-          marginBottom: "16px",
-        }}
-      >
-        <Button icon={<FileAddFilled />} onClick={goToCreatePlantPage}>
+    <AppLayout>
+      <div className={styles.addBtnWrapper}>
+        <Button
+          color="green"
+          variant="solid"
+          icon={<FileAddFilled />}
+          onClick={goToCreatePlantPage}
+        >
           Добавить
         </Button>
       </div>
       {isLoading && <PlantsLoading />}
-      {!isLoading &&
-        plants?.map((plant) => {
-          const tags = countTags(plant);
+      <div className={styles.listWrapper}>
+        {!isLoading &&
+          plants?.map((plant) => {
+            const tags = countTags(plant);
 
-          return (
-            <div className={css.plantItem} key={plant.id}>
-              <NavLink to={buildUpPlantPageUrl(plant.id)}>
-                <Card
-                  title={plant.title}
-                  style={{
-                    cursor: "pointer",
-                  }}
-                >
-                  <div>{plant.title}</div>
-                  <div>{dayjs(plant.created).format(DATE_FORMAT)}</div>
-                  <div
+            return (
+              <div className={styles.plantItem} key={plant.id}>
+                <NavLink to={buildUpPlantPageUrl(plant.id)}>
+                  <Card
+                    title={plant.title}
                     style={{
-                      display: "flex",
-                      flexWrap: "wrap",
+                      cursor: "pointer",
                     }}
                   >
-                    {/* {tags.map((tag) => (
+                    <div>{plant.title}</div>
+                    <div>{dayjs(plant.created).format(DATE_FORMAT)}</div>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      {/* {tags.map((tag) => (
                       <div
                         style={{
                           marginBottom: "8px",
@@ -82,12 +79,13 @@ export const PlantsPage = () => {
                         <Tag color={tag.color}>{tag.title}</Tag>
                       </div>
                     ))} */}
-                  </div>
-                </Card>
-              </NavLink>
-            </div>
-          );
-        })}
-    </div>
+                    </div>
+                  </Card>
+                </NavLink>
+              </div>
+            );
+          })}
+      </div>
+    </AppLayout>
   );
 };

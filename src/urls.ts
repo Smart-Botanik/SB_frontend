@@ -28,6 +28,8 @@ export const PLANT_URL = COMMON_PLANT_URL + "/:plantId?";
 export const EDIT_PLANT_URL = PLANT_URL + "/edit";
 export const REPORT_PLANT_PAGE_URL = PLANT_URL + "/report";
 export const EDIT_REPORT_PLANT_PAGE_URL = REPORT_PLANT_PAGE_URL + "/edit";
+export const PLANTS_API_URL = API_PREFIX_URL + "/plants";
+export const CREATE_PLANT_API_URL = PLANTS_API_URL + "/create";
 
 // notes
 export const COMMON_NOTE_URL = PLANT_URL + "/note";

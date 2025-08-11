@@ -1,4 +1,4 @@
+export * from "./DiariesPage";
+export * from "./DiaryPage";
 export * from "./LoginPage";
-export * from "./PlantPage";
-export * from "./PlantsPage";
-export * from "./ReportPlantPage";
+export * from "./ReportDiaryPage";

@@ -11,7 +11,7 @@ export interface ITagCommunityVersion {
   title: string;
 }
 
-export interface ITagForm extends Omit<ITag, 'id'> {}
+export interface ITagForm extends Omit<ITag, "id"> {}
 
 export interface ICreateCommonTagsDto extends ITagForm {}
 
@@ -26,19 +26,19 @@ export interface IDeleteCommonTagDto {
   tagId: string;
 }
 
-export interface ICreatePlantTagDto extends ICreateCommonTagsDto {
-  plantId: string;
-}
+// export interface ICreateDiaryTagDto extends ICreateCommonTagsDto {
+//   plantId: string;
+// }
 
-export interface IReadPlantTagDto extends IReadCommonTagsDto {
-  plantId: string;
-}
+// export interface IReadPlantTagDto extends IReadCommonTagsDto {
+//   plantId: string;
+// }
 
-export interface IUpdatePlantTagDto {
-  plantId: string;
-  tag: ITag;
-}
+// export interface IUpdatePlantTagDto {
+//   plantId: string;
+//   tag: ITag;
+// }
 
-export interface IDeletePlantTagDto extends IDeleteCommonTagDto {
-  plantId: string;
-}
+// export interface IDeletePlantTagDto extends IDeleteCommonTagDto {
+//   plantId: string;
+// }

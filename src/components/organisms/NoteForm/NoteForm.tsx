@@ -4,14 +4,14 @@ import { useParams, useLocation } from "react-router-dom";
 import { matchNoteCreate, matchNoteEdit, matchNoteView } from "@/utils";
 
 // import { useAppRouter } from "@/hooks";
-import { DeletePlantModalConainer } from "@/containers";
+import { DeleteDiaryModalConainer } from "@/containers";
 
 import { Note } from "../Note";
 import { CreateNoteForm } from "../CreateNoteForm";
 
 export const NoteForm: React.FC = () => {
   const location = useLocation();
-  const { noteId, plantId } = useParams();
+  const { noteId, diaryId } = useParams();
   const isNoteCreatePage = matchNoteCreate(location.pathname);
   const isNoteEditPage = matchNoteEdit(location.pathname);
   const isNoteViewPage = matchNoteView(location.pathname);
@@ -57,7 +57,7 @@ export const NoteForm: React.FC = () => {
           />
         </div>
       )} */}
-      <DeletePlantModalConainer />
+      <DeleteDiaryModalConainer />
     </div>
   );
 };

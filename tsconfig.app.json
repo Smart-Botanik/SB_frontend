@@ -39,6 +39,7 @@
       "@/enums": ["enums"],
       "@/enums/*": ["enums/*"],
       "@/mocks": ["api/dev/mocks.ts"],
+      "@/assets/*": ["assets/*"],
       "@/examples": ["api/dev/examples"],
       "@/constants": ["constants"],
       "@/interfaces": ["interfaces"],

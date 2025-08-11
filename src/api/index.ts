@@ -1,2 +1,2 @@
 export * from "./authTransport";
-export * from "./plantsApi";
+export * from "./diariesApi";

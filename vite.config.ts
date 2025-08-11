@@ -1,10 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import svgr from "vite-plugin-svgr";
 import * as path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), svgr()],
   resolve: {
     alias: {
       "@/molecules": path.resolve(__dirname, "./src/components/molecules"),
@@ -20,6 +21,7 @@ export default defineConfig({
       "@/api": path.resolve(__dirname, "./src/api"),
       "@/enums": path.resolve(__dirname, "./src/enums"),
       "@/mocks": path.resolve(__dirname, "./src/api/dev/mocks.ts"),
+      "@/assets": path.resolve(__dirname, "./src/assets"),
       "@/examples": path.resolve(__dirname, "./src/api/dev/examples"),
       "@/constants": path.resolve(__dirname, "./src/constants"),
       "@/interfaces": path.resolve(__dirname, "./src/interfaces"),

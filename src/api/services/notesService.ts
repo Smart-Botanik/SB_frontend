@@ -14,17 +14,17 @@ import type {
 } from "@/interfaces";
 
 export const notesService: INotesService = {
-  createNote: (plantId: string, data: INoteForm) =>
+  createNote: (diaryId: string, data: INoteForm) =>
     authTransport
-      .put<INote, INoteFormWithReadyPhotos>(buildUpCreateNoteApiUrl(plantId), {
+      .put<INote, INoteFormWithReadyPhotos>(buildUpCreateNoteApiUrl(diaryId), {
         ...data,
         photos: data.photos?.map(({ uid, ...photo }) => photo),
       })
       .then((note) => ({ ...note, id: note.id + "" })),
-  updateNote: (plantId: string, noteData: INote) =>
+  updateNote: (diaryId: string, noteData: INote) =>
     authTransport
-      .patch<INote>(buildUpUpdateNoteApiUrl(plantId, noteData.id), noteData)
+      .patch<INote>(buildUpUpdateNoteApiUrl(diaryId, noteData.id), noteData)
       .then((note) => ({ ...note, id: note.id + "" })),
-  deleteNote: (plantId: string, noteId: string) =>
-    authTransport.delete(buildUpDeleteNoteApiUrl(plantId, noteId)),
+  deleteNote: (diaryId: string, noteId: string) =>
+    authTransport.delete(buildUpDeleteNoteApiUrl(diaryId, noteId)),
 };

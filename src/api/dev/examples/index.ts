@@ -1,3 +1,3 @@
 export * from "./noteExamples";
-export * from "./plantExamples";
+export * from "./diariesExample";
 export * from "./tagExamples";

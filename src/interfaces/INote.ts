@@ -18,19 +18,19 @@ export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
 }
 
 export interface ICreateNoteDto {
-  plantId: string;
+  diaryId: string;
   noteForm: INoteForm;
 }
 
 export interface ICreateNoteRequestDto
-  extends Pick<ICreateNoteDto, "plantId"> {}
+  extends Pick<ICreateNoteDto, "diaryId"> {}
 
 export interface IUpdateNoteDto {
-  plantId: string;
+  diaryId: string;
   noteData: INote;
 }
 
 export interface IDeleteNoteDto {
-  plantId: string;
+  diaryId: string;
   noteId: string;
 }

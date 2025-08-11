@@ -2,9 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
-import { NavigateToPlantsPage, PrivateRoute } from "@/molecules";
-import { CreatePlantForm, UserProvider } from "@/organisms";
-import { PlantPage, PlantsPage, ReportPlantPage } from "@/pages";
+import { NavigateToDiariesPage, PrivateRoute } from "@/molecules";
+import { CreateDiaryForm, UserProvider } from "@/organisms";
+import { DiaryPage, DiariesPage } from "@/pages";
 import { LoginPageContainer } from "@/containers";
 
 import { persistor, store } from "@/store";
@@ -13,18 +13,17 @@ import {
   AUTH_PAGE_URL,
   COMMON_NOTE_URL,
   CREATE_NOTE_URL,
-  CREATE_PLANT_URL,
+  CREATE_DIARY_URL,
   EDIT_NOTE_URL,
-  EDIT_PLANT_URL,
-  EDIT_REPORT_PLANT_PAGE_URL,
+  EDIT_DIARY_URL,
   INDEX_PAGE,
   NOTE_URL,
-  PLANT_URL,
-  PLANTS_URL,
-  REPORT_PLANT_PAGE_URL,
+  DIARY_URL,
+  DIARIES_URL,
 } from "@/urls";
 
 import "./App.css";
+import { AppLayout } from "./components/templates";
 
 function App() {
   return (
@@ -34,48 +33,34 @@ function App() {
           <Router>
             <Routes>
               <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
-              <Route path={CREATE_PLANT_URL} element={<CreatePlantForm />} />
               <Route path={ACCOUNT_URL + "/*"} element={<div>123</div>} />
-              <Route path={INDEX_PAGE} element={<NavigateToPlantsPage />} />
+              <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
+
               <Route element={<PrivateRoute />}>
-                <Route path={PLANTS_URL} element={<PlantsPage />} />
+                <Route element={<AppLayout />}>
+                  <Route path={DIARIES_URL} element={<DiariesPage />} />
+                  <Route
+                    path={CREATE_DIARY_URL}
+                    element={<CreateDiaryForm />}
+                  />
+                  <Route path={DIARY_URL} element={<DiaryPage />} />
+                </Route>
               </Route>
 
               <Route element={<PrivateRoute />}>
-                <Route path={PLANT_URL} element={<PlantPage />} />
+                <Route path={NOTE_URL} element={<DiaryPage />} />
               </Route>
               <Route element={<PrivateRoute />}>
-                <Route
-                  path={REPORT_PLANT_PAGE_URL}
-                  element={<ReportPlantPage />}
-                />
+                <Route path={COMMON_NOTE_URL} element={<DiaryPage />} />
               </Route>
               <Route element={<PrivateRoute />}>
-                <Route
-                  path={REPORT_PLANT_PAGE_URL}
-                  element={<ReportPlantPage />}
-                />
+                <Route path={CREATE_NOTE_URL} element={<DiaryPage />} />
               </Route>
               <Route element={<PrivateRoute />}>
-                <Route
-                  path={EDIT_REPORT_PLANT_PAGE_URL}
-                  element={<ReportPlantPage />}
-                />
+                <Route path={EDIT_DIARY_URL} element={<DiaryPage />} />
               </Route>
               <Route element={<PrivateRoute />}>
-                <Route path={NOTE_URL} element={<PlantPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
-                <Route path={COMMON_NOTE_URL} element={<PlantPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
-                <Route path={CREATE_NOTE_URL} element={<PlantPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
-                <Route path={EDIT_PLANT_URL} element={<PlantPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
-                <Route path={EDIT_NOTE_URL} element={<PlantPage />} />
+                <Route path={EDIT_NOTE_URL} element={<DiaryPage />} />
               </Route>
             </Routes>
           </Router>

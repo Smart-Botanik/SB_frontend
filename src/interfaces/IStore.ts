@@ -1,11 +1,11 @@
-import type { IPlant } from "./IPlant";
+import type { IDiary } from "./IDiary";
 import type { ILoadingStatus } from "./ILoading";
 import type { ILoggedUser } from "./IUser";
 import type { ITag } from "./ITag";
 import type { ICommonStore } from "./ICommonStore";
 
-export interface IPlantsStoreState {
-  items: IPlant[];
+export interface IDiariesStoreState {
+  items: IDiary[];
 
   // Заменить на  RTK Query
   // loadingPlant: ILoadingStatus;
@@ -13,8 +13,8 @@ export interface IPlantsStoreState {
   // creatingPlant: ILoadingStatus;
   // updatingPlant: ILoadingStatus;
   // deletingPlant: ILoadingStatus;
-  deletingPlantId: string | null;
-  exportingPlant: ILoadingStatus;
+  deletingDiaryId: string | null;
+  exportingDiary: ILoadingStatus;
 
   // Заменить на RTK Query
 
@@ -43,13 +43,13 @@ export interface ITagsStoreState {
   // deleting: ILoadingStatus;
 }
 
-export interface IPlantTagsStore extends ITagsStoreState {}
-export interface ICommonTagsStore extends ITagsStoreState {}
+// export interface IPlantTagsStore extends ITagsStoreState {}
+// export interface ICommonTagsStore extends ITagsStoreState {}
 
 export interface IStoreState {
   common: ICommonStore;
   user: IUserStoreState;
-  plants: IPlantsStoreState;
-  commonTags: ICommonTagsStore;
-  plantTags: IPlantTagsStore;
+  diaries: IDiariesStoreState;
+  // commonTags: ICommonTagsStore;
+  // plantTags: IPlantTagsStore;
 }

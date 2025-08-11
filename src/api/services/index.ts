@@ -1,3 +1,3 @@
 export * from "./notesService";
-export * from "./plantsService";
+export * from "./diariesService";
 export * from "./userService";

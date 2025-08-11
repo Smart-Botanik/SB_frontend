@@ -1,10 +1,9 @@
-export * from "./useCreatingPlant";
+export * from "./useCreatingDiary";
 export * from "./useDay";
-export * from "./useDeletingPlant";
+export * from "./useDeletingDiary";
 export * from "./useModalManager";
-export * from "./usePlant";
-export * from "./usePlantDate";
-export * from "./usePlants";
+export * from "./useDiary";
+export * from "./useDiaries";
 
 export * from "./store";
 export * from "./user";

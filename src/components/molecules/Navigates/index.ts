@@ -1,2 +1,2 @@
-export * from "./NavigateToPlantsPage";
+export * from "./NavigateToDiariesPage";
 export * from "./NavigateToUserAccount";

@@ -12,7 +12,7 @@ export const LoginPageContainer = () => {
   const { loginErrorMessage, isLogging, isLoggedIn, login } = useAuth();
   const { isCreating, registration, registrationErrorMessage } =
     useRegistration();
-  const { goToIndexPage, goToAuthorizationPage, goToPlantsPage } =
+  const { goToIndexPage, goToAuthorizationPage, goToDiariesPage } =
     useAppRouter();
   const { formType } = useParams();
   const authFormVariants = Object.values(EAuthForm);
@@ -26,9 +26,9 @@ export const LoginPageContainer = () => {
             password: payload.password,
           });
         })
-        .then(() => goToPlantsPage());
+        .then(() => goToDiariesPage());
     },
-    [goToPlantsPage, login, registration]
+    [goToDiariesPage, login, registration]
   );
 
   useEffect(() => {

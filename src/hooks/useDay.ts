@@ -1,12 +1,12 @@
 import { useParams } from "react-router-dom";
 
-import { usePlant } from "./usePlant";
+import { useDiary } from "./useDiary";
 
 export const useNote = () => {
   const { noteId } = useParams();
-  const { plant } = usePlant();
+  const { diary } = useDiary();
 
-  const currentNote = plant?.notes.find((note) => note.id === noteId);
+  const currentNote = diary?.notes.find((note) => note.id === noteId);
 
   return {
     // currentNote,

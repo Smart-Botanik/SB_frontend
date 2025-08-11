@@ -1,5 +1,5 @@
 import React, { type PropsWithChildren } from "react";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { Layout, Typography, Tooltip, Flex, Button } from "antd";
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
 
@@ -55,7 +55,9 @@ export const AppLayout: React.FC<PropsWithChildren> = ({ children }) => {
         </Flex>
       </Layout.Header>
       <Layout>
-        <Layout.Content className={styles.content}>{children}</Layout.Content>
+        <Layout.Content className={styles.content}>
+          <Outlet />
+        </Layout.Content>
       </Layout>
       <Layout.Footer>footer</Layout.Footer>
     </Layout>

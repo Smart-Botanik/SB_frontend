@@ -1,7 +1,7 @@
-import type { IPlant, ITag } from "@/interfaces";
+import type { IDiary, ITag } from "@/interfaces";
 
-export const countTags = (plant: IPlant) => {
-  const tags = plant.notes.reduce((acc, cur) => {
+export const countTags = (diary: IDiary) => {
+  const tags = diary.notes.reduce((acc, cur) => {
     const uniqueTags = cur.tags.filter(
       (tag) => !acc.find((accTag) => accTag.id === tag.id)
     );
@@ -9,5 +9,5 @@ export const countTags = (plant: IPlant) => {
     return [...acc, ...uniqueTags];
   }, [] as ITag[]);
 
-  return [...tags, ...plant.tags];
+  return [...tags, ...diary.tags];
 };

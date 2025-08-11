@@ -4,21 +4,21 @@ import { useNavigate } from "react-router-dom";
 import {
   AUTHRORIZATION_URL,
   AUTH_PAGE,
-  CREATE_PLANT_URL,
+  CREATE_DIARY_URL,
+  DIARIES_URL,
   INDEX_PAGE,
-  PLANTS_URL,
   SIGN_UP_PAGE_FULL_URL,
 } from "@/urls";
 import {
   buildUpCreateNotePage,
+  buildUpDiaryPageUrl,
+  buildUpEditDiaryPage,
   buildUpEditNote,
-  buildUpEditPlantPage,
   buildUpNoteUrl,
-  buildUpPlantPageUrl,
   buildUpReportPageUrl,
   buildUpUserAccountUrl,
 } from "@/utils";
-import type { EAuthForm } from "../enums";
+import type { EAuthForm } from "@/enums";
 
 export const useAppRouter = () => {
   const navigate = useNavigate();
@@ -30,63 +30,63 @@ export const useAppRouter = () => {
   }, [navigate]);
 
   const goToEditNotePage = useCallback(
-    (plantId = "", noteId = "") => {
-      navigate(buildUpEditNote(plantId, noteId));
+    (diaryId = "", noteId = "") => {
+      navigate(buildUpEditNote(diaryId, noteId));
     },
     [navigate]
   );
 
   const goToViewNotePage = useCallback(
-    (plantId = "", noteId = "") => {
-      navigate(buildUpNoteUrl(plantId, noteId));
+    (diaryId = "", noteId = "") => {
+      navigate(buildUpNoteUrl(diaryId, noteId));
     },
     [navigate]
   );
 
-  const goToViewPlantPage = useCallback(
-    (plantId = "") => {
-      navigate(buildUpPlantPageUrl(plantId));
+  const goToViewDiaryPage = useCallback(
+    (diaryId = "") => {
+      navigate(buildUpDiaryPageUrl(diaryId));
     },
     [navigate]
   );
 
   const goToNotePage = useCallback(
-    (plantId: string, noteId: string) => {
-      navigate(buildUpNoteUrl(plantId, noteId));
+    (diaryId: string, noteId: string) => {
+      navigate(buildUpNoteUrl(diaryId, noteId));
     },
     [navigate]
   );
 
   const goToCreateNotePage = useCallback(
-    (plantId = "") => {
-      navigate(buildUpCreateNotePage(plantId));
+    (diaryId = "") => {
+      navigate(buildUpCreateNotePage(diaryId));
     },
     [navigate]
   );
 
-  const goToEditPlantPage = useCallback(
-    (plantId: string) => {
-      navigate(buildUpEditPlantPage(plantId));
+  const goToEditDiaryPage = useCallback(
+    (diaryId: string) => {
+      navigate(buildUpEditDiaryPage(diaryId));
     },
     [navigate]
   );
 
   const goToReportPage = useCallback(
-    (plantId: string) => {
-      navigate(buildUpReportPageUrl(plantId));
+    (diaryId: string) => {
+      navigate(buildUpReportPageUrl(diaryId));
     },
     [navigate]
   );
 
-  const goToPlantsPage = useCallback(() => {
-    navigate(PLANTS_URL);
+  const goToDiariesPage = useCallback(() => {
+    navigate(DIARIES_URL);
   }, [navigate]);
 
-  const goToCreatePlantPage = useCallback(() => {
-    navigate(CREATE_PLANT_URL);
+  const goToCreateDiaryPage = useCallback(() => {
+    navigate(CREATE_DIARY_URL);
   }, [navigate]);
 
-  const isEditReportPlantPage = location.pathname.endsWith("/report/edit");
+  const isEditReportDiaryPage = location.pathname.endsWith("/report/edit");
 
   // user
   const goToAuth = useCallback(() => {
@@ -112,7 +112,7 @@ export const useAppRouter = () => {
 
   return useMemo(() => {
     return {
-      isEditReportPlantPage,
+      isEditReportDiaryPage,
 
       goToAuth,
       goToRegistration,
@@ -122,16 +122,16 @@ export const useAppRouter = () => {
       goToIndexPage,
       goToReportPage,
       goToCreateNotePage,
-      goToViewPlantPage,
-      goToPlantsPage,
+      goToViewDiaryPage,
+      goToDiariesPage,
       goToNotePage,
       goToEditNotePage,
       goToViewNotePage,
-      goToCreatePlantPage,
-      goToEditPlantPage,
+      goToCreateDiaryPage,
+      goToEditDiaryPage,
     };
   }, [
-    isEditReportPlantPage,
+    isEditReportDiaryPage,
     goToAuth,
     goToRegistration,
     setAuthPage,
@@ -140,12 +140,12 @@ export const useAppRouter = () => {
     goToIndexPage,
     goToReportPage,
     goToCreateNotePage,
-    goToViewPlantPage,
-    goToPlantsPage,
+    goToViewDiaryPage,
+    goToDiariesPage,
     goToNotePage,
     goToEditNotePage,
     goToViewNotePage,
-    goToCreatePlantPage,
-    goToEditPlantPage,
+    goToCreateDiaryPage,
+    goToEditDiaryPage,
   ]);
 };

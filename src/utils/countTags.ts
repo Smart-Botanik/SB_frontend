@@ -9,5 +9,5 @@ export const countTags = (diary: IDiary) => {
     return [...acc, ...uniqueTags];
   }, [] as ITag[]);
 
-  return [...tags, ...diary.tags];
+  return [...tags];
 };

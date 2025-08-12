@@ -31,6 +31,12 @@ export const DIARIES_API_URL = API_PREFIX_URL + "/diaries";
 export const DIARY_API_URL = DIARIES_API_URL + "/create";
 export const REPORT_DIARY_PAGE_URL = DIARY_URL + "/report";
 
+// brands
+export const BRANDS_API_URL = API_PREFIX_URL + "/brands";
+
+// products
+export const PRODUCTS_API_URL = API_PREFIX_URL + "/products";
+
 // plants
 // export const PLANTS_URL = "/plants";
 // export const COMMON_PLANT_URL = "/plant";

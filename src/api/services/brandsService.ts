@@ -1,0 +1,16 @@
+import { authTransport } from "../authTransport";
+import { BRANDS_API_URL } from "@/urls";
+
+import type { IBrand, IBrandsService } from "@/interfaces";
+
+const wait = () => new Promise((resolve) => setTimeout(resolve, 1000));
+
+export const brandsService: IBrandsService = {
+  getBrands: async (data) => {
+    const params = new URLSearchParams(Object.entries(data));
+
+    await wait();
+
+    return authTransport.get<IBrand[]>(`${BRANDS_API_URL}?${params}`);
+  },
+};

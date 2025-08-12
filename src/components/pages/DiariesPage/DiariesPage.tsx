@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { Button, Card, Skeleton } from "antd";
+import { Button, Card, Skeleton, Image, Space, Flex } from "antd";
 import classNames from "classnames";
 import { FileAddFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -10,6 +10,9 @@ import { buildUpDiaryPageUrl, countTags } from "@/utils";
 import { useAppRouter, useDiaries } from "@/hooks";
 
 import styles from "./DiariesPage.module.scss";
+
+import posterMockUrl from "@/assets/poster_mock.jpg";
+import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
@@ -48,8 +51,8 @@ export const DiariesPage = () => {
       {isLoading && <DiariesLoading />}
       <div className={styles.listWrapper}>
         {!isLoading &&
-          diaries?.map((diary) => {
-            const tags = countTags(diary);
+          diaries?.map((diary, i) => {
+            // const tags = diary ? countTags(diary) : [];
 
             return (
               <div className={styles.diaryItem} key={diary.id}>
@@ -60,23 +63,31 @@ export const DiariesPage = () => {
                       cursor: "pointer",
                     }}
                   >
-                    <div>{diary.title}</div>
-                    <div>{dayjs(diary.created).format(DATE_FORMAT)}</div>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      {/* {tags.map((tag) => (
-                      <div
-                        style={{
-                          marginBottom: "8px",
-                        }}
-                      >
-                        <Tag color={tag.color}>{tag.title}</Tag>
-                      </div>
-                    ))} */}
+                    <div>
+                      <Flex vertical>
+                        <span className={styles.date}>
+                          {dayjs(diary.created).format("MMMM YYYY")}
+                        </span>
+                        <Image
+                          className={styles.image}
+                          src={posterMockUrl}
+                          alt="diary poster"
+                          preview={false}
+                        />
+                      </Flex>
+
+                      <div>{diary.description} </div>
+
+                      <Flex align="center" justify="center" vertical gap={4}>
+                        <div>
+                          <img
+                            className={styles.breaderLogo}
+                            src={seedBankMock}
+                            alt={"diary poster - #" + i}
+                          />
+                          <span>00 seeds</span>
+                        </div>
+                      </Flex>
                     </div>
                   </Card>
                 </NavLink>

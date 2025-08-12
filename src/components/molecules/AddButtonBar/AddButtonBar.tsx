@@ -3,11 +3,14 @@ import { Button, Flex } from "antd";
 
 interface IAddButtonBarProps extends PropsWithChildren {
   icon: React.ReactNode;
+  onClick: () => void;
 }
 
 export const AddButtonBar: React.FC<IAddButtonBarProps> = ({
   icon,
   children,
+
+  onClick,
 }) => {
   return (
     <Button
@@ -17,6 +20,7 @@ export const AddButtonBar: React.FC<IAddButtonBarProps> = ({
       style={{
         height: "86px",
       }}
+      onClick={onClick}
     >
       <Flex vertical align="center" gap={4}>
         <div

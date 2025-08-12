@@ -4,13 +4,15 @@ import XHRAdapter from "@pollyjs/adapter-xhr";
 import LocalStoragePersister from "@pollyjs/persister-local-storage";
 
 import {
+  BRANDS_API_URL,
+  DIARIES_API_URL,
   GET_USER_BY_TOKEN_URL,
+  PRODUCTS_API_URL,
   SIGN_IN_WITH_EMAIL_URL,
   SIGN_IN_WITH_LOGIN,
-  DIARIES_API_URL,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
-import { generateDiaries } from "@/examples";
+import { generateBrands, generateDiaries, generateProducts } from "@/examples";
 
 export const setupDevServer = () => {
   Polly.register(FetchAdapter);
@@ -39,5 +41,15 @@ export const setupDevServer = () => {
   // diaries
   server.get(DIARIES_API_URL).intercept((req, res) => {
     res.status(200).json(generateDiaries(10));
+  });
+
+  // brands
+  server.get(BRANDS_API_URL).intercept((req, res) => {
+    res.status(200).json(generateBrands(10));
+  });
+
+  // products
+  server.get(PRODUCTS_API_URL).intercept((req, res) => {
+    res.status(200).json(generateProducts(10));
   });
 };

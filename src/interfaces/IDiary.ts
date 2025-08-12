@@ -1,6 +1,4 @@
 import type { INote } from "./INote";
-import type { IPhoto } from "./IPhoto";
-import type { ITag } from "./ITag";
 
 export interface IDiary {
   id: string;
@@ -9,15 +7,15 @@ export interface IDiary {
   description: string;
   poster: string;
 
-  tags: ITag[];
+  // tags: ITag[];
   notes: INote[];
-  photos: IPhoto[];
+  // photos: IPhoto[];
 }
 
 export interface IDiaryCommonInfo extends Omit<IDiary, "notes"> {}
 
 export interface ICreateDiaryForm
-  extends Pick<IDiary, "title" | "description" | "tags" | "created"> {}
+  extends Pick<IDiary, "title" | "description" | "created"> {}
 
 export interface ICreateDiaryDto extends ICreateDiaryForm {}
 

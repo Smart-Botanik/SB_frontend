@@ -1,0 +1,15 @@
+.spinner {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.list {
+  max-height: 320px;
+  overflow-y: scroll;
+}
+
+.listTitle {
+  font-weight: 400;
+  font-size: 14px;
+}

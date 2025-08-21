@@ -6,6 +6,7 @@ import type {
   ICreateDiaryDto,
   IDeleteDiarytDto,
   IDiary,
+  IDiaryPreview,
   IReadDiaryDto,
   IUpdateDiaryDto,
 } from "@/interfaces";
@@ -15,10 +16,10 @@ export const diariesApi = createApi({
   baseQuery: fetchBaseQuery(),
   tagTypes: ["Diaries", "Diary"],
   endpoints: (build) => ({
-    readDiaries: build.query<IDiary[], string>({
+    getDiariesPreviews: build.query<IDiaryPreview[], string>({
       queryFn: async (userId: string) => {
         return diariesService
-          .readDiaries()
+          .getDiariesPreviews()
           .then((data) => {
             return { data };
           })
@@ -87,7 +88,7 @@ export const diariesApi = createApi({
 });
 
 export const {
-  useReadDiariesQuery,
+  useGetDiariesPreviewsQuery,
   useReadDiaryQuery,
   useCreateDiaryMutation,
   useDeleteDiaryMutation,

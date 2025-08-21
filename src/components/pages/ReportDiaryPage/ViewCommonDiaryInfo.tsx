@@ -19,7 +19,7 @@ import {
 
 // import { DATE_FORMAT } from '../../../common/constants';
 import { calcDayCount, getDayCountLabel } from "@/utils";
-import { useAppRouter, useDiary } from "@/hooks";
+import { useAppRouter, useDiaryPage } from "@/hooks";
 
 import { DATE_FORMAT } from "@/constants";
 
@@ -33,7 +33,8 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
   diary,
 }) => {
   const { goToViewDiaryPage, goToReportPage } = useAppRouter();
-  const { diaryId } = useDiary();
+  const diaryId = diary?.id;
+  // const { diaryId } = useDiaryPage();
 
   return (
     <div
@@ -126,7 +127,7 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
         </div>
       )}
 
-      {diary?.photos.length && (
+      {/* {diary?.photos.length && (
         <Image.PreviewGroup>
           <div
             style={{
@@ -141,7 +142,7 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
               ))}
           </div>
         </Image.PreviewGroup>
-      )}
+      )} */}
 
       <Divider />
       {diary?.notes.map((note) => {

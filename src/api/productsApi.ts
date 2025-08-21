@@ -2,15 +2,31 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 import { productsService } from "@/services";
 
-import type { IPagination, IProduct, IReadProductsDto } from "@/interfaces";
+import type {
+  IPagination,
+  IProduct,
+  IProductPreview,
+  IReadProductsDto,
+} from "@/interfaces";
 
 const PAGE_OFFSET = 30;
 
 export const productsApi = createApi({
   reducerPath: "productsApi",
   baseQuery: fetchBaseQuery(),
-  tagTypes: ["Products"],
+  tagTypes: ["Products", "Product"],
   endpoints: (build) => ({
+    getProductPreview: build.query<IProductPreview, string>({
+      queryFn: (productId) => {
+        return productsService
+          .getProductPreview(productId)
+          .then((data) => ({ data }))
+          .catch((error) => ({ error }));
+      },
+      providesTags: (result, error, productId) => [
+        { type: "Product", id: productId },
+      ],
+    }),
     readProducts: build.infiniteQuery<
       IProduct[],
       IReadProductsDto,
@@ -49,4 +65,5 @@ export const productsApi = createApi({
   }),
 });
 
-export const { useReadProductsInfiniteQuery } = productsApi;
+export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } =
+  productsApi;

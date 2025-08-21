@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren } from "react";
+import React from "react";
 import { Link, Outlet } from "react-router-dom";
 import { Layout, Typography, Tooltip, Flex, Button } from "antd";
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
@@ -9,7 +9,7 @@ import styles from "./AppLayout.module.scss";
 
 const CONTAINER_WIDTH = 640;
 
-export const AppLayout: React.FC<PropsWithChildren> = ({ children }) => {
+export const AppLayout: React.FC = () => {
   return (
     <Layout
       className={styles.layout}
@@ -59,7 +59,6 @@ export const AppLayout: React.FC<PropsWithChildren> = ({ children }) => {
           <Outlet />
         </Layout.Content>
       </Layout>
-      <Layout.Footer>footer</Layout.Footer>
     </Layout>
   );
 };

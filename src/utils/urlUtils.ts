@@ -1,13 +1,14 @@
 import {
   ACCOUNT_URL,
   CREATE_NOTE_URL,
-  EDIT_NOTE_URL,
-  EDIT_DIARY_URL,
-  // EDIT_REPORT_PLANT_PAGE_URL,
-  NOTE_URL,
+  DIARY_API_URL,
   DIARY_URL,
+  EDIT_DIARY_URL,
+  EDIT_NOTE_URL,
+  GET_PLANT_PREVIEW_API_URL,
+  GET_PRODUCT_PREVIEW_API_URL,
+  NOTE_URL,
   REPORT_DIARY_PAGE_URL,
-  DIARIES_API_URL,
 } from "@/urls";
 
 export const buildUpUserAccountUrl = (userId = "") =>
@@ -15,6 +16,12 @@ export const buildUpUserAccountUrl = (userId = "") =>
 
 const prepareDiaryPage = (url: string = "", diaryId: string) =>
   url.replace(/:diaryId?[?]/, diaryId + "");
+
+const prepareNotePage = (url = "", diaryId: string, noteId: string) =>
+  prepareDiaryPage(url, diaryId).replace(":noteId", noteId + "");
+
+const prepareProductPreviewUrl = (url = "", productId: string) =>
+  url.replace(":productId", productId + "");
 
 export const buildUpDiaryPageUrl = (diaryId: string) =>
   prepareDiaryPage(DIARY_URL, diaryId);
@@ -33,7 +40,7 @@ export const buildUpReportPageUrl = (diaryId = "") =>
 // export const buildUpEditPlantReport = (plantId = "") =>
 //   prepareDiaryPage(EDIT_REPORT_PLANT_PAGE_URL, plantId);
 export const buildUpDiaryIdApiUrl = (diaryId = "") =>
-  DIARIES_API_URL + `/${diaryId}`;
+  prepareDiaryPage(DIARY_API_URL, diaryId);
 export const buildUpUpdateDiaryApiUrl = (diaryId: string) =>
   buildUpDiaryIdApiUrl(diaryId) + `/update`;
 export const buildUpDeleteDiaryApiUrl = (diaryId: string) =>
@@ -44,8 +51,7 @@ export const buildUpExportDiaryApiUrl = (diaryId: string) =>
 // notes
 export const buildUpCreateNotePage = (diaryId: string) =>
   prepareDiaryPage(CREATE_NOTE_URL, diaryId);
-const prepareNotePage = (url = "", diaryId: string, noteId: string) =>
-  prepareDiaryPage(url, diaryId).replace(":noteId", noteId + "");
+
 export const buildUpNoteUrl = (diaryId: string, noteId: string) =>
   prepareNotePage(NOTE_URL, diaryId, noteId);
 export const buildUpEditNote = (diaryId: string, noteId: string) =>
@@ -66,3 +72,5 @@ export const buildUpUpdateNoteApiUrl = (diaryId: string, noteId: string) =>
   buildUpNoteIdApiUrl(diaryId, noteId) + "/edit";
 export const buildUpDeleteNoteApiUrl = (diaryId: string, noteId: string) =>
   buildUpNoteIdApiUrl(diaryId, noteId) + "/delete";
+export const buildUpProductPreviewApiUrl = (productId: string) =>
+  prepareProductPreviewUrl(GET_PRODUCT_PREVIEW_API_URL, productId);

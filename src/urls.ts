@@ -27,15 +27,25 @@ export const DIARY_URL = COMMON_DIARY_URL + "/:diaryId?";
 export const EDIT_DIARY_URL = DIARY_URL + "/edit";
 export const CREATE_DIARY_URL = DIARIES_URL + "/create";
 
-export const DIARIES_API_URL = API_PREFIX_URL + "/diaries";
-export const DIARY_API_URL = DIARIES_API_URL + "/create";
+export const DIARIES_API_URL = API_PREFIX_URL + DIARIES_URL;
+export const DIARY_API_URL = API_PREFIX_URL + DIARY_URL;
+export const CREATE_DIARY_API_URL = DIARIES_API_URL + "/create";
 export const REPORT_DIARY_PAGE_URL = DIARY_URL + "/report";
 
 // brands
 export const BRANDS_API_URL = API_PREFIX_URL + "/brands";
 
 // products
+export const PRODUCT_API_URL = API_PREFIX_URL + "/product";
 export const PRODUCTS_API_URL = API_PREFIX_URL + "/products";
+export const GET_PRODUCT_PREVIEW_API_URL =
+  PRODUCT_API_URL + "/:productId/preview";
+
+//plants
+export const COMMON_PLANT_URL = "/plant";
+export const PLANT_URL = COMMON_PLANT_URL + "/:plantId";
+export const GET_PLANT_PREVIEW_API_URL =
+  API_PREFIX_URL + PLANT_URL + "/preview";
 
 // plants
 // export const PLANTS_URL = "/plants";

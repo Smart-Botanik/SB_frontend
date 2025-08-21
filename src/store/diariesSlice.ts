@@ -139,7 +139,7 @@ export const setDeletingDiaryIdAction = createAction<string | null>(
 );
 
 export const diariesSlice = createSlice({
-  name: "diarie",
+  name: "diaries",
   initialState,
   reducers: {},
   extraReducers: (builder) => {

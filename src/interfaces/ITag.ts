@@ -5,12 +5,6 @@ export interface ITag {
   title: string;
 }
 
-export interface ITagCommunityVersion {
-  id: string;
-  created: string;
-  title: string;
-}
-
 export interface ITagForm extends Omit<ITag, "id"> {}
 
 export interface ICreateCommonTagsDto extends ITagForm {}

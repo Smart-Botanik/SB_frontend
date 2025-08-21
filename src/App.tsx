@@ -3,9 +3,12 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { NavigateToDiariesPage, PrivateRoute } from "@/molecules";
-import { CreateDiaryForm, UserProvider } from "@/organisms";
-import { DiaryPage, DiariesPage } from "@/pages";
+import { UserProvider } from "@/organisms";
+import { DiariesPage } from "@/pages";
 import { LoginPageContainer } from "@/containers";
+
+import { CreateDiaryForm } from "./components/Diary/organisms";
+import { DiaryPage } from "./components/Diary/pages";
 
 import { persistor, store } from "@/store";
 import {

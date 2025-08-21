@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 
 // import { useUser } from "../../users/hooks";
-import { useReadDiariesQuery } from "@/api";
+import { useGetDiariesPreviewsQuery } from "@/api";
 // import { useDispatch } from "../../common/stores";
 // import { useDispatch } from "./useDispatch";
 
@@ -16,7 +16,11 @@ export const useDiaries = () => {
   // const { id } = getUserState();
   // const dispatch = useDispatch();
   // const { useLazyReadPlantsQuery } =
-  const { data: diaries, isLoading, isSuccess } = useReadDiariesQuery("");
+  const {
+    data: diaries,
+    isLoading,
+    isSuccess,
+  } = useGetDiariesPreviewsQuery("");
 
   // plants.data
 

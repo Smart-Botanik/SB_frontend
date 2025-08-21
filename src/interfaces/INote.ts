@@ -1,12 +1,44 @@
-import type { ITag } from "./ITag";
 import type { IPhoto, IPhotoData } from "./IPhoto";
+
+import type { ENutrientUnit, EPlantPeriod, EVolumeUnit } from "@/enums";
+
+import type { IProduct } from "./IProduct";
+import type {
+  ILengthRecord,
+  ITdsRecord,
+  ITemperatureRecord,
+  IVolumeRecord,
+} from "./Records";
+
+interface INutrientItem extends IProduct {
+  volume: number;
+  nutrientUnit: ENutrientUnit;
+  volumeUnit: EVolumeUnit;
+}
 
 export interface INote {
   id: string;
   title: string;
   created: string;
   description: string;
-  tags: ITag[];
+  week: number;
+  height: ILengthRecord;
+  lightSchedule: number;
+  temp: ITemperatureRecord;
+  pH: number;
+  tds: ITdsRecord;
+  humidity: number;
+  smell: "0" | "1" | "2";
+  solutionTemp: ITemperatureRecord;
+  substrateTemp: ITemperatureRecord;
+  nightAirTemp: ITemperatureRecord;
+  potSize: IVolumeRecord;
+  lampDistance: ILengthRecord;
+  co2: number;
+  volume: IVolumeRecord;
+  period: EPlantPeriod;
+
+  nutrients: INutrientItem[];
   photos?: IPhoto[];
 }
 

@@ -11,7 +11,7 @@ import {
 import classNames from "classnames";
 import { Field, type FieldProps, Formik } from "formik";
 
-import { useAppRouter, useDiary } from "@/hooks";
+import { useAppRouter, useDiaryPage } from "@/hooks";
 // import {
 //   calcDayCount,
 //   getDayCountLabel,
@@ -36,7 +36,7 @@ import st from "./ReportDiaryPage.module.scss";
 export const ReportDiaryPage = () => {
   const { goToViewDiaryPage, goToDiariesPage, isEditReportDiaryPage } =
     useAppRouter();
-  const { diary } = useDiary();
+  const { diaryPage } = useDiaryPage();
 
   return (
     <div>
@@ -54,7 +54,7 @@ export const ReportDiaryPage = () => {
             href: "",
           },
           {
-            title: diary?.title,
+            title: diaryPage?.title,
             onClick: (e) => {
               e.preventDefault();
               goToViewDiaryPage();
@@ -74,7 +74,7 @@ export const ReportDiaryPage = () => {
             onSubmit={console.log}
             enableReinitialize
             initialValues={
-              diary ||
+              diaryPage ||
               ({
                 created: dayjs(new Date()).format(),
               } as IDiary)
@@ -98,10 +98,10 @@ export const ReportDiaryPage = () => {
                       }}
                     >
                       {!isEditReportDiaryPage && (
-                        <ViewCommonDiaryInfo diary={diary} />
+                        <ViewCommonDiaryInfo diary={diaryPage} />
                       )}
                       {isEditReportDiaryPage && (
-                        <EditCommonDiaryInfo diary={diary} />
+                        <EditCommonDiaryInfo diary={diaryPage} />
                       )}
                     </div>
                   </div>

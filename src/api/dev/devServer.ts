@@ -5,14 +5,25 @@ import LocalStoragePersister from "@pollyjs/persister-local-storage";
 
 import {
   BRANDS_API_URL,
+  DIARY_API_URL,
   DIARIES_API_URL,
   GET_USER_BY_TOKEN_URL,
   PRODUCTS_API_URL,
   SIGN_IN_WITH_EMAIL_URL,
   SIGN_IN_WITH_LOGIN,
+  GET_PLANT_PREVIEW_API_URL,
+  GET_PRODUCT_PREVIEW_API_URL,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
-import { generateBrands, generateDiaries, generateProducts } from "@/examples";
+import {
+  generateDiariesPreviews,
+  generateDiary,
+  generateDiaryPreview,
+  generateProducts,
+  generateSeedBrands,
+  generatePlantPreview,
+  generateProductPreview,
+} from "@/examples";
 
 export const setupDevServer = () => {
   Polly.register(FetchAdapter);
@@ -39,17 +50,32 @@ export const setupDevServer = () => {
   });
 
   // diaries
+  server.get(DIARY_API_URL).intercept((req, res) => {
+    console.log("diary - diary", req);
+    res.status(200).json(generateDiary());
+  });
+
   server.get(DIARIES_API_URL).intercept((req, res) => {
-    res.status(200).json(generateDiaries(10));
+    res.status(200).json(generateDiariesPreviews(10));
   });
 
   // brands
   server.get(BRANDS_API_URL).intercept((req, res) => {
-    res.status(200).json(generateBrands(10));
+    // const params = new URLSearchParams(req.pathname, req.query);
+    console.log("req.params     ------- ", req.query);
+    // const category = JSON.parse(JSON.stringify(req.query)).category;
+
+    res.status(200).json(generateSeedBrands(10));
   });
 
   // products
   server.get(PRODUCTS_API_URL).intercept((req, res) => {
+    console.log("req.params", req.params);
+
     res.status(200).json(generateProducts(10));
+  });
+
+  server.get(GET_PRODUCT_PREVIEW_API_URL).intercept((req, res) => {
+    res.status(200).json(generateProductPreview());
   });
 };

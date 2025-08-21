@@ -14,12 +14,12 @@ export const diariesService: IDiariesService = {
     authTransport.get<IDiary>(buildUpDiaryIdApiUrl(diaryId)).then((diary) => ({
       ...diary,
       id: diary.id + "",
-      notes: diary.notes.map((note) => ({
-        ...note,
-        id: note.id + "",
-      })),
+      // notes: diary.notes?.map((note) => ({
+      //   ...note,
+      //   id: note.id + "",
+      // })) || [],
     })),
-  readDiaries: () =>
+  getDiariesPreviews: () =>
     authTransport.get<IDiary[]>(DIARIES_API_URL).then((diaries) =>
       diaries.map((diary) => ({
         ...diary,

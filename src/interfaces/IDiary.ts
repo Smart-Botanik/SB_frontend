@@ -1,4 +1,8 @@
+import type { ERoomType, EWateringType } from "@/enums";
+
+import type { IProduct } from "./IProduct";
 import type { INote } from "./INote";
+import type { ILamp } from "./ILamp";
 
 export interface IDiary {
   id: string;
@@ -6,11 +10,30 @@ export interface IDiary {
   created: string;
   description: string;
   poster: string;
+  plants: IProduct[];
+  tents: IProduct[];
+  vegetationLamps: IProduct[];
+  bloomLamps: IProduct[];
+  ventilationFans: IProduct[];
+  airConditioners: IProduct[];
+  airFilters: IProduct[];
+  wateringType: EWateringType;
+  substrates: IProduct[];
+  roomType: ERoomType;
 
-  // tags: ITag[];
   notes: INote[];
   // photos: IPhoto[];
 }
+
+export interface IDiaryPage extends IDiary {
+  nutrients: IProduct[];
+}
+
+export interface IDiaryData
+  extends Pick<IDiary, "title" | "created" | "description" | "poster"> {}
+
+export interface IDiaryPreview
+  extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {}
 
 export interface IDiaryCommonInfo extends Omit<IDiary, "notes"> {}
 

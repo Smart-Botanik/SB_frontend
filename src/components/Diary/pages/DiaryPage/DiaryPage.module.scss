@@ -1,0 +1,52 @@
+.breadCrumps {
+  padding: 0 8px 8px;
+  margin-bottom: 14px;
+}
+
+.list {
+  max-height: calc(100vh - 120px);
+  overflow-y: scroll;
+
+  :global {
+    .ant-list-footer {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-block-start: 1px solid rgba(5, 5, 5, 0.06);
+    }
+  }
+}
+
+.listItem {
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start;
+  align-items: start !important;
+  flex-direction: column;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: #e9e9e9;
+  }
+}
+
+.active {
+  background: #e9e9e9;
+}
+
+.sideBarWrapper {
+}
+
+.addButton {
+  text-align: left;
+  margin-left: 14px;
+}
+
+.tag {
+  // padding:
+  margin: 2px;
+}
+
+.backButton {
+  margin-bottom: 6px;
+}

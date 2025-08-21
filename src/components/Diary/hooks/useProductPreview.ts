@@ -1,0 +1,11 @@
+import { useGetProductPreviewQuery } from "@/api";
+
+export const useProductPreview = (productId: string) => {
+  const { data, isLoading, isError } = useGetProductPreviewQuery(productId);
+
+  return {
+    preview: data,
+    isLoading,
+    isError,
+  };
+};

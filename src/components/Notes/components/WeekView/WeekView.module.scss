@@ -1,0 +1,155 @@
+.separator {
+    margin: 1.5rem 0;
+}
+
+.galleryWrapper {
+    // margin-top: 24px;
+}
+
+.galleryContainer {
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.galleryItem {
+    width: 24%;
+    font-size: 0;
+    border-radius: 12px;
+
+    img {
+        width: 100%;
+        border-radius: 6px;
+    }
+}
+
+.weekSetup {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.setupItem {
+    margin: 10px 0;
+    width: 33%;
+}
+
+.trainingsContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.trainingItem {
+    margin: 10px;
+}
+
+.commentaryText {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.likeContainer {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.commentaryWrapper {
+    margin-bottom: 34px;
+}
+
+.profileLink {
+    color: #484848;
+    text-decoration: none;
+    margin: 0 8px;
+
+    &:hover {
+        color: #1e70bf;
+    }
+}
+
+.avatar {
+    margin-right: 4px;
+}
+
+.diaryContainer {
+    display: flex;
+    overflow: hidden;
+    gap: 14px;
+    overflow-x: scroll;
+    padding: 22px;
+}
+
+.solutionSwitcher {
+    width: 100%;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.nutrientsWrapper {
+
+}
+
+.donutWrapper {
+    width: 280px;
+    margin-right: 2rem;
+}
+
+.avatarCell {
+    width: 60px;
+}
+
+.titleCell {
+    color: #484848;
+    width: 150px;
+    max-width: 150px;
+    display: table-cell;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.nutrientAvatarContainer {
+    width: 60px;
+    display: table-cell;
+    vertical-align: middle;
+    padding-right: 9px;
+    text-align: center;
+    box-sizing: border-box;
+
+    img {
+        margin: 0 auto;
+        max-height: 40px;
+        max-width: 50px;
+        text-align: center;
+    }
+}
+
+.amountCell {
+    width: 180px;
+    text-align: right;
+}
+
+.nutritionsWrapper {
+    display: flex;
+}
+
+.pieChartWrapper {
+    width: 30%;
+}
+
+.questionMark {
+    margin-right: 12px;
+}
+
+.questionSeparator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto;
+}
+
+.submitBtn {
+    margin-top: 4px;
+}

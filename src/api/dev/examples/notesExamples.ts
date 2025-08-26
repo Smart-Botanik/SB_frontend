@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 
 import type { INote, INoteForm } from "@/interfaces";
 
-import { EPlantPeriod } from "@/enums/EPlantPeriod";
+import { EPeriod, ETrainingType } from "@/enums";
 import {
   generateLengthRecord,
   generateTdsRecord,
@@ -17,22 +17,38 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
   title: "Note Title 1",
   created: "2023-12-01T15:10:03+03:00",
   description: "description",
-  period: EPlantPeriod.VEGA,
-  week: 1,
-  height: generateLengthRecord({ value: 120 }),
-  lightSchedule: 18,
-  temp: generateTemperatureRecord({ value: 24 }),
-  pH: 6.0,
-  tds: generateTdsRecord({ value: 623 }),
-  humidity: 40,
-  smell: "0",
-  solutionTemp: generateTemperatureRecord({ value: 26 }),
-  substrateTemp: generateTemperatureRecord({ value: 25 }),
-  nightAirTemp: generateTemperatureRecord({ value: 22 }),
-  potSize: generateVolumeRecord({ value: 10 }),
-  lampDistance: generateLengthRecord({ value: 60 }),
-  co2: 400,
-  volume: generateVolumeRecord({ value: 2 }),
+  poster:
+    "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png",
+  status: {
+    period: EPeriod.VEGA,
+    dayOrder: 1,
+    weekOrder: 1,
+    height: generateLengthRecord({ value: 120 }),
+    lightSchedule: 18,
+    temp: generateTemperatureRecord({ value: 24 }),
+    pH: 6.0,
+    tds: generateTdsRecord({ value: 623 }),
+    humidity: 40,
+    smell: "0",
+    solutionTemp: generateTemperatureRecord({ value: 26 }),
+    substrateTemp: generateTemperatureRecord({ value: 25 }),
+    nightAirTemp: generateTemperatureRecord({ value: 22 }),
+    potSize: generateVolumeRecord({ value: 10 }),
+    lampDistance: generateLengthRecord({ value: 60 }),
+    co2: 400,
+    volume: generateVolumeRecord({ value: 2 }),
+    techniques: [
+      ETrainingType.DEFOLIATION,
+      ETrainingType.FIMMING,
+      ETrainingType.HST,
+      ETrainingType.LST,
+      ETrainingType.MAINLAINING,
+      ETrainingType.PERIOD1212,
+      ETrainingType.SCROG,
+      ETrainingType.SOG,
+      ETrainingType.TOPPING,
+    ],
+  },
   nutrients: [],
   photos: [
     {

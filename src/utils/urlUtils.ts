@@ -5,7 +5,8 @@ import {
   DIARY_URL,
   EDIT_DIARY_URL,
   EDIT_NOTE_URL,
-  GET_PLANT_PREVIEW_API_URL,
+  GROWER_URL,
+  GET_BRAND_AVATAR_URL,
   GET_PRODUCT_PREVIEW_API_URL,
   NOTE_URL,
   REPORT_DIARY_PAGE_URL,
@@ -15,13 +16,20 @@ export const buildUpUserAccountUrl = (userId = "") =>
   ACCOUNT_URL + `/${userId}`;
 
 const prepareDiaryPage = (url: string = "", diaryId: string) =>
-  url.replace(/:diaryId?[?]/, diaryId + "");
+  url.replace(":diaryId", diaryId + "");
 
-const prepareNotePage = (url = "", diaryId: string, noteId: string) =>
-  prepareDiaryPage(url, diaryId).replace(":noteId", noteId + "");
+const prepareNotePage = (url = "", diaryId: string, noteId: string) => {
+  console.log("prepareDiaryPage(url, diaryId)", prepareDiaryPage(url, diaryId));
+  return prepareDiaryPage(url, diaryId).replace(":noteId", noteId + "");
+};
 
 const prepareProductPreviewUrl = (url = "", productId: string) =>
   url.replace(":productId", productId + "");
+export const prepareBrandUrl = (url = "", brandId: string) =>
+  url.replace(":brandId", brandId);
+
+export const prepareGrowerUrl = (userId: string) =>
+  GROWER_URL.replace(/:growerId?/, userId + "");
 
 export const buildUpDiaryPageUrl = (diaryId: string) =>
   prepareDiaryPage(DIARY_URL, diaryId);
@@ -74,3 +82,6 @@ export const buildUpDeleteNoteApiUrl = (diaryId: string, noteId: string) =>
   buildUpNoteIdApiUrl(diaryId, noteId) + "/delete";
 export const buildUpProductPreviewApiUrl = (productId: string) =>
   prepareProductPreviewUrl(GET_PRODUCT_PREVIEW_API_URL, productId);
+
+export const buildUpBrandApiUrl = (brandId: string) =>
+  prepareBrandUrl(GET_BRAND_AVATAR_URL, brandId);

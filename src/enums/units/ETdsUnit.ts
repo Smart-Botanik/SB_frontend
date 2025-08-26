@@ -1,3 +1,3 @@
 export enum ETdsUnit {
-  ppm = "ppm",
+  PPM = "ppm",
 }

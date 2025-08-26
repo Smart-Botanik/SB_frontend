@@ -1,5 +1,6 @@
 export * from "./authTransport";
 export * from "./brandsApi";
 export * from "./diariesApi";
+export * from "./notesApi";
 export * from "./plantsApi";
 export * from "./productsApi";

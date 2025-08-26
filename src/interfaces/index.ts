@@ -16,3 +16,4 @@ export type * from "./ITag";
 export type * from "./ITokens";
 export type * from "./IUser";
 export type * from "./Records";
+export type * from "./INutrient";

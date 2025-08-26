@@ -7,20 +7,15 @@ import {
 } from "@ant-design/icons";
 import { useParams } from "react-router-dom";
 
-import { useAppRouter } from "@/hooks";
-// import { SelectedTagsView } from "@/molecules";
-// import { DATE_FORMAT } from "../../../common/constants";
-// import {
-//   calcDayCount,
-//   getDayCountLabel,
-// } from "../../../common/utils/calcDayCount";
-
-// import { usePlant } from "../../hooks/usePlant";
+// import { StatisticItem } from "../../Diary";
+import { Statistics } from "../../Notes";
+import { useAppRouter, useDiaryPage } from "@/hooks";
 
 export const Note: React.FC = () => {
   const { goToEditNotePage } = useAppRouter();
   const { noteId } = useParams();
-  // const { choosenNote: note, plant } = usePlant();
+  const { diaryPage } = useDiaryPage();
+  const activeNote = diaryPage?.notes.find((note) => note.id === noteId);
   // const dayCount = calcDayCount(plant?.created, note?.created);
 
   return (
@@ -78,42 +73,7 @@ export const Note: React.FC = () => {
         }}
       />
 
-      {/* {note?.description && (
-        <>
-          <Input.TextArea
-            value={note?.description}
-            rows={6}
-            contentEditable={false}
-            bordered={false}
-          />
-
-          <Divider />
-        </>
-      )} */}
-
-      {/* {!!note?.photos?.length && (
-        <>
-          <Image.PreviewGroup>
-            <div
-              style={{
-                display: "flex",
-              }}
-            >
-              {note?.photos?.map((photo) => (
-                <div style={{ margin: '4px' }} key={photo.uid}>
-                  <Image width={100} src={photo.url} />
-                </div>
-              ))}
-            </div>
-          </Image.PreviewGroup>
-          <Divider />
-        </>
-      )} */}
-      {/* {!!note?.tags?.length && (
-        <>
-          <SelectedTagsView viewMode tags={note?.tags || []} />
-        </>
-      )} */}
+      {activeNote && <Statistics activeNote={activeNote} />}
     </div>
   );
 };

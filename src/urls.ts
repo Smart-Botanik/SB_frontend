@@ -23,7 +23,7 @@ export const EDIT_USER_URL = API_PREFIX_URL + "/users/edit-user";
 // diaries
 export const DIARIES_URL = "/diaries";
 export const COMMON_DIARY_URL = "/diary";
-export const DIARY_URL = COMMON_DIARY_URL + "/:diaryId?";
+export const DIARY_URL = COMMON_DIARY_URL + "/:diaryId";
 export const EDIT_DIARY_URL = DIARY_URL + "/edit";
 export const CREATE_DIARY_URL = DIARIES_URL + "/create";
 
@@ -33,7 +33,10 @@ export const CREATE_DIARY_API_URL = DIARIES_API_URL + "/create";
 export const REPORT_DIARY_PAGE_URL = DIARY_URL + "/report";
 
 // brands
+export const COMMON_BRAND_URL = "/brand";
 export const BRANDS_API_URL = API_PREFIX_URL + "/brands";
+export const BRAND_URL = COMMON_BRAND_URL + "/:brandId";
+export const GET_BRAND_AVATAR_URL = API_PREFIX_URL + BRAND_URL + "/avatar";
 
 // products
 export const PRODUCT_API_URL = API_PREFIX_URL + "/product";
@@ -66,3 +69,6 @@ export const EDIT_NOTE_URL = NOTE_URL + "/edit";
 
 export const REFRESH_TOKEN_LOCAL_STORAGE_KEY =
   "REFRESH_TOKEN_LOCAL_STORAGE_KEY";
+
+// growers
+export const GROWER_URL = "/grower/:growerId";

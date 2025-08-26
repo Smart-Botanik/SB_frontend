@@ -1,4 +1,4 @@
 export enum ELengthUnit {
-  CM = "cm",
+  CM = "CM",
   INCH = "inch",
 }

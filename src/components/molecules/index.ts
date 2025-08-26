@@ -6,3 +6,4 @@ export * from "./PhotoController";
 export * from "./PrivateRoute";
 export * from "./RoomTypeSelect";
 export * from "./ToolPanel";
+export * from "./SetupItem";

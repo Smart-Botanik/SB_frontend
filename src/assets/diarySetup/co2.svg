@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Слой_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="141.732px" height="141.732px" viewBox="0 0 141.732 141.732" enable-background="new 0 0 141.732 141.732"
+	 xml:space="preserve">
+<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="9.2109" y1="56.0356" x2="118.4355" y2="56.0356">
+	<stop  offset="0" style="stop-color:#BA4B2F"/>
+	<stop  offset="1" style="stop-color:#F9F6BB"/>
+</linearGradient>
+<path fill="url(#SVGID_2_)" stroke="#FFFFFF" stroke-width="2" stroke-miterlimit="10" d="M118.436,67.438
+	c0,13.218-10.714,23.938-23.928,23.938H33.149c-13.223,0-23.938-10.721-23.938-23.938c0-10.798,7.161-19.931,16.99-22.901
+	c2.665-13.588,14.635-23.842,28.998-23.842c14.796,0,27.043,10.857,29.22,25.04c3.065-1.429,6.486-2.223,10.089-2.223
+	C107.722,43.511,118.436,54.226,118.436,67.438z"/>
+<linearGradient id="SVGID_3_" gradientUnits="userSpaceOnUse" x1="52.5752" y1="87.73" x2="140.042" y2="87.73">
+	<stop  offset="0" style="stop-color:#52AC62"/>
+	<stop  offset="1" style="stop-color:#A5C841"/>
+</linearGradient>
+<path fill="url(#SVGID_3_)" stroke="#FFFFFF" stroke-width="2" stroke-miterlimit="10" d="M140.042,96.863
+	c0,10.582-8.579,19.168-19.16,19.168H71.747c-10.59,0-19.172-8.586-19.172-19.168c0-8.646,5.733-15.961,13.605-18.34
+	C68.315,67.64,77.898,59.429,89.4,59.429c11.849,0,21.657,8.695,23.401,20.051c2.453-1.143,5.194-1.779,8.08-1.779
+	C131.463,77.701,140.042,86.281,140.042,96.863z"/>
+<linearGradient id="SVGID_4_" gradientUnits="userSpaceOnUse" x1="6.3799" y1="112.4351" x2="93.8447" y2="112.4351">
+	<stop  offset="0" style="stop-color:#486672"/>
+	<stop  offset="1" style="stop-color:#5D838A"/>
+</linearGradient>
+<path fill="url(#SVGID_4_)" stroke="#FFFFFF" stroke-width="2" stroke-miterlimit="10" d="M93.845,121.568
+	c0,10.58-8.578,19.168-19.16,19.168H25.549c-10.59,0-19.169-8.588-19.169-19.168c0-8.646,5.731-15.961,13.605-18.34
+	c2.135-10.883,11.718-19.094,23.22-19.094c11.849,0,21.655,8.695,23.398,20.051c2.456-1.145,5.195-1.779,8.081-1.779
+	C85.267,102.406,93.845,110.986,93.845,121.568z"/>
+</svg>

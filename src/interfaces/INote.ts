@@ -1,42 +1,42 @@
 import type { IPhoto, IPhotoData } from "./IPhoto";
 
-import type { ENutrientUnit, EPlantPeriod, EVolumeUnit } from "@/enums";
+import type { EPeriod, ETrainingType } from "@/enums";
 
-import type { IProduct } from "./IProduct";
 import type {
   ILengthRecord,
   ITdsRecord,
   ITemperatureRecord,
   IVolumeRecord,
 } from "./Records";
-
-interface INutrientItem extends IProduct {
-  volume: number;
-  nutrientUnit: ENutrientUnit;
-  volumeUnit: EVolumeUnit;
-}
+import type { INutrientItem } from "./INutrient";
 
 export interface INote {
   id: string;
   title: string;
   created: string;
   description: string;
-  week: number;
-  height: ILengthRecord;
-  lightSchedule: number;
-  temp: ITemperatureRecord;
-  pH: number;
-  tds: ITdsRecord;
-  humidity: number;
-  smell: "0" | "1" | "2";
-  solutionTemp: ITemperatureRecord;
-  substrateTemp: ITemperatureRecord;
-  nightAirTemp: ITemperatureRecord;
-  potSize: IVolumeRecord;
-  lampDistance: ILengthRecord;
-  co2: number;
-  volume: IVolumeRecord;
-  period: EPlantPeriod;
+  poster?: string;
+  status: {
+    dayOrder: number;
+    period: EPeriod;
+    weekOrder: number;
+
+    co2?: number;
+    height?: ILengthRecord;
+    humidity?: number;
+    lampDistance?: ILengthRecord;
+    lightSchedule?: number;
+    nightAirTemp?: ITemperatureRecord;
+    pH?: number;
+    potSize?: IVolumeRecord;
+    smell?: "0" | "1" | "2";
+    solutionTemp?: ITemperatureRecord;
+    substrateTemp?: ITemperatureRecord;
+    tds?: ITdsRecord;
+    techniques?: ETrainingType[];
+    temp?: ITemperatureRecord;
+    volume?: IVolumeRecord;
+  };
 
   nutrients: INutrientItem[];
   photos?: IPhoto[];

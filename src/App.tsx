@@ -3,12 +3,11 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { NavigateToDiariesPage, PrivateRoute } from "@/molecules";
-import { UserProvider } from "@/organisms";
+import { CreateNoteForm, Note, UserProvider } from "@/organisms";
 import { DiariesPage } from "@/pages";
 import { LoginPageContainer } from "@/containers";
 
-import { CreateDiaryForm } from "./components/Diary/organisms";
-import { DiaryPage } from "./components/Diary/pages";
+import { DiaryPage, CreateDiaryForm } from "./components/Diary";
 
 import { persistor, store } from "@/store";
 import {
@@ -27,6 +26,7 @@ import {
 
 import "./App.css";
 import { AppLayout } from "./components/templates";
+import { DiaryPageLayout } from "./components/Diary/components/templates";
 
 function App() {
   return (
@@ -46,24 +46,29 @@ function App() {
                     path={CREATE_DIARY_URL}
                     element={<CreateDiaryForm />}
                   />
-                  <Route path={DIARY_URL} element={<DiaryPage />} />
+                  <Route element={<DiaryPageLayout />}>
+                    <Route path={DIARY_URL} element={<DiaryPage />} />
+                    <Route path={NOTE_URL} element={<Note />} />
+                    <Route
+                      path={CREATE_NOTE_URL}
+                      element={<CreateNoteForm />}
+                    />
+                    <Route path={EDIT_NOTE_URL} element={<CreateNoteForm />} />
+                  </Route>
                 </Route>
               </Route>
 
-              <Route element={<PrivateRoute />}>
+              {/* <Route element={<PrivateRoute />}>
                 <Route path={NOTE_URL} element={<DiaryPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
+              </Route> */}
+              {/* <Route element={<PrivateRoute />}>
                 <Route path={COMMON_NOTE_URL} element={<DiaryPage />} />
-              </Route>
+              </Route> */}
               <Route element={<PrivateRoute />}>
                 <Route path={CREATE_NOTE_URL} element={<DiaryPage />} />
               </Route>
               <Route element={<PrivateRoute />}>
                 <Route path={EDIT_DIARY_URL} element={<DiaryPage />} />
-              </Route>
-              <Route element={<PrivateRoute />}>
-                <Route path={EDIT_NOTE_URL} element={<DiaryPage />} />
               </Route>
             </Routes>
           </Router>

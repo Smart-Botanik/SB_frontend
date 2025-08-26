@@ -1,12 +1,35 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { ICommonTagsStore } from "@/interfaces/IStore";
+import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "../enums";
 
-const initialState: ICommonTagsStore = {};
+import type { ICommonStore } from "@/interfaces";
+
+const initialState: ICommonStore = {
+  nutrientVolumeUnit: EVolumeUnit.L,
+  volumeUnit: EVolumeUnit.L,
+  temperatureUnit: ETemperatureUnit.C,
+  lengthUnit: ELengthUnit.CM,
+  tdsUnit: ETdsUnit.PPM,
+};
 
 export const commonSlice = createSlice({
   name: "common",
   initialState,
-  reducers: {},
-  extraReducers: (builder) => {},
+  reducers: {
+    setNutritionVolumeUnit: (state, action: PayloadAction<EVolumeUnit>) => {
+      state.nutrientVolumeUnit = action.payload;
+    },
+    setVolumeUnit: (state, action: PayloadAction<EVolumeUnit>) => {
+      state.volumeUnit = action.payload;
+    },
+    setTemperatureUnit: (state, action: PayloadAction<ETemperatureUnit>) => {
+      state.temperatureUnit = action.payload;
+    },
+    setLengthUnit: (state, action: PayloadAction<ELengthUnit>) => {
+      state.lengthUnit = action.payload;
+    },
+    setTdsUnit: (state, action: PayloadAction<ETdsUnit>) => {
+      state.tdsUnit = action.payload;
+    },
+  },
 });

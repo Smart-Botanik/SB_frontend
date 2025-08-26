@@ -10,13 +10,17 @@ import { DATE_FORMAT } from "@/constants";
 import css from "./CreateNoteForm.module.scss";
 
 import type { INoteForm } from "@/interfaces";
+import { generateNote } from "../../../api/dev/examples";
+
+import { Statistics } from "../../Notes";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
 }
 
-export const CreateNoteForm: React.FC<ICreateNoteFormProps> = ({ note }) => {
+export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   // const { createNote,  } = useCreatingPlant();
+  const note = generateNote();
 
   const initialValues =
     note ||
@@ -32,7 +36,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = ({ note }) => {
       onSubmit={() => void 0}
       initialValues={initialValues}
     >
-      {({ setFieldValue, handleSubmit }) => (
+      {({ setFieldValue, handleSubmit, values }) => (
         <Form onSubmit={handleSubmit}>
           <div className={classNames(css.formFieldWrapper)}>
             <Field name="title">
@@ -98,6 +102,10 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = ({ note }) => {
                 );
               }}
             </Field>
+          </div>
+          <div>
+            <Statistics activeNote={values as any} />
+            {/* <WeekView activeNote={values as any} /> */}
           </div>
           <div>{/* <PlantTagSelectorContainer isLoading={isLoading} /> */}</div>
           <Divider

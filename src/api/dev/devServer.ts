@@ -51,7 +51,6 @@ export const setupDevServer = () => {
 
   // diaries
   server.get(DIARY_API_URL).intercept((req, res) => {
-    console.log("diary - diary", req);
     res.status(200).json(generateDiary());
   });
 

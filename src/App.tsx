@@ -3,17 +3,22 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { NavigateToDiariesPage, PrivateRoute } from "@/molecules";
-import { CreateNoteForm, Note, UserProvider } from "@/organisms";
-import { DiariesPage } from "@/pages";
+import { UserProvider } from "@/organisms";
 import { LoginPageContainer } from "@/containers";
+import { AppLayout } from "@/templates";
+import { DiariesPage } from "@/pages";
 
-import { DiaryPage, CreateDiaryForm } from "./components/Diary";
+import { CreateNoteForm, NotePage } from "./components/Notes";
+import {
+  DiaryPage,
+  DiaryPageLayout,
+  CreateDiaryForm,
+} from "./components/Diary";
 
 import { persistor, store } from "@/store";
 import {
   ACCOUNT_URL,
   AUTH_PAGE_URL,
-  COMMON_NOTE_URL,
   CREATE_NOTE_URL,
   CREATE_DIARY_URL,
   EDIT_NOTE_URL,
@@ -25,8 +30,6 @@ import {
 } from "@/urls";
 
 import "./App.css";
-import { AppLayout } from "./components/templates";
-import { DiaryPageLayout } from "./components/Diary/components/templates";
 
 function App() {
   return (
@@ -48,7 +51,7 @@ function App() {
                   />
                   <Route element={<DiaryPageLayout />}>
                     <Route path={DIARY_URL} element={<DiaryPage />} />
-                    <Route path={NOTE_URL} element={<Note />} />
+                    <Route path={NOTE_URL} element={<NotePage />} />
                     <Route
                       path={CREATE_NOTE_URL}
                       element={<CreateNoteForm />}

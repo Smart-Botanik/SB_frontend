@@ -8,7 +8,7 @@ import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
 import vermiculiteSvg from "@/assets/priming/Vermiculite.svg";
 
 import { ESoilType } from "@/enums";
-import { InfoItem } from "../InfoItem";
+import { InfoItem } from "@/molecules";
 
 interface ISoilItemProps {
   percents: number;

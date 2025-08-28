@@ -1,5 +1,4 @@
 export * from "./GrowingTypeItem";
-export * from "./InfoItem";
 export * from "./LampItem";
 export * from "./PlantLabel";
 export * from "./ProductLabel";

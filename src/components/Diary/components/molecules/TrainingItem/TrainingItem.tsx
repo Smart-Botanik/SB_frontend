@@ -1,6 +1,6 @@
 import React from "react";
 
-import { InfoItem } from "../InfoItem";
+import { InfoItem } from "@/molecules";
 import { ETrainingType } from "@/enums";
 
 import lstSvg from "@/assets/lst_training.svg";

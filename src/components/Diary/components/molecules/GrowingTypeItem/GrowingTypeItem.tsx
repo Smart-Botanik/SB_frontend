@@ -1,6 +1,6 @@
 import React from "react";
 
-import { InfoItem } from "../InfoItem";
+import { InfoItem } from "@/molecules";
 import { EGrowingType } from "@/enums";
 
 import indoorIcon from "@/assets/indoor.svg";

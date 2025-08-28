@@ -1,7 +1,7 @@
 import React from "react";
 import { Skeleton } from "antd";
 
-import { InfoItem } from "../InfoItem";
+import { InfoItem } from "@/molecules";
 
 import { useProductPreview } from "../../../hooks";
 

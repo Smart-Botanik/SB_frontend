@@ -22,6 +22,8 @@ import { Temp } from "../Temp";
 import { Volume } from "../Volume";
 import { Training } from "../Training";
 
+import { useFeatureFlag } from "@/hooks";
+
 import styles from "./Statistics.module.scss";
 
 import type { INote } from "@/interfaces";
@@ -31,6 +33,8 @@ interface IStatisticsProps {
 }
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
+  const extended = useFeatureFlag("extendedNoteFields");
+
   return (
     <Flex vertical>
       <Flex
@@ -95,37 +99,44 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
         {activeNote.status.height && (
           <Height height={activeNote.status.height.value} />
         )}
-        {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />}
+        {extended && (
+          <>
+            {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />}
+            {activeNote.status.lampDistance && (
+              <LampDistance distance={activeNote.status.lampDistance.value} />
+            )}{" "}
+            {activeNote.status.nightAirTemp && (
+              <NightAirTemp temp={activeNote.status.nightAirTemp.value} />
+            )}
+            {activeNote.status.smell && (
+              <SmellLvl smell={activeNote.status.smell} />
+            )}
+            {activeNote.status.solutionTemp && (
+              <SolutionTemp solutionTemp={activeNote.status.solutionTemp} />
+            )}
+            {activeNote.status.substrateTemp && (
+              <SubstrateTemp substrateTemp={activeNote.status.substrateTemp} />
+            )}
+          </>
+        )}
         {activeNote.status.humidity && (
           <Humidity humidity={activeNote.status.humidity} />
         )}
-        {activeNote.status.lampDistance && (
-          <LampDistance distance={activeNote.status.lampDistance.value} />
-        )}
+
         {activeNote.status.lightSchedule && (
           <LightSchdl lightSchedule={activeNote.status.lightSchedule} />
         )}
-        {activeNote.status.nightAirTemp && (
-          <NightAirTemp temp={activeNote.status.nightAirTemp.value} />
-        )}
+
         {activeNote.status.pH && <Ph pH={activeNote.status.pH} />}
         {activeNote.status.potSize && (
           <PotSize potSize={activeNote.status.potSize} />
         )}
-        {activeNote.status.smell && (
-          <SmellLvl smell={activeNote.status.smell} />
-        )}
-        {activeNote.status.solutionTemp && (
-          <SolutionTemp solutionTemp={activeNote.status.solutionTemp} />
-        )}
-        {activeNote.status.substrateTemp && (
-          <SubstrateTemp substrateTemp={activeNote.status.substrateTemp} />
-        )}
+
         {activeNote.status.tds && <Tds tds={activeNote.status.tds} />}
-        {activeNote.status.temp && <Temp temp={activeNote.status.temp} />}
+        {/* {activeNote.status.temp && <Temp temp={activeNote.status.tempe} />}
         {activeNote.status.volume && (
           <Volume volume={activeNote.status.volume} />
-        )}
+        )} */}
       </Flex>
 
       {activeNote.status.techniques && (

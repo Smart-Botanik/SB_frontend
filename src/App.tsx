@@ -29,6 +29,8 @@ import {
   DIARIES_URL,
 } from "@/urls";
 
+import "./featureFlags";
+
 import "./App.css";
 
 function App() {

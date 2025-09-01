@@ -23,7 +23,7 @@ import {
 // import { LampItem, ProductLabel, Sub }
 import { SubstrateLabel, ProductLabel, LampItem } from "../..";
 
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter, useDiaryPage, useFeatureFlag } from "@/hooks";
 import { EPeriod, EProductCategory } from "@/enums";
 
 import styles from "./DiaryPageLayout.module.scss";
@@ -36,6 +36,7 @@ export const DiaryPageLayout: React.FC = () => {
     goToEditDiaryPage,
     goToReportPage,
   } = useAppRouter();
+  const extended = useFeatureFlag("extendedDiaryFields");
 
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
   const handleReportMode = () => goToReportPage(diaryPage?.id || "");
@@ -138,33 +139,38 @@ export const DiaryPageLayout: React.FC = () => {
               productCategory={EProductCategory.NUTRIENT}
             />
           ))}
-          {diaryPage?.vegetationLamps.map((lamp) => (
-            <LampItem productId={lamp.id} period={EPeriod.VEGA} />
-          ))}
-          {diaryPage?.bloomLamps.map((lamp) => (
-            <LampItem productId={lamp.id} period={EPeriod.BLOOM} />
-          ))}
-          {diaryPage?.ventilationFans.map((fan) => (
-            <ProductLabel
-              key={fan.id}
-              productId={fan.id}
-              productCategory={EProductCategory.VENTILATION}
-            />
-          ))}
-          {diaryPage?.airConditioners.map((conditioner) => (
-            <ProductLabel
-              key={conditioner.id}
-              productId={conditioner.id}
-              productCategory={EProductCategory.CONDITIONER}
-            />
-          ))}
-          {diaryPage?.airFilters.map((filter) => (
-            <ProductLabel
-              key={filter.id}
-              productId={filter.id}
-              productCategory={EProductCategory.FILTER}
-            />
-          ))}
+          {extended && (
+            <>
+              {diaryPage?.vegetationLamps.map((lamp) => (
+                <LampItem productId={lamp.id} period={EPeriod.VEGA} />
+              ))}
+              {diaryPage?.bloomLamps.map((lamp) => (
+                <LampItem productId={lamp.id} period={EPeriod.BLOOM} />
+              ))}
+              {diaryPage?.ventilationFans.map((fan) => (
+                <ProductLabel
+                  key={fan.id}
+                  productId={fan.id}
+                  productCategory={EProductCategory.VENTILATION}
+                />
+              ))}
+              {diaryPage?.airConditioners.map((conditioner) => (
+                <ProductLabel
+                  key={conditioner.id}
+                  productId={conditioner.id}
+                  productCategory={EProductCategory.CONDITIONER}
+                />
+              ))}
+              {diaryPage?.airFilters.map((filter) => (
+                <ProductLabel
+                  key={filter.id}
+                  productId={filter.id}
+                  productCategory={EProductCategory.FILTER}
+                />
+              ))}
+            </>
+          )}
+
           {diaryPage?.substrates.map((substrate) => (
             <SubstrateLabel key={substrate.id} productId={substrate.id} />
           ))}

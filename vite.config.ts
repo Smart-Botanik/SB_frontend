@@ -25,6 +25,7 @@ export default defineConfig({
       "@/examples": path.resolve(__dirname, "./src/api/dev/examples"),
       "@/constants": path.resolve(__dirname, "./src/constants"),
       "@/interfaces": path.resolve(__dirname, "./src/interfaces"),
+      "@/Modals": path.resolve(__dirname, "./src/components/Modals"),
     },
   },
   define: { global: "window" },

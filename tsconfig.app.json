@@ -44,6 +44,7 @@
       "@/constants": ["constants"],
       "@/interfaces": ["interfaces"],
       "@/interfaces/*": ["interfaces/*"],
+      "@/Modals": ["components/Modals"]
     }
   },
   "include": ["src"]

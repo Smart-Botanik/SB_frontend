@@ -8,13 +8,14 @@ import styles from "./ProductsModa.module.scss";
 
 import { EProductCategory } from "@/enums";
 
-import type { IBrand } from "@/interfaces";
+import type { IBrand, IProduct } from "@/interfaces";
 
 interface IProductsModalProps {
   category: EProductCategory;
   title: string;
   open: boolean;
 
+  onSelect: (item: IProduct) => void;
   onCancel: () => void;
 }
 
@@ -23,6 +24,7 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
   title,
   open,
 
+  onSelect,
   onCancel,
 }) => {
   const [query, setQuery] = useState("");
@@ -67,7 +69,7 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
             category={category}
             query={query}
             brandId={choosenBrand.id}
-            onSelect={(product) => console.log("list selected", product)}
+            onSelect={onSelect}
           />
         ) : (
           <BrandsList

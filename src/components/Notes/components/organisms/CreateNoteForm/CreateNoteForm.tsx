@@ -1,50 +1,43 @@
 import React from "react";
 import { Field, type FieldProps, Form, Formik } from "formik";
-import {
-  DatePicker,
-  Divider,
-  Flex,
-  Input,
-  Typography,
-  Form as AntdForm,
-  Radio,
-  Select,
-} from "antd";
+import { Divider, Flex, Input, Typography, Select, Button } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
 import CalendarIcon from "@/assets/calendar.svg?react";
 
 import { PhotoController } from "@/molecules";
 
-import { generateNote } from "@/api/dev/examples";
-import { DATE_FORMAT } from "@/constants";
+import { Separator } from "../../atoms";
 import {
   Height,
   Humidity,
-  Ph,
   Temperature,
   Smell,
   SolutionTemp,
   SubstrateTemp,
-  Tds,
   Co2,
+  Schedule,
 } from "./Fields";
+import { NutrientsTable } from "./NutrientsTable";
+import { TrainingsRadio } from "./TrainingsRadio";
+
+import { generateNote } from "@/api/dev/examples";
+import { useFeatureFlag } from "@/hooks";
 
 import styles from "./CreateNoteForm.module.scss";
 
 import type { INoteForm } from "@/interfaces";
-// import { Tds } from "./Fields/Tds/Tds";
-import { LampDistance } from "./Fields/LampDistance";
-import { Volume } from "./Fields/Volume";
-// import { Co2 } from "./Fields/Co2";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
 }
 
 export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
+  const extended = useFeatureFlag("extendedNoteFields");
   // const { createNote,  } = useCreatingPlant();
   const note = generateNote();
+
+  console.log("extended", extended);
 
   const initialValues =
     note ||
@@ -60,7 +53,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
       onSubmit={() => void 0}
       initialValues={initialValues}
     >
-      {({ setFieldValue, handleSubmit, values }) => (
+      {({ setFieldValue, handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
           <div className={classNames(styles.formFieldWrapper)}>
             <Field name="title">
@@ -178,15 +171,9 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                     </Flex>
                   )}
                 </Field>
-                {/* {activeNote.status.dayOrder} День.{" "}
-                  {activeNote.status.weekOrder} Неделя. */}
-                {/* <Flex vertical>{activeNote.status.period.toUpperCase()}</Flex> */}
               </Flex>
             </Flex>
-            {/* <Statistics activeNote={values as any} /> */}
-            {/* <WeekView activeNote={values as any} /> */}
           </div>
-          <div>{/* <PlantTagSelectorContainer isLoading={isLoading} /> */}</div>
           <Divider
             style={{
               margin: "12px 0",
@@ -194,30 +181,43 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
           />
           <div>
             <Flex vertical gap={12}>
-              <Height />
-              <Temperature />
-              <Ph />
-              <Tds />
-              <Humidity />
-              <Smell />
-              <SolutionTemp />
-              <SubstrateTemp />
-              <LampDistance />
-              <Co2 />
-              <Volume />
+              <NutrientsTable />
+              {/* <Separator /> */}
+
+              <Separator />
+              <div>
+                <Height />
+                <Temperature />
+                <Humidity />
+              </div>
+
+              <Schedule />
+
+              {extended && (
+                <>
+                  <Smell />
+                  <SolutionTemp />
+                  <SubstrateTemp />
+                  <Co2 />
+                </>
+              )}
+
+              <Separator>Тренировки</Separator>
+              <TrainingsRadio />
             </Flex>
           </div>
+          <Divider />
           <div
             style={{
               display: "flex",
               justifyContent: "end",
             }}
           >
-            {/* <Button type="primary" htmlType="submit" disabled={isLoading}>
+            <Button type="primary" htmlType="submit">
               Сохранить
-            </Button> */}
-
-            {/* {"onClose" && (
+            </Button>
+            {/* 
+            {"onClose" && (
               <Button
                 disabled={isLoading}
                 onClick={() => void 0}

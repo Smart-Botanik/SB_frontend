@@ -34,11 +34,14 @@ export interface INote {
     substrateTemp?: ITemperatureRecord;
     tds?: ITdsRecord;
     techniques?: ETrainingType[];
-    temp?: ITemperatureRecord;
-    volume?: IVolumeRecord;
+    watering: {
+      nutrient: INutrientItem;
+      amount: number;
+    }[];
+    // temp?: ITemperatureRecord;
+    // volume?: IVolumeRecord;
   };
 
-  nutrients: INutrientItem[];
   photos?: IPhoto[];
 }
 

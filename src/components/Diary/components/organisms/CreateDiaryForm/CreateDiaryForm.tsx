@@ -20,7 +20,7 @@ import { AddSubstrateBar } from "../AddSubstrateBar";
 
 import { WateringTypeSelect } from "../../molecules";
 
-import { useCreatingDiary } from "@/hooks";
+import { useCreatingDiary, useFeatureFlag } from "@/hooks";
 
 import styles from "./CreateDiaryForm.module.scss";
 
@@ -42,6 +42,7 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
     isCreatingFailed: isFailed,
     createDiary,
   } = useCreatingDiary();
+  const extended = useFeatureFlag("extendedDiaryFields");
 
   return (
     <Formik
@@ -91,32 +92,37 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
                   <RoomTypeSelect />
                 </AntdForm.Item>
               </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Гроутент: " layout="vertical">
-                  <AddGrowTentBar />
-                </AntdForm.Item>
-              </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Лампы для веги: " layout="vertical">
-                  <AddLampsBar />
-                </AntdForm.Item>
-              </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Лампы для цвета: " layout="vertical">
-                  <AddLampsBar />
-                </AntdForm.Item>
-              </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Вентиляторы: " layout="vertical">
-                  <AddVentilationBar />
-                </AntdForm.Item>
-              </div>
+              {extended && (
+                <>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Гроутент: " layout="vertical">
+                      <AddGrowTentBar />
+                    </AntdForm.Item>
+                  </div>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Лампы для веги: " layout="vertical">
+                      <AddLampsBar />
+                    </AntdForm.Item>
+                  </div>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Лампы для цвета: " layout="vertical">
+                      <AddLampsBar />
+                    </AntdForm.Item>
+                  </div>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Вентиляторы: " layout="vertical">
+                      <AddVentilationBar />
+                    </AntdForm.Item>
+                  </div>
 
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Фильтр воздуха: " layout="vertical">
-                  <AddAirFilter />
-                </AntdForm.Item>
-              </div>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Фильтр воздуха: " layout="vertical">
+                      <AddAirFilter />
+                    </AntdForm.Item>
+                  </div>
+                </>
+              )}
+
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item
                   label="Способ полива: "

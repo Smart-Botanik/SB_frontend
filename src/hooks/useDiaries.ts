@@ -42,8 +42,6 @@ export const useDiaries = () => {
   //   }
   // }, [dispatch, id]);fpla
 
-  console.log("diaries", diaries);
-
   return {
     diaries,
     isLoading,

@@ -1,0 +1,65 @@
+import React from "react";
+import { Flex, Radio, Image } from "antd";
+
+import defolitationIconSvg from "@/assets/defoliation_training.svg";
+import fimmingIconSvg from "@/assets/fimming_training.svg";
+import hstIconSvg from "@/assets/hst_training.svg";
+import lstIconSvg from "@/assets/lst_training.svg";
+import mainLineIconSvg from "@/assets/main_line_training.svg";
+import twelveIconSvg from "@/assets/12-12_technique.svg";
+import scrogIconSvg from "@/assets/scrog_training.svg";
+import sogIconSvg from "@/assets/sog_training.svg";
+import toppingIconSvg from "@/assets/topping_training.svg";
+import { ETrainingType } from "@/enums";
+
+const trainingIconsMap = {
+  [ETrainingType.DEFOLIATION]: defolitationIconSvg,
+  [ETrainingType.FIMMING]: fimmingIconSvg,
+  [ETrainingType.HST]: hstIconSvg,
+  [ETrainingType.LST]: lstIconSvg,
+  [ETrainingType.MAINLAINING]: mainLineIconSvg,
+  [ETrainingType.PERIOD1212]: twelveIconSvg,
+  [ETrainingType.SCROG]: scrogIconSvg,
+  [ETrainingType.SOG]: sogIconSvg,
+  [ETrainingType.TOPPING]: toppingIconSvg,
+};
+
+const translations = {
+  [ETrainingType.DEFOLIATION]: "Подрезка",
+  [ETrainingType.FIMMING]: "Фиминг",
+  [ETrainingType.HST]: "HST",
+  [ETrainingType.LST]: "LST",
+  [ETrainingType.MAINLAINING]: "Мейнлейнинг",
+  [ETrainingType.PERIOD1212]: "12-12",
+  [ETrainingType.SCROG]: "SCROG",
+  [ETrainingType.SOG]: "SOG",
+  [ETrainingType.TOPPING]: "Topping",
+};
+
+export const TrainingsRadio: React.FC = () => {
+  return (
+    <Radio.Group
+      //   onChange={onChange}
+      //   value={value}
+      style={{
+        display: "flex",
+        gap: "18px",
+        flexWrap: "wrap",
+      }}
+      options={Object.values(ETrainingType).map((value) => {
+        return {
+          value,
+          label: (
+            <Flex gap="small" justify="center" align="center" vertical>
+              <Image
+                src={trainingIconsMap[value as ETrainingType]}
+                width={45}
+              />
+              {translations[value]}
+            </Flex>
+          ),
+        };
+      })}
+    />
+  );
+};

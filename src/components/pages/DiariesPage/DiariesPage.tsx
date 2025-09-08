@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { Button, Card, Skeleton, Image, Space, Flex } from "antd";
+import { Button, Card, Skeleton, Image, Flex } from "antd";
 import classNames from "classnames";
 import { FileAddFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -59,9 +59,11 @@ export const DiariesPage = () => {
                 <NavLink to={buildUpDiaryPageUrl(diary.id)}>
                   <Card
                     title={diary.title}
-                    style={{
-                      cursor: "pointer",
-                    }}
+                    variant="borderless"
+                    hoverable
+                    // style={{
+                    //   cursor: "pointer",
+                    // }}
                   >
                     <div>
                       <Flex vertical>

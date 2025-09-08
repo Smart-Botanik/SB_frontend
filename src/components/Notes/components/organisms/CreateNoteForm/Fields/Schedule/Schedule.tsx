@@ -10,6 +10,7 @@ export const Schedule: React.FC = () => {
       inputProps={{
         type: "number",
         max: 24,
+        size: "small",
       }}
     />
   );

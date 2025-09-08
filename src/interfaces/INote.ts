@@ -9,6 +9,7 @@ import type {
   IVolumeRecord,
 } from "./Records";
 import type { INutrientItem } from "./INutrient";
+import type { ITag } from "./ITag";
 
 export interface INote {
   id: string;
@@ -21,28 +22,29 @@ export interface INote {
     period: EPeriod;
     weekOrder: number;
 
-    co2?: number;
-    height?: ILengthRecord;
+    // co2?: number;
+    height?: number;
     humidity?: number;
-    lampDistance?: ILengthRecord;
-    lightSchedule?: number;
-    nightAirTemp?: ITemperatureRecord;
-    pH?: number;
-    potSize?: IVolumeRecord;
-    smell?: "0" | "1" | "2";
-    solutionTemp?: ITemperatureRecord;
-    substrateTemp?: ITemperatureRecord;
-    tds?: ITdsRecord;
-    techniques?: ETrainingType[];
+    lampDistance?: number;
+    temp?: ITemperatureRecord;
+    // lightSchedule?: number;
+    // nightAirTemp?: ITemperatureRecord;
+    // pH?: number;
+    // potSize?: IVolumeRecord;
+    // smell?: "0" | "1" | "2";
+    // solutionTemp?: ITemperatureRecord;
+    // substrateTemp?: ITemperatureRecord;
+    // tds?: ITdsRecord;
+    // techniques?: ETrainingType[];
     watering: {
       nutrient: INutrientItem;
-      amount: number;
+      createdAt: string;
     }[];
-    // temp?: ITemperatureRecord;
+    tags: ITag[];
     // volume?: IVolumeRecord;
   };
 
-  photos?: IPhoto[];
+  // photos?: IPhoto[];
 }
 
 export interface INoteForm extends Omit<INote, "id" | "photos"> {

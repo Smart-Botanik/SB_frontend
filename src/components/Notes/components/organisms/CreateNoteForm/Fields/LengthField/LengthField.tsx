@@ -16,9 +16,13 @@ export const LengthField: React.FC<ILengthFieldProps> = ({
   return (
     <NoteField
       placeholder={placeholder}
-      radioGroup={{
-        defaultOption: ELengthUnit.CM,
-        options: Object.entries(ELengthUnit),
+      // radioGroup={{
+      //   defaultOption: ELengthUnit.CM,
+      //   options: Object.entries(ELengthUnit),
+      // }}
+      inputProps={{
+        size: "small",
+        type: "number",
       }}
       icon={icon}
     />

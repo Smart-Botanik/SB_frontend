@@ -13,12 +13,16 @@ export const TempField: React.FC<ITempFieldProps> = ({ placeholder, icon }) => {
   return (
     <NoteField
       placeholder={placeholder}
-      radioGroup={{
-        defaultOption: ETemperatureUnit.C,
-        options: Object.entries(ETemperatureUnit).map(([key, value]) => [
-          key + "°",
-          value,
-        ]),
+      // radioGroup={{
+      //   defaultOption: ETemperatureUnit.C,
+      //   options: Object.entries(ETemperatureUnit).map(([key, value]) => [
+      //     key + "°",
+      //     value,
+      //   ]),
+      // }}
+      inputProps={{
+        size: "small",
+        type: "number",
       }}
       icon={icon}
     />

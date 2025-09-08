@@ -7,10 +7,13 @@ export const Ph: React.FC = () => {
     <NoteField
       placeholder="pH"
       icon={<PhIcon />}
-      radioGroup={{
-        defaultOption: "-",
-        options: [["-", "-"]],
+      inputProps={{
+        size: "small",
       }}
+      // radioGroup={{
+      //   defaultOption: "-",
+      //   options: [["-", "-"]],
+      // }}
     />
   );
 };

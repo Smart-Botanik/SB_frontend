@@ -15,11 +15,14 @@ export const VolumeField: React.FC<IVolumeFieldProps> = ({
 }) => {
   return (
     <NoteField
-      placeholder={placeholder}
-      radioGroup={{
-        defaultOption: EVolumeUnit.L,
-        options: Object.entries(EVolumeUnit),
+      inputProps={{
+        size: "small",
       }}
+      placeholder={placeholder}
+      // radioGroup={{
+      //   defaultOption: EVolumeUnit.L,
+      //   options: Object.entries(EVolumeUnit),
+      // }}
       icon={icon}
     />
   );

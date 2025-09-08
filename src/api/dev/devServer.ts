@@ -13,6 +13,7 @@ import {
   SIGN_IN_WITH_LOGIN,
   GET_PLANT_PREVIEW_API_URL,
   GET_PRODUCT_PREVIEW_API_URL,
+  TAGS_URL_API_URL,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
 import {
@@ -23,7 +24,9 @@ import {
   generateSeedBrands,
   generatePlantPreview,
   generateProductPreview,
+  tagsExample,
 } from "@/examples";
+// import { tagsExample } from "./examples";
 
 export const setupDevServer = () => {
   Polly.register(FetchAdapter);
@@ -76,5 +79,9 @@ export const setupDevServer = () => {
 
   server.get(GET_PRODUCT_PREVIEW_API_URL).intercept((req, res) => {
     res.status(200).json(generateProductPreview());
+  });
+
+  server.get(TAGS_URL_API_URL).intercept((req, res) => {
+    res.status(200).json(tagsExample);
   });
 };

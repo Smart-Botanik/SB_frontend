@@ -1,29 +1,29 @@
 import React, { useState } from "react";
+import { PlusCircleFilled, DeleteOutlined } from "@ant-design/icons";
 import {
   Button,
   Card,
-  Table,
-  Image,
-  Flex,
-  Typography,
-  Input,
   Divider,
+  Flex,
+  Form,
+  Image,
+  Input,
+  Table,
+  TimePicker,
+  Typography,
 } from "antd";
-import { DeleteOutlined, PlusCircleFilled } from "@ant-design/icons";
+
+import dayjs from "dayjs";
+// import customParseFormat from "dayjs/plugin/customParseFormat";
+
+import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
 
 import { ProductsModal } from "@/Modals";
 import { Ph, Tds, Volume } from "../Fields";
 
-import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
-
 import { ENutrientUnit, EProductCategory, EVolumeUnit } from "@/enums";
 
-import styles from "./NutrientsTable.module.scss";
-import { Separator } from "../../../atoms";
-
-interface INutrientsTableProps {}
-
-interface INutrientTableItem {
+interface INutrientsFieldItem {
   key: string;
   // svg
   icon?: string;
@@ -38,10 +38,10 @@ interface INutrientTableItem {
 
 export const NutrientsTable: React.FC = () => {
   const [addNutrient, setAddNutrient] = useState(false);
-  const [dataSource, updateDataSource] = useState<INutrientTableItem[]>([
+  const [dataSource, updateDataSource] = useState<INutrientsFieldItem[]>([
     {
       key: "0",
-      icon: nutrientSvgMock,
+      icon: "nutrientSvgMock",
       subTitle: "Big Bud Nutrients",
       title: "Advanced Nutrients",
       addButton: false,
@@ -51,7 +51,7 @@ export const NutrientsTable: React.FC = () => {
     },
     {
       key: "1",
-      icon: nutrientSvgMock,
+      icon: "nutrientSvgMock",
       addButton: false,
       subTitle: "Big Bud Nutrients",
       title: "Advanced Nutrients",
@@ -72,7 +72,7 @@ export const NutrientsTable: React.FC = () => {
       key: "head",
       dataIndex: "head",
       width: "50px",
-      render: (_: undefined, { addButton, icon }: INutrientTableItem) => (
+      render: (_: undefined, { addButton, icon }: INutrientsFieldItem) => (
         <div>
           {addButton ? (
             <Button
@@ -88,7 +88,7 @@ export const NutrientsTable: React.FC = () => {
     {
       dataIndex: "name",
       key: "name",
-      render: (_: undefined, { subTitle, title }: INutrientTableItem) => {
+      render: (_: undefined, { subTitle, title }: INutrientsFieldItem) => {
         return (
           <Flex vertical>
             <Typography.Text strong>{subTitle}</Typography.Text>
@@ -100,7 +100,7 @@ export const NutrientsTable: React.FC = () => {
     {
       dataIndex: "value",
       key: "value",
-      render: (value: string, props: INutrientTableItem) => {
+      render: (value: string, props: INutrientsFieldItem) => {
         return Object.hasOwn(props, "value") ? (
           <Input
             value={value}
@@ -115,7 +115,7 @@ export const NutrientsTable: React.FC = () => {
     {
       dataIndex: "nutrientUnit",
       key: "nutrientUnit",
-      render: (_, { nutrientUnit, volumeUnit }: INutrientTableItem) => {
+      render: (_, { nutrientUnit, volumeUnit }: INutrientsFieldItem) => {
         return nutrientUnit && volumeUnit ? (
           <div>{`${nutrientUnit}/${volumeUnit}`}</div>
         ) : null;
@@ -124,7 +124,7 @@ export const NutrientsTable: React.FC = () => {
     {
       dataIndex: "delete",
       key: "delete",
-      render: (_, { addButton }: INutrientTableItem) => {
+      render: (_, { addButton }: INutrientsFieldItem) => {
         return !addButton ? (
           <Button icon={<DeleteOutlined />} color="danger" variant="outlined" />
         ) : null;
@@ -133,61 +133,115 @@ export const NutrientsTable: React.FC = () => {
   ];
 
   return (
-    <>
-      <Card
-        variant="outlined"
-        title={
-          <Separator
-            style={{
-              margin: 0,
-              padding: 0,
-            }}
-          >
-            Удобрения
-          </Separator>
-        }
-        size="default"
-        styles={{
-          header: {
-            border: 0,
-          },
-          body: {
-            padding: 12,
-          },
-        }}
-      >
-        <Flex vertical gap={24}>
-          <div className={styles.nutrientsWrapper}>
-            <Divider
+    <Card
+      hoverable
+      style={{
+        width: "100%",
+      }}
+    >
+      <Flex gap={18} vertical>
+        <Flex gap={12} vertical>
+          <Table
+            size="small"
+            title={() => (
+              <Typography.Title
+                level={5}
+                style={{
+                  margin: 0,
+                  // margin: "0 0 16px 0",
+                  padding: 0,
+                }}
+              >
+                Удобрения
+              </Typography.Title>
+            )}
+            showHeader={false}
+            columns={columns as any}
+            dataSource={dataSource as any}
+            pagination={false}
+          />
+          <Flex gap={12} vertical>
+            <Card
+              variant="borderless"
+              styles={{
+                header: {
+                  minHeight: "36px",
+                },
+              }}
+              title={
+                <Typography.Title
+                  level={5}
+                  style={{
+                    // margin: "18px 0 18px 0",
+                    margin: "0",
+                    padding: 0,
+                  }}
+                >
+                  Компот
+                </Typography.Title>
+              }
+            >
+              <Flex gap={4} vertical>
+                <Ph />
+                <Tds />
+                <Volume />
+              </Flex>
+            </Card>
+            <Card
+              variant="borderless"
+              styles={{
+                header: {
+                  minHeight: "36px",
+                },
+              }}
+              title={
+                <Typography.Title
+                  level={5}
+                  style={{
+                    margin: "0px 0 0px 0",
+                    padding: 0,
+                  }}
+                >
+                  Дренаж
+                </Typography.Title>
+              }
+            >
+              <Flex gap={4} vertical>
+                <Ph />
+                <Tds />
+                <Volume />
+              </Flex>
+            </Card>
+            <Form.Item
               style={{
                 margin: 0,
-                padding: 0,
+                marginLeft: "28px",
+                padding: "4px 0 4px 0",
               }}
-            />
-            <Table
-              showHeader={false}
-              columns={columns as any}
-              dataSource={dataSource as any}
-              pagination={false}
-            />
-          </div>
-          <Flex gap={18} vertical>
-            <Flex gap={12}>
-              <Ph />
-              <Tds />
-              <Volume />
-            </Flex>
-            <Divider
-              style={{
-                margin: 0,
-                padding: 0,
-              }}
-            />
-            <Button block>Добавить полив</Button>
+              label={<Typography.Text strong>Время внесения:</Typography.Text>}
+              layout="vertical"
+            >
+              <Flex vertical>
+                <TimePicker
+                  size="small"
+                  placeholder="Выберите время"
+                  style={{
+                    width: "200px",
+                  }}
+                  defaultOpenValue={dayjs("00:00:00", "HH:mm:ss")}
+                />
+              </Flex>
+            </Form.Item>
           </Flex>
+          {/* <Divider
+            style={{
+              margin: "8px 0",
+            }}
+          /> */}
         </Flex>
-      </Card>
-      {addNutrient && (
+      </Flex>
+
+      {/* {addNutrient && (
         <ProductsModal
           title="Добавить удобрения"
           category={EProductCategory.NUTRIENT}
@@ -198,7 +252,7 @@ export const NutrientsTable: React.FC = () => {
               ...dataSource,
               {
                 key: "1",
-                icon: nutrientSvgMock,
+                icon: "nutrientSvgMock",
                 addButton: false,
                 subTitle: "Big Bud Nutrients",
                 title: "Advanced Nutrients",
@@ -209,7 +263,7 @@ export const NutrientsTable: React.FC = () => {
             ])
           }
         />
-      )}
-    </>
+      )} */}
+    </Card>
   );
 };

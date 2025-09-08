@@ -5,7 +5,14 @@ import storage from "redux-persist/lib/storage";
 import { commonSlice } from "./commonSlice";
 import { diariesSlice } from "./diariesSlice";
 import { userSlice } from "./userSlice";
-import { plantsApi, diariesApi, brandsApi, productsApi, notesApi } from "@/api";
+import {
+  plantsApi,
+  diariesApi,
+  brandsApi,
+  productsApi,
+  notesApi,
+  tagsApi,
+} from "@/api";
 
 const persistedUserReducer = persistReducer(
   {
@@ -26,6 +33,7 @@ export const store = configureStore({
     [plantsApi.reducerPath]: plantsApi.reducer,
     [productsApi.reducerPath]: productsApi.reducer,
     [notesApi.reducerPath]: notesApi.reducer,
+    [tagsApi.reducerPath]: tagsApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -35,7 +43,8 @@ export const store = configureStore({
       .concat(diariesApi.middleware)
       .concat(plantsApi.middleware)
       .concat(productsApi.middleware)
-      .concat(notesApi.middleware),
+      .concat(notesApi.middleware)
+      .concat(tagsApi.middleware),
 });
 export const persistor = persistStore(store);
 

@@ -51,9 +51,9 @@ export const NoteField: React.FC<INoteFieldProps> = ({
         {withInput && (
           <Input
             placeholder={placeholder}
-            style={{
-              height: "30px",
-            }}
+            // style={{
+            //   height: "30px",
+            // }}
             {...inputProps}
           />
         )}

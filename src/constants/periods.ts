@@ -6,3 +6,10 @@ export const periodTranslations = {
   [EPeriod.BLOOM]: "Цветение",
   [EPeriod.HARVEST]: "Харвест",
 };
+
+export const periodColors = {
+  [EPeriod.BLOOM]: "gold",
+  [EPeriod.GERMINTATION]: "blue",
+  [EPeriod.HARVEST]: "volcano",
+  [EPeriod.VEGA]: "green",
+};

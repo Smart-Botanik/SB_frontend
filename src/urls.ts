@@ -44,11 +44,15 @@ export const PRODUCTS_API_URL = API_PREFIX_URL + "/products";
 export const GET_PRODUCT_PREVIEW_API_URL =
   PRODUCT_API_URL + "/:productId/preview";
 
-//plants
+// plants
 export const COMMON_PLANT_URL = "/plant";
 export const PLANT_URL = COMMON_PLANT_URL + "/:plantId";
 export const GET_PLANT_PREVIEW_API_URL =
   API_PREFIX_URL + PLANT_URL + "/preview";
+
+// tags
+export const COMMON_TAGS_URL = "/tags";
+export const TAGS_URL_API_URL = API_PREFIX_URL + COMMON_TAGS_URL;
 
 // plants
 // export const PLANTS_URL = "/plants";

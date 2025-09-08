@@ -9,10 +9,13 @@ export const Tds: React.FC = () => {
     <NoteField
       placeholder="TDS"
       icon={<TdsIcon />}
-      radioGroup={{
-        defaultOption: ETdsUnit.PPM,
-        options: Object.entries(ETdsUnit),
+      inputProps={{
+        size: "small",
       }}
+      // radioGroup={{
+      //   defaultOption: ETdsUnit.PPM,
+      //   options: Object.entries(ETdsUnit),
+      // }}
     />
   );
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { Field, type FieldProps, Form, Formik } from "formik";
+import { Field, type FieldProps, Form, Formik, type FormikProps } from "formik";
 import SVG from "react-inlinesvg";
 import {
   Divider,
@@ -11,6 +11,7 @@ import {
   Badge,
   Tag,
   Skeleton,
+  Form as AntdForm,
 } from "antd";
 import Icon from "@ant-design/icons";
 import classNames from "classnames";
@@ -32,7 +33,7 @@ import {
   Co2,
   Schedule,
 } from "./Fields";
-import { NutrientsField } from "./NutrientsField";
+import { WateringField } from "./WateringField";
 import { TrainingsRadio } from "./TrainingsRadio";
 
 import { generateNote } from "@/api/dev/examples";
@@ -43,7 +44,7 @@ import { EPeriod } from "@/enums";
 
 import styles from "./CreateNoteForm.module.scss";
 
-import type { INoteForm } from "@/interfaces";
+import type { INote, INoteForm } from "@/interfaces";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
@@ -51,11 +52,12 @@ interface ICreateNoteFormProps {
 
 export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   const extended = useFeatureFlag("extendedNoteFields");
-  const { data: tags, isLoading: areTagsLoading } = useGetTagsQuery();
-  // const { createNote,  } = useCreatingPlant();
+  const {
+    data: tags,
+    isLoading: tagsLoading,
+    isSuccess: tagsLoaded,
+  } = useGetTagsQuery();
   const note = generateNote();
-
-  console.log("extended", extended);
 
   const initialValues =
     note ||
@@ -63,67 +65,84 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
       created: dayjs(new Date()).format(),
       title: "",
       description: "",
-    } as INoteForm);
+      status: {
+        watering: [],
+      },
+    } as unknown as INoteForm);
 
   return (
     <Formik<INoteForm>
       enableReinitialize
-      onSubmit={() => void 0}
+      onSubmit={console.log}
       initialValues={initialValues}
     >
       {({ setFieldValue, handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
           <div className={classNames(styles.formFieldWrapper)}>
-            <Field name="title">
-              {({ field }: FieldProps) => {
-                return (
-                  <Input
-                    {...field}
-                    placeholder="Введите заголовок"
-                    // disabled={isLoading}
-                  />
-                );
-              }}
-            </Field>
-            <Divider
-              style={{
-                margin: "12px 0",
-              }}
-            />
+            <AntdForm.Item
+              label={<Typography.Text strong>Заголовок: </Typography.Text>}
+              layout="vertical"
+            >
+              <Field name="title">
+                {({ field }: FieldProps) => {
+                  return (
+                    <Input
+                      {...field}
+                      size="small"
+                      placeholder="Введите заголовок"
+                      // disabled={isLoading}
+                    />
+                  );
+                }}
+              </Field>
+            </AntdForm.Item>
+            <Divider className={styles.divider} />
           </div>
 
           <div className={styles.formFieldWrapper}>
-            <Field name="photos">
-              {({ field }: FieldProps) => (
-                <div>
-                  <PhotoController
-                    onChange={(photos) => setFieldValue("photos", photos)}
-                    photos={field.value}
-                    // disabled={isLoading}
-                  />
-                </div>
-              )}
-            </Field>
+            <AntdForm.Item
+              label={<Typography.Text strong>Фото: </Typography.Text>}
+              layout="vertical"
+            >
+              <Field name="photos">
+                {({ field }: FieldProps) => (
+                  <div>
+                    <PhotoController
+                      onChange={(photos) => setFieldValue("photos", photos)}
+                      photos={field.value}
+                      // disabled={isLoading}
+                    />
+                  </div>
+                )}
+              </Field>
+            </AntdForm.Item>
+            <Divider className={styles.divider} />
           </div>
 
           <div className={styles.formFieldWrapper}>
-            <Field name="description">
-              {({ field }: FieldProps) => {
-                return (
-                  <Input.TextArea
-                    {...field}
-                    className={styles.descriptionInput}
-                    rows={4}
-                    placeholder="Введите описание"
-                    // disabled={isLoading}
-                  />
-                );
-              }}
-            </Field>
+            <AntdForm.Item
+              label={<Typography.Text strong>Описание: </Typography.Text>}
+              layout="vertical"
+            >
+              <Field name="description">
+                {({ field }: FieldProps) => {
+                  return (
+                    <Input.TextArea
+                      {...field}
+                      className={styles.descriptionInput}
+                      rows={2}
+                      placeholder="Введите описание"
+                      // disabled={isLoading}
+                    />
+                  );
+                }}
+              </Field>
+            </AntdForm.Item>
+            <Divider className={styles.divider} />
           </div>
 
           <div>
-            <Flex align="start" gap={16}>
+            <Flex align="start" gap={16} vertical>
               <Flex
                 vertical
                 gap={2}
@@ -132,128 +151,215 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                 }}
               >
                 {/* День, Неделя, Период */}
-                <Flex align="start" gap={12}>
-                  <div
-                    style={{
-                      width: "35px",
-                      height: "35px",
-                    }}
-                  >
-                    <CalendarIcon />
-                  </div>
-                  <Flex vertical gap={4}>
-                    <Field name="dayOrder">
-                      {({ field }: FieldProps) => (
-                        <Flex vertical={false} align="center" gap={12}>
-                          <Typography.Paragraph
-                            style={{
-                              margin: 0,
-                              padding: 0,
-                              wordBreak: "normal",
-                              minWidth: "60px",
-                              textAlign: "left",
-                            }}
-                          >
-                            День:
-                          </Typography.Paragraph>
-                          <Input
-                            color="green"
-                            name={field.name}
-                            placeholder="№ День "
-                            size="small"
-                            // disabled={isLoading}
-                            // error={isFailed}
-                            value={field.value}
-                            onChange={({ target: { value } }) =>
-                              setFieldValue(field.name, value)
-                            }
-                          />
-                        </Flex>
-                      )}
-                    </Field>
-                    <Field name="weekOrder">
-                      {({ field, form }: FieldProps) => (
-                        <Flex vertical={false} align="center" gap={12}>
-                          <Typography.Paragraph
-                            style={{
-                              margin: 0,
-                              padding: 0,
-                              wordBreak: "normal",
-                              minWidth: "60px",
-                              textAlign: "left",
-                            }}
-                          >
-                            Неделя:
-                          </Typography.Paragraph>
-                          <Select
-                            defaultValue="1"
-                            size="small"
-                            style={{ width: 180 }}
-                            onChange={(value) => {
-                              form.setFieldValue(field.name, value);
-                            }}
-                            options={Array.from({ length: 30 }).map((_, i) => ({
-                              value: i + 1 + "",
-                              label: `Неделя: ${i + 1}`,
-                            }))}
-                          />
-                        </Flex>
-                      )}
-                    </Field>
-                    <Field name="period">
-                      {({ field, form }: FieldProps) => (
-                        <Flex vertical={false} align="center" gap={12}>
-                          <Typography.Paragraph
-                            style={{
-                              margin: 0,
-                              padding: 0,
-                              wordBreak: "normal",
-                              minWidth: "60px",
-                              textAlign: "left",
-                            }}
-                          >
-                            Период:
-                          </Typography.Paragraph>
-                          <Select
-                            size="small"
-                            style={{ width: 180 }}
-                            onChange={(value) => {
-                              form.setFieldValue(field.name, value);
-                            }}
-                            labelRender={({ value, label }) => {
-                              return (
-                                <Tag color={periodColors[value as EPeriod]}>
-                                  {label}
-                                </Tag>
-                              );
-                            }}
-                            optionRender={({ label, value }) => {
-                              return (
-                                <Tag color={periodColors[value as EPeriod]}>
-                                  {label}
-                                </Tag>
-                              );
-                            }}
-                            options={Object.values(EPeriod).map((period) => ({
-                              value: period,
-                              label: periodTranslations[period],
-                            }))}
-                          />
-                        </Flex>
-                      )}
-                    </Field>
+                <AntdForm.Item
+                  label={
+                    <Typography.Text strong>Выберите день: </Typography.Text>
+                  }
+                  layout="vertical"
+                >
+                  <Flex align="start" gap={12}>
+                    <div
+                      style={{
+                        width: "35px",
+                        height: "35px",
+                      }}
+                    >
+                      <CalendarIcon />
+                    </div>
+                    <Flex vertical gap={4}>
+                      <Field name="dayOrder">
+                        {({ field }: FieldProps) => (
+                          <Flex vertical={false} align="center" gap={12}>
+                            <Typography.Paragraph className={styles.orderField}>
+                              День:
+                            </Typography.Paragraph>
+                            <Input
+                              color="green"
+                              name={field.name}
+                              placeholder="№ День "
+                              size="small"
+                              // disabled={isLoading}
+                              // error={isFailed}
+                              value={field.value}
+                              onChange={({ target: { value } }) =>
+                                setFieldValue(field.name, value)
+                              }
+                            />
+                          </Flex>
+                        )}
+                      </Field>
+                      <Field name="weekOrder">
+                        {({ field, form }: FieldProps) => (
+                          <Flex vertical={false} align="center" gap={12}>
+                            <Typography.Paragraph className={styles.orderField}>
+                              Неделя:
+                            </Typography.Paragraph>
+                            <Select
+                              defaultValue="1"
+                              size="small"
+                              style={{ width: 180 }}
+                              onChange={(value) => {
+                                form.setFieldValue(field.name, value);
+                              }}
+                              options={Array.from({ length: 30 }).map(
+                                (_, i) => ({
+                                  value: i + 1 + "",
+                                  label: `Неделя: ${i + 1}`,
+                                })
+                              )}
+                            />
+                          </Flex>
+                        )}
+                      </Field>
+                      <Field name="period">
+                        {({ field, form }: FieldProps) => (
+                          <Flex vertical={false} align="center" gap={12}>
+                            <Typography.Paragraph className={styles.orderField}>
+                              Период:
+                            </Typography.Paragraph>
+                            <Select
+                              size="small"
+                              style={{ width: 180 }}
+                              onChange={(value) => {
+                                form.setFieldValue(field.name, value);
+                              }}
+                              labelRender={({ value, label }) => {
+                                return (
+                                  <Tag color={periodColors[value as EPeriod]}>
+                                    {label}
+                                  </Tag>
+                                );
+                              }}
+                              optionRender={({ label, value }) => {
+                                return (
+                                  <Tag color={periodColors[value as EPeriod]}>
+                                    {label}
+                                  </Tag>
+                                );
+                              }}
+                              options={Object.values(EPeriod).map((period) => ({
+                                value: period,
+                                label: periodTranslations[period],
+                              }))}
+                            />
+                          </Flex>
+                        )}
+                      </Field>
+                    </Flex>
                   </Flex>
-                </Flex>
+                </AntdForm.Item>
 
-                <Divider
-                  style={{
-                    margin: "12px 0",
-                  }}
-                />
+                <Divider className={styles.divider} />
 
                 <Flex vertical gap={12}>
-                  <NutrientsField name="nutrients" />
+                  {/* Раздел с поливами */}
+                  <WateringField name="status.watering" />
+
+                  <Divider className={styles.divider} />
+                  {/* Рост, Температура, etc... */}
+                  <AntdForm.Item
+                    label={
+                      <Typography.Text strong>Характеристики: </Typography.Text>
+                    }
+                    layout="vertical"
+                  >
+                    <Flex vertical gap={8}>
+                      <Height />
+                      <Temperature />
+                      <Humidity />
+                      <Schedule />
+
+                      {extended && (
+                        <>
+                          <Smell />
+                          <SolutionTemp />
+                          <SubstrateTemp />
+                          <Co2 />
+                        </>
+                      )}
+                    </Flex>
+                  </AntdForm.Item>
+
+                  <Divider className={styles.divider} />
+
+                  <AntdForm.Item
+                    label={<Typography.Text strong>Теги: </Typography.Text>}
+                    layout="vertical"
+                  >
+                    {/* Теги */}
+                    <Flex gap={8} wrap>
+                      {tagsLoading && (
+                        <>
+                          <Skeleton.Button />
+                          <Skeleton.Button />
+                          <Skeleton.Button />
+                          <Skeleton.Button />
+                        </>
+                      )}
+                      {tagsLoaded && (
+                        <Field name="status.tags">
+                          {({
+                            field,
+                            form,
+                          }: FieldProps<INote["status"]["tags"]>) => {
+                            return tags?.map((tag) => {
+                              const checked = !!field.value?.find(
+                                (item) => item.id === tag.id
+                              );
+                              const onClick = () => {
+                                if (checked) {
+                                  const value = field.value.filter(
+                                    (item) => item.id !== tag.id
+                                  );
+
+                                  form.setFieldValue(field.name, value);
+                                }
+
+                                if (!checked) {
+                                  form.setFieldValue(field.name, [
+                                    ...field.value,
+                                    tag,
+                                  ]);
+                                }
+                              };
+
+                              return (
+                                <Button
+                                  key={tag.id}
+                                  style={{
+                                    height: "26px",
+                                  }}
+                                  type={checked ? "primary" : "default"}
+                                  onClick={onClick}
+                                  icon={<SVG src={tag.icon} width={18} />}
+                                >
+                                  {tag.name}
+                                </Button>
+                              );
+                            });
+                          }}
+                        </Field>
+                      )}
+                    </Flex>
+                  </AntdForm.Item>
                 </Flex>
+              </Flex>
+
+              <Divider className={styles.divider} />
+
+              <Flex
+                gap={8}
+                style={{
+                  alignSelf: "end",
+                }}
+              >
+                <Button type="primary" htmlType="submit" size="small">
+                  Сохранить
+                </Button>
+
+                <Button size="small" onClick={() => void 0}>
+                  Отменить
+                </Button>
               </Flex>
             </Flex>
           </div>
@@ -261,256 +367,4 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
       )}
     </Formik>
   );
-
-  // return (
-  //   <Formik<INoteForm>
-  //     enableReinitialize
-  //     onSubmit={() => void 0}
-  //     initialValues={initialValues}
-  //   >
-  //     {({ setFieldValue, handleSubmit }) => (
-  //       <Form onSubmit={handleSubmit}>
-  //         <div className={classNames(styles.formFieldWrapper)}>
-  //           <Field name="title">
-  //             {({ field }: FieldProps) => {
-  //               return (
-  //                 <Input
-  //                   {...field}
-  //                   placeholder="Введите заголовок"
-  //                   // disabled={isLoading}
-  //                 />
-  //               );
-  //             }}
-  //           </Field>
-  //           <Divider
-  //             style={{
-  //               margin: "12px 0",
-  //             }}
-  //           />
-  //         </div>
-  //         <div>
-  //           <div className={styles.formFieldWrapper}>
-  //             <Field name="photos">
-  //               {({ field }: FieldProps) => (
-  //                 <div>
-  //                   <PhotoController
-  //                     onChange={(photos) => setFieldValue("photos", photos)}
-  //                     photos={field.value}
-  //                     // disabled={isLoading}
-  //                   />
-  //                 </div>
-  //               )}
-  //             </Field>
-  //           </div>
-  //         </div>
-  //         <div className={styles.formFieldWrapper}>
-  //           {console.log("description field - level 1")}
-  //           <Field name="description">
-  //             {({ field }: FieldProps) => {
-  //               console.log("description field - level 2");
-  //               return (
-  //                 <Input.TextArea
-  //                   {...field}
-  //                   className={styles.descriptionInput}
-  //                   rows={4}
-  //                   placeholder="Введите описание"
-  //                   // disabled={isLoading}
-  //                 />
-  //               );
-  //             }}
-  //           </Field>
-  //         </div>
-  //         <div>
-  //           <Flex align="start" gap={16}>
-  //             <div
-  //               style={{
-  //                 width: "35px",
-  //                 height: "35px",
-  //               }}
-  //             >
-  //               <CalendarIcon />
-  //             </div>
-  //             <Flex vertical align="start" gap={2}>
-  //               <Field name="dayOrder">
-  //                 {({ field }: FieldProps) => (
-  //                   <Flex vertical={false} align="center" gap={12}>
-  //                     <Typography.Paragraph
-  //                       style={{
-  //                         margin: 0,
-  //                         padding: 0,
-  //                         wordBreak: "normal",
-  //                         minWidth: "60px",
-  //                         textAlign: "left",
-  //                       }}
-  //                     >
-  //                       День:
-  //                     </Typography.Paragraph>
-  //                     <Input
-  //                       color="green"
-  //                       name={field.name}
-  //                       placeholder="№ День "
-  //                       size="middle"
-  //                       // disabled={isLoading}
-  //                       // error={isFailed}
-  //                       value={field.value}
-  //                       onChange={({ target: { value } }) =>
-  //                         setFieldValue(field.name, value)
-  //                       }
-  //                     />
-  //                   </Flex>
-  //                 )}
-  //               </Field>
-  //               <Field name="weekOrder">
-  //                 {({ field, form }: FieldProps) => (
-  //                   <Flex vertical={false} align="center" gap={12}>
-  //                     <Typography.Paragraph
-  //                       style={{
-  //                         margin: 0,
-  //                         padding: 0,
-  //                         wordBreak: "normal",
-  //                         minWidth: "60px",
-  //                         textAlign: "left",
-  //                       }}
-  //                     >
-  //                       Неделя:
-  //                     </Typography.Paragraph>
-  //                     <Select
-  //                       defaultValue="1"
-  //                       style={{ width: 180 }}
-  //                       onChange={(value) => {
-  //                         form.setFieldValue(field.name, value);
-  //                       }}
-  //                       options={Array.from({ length: 30 }).map((_, i) => ({
-  //                         value: i + 1 + "",
-  //                         label: `Неделя: ${i + 1}`,
-  //                       }))}
-  //                     />
-  //                   </Flex>
-  //                 )}
-  //               </Field>
-
-  //               <Field name="period">
-  //                 {({ field, form }: FieldProps) => (
-  //                   <Flex vertical={false} align="center" gap={12}>
-  //                     <Typography.Paragraph
-  //                       style={{
-  //                         margin: 0,
-  //                         padding: 0,
-  //                         wordBreak: "normal",
-  //                         minWidth: "60px",
-  //                         textAlign: "left",
-  //                       }}
-  //                     >
-  //                       Период:
-  //                     </Typography.Paragraph>
-  //                     <Select
-  //                       style={{ width: 180 }}
-  //                       onChange={(value) => {
-  //                         form.setFieldValue(field.name, value);
-  //                       }}
-  //                       labelRender={({ value, label }) => {
-  //                         return (
-  //                           <Tag color={periodColors[value as EPeriod]}>
-  //                             {label}
-  //                           </Tag>
-  //                         );
-  //                       }}
-  //                       optionRender={({ label, value }) => {
-  //                         return (
-  //                           <Tag color={periodColors[value as EPeriod]}>
-  //                             {label}
-  //                           </Tag>
-  //                         );
-  //                       }}
-  //                       options={Object.values(EPeriod).map((period) => ({
-  //                         value: period,
-  //                         label: periodTranslations[period],
-  //                       }))}
-  //                     />
-  //                   </Flex>
-  //                 )}
-  //               </Field>
-  //             </Flex>
-  //           </Flex>
-  //         </div>
-  //         <Divider
-  //           style={{
-  //             margin: "12px 0",
-  //           }}
-  //         />
-  //         <div>
-  //           {console.log("asdasdasdasdasdasd")}
-  //           <Flex vertical gap={12}>
-  //             <NutrientsField name="nutrients" />
-  //             {console.log("nutrients should be rendered")}
-
-  //             <Separator />
-  //             {/* <Flex vertical gap={8}>
-  //               <Height />
-  //               <Temperature />
-  //               <Humidity />
-  //               <Schedule />
-  //             </Flex> */}
-
-  //             {/* {extended && (
-  //               <>
-  //                 <Smell />
-  //                 <SolutionTemp />
-  //                 <SubstrateTemp />
-  //                 <Co2 />
-  //               </>
-  //             )} */}
-
-  //             <Separator>Теги</Separator>
-
-  //             {/* <Flex gap={8} wrap>
-  //               {areTagsLoading && (
-  //                 <>
-  //                   <Skeleton.Button />
-  //                   <Skeleton.Button />
-  //                   <Skeleton.Button />
-  //                   <Skeleton.Button />
-  //                 </>
-  //               )}
-  //               {tags?.map((tag) => (
-  //                 <Button
-  //                   key={tag.id}
-  //                   style={{
-  //                     height: "26px",
-  //                   }}
-  //                   icon={<SVG src={tag.icon} width={18} />}
-  //                 >
-  //                   {tag.name}
-  //                 </Button>
-  //               ))}
-  //             </Flex> */}
-  //           </Flex>
-  //         </div>
-  //         <Divider />
-  //         <div
-  //           style={{
-  //             display: "flex",
-  //             justifyContent: "end",
-  //           }}
-  //         >
-  //           <Button type="primary" htmlType="submit">
-  //             Сохранить
-  //           </Button>
-  //           {/*
-  //           {"onClose" && (
-  //             <Button
-  //               disabled={isLoading}
-  //               onClick={() => void 0}
-  //               style={{
-  //                 marginLeft: "8px",
-  //               }}
-  //             >
-  //               Отменить
-  //             </Button>
-  //           )} */}
-  //         </div>
-  //       </Form>
-  //     )}
-  //   </Formik>
-  // );
 };

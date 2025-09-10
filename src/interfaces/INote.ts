@@ -37,6 +37,7 @@ export interface INote {
     // tds?: ITdsRecord;
     // techniques?: ETrainingType[];
     watering: {
+      id: string;
       nutrient: INutrientItem;
       createdAt: string;
     }[];

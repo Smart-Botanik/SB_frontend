@@ -1,29 +1,27 @@
 import React from "react";
 import { Button, Card, Flex, Typography } from "antd";
-import { Field } from "formik";
+import { Field, type FieldProps } from "formik";
 
 import { NutrientsTable } from "../NutrientsTable";
 
-interface INutrientsFieldProps {
+import type { INote } from "@/interfaces";
+
+interface IWateringFieldProps {
   name: string;
 }
 
-export const NutrientsField: React.FC<INutrientsFieldProps> = ({ name }) => {
+export const WateringField: React.FC<IWateringFieldProps> = ({ name }) => {
   return (
     <Card
       size="small"
       title={<Typography.Title level={5}>Полив</Typography.Title>}
     >
       <Field name={name}>
-        {({ field, form }) => {
-          // console.log("field", field);
-
-          // return <NutrientsTable />;
-
+        {({ field, form }: FieldProps<INote["status"]["watering"]>) => {
           return (
             <Flex vertical gap={24}>
-              {field.value.map((nutrient) => (
-                <NutrientsTable key={nutrient.id} />
+              {field.value?.map((watering) => (
+                <NutrientsTable key={watering.id} />
               ))}
 
               <div>

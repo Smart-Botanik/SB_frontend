@@ -91,6 +91,10 @@ export const PhotoController: React.FC<IPhotoControllerProps> = ({
           onPreview={handlePreview}
           onChange={handleChange}
           disabled={disabled}
+          style={{
+            width: "80px",
+            height: "80px",
+          }}
         >
           {photos.length < 5 && "+ Upload"}
         </Upload>

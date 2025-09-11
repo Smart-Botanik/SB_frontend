@@ -12,11 +12,9 @@ import styles from "./DiaryPage.module.scss";
 
 export const DiaryPage: React.FC = () => {
   const { diaryId, noteId } = useParams();
-  const location = useLocation();
   const { diaryPage } = useDiaryPage();
 
   const {
-    goToNotePage,
     goToCreateNotePage,
 
     goToDiariesPage,
@@ -63,12 +61,7 @@ export const DiaryPage: React.FC = () => {
             const secondDate = diaryPage?.notes[index].created;
             const day = calcDayCount(firstDate, secondDate);
 
-            console.log(
-              diaryPage,
-              `diaryPage?.id || "", item.id`,
-              diaryPage?.id || "",
-              item.id
-            );
+            console.log("item", item);
 
             return (
               <List.Item
@@ -79,20 +72,26 @@ export const DiaryPage: React.FC = () => {
                   activeNoteId === item.id && styles.active
                 )}
               >
-                <Statistics activeNote={item} />
-                {/* <Flex gap={14}>
+                <div
+                  style={{
+                    width: "100%",
+                  }}
+                >
+                  <Statistics activeNote={item} />
+                  {/* <Flex gap={14}>
                   <div>{item.title}</div>
                   <div>
                     {dayjs(item.created).format(DATE_FORMAT)} - {day} День
                   </div>
                 </Flex> */}
-                {/* <div>
+                  {/* <div>
                   {item.tags?.map((tag) => (
                     <Tag color={tag.color} className={styles.tag} key={tag.id}>
                       {tag.title}
                     </Tag>
                   ))}
                 </div> */}
+                </div>
               </List.Item>
             );
           }}

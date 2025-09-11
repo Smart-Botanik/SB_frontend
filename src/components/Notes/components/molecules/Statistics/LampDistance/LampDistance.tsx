@@ -17,7 +17,7 @@ export const LampDistance: React.FC<ILampDistanceProps> = ({ distance }) => {
       size="sm"
       iconSrc={lampDistanceIconSrc}
       title={distance + " " + (lengthUnit === ELengthUnit.CM ? "cm" : "inch")}
-      description="Расстояние лампа -> куст"
+      description="Расстояние до лампы"
     />
   );
 };

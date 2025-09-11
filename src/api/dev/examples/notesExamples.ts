@@ -10,7 +10,7 @@ import {
   generateVolumeRecord,
 } from "./unitExamples";
 
-// import { tagExample } from './tagExamples';
+import { tagsExample } from "./tagsExample";
 
 export const generateNote = (fields: Partial<INote> = {}): INote => ({
   id: "note-id-1",
@@ -23,10 +23,12 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
     period: EPeriod.VEGA,
     dayOrder: 1,
     weekOrder: 1,
+    height: 120,
+    lampDistance: 60,
     temp: generateTemperatureRecord({ value: 24 }),
     humidity: 40,
     watering: [],
-    tags: [],
+    tags: [...tagsExample.slice(0, 2)],
   },
   // photos: [
   //   {

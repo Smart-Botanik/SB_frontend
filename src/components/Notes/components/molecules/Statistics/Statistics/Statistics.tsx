@@ -6,6 +6,8 @@ import { EllipsisOutlined } from "@ant-design/icons";
 import { Separator } from "../../../atoms/Separator";
 import CalendarIcon from "@/assets/calendar.svg?react";
 
+import { PeriodTag, Tag } from "@/atoms";
+
 import { Height } from "../Height";
 import { Co2 } from "../Co2";
 import { Humidity } from "../Humidity";
@@ -26,6 +28,8 @@ import { useFeatureFlag } from "@/hooks";
 
 import styles from "./Statistics.module.scss";
 
+import { EPeriod } from "@/enums";
+
 import type { INote } from "@/interfaces";
 
 interface IStatisticsProps {
@@ -33,7 +37,7 @@ interface IStatisticsProps {
 }
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
-  const extended = useFeatureFlag("extendedNoteFields");
+  // const extended = useFeatureFlag("extendedNoteFields");
 
   return (
     <Flex vertical>
@@ -61,12 +65,16 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                 margin: 0,
               }}
             >
-              {activeNote.status.dayOrder} День. {activeNote.status.weekOrder}{" "}
+              {activeNote.status.dayOrder} День. {activeNote.status.weekOrder}
               Неделя.
             </Typography.Title>
             <Flex vertical>
-              {activeNote.status.period.toUpperCase()}
-              {dayjs(activeNote.created).format("DD MMMM YYYY")}
+              {/* {activeNote.status.period.toUpperCase()} */}
+              <PeriodTag color={activeNote.status.period as EPeriod}>
+                {activeNote.status.period}
+              </PeriodTag>
+              {/* Добавить отображение даты? (Дополнительный checkbox при создании) */}
+              {/* {dayjs(activeNote.created).format("DD MMMM YYYY")} */}
             </Flex>
           </Flex>
         </Flex>
@@ -83,7 +91,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
       <Flex justify="center">
         {activeNote.poster && (
           <Image
-            width={340}
+            width={180}
             src={activeNote.poster}
             onClick={(e) => {
               e.stopPropagation();
@@ -97,15 +105,13 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
 
       <Flex wrap className={styles.root}>
         {activeNote.status.height && (
-          <Height height={activeNote.status.height.value} />
+          <Height height={activeNote.status.height} />
         )}
-        {extended && (
-          <>
-            {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />}
-            {activeNote.status.lampDistance && (
-              <LampDistance distance={activeNote.status.lampDistance.value} />
-            )}{" "}
-            {activeNote.status.nightAirTemp && (
+        {/* {extended && (
+          <> */}
+        {/* {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />} */}
+
+        {/* {activeNote.status.nightAirTemp && (
               <NightAirTemp temp={activeNote.status.nightAirTemp.value} />
             )}
             {activeNote.status.smell && (
@@ -116,35 +122,23 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
             )}
             {activeNote.status.substrateTemp && (
               <SubstrateTemp substrateTemp={activeNote.status.substrateTemp} />
-            )}
-          </>
+            )} */}
+        {/* </>
+        )} */}
+        {activeNote.status.lampDistance && (
+          <LampDistance distance={activeNote.status.lampDistance} />
         )}
         {activeNote.status.humidity && (
           <Humidity humidity={activeNote.status.humidity} />
         )}
-
-        {activeNote.status.lightSchedule && (
-          <LightSchdl lightSchedule={activeNote.status.lightSchedule} />
-        )}
-
-        {activeNote.status.pH && <Ph pH={activeNote.status.pH} />}
-        {activeNote.status.potSize && (
-          <PotSize potSize={activeNote.status.potSize} />
-        )}
-
-        {activeNote.status.tds && <Tds tds={activeNote.status.tds} />}
-        {/* {activeNote.status.temp && <Temp temp={activeNote.status.tempe} />}
-        {activeNote.status.volume && (
-          <Volume volume={activeNote.status.volume} />
-        )} */}
       </Flex>
 
-      {activeNote.status.techniques && (
+      {activeNote.status.tags && (
         <div className={styles.techniques}>
-          <Separator className={styles.separator}>Тренировки</Separator>
+          <Separator className={styles.separator}>Теги</Separator>
           <Flex wrap gap={12}>
-            {activeNote.status.techniques.map((technique) => (
-              <Training used={technique} />
+            {activeNote.status.tags.map((tag) => (
+              <Tag checked key={tag.id} icon={tag.icon} name={tag.name} />
             ))}
           </Flex>
         </div>

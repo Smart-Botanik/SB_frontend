@@ -21,12 +21,13 @@ export const generateDiary = (diary: Partial<IDiary> = {}) =>
   generateDiaryData({
     notes: generateNotes(20),
     plants: [generateProduct({})],
-    vegetationLamps: [generateProduct({})],
-    bloomLamps: [generateProduct({})],
-    ventilationFans: [generateProduct({})],
-    airConditioners: [generateProduct({})],
-    airFilters: [generateProduct({})],
+    // vegetationLamps: [generateProduct({})],
+    // bloomLamps: [generateProduct({})],
+    // ventilationFans: [generateProduct({})],
+    // airConditioners: [generateProduct({})],
+    // airFilters: [generateProduct({})],
     substrates: [generateProduct({})],
+
     ...diary,
   });
 

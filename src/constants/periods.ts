@@ -7,7 +7,7 @@ export const periodTranslations = {
   [EPeriod.HARVEST]: "Харвест",
 };
 
-export const periodColors = {
+export const periodColors: { [key: string | EPeriod]: string } = {
   [EPeriod.BLOOM]: "gold",
   [EPeriod.GERMINTATION]: "blue",
   [EPeriod.HARVEST]: "volcano",

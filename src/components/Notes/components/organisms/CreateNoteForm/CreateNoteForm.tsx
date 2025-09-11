@@ -45,6 +45,7 @@ import { EPeriod } from "@/enums";
 import styles from "./CreateNoteForm.module.scss";
 
 import type { INote, INoteForm } from "@/interfaces";
+import { PeriodTag } from "../../../../atoms";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
@@ -225,16 +226,16 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                               }}
                               labelRender={({ value, label }) => {
                                 return (
-                                  <Tag color={periodColors[value as EPeriod]}>
+                                  <PeriodTag color={value as EPeriod}>
                                     {label}
-                                  </Tag>
+                                  </PeriodTag>
                                 );
                               }}
                               optionRender={({ label, value }) => {
                                 return (
-                                  <Tag color={periodColors[value as EPeriod]}>
+                                  <PeriodTag color={value as EPeriod}>
                                     {label}
-                                  </Tag>
+                                  </PeriodTag>
                                 );
                               }}
                               options={Object.values(EPeriod).map((period) => ({

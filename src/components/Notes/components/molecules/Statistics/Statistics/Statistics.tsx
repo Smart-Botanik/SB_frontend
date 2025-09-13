@@ -9,20 +9,9 @@ import CalendarIcon from "@/assets/calendar.svg?react";
 import { PeriodTag, Tag } from "@/atoms";
 
 import { Height } from "../Height";
-import { Co2 } from "../Co2";
 import { Humidity } from "../Humidity";
 import { LampDistance } from "../LampDistance";
-import { LightSchdl } from "../LightSchdl";
-import { NightAirTemp } from "../NightAirTemp";
-import { Ph } from "../Ph";
-import { PotSize } from "../PotSize";
-import { SmellLvl } from "../SmellLvl";
-import { SolutionTemp } from "../SolutionTemp";
-import { SubstrateTemp } from "../SubstrateTemp";
-import { Tds } from "../Tds";
 import { Temp } from "../Temp";
-import { Volume } from "../Volume";
-import { Training } from "../Training";
 
 import { useFeatureFlag } from "@/hooks";
 
@@ -107,6 +96,10 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
         {activeNote.status.height && (
           <Height height={activeNote.status.height} />
         )}
+        {activeNote.status.humidity && (
+          <Humidity humidity={activeNote.status.humidity} />
+        )}
+
         {/* {extended && (
           <> */}
         {/* {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />} */}
@@ -128,9 +121,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
         {activeNote.status.lampDistance && (
           <LampDistance distance={activeNote.status.lampDistance} />
         )}
-        {activeNote.status.humidity && (
-          <Humidity humidity={activeNote.status.humidity} />
-        )}
+        {activeNote.status.temp && <Temp temp={activeNote.status.temp} />}
       </Flex>
 
       {activeNote.status.tags && (

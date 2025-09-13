@@ -27,7 +27,7 @@ export const Temp: React.FC<ITempProps> = ({ temp }) => {
           ? temp.value
           : transformTemperatureUnits(temp.value, ETemperatureUnit.F)
       )}
-      description="Дневная температура воздуха"
+      description=" Температура"
     />
   );
 };

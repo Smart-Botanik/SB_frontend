@@ -9,5 +9,5 @@ interface IPeriodTagProps extends PropsWithChildren {
 }
 
 export const PeriodTag: React.FC<IPeriodTagProps> = ({ color, children }) => {
-  return <Tag color={periodColors[color]}>{children}</Tag>;
+  return <Tag color={periodColors[color]}>{children || color}</Tag>;
 };

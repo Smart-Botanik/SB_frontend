@@ -10,6 +10,7 @@ import type {
 } from "./Records";
 import type { INutrientItem } from "./INutrient";
 import type { ITag } from "./ITag";
+import type { IPagination } from "./IPagination";
 
 export interface INote {
   id: string;
@@ -71,4 +72,9 @@ export interface IUpdateNoteDto {
 export interface IDeleteNoteDto {
   diaryId: string;
   noteId: string;
+}
+
+export interface IReadNotesDto {
+  diaryId: string;
+  pagination: IPagination;
 }

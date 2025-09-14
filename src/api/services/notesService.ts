@@ -2,8 +2,9 @@ import { authTransport } from "@/api";
 
 import {
   buildUpCreateNoteApiUrl,
-  buildUpUpdateNoteApiUrl,
   buildUpDeleteNoteApiUrl,
+  buildUpGetNotes,
+  buildUpUpdateNoteApiUrl,
 } from "@/utils";
 
 import type {
@@ -13,7 +14,14 @@ import type {
   INoteFormWithReadyPhotos,
 } from "@/interfaces";
 
+const wait = (ms = 1000) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export const notesService: INotesService = {
+  readNotes: async (diaryId, pagination) => {
+    await wait(2500);
+
+    return authTransport.get<INote[]>(buildUpGetNotes(diaryId, pagination));
+  },
   createNote: (diaryId: string, data: INoteForm) =>
     authTransport
       .put<INote, INoteFormWithReadyPhotos>(buildUpCreateNoteApiUrl(diaryId), {

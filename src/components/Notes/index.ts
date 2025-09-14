@@ -1,1 +1,1 @@
-export { CreateNoteForm, Statistics, NotePage } from "./components";
+export { CreateNoteForm, Statistics, NotePage, NotesList } from "./components";

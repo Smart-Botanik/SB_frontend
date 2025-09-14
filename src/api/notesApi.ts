@@ -6,6 +6,7 @@ import type {
   ICreateNoteDto,
   INote,
   IProductPreview,
+  IReadNotesDto,
   IReadProductsDto,
 } from "@/interfaces";
 
@@ -23,14 +24,24 @@ export const notesApi = createApi({
           .then((data) => ({ data }))
           .catch((error) => ({ error }));
       },
-      // providesTags: (result, error) => {
-      //   console.log(result);
-      //   return [
-      //   { type: "Notes", id: productId },
-      // ],
-      // }
+    }),
+    readNotes: build.query<INote[], IReadNotesDto>({
+      queryFn: ({ diaryId, pagination }) => {
+        return notesService
+          .readNotes(diaryId, pagination)
+          .then((data) => ({ data }))
+          .catch((error) => ({ error }));
+      },
+      providesTags: (result) => {
+        return result
+          ? [
+              ...result.map(({ id }) => ({ type: "Notes", id } as const)),
+              { type: "Notes", id: "LIST" },
+            ]
+          : [{ type: "Notes", id: "LIST" }];
+      },
     }),
   }),
 });
 
-export const { useCreateNoteMutation } = notesApi;
+export const { useCreateNoteMutation, useReadNotesQuery } = notesApi;

@@ -70,6 +70,7 @@ export const COMMON_NOTE_URL = DIARY_URL + "/note";
 export const NOTE_URL = COMMON_NOTE_URL + "/:noteId";
 export const CREATE_NOTE_URL = COMMON_NOTE_URL + "/create";
 export const EDIT_NOTE_URL = NOTE_URL + "/edit";
+export const GET_DIARY_NOTES = DIARY_URL + "/notes";
 
 export const REFRESH_TOKEN_LOCAL_STORAGE_KEY =
   "REFRESH_TOKEN_LOCAL_STORAGE_KEY";

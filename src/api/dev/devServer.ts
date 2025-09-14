@@ -14,6 +14,7 @@ import {
   GET_PLANT_PREVIEW_API_URL,
   GET_PRODUCT_PREVIEW_API_URL,
   TAGS_URL_API_URL,
+  GET_DIARY_NOTES,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
 import {
@@ -25,6 +26,7 @@ import {
   generatePlantPreview,
   generateProductPreview,
   tagsExample,
+  generateNotes,
 } from "@/examples";
 // import { tagsExample } from "./examples";
 
@@ -83,5 +85,10 @@ export const setupDevServer = () => {
 
   server.get(TAGS_URL_API_URL).intercept((req, res) => {
     res.status(200).json(tagsExample);
+  });
+
+  // notes
+  server.get(GET_DIARY_NOTES).intercept((req, res) => {
+    res.status(200).json(generateNotes(15));
   });
 };

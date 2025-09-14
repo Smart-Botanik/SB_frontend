@@ -5,12 +5,14 @@ import {
   DIARY_URL,
   EDIT_DIARY_URL,
   EDIT_NOTE_URL,
-  GROWER_URL,
   GET_BRAND_AVATAR_URL,
+  GET_DIARY_NOTES,
   GET_PRODUCT_PREVIEW_API_URL,
+  GROWER_URL,
   NOTE_URL,
   REPORT_DIARY_PAGE_URL,
 } from "@/urls";
+import type { IPagination } from "../interfaces";
 
 export const buildUpUserAccountUrl = (userId = "") =>
   ACCOUNT_URL + `/${userId}`;
@@ -59,6 +61,9 @@ export const buildUpExportDiaryApiUrl = (diaryId: string) =>
 // notes
 export const buildUpCreateNotePage = (diaryId: string) =>
   prepareDiaryPage(CREATE_NOTE_URL, diaryId);
+export const buildUpGetNotes = (diaryId: string, pagination: IPagination) =>
+  prepareDiaryPage(GET_DIARY_NOTES, diaryId) +
+  `?limit=${pagination.limit}&page=${pagination.start}`;
 
 export const buildUpNoteUrl = (diaryId: string, noteId: string) =>
   prepareNotePage(NOTE_URL, diaryId, noteId);

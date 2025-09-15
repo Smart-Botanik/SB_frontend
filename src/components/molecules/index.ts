@@ -1,4 +1,5 @@
 export * from "./AddButtonBar";
+export * from "./BrandAvatarAsync";
 export * from "./HorizontalSelect";
 export * from "./InfoItem";
 export * from "./Input";

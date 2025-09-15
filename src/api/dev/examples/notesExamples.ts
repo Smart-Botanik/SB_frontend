@@ -11,6 +11,7 @@ import {
 } from "./unitExamples";
 
 import { tagsExample } from "./tagsExample";
+import { generateProduct } from "./productsExample";
 
 export const generateNote = (fields: Partial<INote> = {}): INote => ({
   id: "note-id-1",
@@ -27,7 +28,21 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
     lampDistance: 60,
     temp: generateTemperatureRecord({ value: 24 }),
     humidity: 40,
-    watering: [],
+    watering: [
+      {
+        id: "watering-item-id-1",
+        nutrients: [
+          { ...generateProduct(), value: 2 },
+          { ...generateProduct(), value: 2 },
+        ],
+        createdAt: "10.10.2025",
+      },
+      {
+        id: "watering-item-id-2",
+        nutrients: [{ ...generateProduct(), value: 2 }],
+        createdAt: "10.10.2025",
+      },
+    ],
     tags: [...tagsExample.slice(0, 2)],
   },
   // photos: [

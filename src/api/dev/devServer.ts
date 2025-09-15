@@ -15,6 +15,7 @@ import {
   GET_PRODUCT_PREVIEW_API_URL,
   TAGS_URL_API_URL,
   GET_DIARY_NOTES,
+  GET_BRAND_AVATAR_URL,
 } from "@/urls";
 import { loggedUserMock, tokensMock } from "@/mocks";
 import {
@@ -28,6 +29,8 @@ import {
   tagsExample,
   generateNotes,
 } from "@/examples";
+
+import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 // import { tagsExample } from "./examples";
 
 export const setupDevServer = () => {
@@ -65,17 +68,15 @@ export const setupDevServer = () => {
 
   // brands
   server.get(BRANDS_API_URL).intercept((req, res) => {
-    // const params = new URLSearchParams(req.pathname, req.query);
-    console.log("req.params     ------- ", req.query);
-    // const category = JSON.parse(JSON.stringify(req.query)).category;
-
     res.status(200).json(generateSeedBrands(10));
+  });
+
+  server.get(GET_BRAND_AVATAR_URL).intercept((req, res) => {
+    res.status(200).send(seedBankMock);
   });
 
   // products
   server.get(PRODUCTS_API_URL).intercept((req, res) => {
-    console.log("req.params", req.params);
-
     res.status(200).json(generateProducts(10));
   });
 

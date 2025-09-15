@@ -14,7 +14,7 @@ export const ChartLine: React.FC<IChartLineProps> = ({ percents }) => {
       style={{
         background: color.current,
         width: percents + "%",
-        height: "16px",
+        height: "10px",
         borderRadius: "4px",
       }}
     />

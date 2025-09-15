@@ -3,23 +3,25 @@ import { Button, Flex, Typography, Image } from "antd";
 import dayjs from "dayjs";
 import { EllipsisOutlined } from "@ant-design/icons";
 
-import { Separator } from "../../../atoms/Separator";
 import CalendarIcon from "@/assets/calendar.svg?react";
 
 import { PeriodTag, Tag } from "@/atoms";
+import { BrandAvatarAsync } from "@/molecules";
 
+import { Separator } from "../../../atoms/Separator";
 import { Height } from "../Height";
 import { Humidity } from "../Humidity";
 import { LampDistance } from "../LampDistance";
 import { Temp } from "../Temp";
-
-import { useFeatureFlag } from "@/hooks";
 
 import styles from "./Statistics.module.scss";
 
 import { EPeriod } from "@/enums";
 
 import type { INote } from "@/interfaces";
+
+// @todo
+import { ChartLine } from "../../../organisms/WeekView/ChartLine";
 
 interface IStatisticsProps {
   activeNote: INote;
@@ -90,7 +92,9 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
       </Flex>
       <Separator className={styles.separator} />
       <Typography.Paragraph>{activeNote.description}</Typography.Paragraph>
-      <Separator className={styles.separator} />
+      {/* <Separator className={styles.separator} />
+       */}
+      <Separator className={styles.separator}>Статистика</Separator>
 
       <Flex wrap className={styles.root}>
         {activeNote.status.height && (
@@ -131,6 +135,69 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
             {activeNote.status.tags.map((tag) => (
               <Tag checked key={tag.id} icon={tag.icon} name={tag.name} />
             ))}
+          </Flex>
+        </div>
+      )}
+
+      {!!activeNote.status.watering.length && (
+        <div>
+          <Separator className={styles.separator}>Полив</Separator>
+          <Flex vertical gap={28}>
+            {activeNote.status.watering.map((watering) => {
+              console.log("watering", watering);
+              const nutrients = watering.nutrients;
+              const totalAmount = nutrients.reduce(
+                (acc, cur) => acc + cur.value,
+                0
+              );
+
+              return (
+                <Flex key={watering.id} gap={4} vertical>
+                  <Typography.Text
+                    style={{
+                      fontSize: 14,
+                    }}
+                  >
+                    {watering.createdAt}
+                  </Typography.Text>
+
+                  {nutrients.map((nutrient) => (
+                    <Flex gap={12} key={nutrient.id}>
+                      <BrandAvatarAsync brandId={nutrient.brand_id} />
+                      <Flex
+                        style={{
+                          width: "100%",
+                        }}
+                        align="left"
+                        vertical
+                      >
+                        <Typography.Text
+                          strong
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          {nutrient.name}
+                        </Typography.Text>
+                        <Flex gap={6} align="center" style={{ width: "90%" }}>
+                          <ChartLine
+                            percents={(nutrient.value / totalAmount) * 100}
+                          />
+                          <Typography.Text
+                            style={{
+                              textWrap: "nowrap",
+                              fontSize: 12,
+                            }}
+                          >
+                            {nutrient.value + "мл/л"}
+                          </Typography.Text>
+                        </Flex>
+                      </Flex>
+                    </Flex>
+                  ))}
+                </Flex>
+              );
+            })}
           </Flex>
         </div>
       )}

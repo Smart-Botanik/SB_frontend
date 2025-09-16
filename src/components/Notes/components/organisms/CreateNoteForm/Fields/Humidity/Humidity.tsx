@@ -2,9 +2,14 @@ import { NoteField } from "../NoteField";
 
 import HumidityIcon from "@/assets/diarySetup/humidity.svg?react";
 
-export const Humidity: React.FC = () => {
+interface IHumidityProps {
+  fieldName: string;
+}
+
+export const Humidity: React.FC<IHumidityProps> = ({ fieldName }) => {
   return (
     <NoteField
+      fieldName={fieldName}
       placeholder="Влажность воздуха"
       // radioGroup={{
       //   defaultOption: "percent",

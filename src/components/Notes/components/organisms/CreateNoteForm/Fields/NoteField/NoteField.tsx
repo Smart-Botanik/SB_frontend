@@ -1,5 +1,6 @@
 import React from "react";
 import { Flex, Input, Radio, type InputProps } from "antd";
+import { Field, type FieldProps } from "formik";
 
 import { ELengthUnit, ESmellLevel, ETdsUnit, ETemperatureUnit } from "@/enums";
 
@@ -8,6 +9,7 @@ import styles from "./NoteField.module.scss";
 interface INoteFieldProps {
   placeholder: string;
   icon: React.ReactElement;
+  fieldName: string;
 
   radioGroup?: {
     defaultOption?:
@@ -26,6 +28,7 @@ interface INoteFieldProps {
 }
 
 export const NoteField: React.FC<INoteFieldProps> = ({
+  fieldName,
   placeholder,
   icon,
   radioGroup,
@@ -49,13 +52,18 @@ export const NoteField: React.FC<INoteFieldProps> = ({
         }}
       >
         {withInput && (
-          <Input
-            placeholder={placeholder}
-            // style={{
-            //   height: "30px",
-            // }}
-            {...inputProps}
-          />
+          <Field name={fieldName}>
+            {({ form }: FieldProps) => (
+              <Input
+                placeholder={placeholder}
+                // style={{
+                //   height: "30px",
+                // }}
+                onChange={(e) => form.setFieldValue(fieldName, e.target.value)}
+                {...inputProps}
+              />
+            )}
+          </Field>
         )}
         {radioGroup && (
           <Radio.Group

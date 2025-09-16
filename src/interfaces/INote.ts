@@ -26,9 +26,9 @@ export interface INote {
     // co2?: number;
     height?: number;
     humidity?: number;
-    lampDistance?: number;
+    // lampDistance?: number;
     temp?: ITemperatureRecord;
-    // lightSchedule?: number;
+    lightSchedule?: number;
     // nightAirTemp?: ITemperatureRecord;
     // pH?: number;
     // potSize?: IVolumeRecord;

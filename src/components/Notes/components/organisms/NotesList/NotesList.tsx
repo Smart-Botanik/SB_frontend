@@ -18,9 +18,14 @@ import styles from "./NotesList.module.scss";
 
 interface INotesListProps {
   diaryId?: string;
+
+  onAdd?: () => void;
 }
 
-export const NotesList: React.FC<INotesListProps> = ({ diaryId = "" }) => {
+export const NotesList: React.FC<INotesListProps> = ({
+  diaryId = "",
+  onAdd,
+}) => {
   const { page, notes, isLoading, total, setPage } = useNotes(diaryId);
 
   const items: CollapseProps["items"] = notes?.map((note) => ({
@@ -46,7 +51,7 @@ export const NotesList: React.FC<INotesListProps> = ({ diaryId = "" }) => {
     <Flex vertical gap={10}>
       {isLoading && "isLoading"}
       <Flex justify="end" align="center">
-        <Button size="small" icon={<PlusOutlined />}>
+        <Button size="small" icon={<PlusOutlined />} onClick={onAdd}>
           Добавить новую запись
         </Button>
       </Flex>

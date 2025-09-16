@@ -2,16 +2,20 @@ import React from "react";
 
 import { NoteField } from "../NoteField";
 
-import { ETemperatureUnit } from "@/enums";
-
 interface ITempFieldProps {
+  fieldName: string;
   placeholder: string;
   icon: React.ReactElement;
 }
 
-export const TempField: React.FC<ITempFieldProps> = ({ placeholder, icon }) => {
+export const TempField: React.FC<ITempFieldProps> = ({
+  fieldName,
+  placeholder,
+  icon,
+}) => {
   return (
     <NoteField
+      fieldName={fieldName}
       placeholder={placeholder}
       // radioGroup={{
       //   defaultOption: ETemperatureUnit.C,

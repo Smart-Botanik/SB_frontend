@@ -2,19 +2,20 @@ import React from "react";
 
 import { NoteField } from "../NoteField";
 
-import { ELengthUnit } from "@/enums";
-
 interface ILengthFieldProps {
+  fieldName: string;
   placeholder: string;
   icon: React.ReactElement;
 }
 
 export const LengthField: React.FC<ILengthFieldProps> = ({
+  fieldName,
   placeholder,
   icon,
 }) => {
   return (
     <NoteField
+      fieldName={fieldName}
       placeholder={placeholder}
       // radioGroup={{
       //   defaultOption: ELengthUnit.CM,

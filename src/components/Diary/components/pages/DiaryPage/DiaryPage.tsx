@@ -23,11 +23,7 @@ export const DiaryPage: React.FC = () => {
   const { diaryId, noteId } = useParams();
   const { diaryPage } = useDiaryPage();
 
-  const {
-    goToCreateNotePage,
-
-    goToDiariesPage,
-  } = useAppRouter();
+  const { goToCreateNotePage, goToDiariesPage } = useAppRouter();
   const activeNoteId = noteId;
 
   useEffect(() => {
@@ -49,7 +45,10 @@ export const DiaryPage: React.FC = () => {
               </>
             )} */}
         </Flex>
-        <NotesList diaryId={diaryId} />
+        <NotesList
+          diaryId={diaryId}
+          onAdd={() => goToCreateNotePage(diaryId)}
+        />
       </Flex>
     </>
   );

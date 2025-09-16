@@ -190,7 +190,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                         )}
                       </Field>
                       <Field name="weekOrder">
-                        {({ field, form }: FieldProps) => (
+                        {({ field }: FieldProps) => (
                           <Flex vertical={false} align="center" gap={12}>
                             <Typography.Paragraph className={styles.orderField}>
                               Неделя:
@@ -200,7 +200,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                               size="small"
                               style={{ width: 180 }}
                               onChange={(value) => {
-                                form.setFieldValue(field.name, value);
+                                setFieldValue(field.name, value);
                               }}
                               options={Array.from({ length: 30 }).map(
                                 (_, i) => ({
@@ -265,10 +265,10 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                     layout="vertical"
                   >
                     <Flex vertical gap={8}>
-                      <Height />
-                      <Temperature />
-                      <Humidity />
-                      <Schedule />
+                      <Height fieldName="status.height" />
+                      <Temperature fieldName="status.temp" />
+                      <Humidity fieldName="status.humidity" />
+                      <Schedule fieldName="status.lightSchedule" />
 
                       {extended && (
                         <>
@@ -308,6 +308,10 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                                 (item) => item.id === tag.id
                               );
                               const onClick = () => {
+                                const checked = !!field.value?.find(
+                                  (item) => item.id === tag.id
+                                );
+
                                 if (checked) {
                                   const value = field.value.filter(
                                     (item) => item.id !== tag.id
@@ -354,7 +358,12 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   alignSelf: "end",
                 }}
               >
-                <Button type="primary" htmlType="submit" size="small">
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  size="small"
+                  onClick={() => handleSubmit()}
+                >
                   Сохранить
                 </Button>
 

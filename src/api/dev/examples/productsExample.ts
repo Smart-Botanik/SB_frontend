@@ -1,12 +1,16 @@
 import type { IProduct, IProductPreview } from "@/interfaces";
 
-import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
+// import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
+import { EProductCategory } from "@/enums";
 
-export const generateProduct = (sectionItem: Partial<IProduct> = {}) => ({
+export const generateProduct = (
+  sectionItem: Partial<IProduct> = {}
+): IProduct => ({
   id: "product-section-id-1",
   name: "AK Auto",
   brand_id: "brand_id-1",
   brand_name: "Product Seeds",
+  category: EProductCategory.SEED,
   ...sectionItem,
 });
 

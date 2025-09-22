@@ -12,6 +12,19 @@ import type { INutrientItem } from "./INutrient";
 import type { ITag } from "./ITag";
 import type { IPagination } from "./IPagination";
 
+interface ISolution {
+  pH?: number;
+  tds?: ITdsRecord;
+  volume?: IVolumeRecord;
+}
+
+export interface IWateringItem {
+  id: string;
+  nutrients: INutrientItem[];
+  createdAt: string;
+  solution: ISolution;
+  drainage: ISolution;
+}
 export interface INote {
   id: string;
   title: string;
@@ -37,11 +50,7 @@ export interface INote {
     // substrateTemp?: ITemperatureRecord;
     // tds?: ITdsRecord;
     // techniques?: ETrainingType[];
-    watering: {
-      id: string;
-      nutrients: INutrientItem[];
-      createdAt: string;
-    }[];
+    watering: IWateringItem[];
     tags: ITag[];
     // volume?: IVolumeRecord;
   };

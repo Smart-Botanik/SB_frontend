@@ -53,16 +53,22 @@ export const NoteField: React.FC<INoteFieldProps> = ({
       >
         {withInput && (
           <Field name={fieldName}>
-            {({ form }: FieldProps) => (
-              <Input
-                placeholder={placeholder}
-                // style={{
-                //   height: "30px",
-                // }}
-                onChange={(e) => form.setFieldValue(fieldName, e.target.value)}
-                {...inputProps}
-              />
-            )}
+            {({ form, field }: FieldProps) => {
+              console.log("form - field", field);
+              return (
+                <Input
+                  placeholder={placeholder}
+                  // style={{
+                  //   height: "30px",
+                  // }}
+                  value={field.value}
+                  onChange={(e) =>
+                    form.setFieldValue(fieldName, e.target.value)
+                  }
+                  {...inputProps}
+                />
+              );
+            }}
           </Field>
         )}
         {radioGroup && (

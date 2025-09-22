@@ -5,16 +5,19 @@ import { NoteField } from "../NoteField";
 import { EVolumeUnit } from "@/enums";
 
 interface IVolumeFieldProps {
+  fieldName: string;
   placeholder: string;
   icon: React.ReactElement;
 }
 
 export const VolumeField: React.FC<IVolumeFieldProps> = ({
+  fieldName,
   placeholder,
   icon,
 }) => {
   return (
     <NoteField
+      fieldName={fieldName}
       inputProps={{
         size: "small",
       }}

@@ -105,6 +105,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
               label={<Typography.Text strong>Фото: </Typography.Text>}
               layout="vertical"
             >
+              {/* @todo починить photos field  */}
               <Field name="photos">
                 {({ field }: FieldProps) => (
                   <div>
@@ -266,7 +267,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   >
                     <Flex vertical gap={8}>
                       <Height fieldName="status.height" />
-                      <Temperature fieldName="status.temp" />
+                      <Temperature fieldName="status.temp.value" />
                       <Humidity fieldName="status.humidity" />
                       <Schedule fieldName="status.lightSchedule" />
 

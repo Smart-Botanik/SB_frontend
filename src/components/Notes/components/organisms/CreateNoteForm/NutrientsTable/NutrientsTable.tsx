@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { PlusCircleFilled, DeleteOutlined } from "@ant-design/icons";
+import { useField } from "formik";
 import {
   Button,
   Card,
@@ -23,6 +24,8 @@ import { Ph, Tds, Volume } from "../Fields";
 
 import { ENutrientUnit, EProductCategory, EVolumeUnit } from "@/enums";
 
+import type { INote, IWateringItem, INutrientItem } from "@/interfaces";
+
 interface INutrientsFieldItem {
   key: string;
   // svg
@@ -30,42 +33,64 @@ interface INutrientsFieldItem {
   subTitle?: string;
   title?: string;
   value?: number;
+
   nutrientUnit?: ENutrientUnit;
   volumeUnit?: EVolumeUnit;
 
   addButton?: boolean;
 }
 
-export const NutrientsTable: React.FC = () => {
+interface INutrientsTableProps {
+  fieldName: string;
+}
+
+export const NutrientsTable: React.FC<INutrientsTableProps> = ({
+  fieldName,
+}) => {
+  const [field] = useField<INutrientItem[]>(fieldName);
+  console.log("field", field.value);
+
+  const source: INutrientsFieldItem[] = field.value.map((nutrient, i) => ({
+    key: i + "",
+    icon: nutrient.brand_id,
+    subTitle: nutrient.brand_name,
+    title: nutrient.name,
+    addButton: false,
+    value: nutrient.value,
+    nutrientUnit: ENutrientUnit.ML,
+    volumeUnit: EVolumeUnit.L,
+  }));
+
+  // field
   const [addNutrient, setAddNutrient] = useState(false);
-  const [dataSource, updateDataSource] = useState<INutrientsFieldItem[]>([
-    {
-      key: "0",
-      icon: "nutrientSvgMock",
-      subTitle: "Big Bud Nutrients",
-      title: "Advanced Nutrients",
-      addButton: false,
-      value: 2,
-      nutrientUnit: ENutrientUnit.ML,
-      volumeUnit: EVolumeUnit.L,
-    },
-    {
-      key: "1",
-      icon: "nutrientSvgMock",
-      addButton: false,
-      subTitle: "Big Bud Nutrients",
-      title: "Advanced Nutrients",
-      value: 4,
-      nutrientUnit: ENutrientUnit.ML,
-      volumeUnit: EVolumeUnit.L,
-    },
-    {
-      key: "2",
-      addButton: true,
-      subTitle: "Click to add row",
-      title: "Select nutrient",
-    },
-  ]);
+  // const [dataSource, updateDataSource] = useState<INutrientsFieldItem[]>([
+  //   {
+  //     key: "0",
+  //     icon: "nutrientSvgMock",
+  //     subTitle: "Big Bud Nutrients",
+  //     title: "Advanced Nutrients",
+  //     addButton: false,
+  //     value: 2,
+  //     nutrientUnit: ENutrientUnit.ML,
+  //     volumeUnit: EVolumeUnit.L,
+  //   },
+  //   {
+  //     key: "1",
+  //     icon: "nutrientSvgMock",
+  //     addButton: false,
+  //     subTitle: "Big Bud Nutrients",
+  //     title: "Advanced Nutrients",
+  //     value: 4,
+  //     nutrientUnit: ENutrientUnit.ML,
+  //     volumeUnit: EVolumeUnit.L,
+  //   },
+  //   {
+  //     key: "2",
+  //     addButton: true,
+  //     subTitle: "Click to add row",
+  //     title: "Select nutrient",
+  //   },
+  // ]);
 
   const columns = [
     {
@@ -157,82 +182,10 @@ export const NutrientsTable: React.FC = () => {
             )}
             showHeader={false}
             columns={columns as any}
-            dataSource={dataSource as any}
+            dataSource={source as any}
             pagination={false}
           />
-          <Flex gap={12} vertical>
-            <Card
-              variant="borderless"
-              styles={{
-                header: {
-                  minHeight: "36px",
-                },
-              }}
-              title={
-                <Typography.Title
-                  level={5}
-                  style={{
-                    // margin: "18px 0 18px 0",
-                    margin: "0",
-                    padding: 0,
-                  }}
-                >
-                  Компот
-                </Typography.Title>
-              }
-            >
-              <Flex gap={4} vertical>
-                <Ph />
-                <Tds />
-                <Volume />
-              </Flex>
-            </Card>
-            <Card
-              variant="borderless"
-              styles={{
-                header: {
-                  minHeight: "36px",
-                },
-              }}
-              title={
-                <Typography.Title
-                  level={5}
-                  style={{
-                    margin: "0px 0 0px 0",
-                    padding: 0,
-                  }}
-                >
-                  Дренаж
-                </Typography.Title>
-              }
-            >
-              <Flex gap={4} vertical>
-                <Ph />
-                <Tds />
-                <Volume />
-              </Flex>
-            </Card>
-            <Form.Item
-              style={{
-                margin: 0,
-                marginLeft: "28px",
-                padding: "4px 0 4px 0",
-              }}
-              label={<Typography.Text strong>Время внесения:</Typography.Text>}
-              layout="vertical"
-            >
-              <Flex vertical>
-                <TimePicker
-                  size="small"
-                  placeholder="Выберите время"
-                  style={{
-                    width: "200px",
-                  }}
-                  defaultOpenValue={dayjs("00:00:00", "HH:mm:ss")}
-                />
-              </Flex>
-            </Form.Item>
-          </Flex>
+
           {/* <Divider
             style={{
               margin: "8px 0",

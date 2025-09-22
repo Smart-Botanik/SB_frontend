@@ -1,4 +1,4 @@
-import type { ELampType, ESoilType } from "@/enums";
+import type { ELampType, EProductCategory, ESoilType } from "@/enums";
 
 export interface ILampProperties {
   power: number;
@@ -14,6 +14,7 @@ export interface IProduct<P = unknown> {
   name: string;
   brand_id: string;
   brand_name: string;
+  category: EProductCategory;
   props?: P;
 }
 

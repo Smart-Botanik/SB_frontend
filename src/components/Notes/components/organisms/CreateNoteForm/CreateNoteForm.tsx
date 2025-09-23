@@ -1,6 +1,5 @@
 import React from "react";
-import { Field, type FieldProps, Form, Formik, type FormikProps } from "formik";
-import SVG from "react-inlinesvg";
+import { Field, type FieldProps, Form, Formik } from "formik";
 import {
   Divider,
   Flex,
@@ -8,21 +7,14 @@ import {
   Typography,
   Select,
   Button,
-  Badge,
-  Tag,
-  Skeleton,
   Form as AntdForm,
 } from "antd";
-import Icon from "@ant-design/icons";
 import classNames from "classnames";
 import dayjs from "dayjs";
 import CalendarIcon from "@/assets/calendar.svg?react";
-import ScrogIconSvg from "@/assets/scrog_training.svg?react";
-import DropsIconSvg from "@/assets/drops.svg?react";
 
 import { PhotoController } from "@/molecules";
 
-import { Separator } from "../../atoms";
 import {
   Height,
   Humidity,
@@ -34,18 +26,17 @@ import {
   Schedule,
 } from "./Fields";
 import { WateringField } from "./WateringField";
-import { TrainingsRadio } from "./TrainingsRadio";
+import { TagsRadio } from "../../../../Tags/components";
+import { PeriodTag } from "../../../../atoms";
 
 import { generateNote } from "@/api/dev/examples";
 import { useFeatureFlag } from "@/hooks";
-import { useGetTagsQuery } from "@/api";
-import { periodColors, periodTranslations } from "@/constants";
+import { periodTranslations } from "@/constants";
 import { EPeriod } from "@/enums";
 
 import styles from "./CreateNoteForm.module.scss";
 
-import type { INote, INoteForm } from "@/interfaces";
-import { PeriodTag } from "../../../../atoms";
+import type { INoteForm } from "@/interfaces";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
@@ -53,11 +44,6 @@ interface ICreateNoteFormProps {
 
 export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   const extended = useFeatureFlag("extendedNoteFields");
-  const {
-    data: tags,
-    isLoading: tagsLoading,
-    isSuccess: tagsLoaded,
-  } = useGetTagsQuery();
   const note = generateNote();
 
   const initialValues =
@@ -289,64 +275,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                     layout="vertical"
                   >
                     {/* Теги */}
-                    <Flex gap={8} wrap>
-                      {tagsLoading && (
-                        <>
-                          <Skeleton.Button />
-                          <Skeleton.Button />
-                          <Skeleton.Button />
-                          <Skeleton.Button />
-                        </>
-                      )}
-                      {tagsLoaded && (
-                        <Field name="status.tags">
-                          {({
-                            field,
-                            form,
-                          }: FieldProps<INote["status"]["tags"]>) => {
-                            return tags?.map((tag) => {
-                              const checked = !!field.value?.find(
-                                (item) => item.id === tag.id
-                              );
-                              const onClick = () => {
-                                const checked = !!field.value?.find(
-                                  (item) => item.id === tag.id
-                                );
-
-                                if (checked) {
-                                  const value = field.value.filter(
-                                    (item) => item.id !== tag.id
-                                  );
-
-                                  form.setFieldValue(field.name, value);
-                                }
-
-                                if (!checked) {
-                                  form.setFieldValue(field.name, [
-                                    ...field.value,
-                                    tag,
-                                  ]);
-                                }
-                              };
-
-                              return (
-                                <Button
-                                  key={tag.id}
-                                  style={{
-                                    height: "26px",
-                                  }}
-                                  type={checked ? "primary" : "default"}
-                                  onClick={onClick}
-                                  icon={<SVG src={tag.icon} width={18} />}
-                                >
-                                  {tag.name}
-                                </Button>
-                              );
-                            });
-                          }}
-                        </Field>
-                      )}
-                    </Flex>
+                    <TagsRadio fieldName="status.tags" />
                   </AntdForm.Item>
                 </Flex>
               </Flex>

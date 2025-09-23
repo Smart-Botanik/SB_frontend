@@ -81,33 +81,6 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
 
         createdAt: "10.10.2025",
       },
-      {
-        id: "watering-item-id-2",
-        nutrients: [{ ...generateProduct(), value: 2 }],
-        createdAt: "10.10.2025",
-        solution: {
-          pH: 6.5,
-          tds: {
-            unit: ETdsUnit.PPM,
-            value: 1050,
-          },
-          volume: {
-            unit: EVolumeUnit.L,
-            value: 2,
-          },
-        },
-        drainage: {
-          pH: 6.6,
-          tds: {
-            unit: ETdsUnit.PPM,
-            value: 980,
-          },
-          volume: {
-            unit: EVolumeUnit.L,
-            value: 0.6,
-          },
-        },
-      },
     ],
     tags: [...tagsExample.slice(0, 2)],
   },

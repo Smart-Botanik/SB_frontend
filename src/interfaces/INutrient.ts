@@ -3,7 +3,7 @@
 import type { IProduct } from "./IProduct";
 
 export interface INutrientItem extends IProduct {
-  value: number;
+  value?: number;
   // nutrientUnit: ENutrientUnit;
   // volumeUnit: EVolumeUnit;
 }

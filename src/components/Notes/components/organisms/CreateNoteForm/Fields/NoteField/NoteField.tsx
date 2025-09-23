@@ -54,7 +54,6 @@ export const NoteField: React.FC<INoteFieldProps> = ({
         {withInput && (
           <Field name={fieldName}>
             {({ form, field }: FieldProps) => {
-              console.log("form - field", field);
               return (
                 <Input
                   placeholder={placeholder}

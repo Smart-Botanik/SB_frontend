@@ -147,7 +147,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
               console.log("watering", watering);
               const nutrients = watering.nutrients;
               const totalAmount = nutrients.reduce(
-                (acc, cur) => acc + cur.value,
+                (acc, cur) => acc + (cur.value || 0),
                 0
               );
 

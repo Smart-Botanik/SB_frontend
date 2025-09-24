@@ -3,6 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 import { Layout, Typography, Tooltip, Flex, Button } from "antd";
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
 
+import { useAppRouter } from "@/hooks";
 import { INDEX_PAGE } from "@/urls";
 
 import styles from "./AppLayout.module.scss";
@@ -10,6 +11,8 @@ import styles from "./AppLayout.module.scss";
 const CONTAINER_WIDTH = 640;
 
 export const AppLayout: React.FC = () => {
+  const { goToIndexPage, goToProfile, goToSearchPage } = useAppRouter();
+
   return (
     <Layout
       className={styles.layout}
@@ -27,6 +30,7 @@ export const AppLayout: React.FC = () => {
           <Flex gap={8}>
             <Tooltip title="Домой">
               <Button
+                onClick={goToIndexPage}
                 color="green"
                 variant="solid"
                 shape="circle"
@@ -36,6 +40,7 @@ export const AppLayout: React.FC = () => {
 
             <Tooltip title="Профиль">
               <Button
+                onClick={goToProfile}
                 color="green"
                 variant="solid"
                 shape="circle"
@@ -48,6 +53,7 @@ export const AppLayout: React.FC = () => {
                 color="green"
                 variant="solid"
                 shape="circle"
+                onClick={goToSearchPage}
                 icon={<SearchOutlined />}
               />
             </Tooltip>

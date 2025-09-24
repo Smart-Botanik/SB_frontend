@@ -2,11 +2,13 @@ import { useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
+  ACCOUNT_URL,
   AUTHRORIZATION_URL,
   AUTH_PAGE,
   CREATE_DIARY_URL,
   DIARIES_URL,
   INDEX_PAGE,
+  SEARCH_PAGE_URL,
   SIGN_UP_PAGE_FULL_URL,
 } from "@/urls";
 import {
@@ -101,51 +103,51 @@ export const useAppRouter = () => {
     },
     [navigate]
   );
-  const goToUserSettings = useCallback(
-    (userId = "") => {
-      if (userId) {
-        navigate(buildUpUserAccountUrl(userId));
-      }
-    },
-    [navigate]
-  );
+  const goToProfile = useCallback(() => {
+    navigate(ACCOUNT_URL);
+  }, [navigate]);
+  const goToSearchPage = useCallback(() => {
+    navigate(SEARCH_PAGE_URL);
+  }, [navigate]);
 
   return useMemo(() => {
     return {
       isEditReportDiaryPage,
 
       goToAuth,
-      goToRegistration,
-      setAuthPage,
-      goToUserSettings,
       goToAuthorizationPage,
-      goToIndexPage,
-      goToReportPage,
-      goToCreateNotePage,
-      goToViewDiaryPage,
-      goToDiariesPage,
-      goToNotePage,
-      goToEditNotePage,
-      goToViewNotePage,
       goToCreateDiaryPage,
+      goToCreateNotePage,
+      goToDiariesPage,
       goToEditDiaryPage,
+      goToEditNotePage,
+      goToIndexPage,
+      goToNotePage,
+      goToProfile,
+      goToRegistration,
+      goToReportPage,
+      goToSearchPage,
+      goToViewDiaryPage,
+      goToViewNotePage,
+      setAuthPage,
     };
   }, [
     isEditReportDiaryPage,
     goToAuth,
-    goToRegistration,
-    setAuthPage,
-    goToUserSettings,
     goToAuthorizationPage,
-    goToIndexPage,
-    goToReportPage,
-    goToCreateNotePage,
-    goToViewDiaryPage,
-    goToDiariesPage,
-    goToNotePage,
-    goToEditNotePage,
-    goToViewNotePage,
     goToCreateDiaryPage,
+    goToCreateNotePage,
+    goToDiariesPage,
     goToEditDiaryPage,
+    goToEditNotePage,
+    goToIndexPage,
+    goToNotePage,
+    goToProfile,
+    goToRegistration,
+    goToReportPage,
+    goToSearchPage,
+    goToViewDiaryPage,
+    goToViewNotePage,
+    setAuthPage,
   ]);
 };

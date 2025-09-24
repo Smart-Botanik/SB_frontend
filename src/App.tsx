@@ -27,6 +27,7 @@ import {
   NOTE_URL,
   DIARY_URL,
   DIARIES_URL,
+  SEARCH_PAGE_URL,
 } from "@/urls";
 
 import "./featureFlags";
@@ -41,11 +42,19 @@ function App() {
           <Router>
             <Routes>
               <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
-              <Route path={ACCOUNT_URL + "/*"} element={<div>123</div>} />
+
               <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
 
               <Route element={<PrivateRoute />}>
                 <Route element={<AppLayout />}>
+                  <Route
+                    path={ACCOUNT_URL + "/*"}
+                    element={<div>PRofile Page</div>}
+                  />
+                  <Route
+                    path={SEARCH_PAGE_URL}
+                    element={<div>Search Page</div>}
+                  />
                   <Route path={DIARIES_URL} element={<DiariesPage />} />
                   <Route
                     path={CREATE_DIARY_URL}

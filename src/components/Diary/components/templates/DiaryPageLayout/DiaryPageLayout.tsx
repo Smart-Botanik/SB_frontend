@@ -94,18 +94,18 @@ export const DiaryPageLayout: React.FC = () => {
                     icon: <EditOutlined />,
                     onClick: handleEditMode,
                   },
-                  {
-                    label: "Экспорт в JSON",
-                    key: "2",
-                    icon: <ExportOutlined />,
-                    // onClick: exportPlant,
-                  },
-                  {
-                    label: 'Режим "Репорт"',
-                    key: "3",
-                    icon: <EyeOutlined />,
-                    onClick: handleReportMode,
-                  },
+                  // {
+                  //   label: "Экспорт в JSON",
+                  //   key: "2",
+                  //   icon: <ExportOutlined />,
+                  //   // onClick: exportPlant,
+                  // },
+                  // {
+                  //   label: 'Режим "Репорт"',
+                  //   key: "3",
+                  //   icon: <EyeOutlined />,
+                  //   onClick: handleReportMode,
+                  // },
                   {
                     label: "Удалить",
                     key: "4",
@@ -115,7 +115,7 @@ export const DiaryPageLayout: React.FC = () => {
               }}
               trigger={["click"]}
             >
-              <Button>
+              <Button size="small">
                 <Space>
                   Настройки
                   <SettingOutlined />

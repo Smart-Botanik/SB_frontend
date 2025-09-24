@@ -77,3 +77,6 @@ export const REFRESH_TOKEN_LOCAL_STORAGE_KEY =
 
 // growers
 export const GROWER_URL = "/grower/:growerId";
+
+// search
+export const SEARCH_PAGE_URL = "/search";

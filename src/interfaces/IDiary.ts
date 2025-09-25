@@ -14,9 +14,9 @@ export interface IDiary {
   tents: IProduct[];
   vegetationLamps: IProduct[];
   bloomLamps: IProduct[];
-  ventilationFans: IProduct[];
-  airConditioners: IProduct[];
-  airFilters: IProduct[];
+  // ventilationFans: IProduct[];
+  // airConditioners: IProduct[];
+  // airFilters: IProduct[];
   wateringType: EWateringType;
   substrates: IProduct[];
   roomType: ERoomType;

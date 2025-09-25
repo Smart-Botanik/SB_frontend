@@ -2,16 +2,16 @@ import React from "react";
 import { Avatar, List, Spin } from "antd";
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
 
-import { useReadBrandsInfiniteQuery } from "@/api";
+import { useReadBrandsInfiniteQuery, brandsApiGrphql } from "@/api";
 
-import { EProductCategory } from "@/enums";
+import { EBrandCategory } from "@/enums";
 
 import styles from "./BrandsList.module.scss";
 
 import type { IBrand } from "@/interfaces";
 
 interface IBrandsListProps {
-  category: EProductCategory;
+  category: EBrandCategory;
   query: string;
 
   onSelect: (brand: IBrand) => void;
@@ -22,22 +22,21 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
   query,
   onSelect,
 }) => {
-  const { data, fetchNextPage } = useReadBrandsInfiniteQuery({
-    query,
-    category,
-  });
+  const { data, isLoading, isSuccess, fetchNextPage } =
+    brandsApiGrphql.useReadBrandsInfiniteQuery({
+      query,
+      category,
+    });
 
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
     onChange: (entry) => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && !isLoading) {
         fetchNextPage();
       }
     },
   });
   const brands = data?.pages.reduce((acc, cur) => [...acc, ...cur], []);
-
-  console.log("brands", brands);
 
   return (
     <List
@@ -46,11 +45,12 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
       size="small"
       footer={
         <div ref={ref} className={styles.spinner}>
-          <Spin />
+          {isLoading && <Spin />}
         </div>
       }
       renderItem={(item) => (
         <>
+          {console.log("item", item)}
           <List.Item
             key={item.id}
             onClick={() => onSelect(item)}
@@ -63,7 +63,7 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
                 display: "flex",
                 alignItems: "center",
               }}
-              avatar={<Avatar shape="square" src={item.avatar} />}
+              avatar={<Avatar shape="square" src={item.avatar.url} />}
               title={<span className={styles.listTitle}>{item.name}</span>}
               description={item.category}
             />

@@ -6,25 +6,27 @@ import { ProductsList } from "../../../Products/organisms";
 
 import styles from "./ProductsModa.module.scss";
 
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 
 import type { IBrand, IProduct } from "@/interfaces";
 
 interface IProductsModalProps {
-  category: EProductCategory;
+  brandCategory: EBrandCategory;
+  productCategory: EProductCategory;
   title: string;
   open: boolean;
 
-  onSelect: (item: IProduct) => void;
+  onSelect?: (item: IProduct) => void;
   onCancel: () => void;
 }
 
 export const ProductsModal: React.FC<IProductsModalProps> = ({
-  category,
+  brandCategory,
+  productCategory,
   title,
   open,
 
-  onSelect,
+  onSelect = () => void 0,
   onCancel,
 }) => {
   const [query, setQuery] = useState("");
@@ -66,14 +68,14 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
       <div>
         {choosenBrand ? (
           <ProductsList
-            category={category}
+            category={productCategory}
             query={query}
             brandId={choosenBrand.id}
             onSelect={onSelect}
           />
         ) : (
           <BrandsList
-            category={category}
+            category={brandCategory}
             query={query}
             onSelect={setChoosenBrand}
           />

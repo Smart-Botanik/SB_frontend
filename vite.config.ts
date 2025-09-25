@@ -6,6 +6,18 @@ import * as path from "path";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), svgr()],
+  server: {
+    proxy: {
+      "/graphql": {
+        target: "http://localhost:1337",
+        changeOrigin: true,
+      },
+      "/uploads": {
+        target: "http://localhost:1337",
+        changeOrigin: true,
+      },
+    },
+  },
   resolve: {
     alias: {
       "@/atoms": path.resolve(__dirname, "./src/components/atoms"),

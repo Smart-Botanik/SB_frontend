@@ -5,7 +5,7 @@ import { ProductsModal } from "../../../../Modals";
 import PlantIcon from "@/assets/plant_icon.svg?react";
 
 import { useModalManager } from "@/hooks";
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 
 export const AddPlantBar = () => {
   const { openModal, isOpened, closeModal } = useModalManager();
@@ -18,7 +18,8 @@ export const AddPlantBar = () => {
       {isOpened && (
         <ProductsModal
           title="Добавить растение"
-          category={EProductCategory.SEED}
+          productCategory={EProductCategory.SEED}
+          brandCategory={EBrandCategory.BREADER}
           open={isOpened}
           onCancel={closeModal}
         />

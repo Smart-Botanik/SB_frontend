@@ -1,4 +1,5 @@
 import { EAuthForm } from "@/enums";
+import { BACKEND_URL } from "./constants";
 
 // index
 export const INDEX_PAGE = "/";
@@ -80,3 +81,6 @@ export const GROWER_URL = "/grower/:growerId";
 
 // search
 export const SEARCH_PAGE_URL = "/search";
+
+// graphql
+export const GRAPHQL_URL = BACKEND_URL + "/graphql";

@@ -2,7 +2,8 @@ import React from "react";
 import { Avatar, List, Spin } from "antd";
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
 
-import { useReadProductsInfiniteQuery } from "@/api";
+// import { useReadProductsInfiniteQuery } from "@/api";
+import { productsGrphqlApi } from "@/api";
 
 import { EProductCategory } from "@/enums";
 
@@ -20,16 +21,16 @@ interface IProductsListProps {
 
 export const ProductsList: React.FC<IProductsListProps> = ({
   category,
-  brandId,
+  // brandId,
   query,
 
   onSelect,
 }) => {
-  const { data, fetchNextPage, isLoading } = useReadProductsInfiniteQuery({
-    brand_id: brandId,
-    category,
-    query,
-  });
+  const { data, fetchNextPage, isLoading } =
+    productsGrphqlApi.useReadProductsByCategoryInfiniteQuery({
+      category,
+      query,
+    });
 
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,

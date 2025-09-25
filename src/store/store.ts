@@ -6,11 +6,13 @@ import { commonSlice } from "./commonSlice";
 import { diariesSlice } from "./diariesSlice";
 import { userSlice } from "./userSlice";
 import {
-  plantsApi,
-  diariesApi,
   brandsApi,
-  productsApi,
+  brandsApiGrphql,
+  diariesApi,
   notesApi,
+  plantsApi,
+  productsApi,
+  productsGrphqlApi,
   tagsApi,
 } from "@/api";
 
@@ -34,6 +36,8 @@ export const store = configureStore({
     [productsApi.reducerPath]: productsApi.reducer,
     [notesApi.reducerPath]: notesApi.reducer,
     [tagsApi.reducerPath]: tagsApi.reducer,
+    [productsGrphqlApi.reducerPath]: productsGrphqlApi.reducer,
+    [brandsApiGrphql.reducerPath]: brandsApiGrphql.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
@@ -44,7 +48,9 @@ export const store = configureStore({
       .concat(plantsApi.middleware)
       .concat(productsApi.middleware)
       .concat(notesApi.middleware)
-      .concat(tagsApi.middleware),
+      .concat(tagsApi.middleware)
+      .concat(productsGrphqlApi.middleware)
+      .concat(brandsApiGrphql.middleware),
 });
 export const persistor = persistStore(store);
 

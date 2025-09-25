@@ -1,6 +1,7 @@
 export * from "./units";
 
 export * from "./EAuthForm";
+export * from "./EBrandCategory";
 export * from "./EGrowingType";
 export * from "./ELampType";
 export * from "./ELoadingState";

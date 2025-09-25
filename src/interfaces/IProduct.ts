@@ -12,8 +12,9 @@ export interface ISubstrateProperties {
 export interface IProduct<P = unknown> {
   id: string;
   name: string;
-  brand_id: string;
-  brand_name: string;
+  // @todo Будет заменено на поле brand
+  // brand_id: string;
+  // brand_name: string;
   category: EProductCategory;
   props?: P;
 }
@@ -32,5 +33,5 @@ export interface ISubstratePreview
 
 export interface IReadProductsDto {
   query: string;
-  brand_id: string;
+  category: EProductCategory;
 }

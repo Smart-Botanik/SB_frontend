@@ -17,7 +17,8 @@ export const REFRESH_TOKEN_URL = API_PREFIX_URL + "/auth/refreshToken";
 
 // user, account
 export const ACCOUNT_URL = "/account";
-export const REGISTRATION_URL = API_PREFIX_URL + "/auth/local/register";
+export const LOGIN_URL = API_PREFIX_URL + "/auth/local";
+export const REGISTRATION_URL = API_PREFIX_URL + LOGIN_URL + "/register";
 export const CREATE_USER_URL = API_PREFIX_URL + "/users/create";
 export const EDIT_USER_URL = API_PREFIX_URL + "/users/edit-user";
 

@@ -38,16 +38,6 @@ export const AppLayout: React.FC = () => {
               />
             </Tooltip>
 
-            <Tooltip title="Профиль">
-              <Button
-                onClick={goToProfile}
-                color="green"
-                variant="solid"
-                shape="circle"
-                icon={<UserOutlined />}
-              />
-            </Tooltip>
-
             <Tooltip title="Поиск">
               <Button
                 color="green"
@@ -55,6 +45,16 @@ export const AppLayout: React.FC = () => {
                 shape="circle"
                 onClick={goToSearchPage}
                 icon={<SearchOutlined />}
+              />
+            </Tooltip>
+
+            <Tooltip title="Профиль">
+              <Button
+                onClick={goToProfile}
+                color="green"
+                variant="solid"
+                shape="circle"
+                icon={<UserOutlined />}
               />
             </Tooltip>
           </Flex>

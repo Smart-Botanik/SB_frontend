@@ -1,20 +1,15 @@
 import { authTransport } from "../authTransport";
-import { REGISTRATION_URL, EDIT_USER_URL } from "@/urls";
+import { REGISTRATION_URL, EDIT_USER_URL, LOGIN_URL } from "@/urls";
 
-import type { IUserCreateResponseDto, IUserService } from "@/interfaces";
+import type { IUserResponseDto, IUserService } from "@/interfaces";
 
 export const userService: IUserService = {
   createUser: (payload) => {
-    return authTransport
-      .post<IUserCreateResponseDto>(REGISTRATION_URL, payload)
-      .then((res) => {
-        authTransport.setTokens({
-          accessToken: res.jwt,
-          refreshToken: "",
-        });
+    return authTransport.post<IUserResponseDto>(REGISTRATION_URL, payload);
+  },
 
-        return res;
-      });
+  login(payload) {
+    return authTransport.post<IUserResponseDto>(LOGIN_URL, payload);
   },
 
   updateUser: (payload) => {

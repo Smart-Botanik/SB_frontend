@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 
-import { loginByToken, userSlice } from "@/store";
+import { userByToken, userSlice } from "@/store";
 import { useAppSelector, useAuthTokens, useDispatch } from "@/hooks";
 
 import { authTransport } from "@/api";
@@ -14,14 +14,12 @@ export const UserProvider: React.FC<React.PropsWithChildren> = ({
 
   useEffect(() => {
     // Если есть токены, но нет пользователя -> получить пользователя
-    if (tokens && !userData) {
-      authTransport.userByToken().then(() => {
-        dispatch(loginByToken());
-      });
+    if (tokens.accessToken && !userData) {
+      dispatch(userByToken());
     }
 
     // Если нет токенов, то очистить пользователя
-    if (!tokens) {
+    if (!tokens?.accessToken) {
       dispatch(userSlice.actions.clearUser());
     }
 

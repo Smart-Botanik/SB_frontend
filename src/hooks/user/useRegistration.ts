@@ -1,7 +1,6 @@
 import { useCallback } from "react";
 
 import { userRegistration } from "@/store";
-import { useAuth } from "./useAuth";
 import { useDispatch } from "../store/useDispatch";
 import { useAppSelector } from "../store/useAppSelector";
 
@@ -11,7 +10,6 @@ import type { IRegistrationForm } from "@/interfaces";
 
 export const useRegistration = () => {
   const dispatch = useDispatch();
-  const { login } = useAuth();
   const registrationErrorMessage = useAppSelector(
     (state) => state.user.creating.errorMessage
   );
@@ -20,19 +18,15 @@ export const useRegistration = () => {
   );
   const registration = useCallback(
     (payload: IRegistrationForm) => {
-      return dispatch(userRegistration(payload)).then(() => {
-        return login({
-          username: payload.username,
-          password: payload.password,
-        });
-      });
+      return dispatch(userRegistration(payload));
     },
-    [dispatch, login]
+    [dispatch]
   );
 
   return {
     isCreating,
-    registration,
     registrationErrorMessage,
+
+    registration,
   };
 };

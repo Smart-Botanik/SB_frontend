@@ -41,9 +41,8 @@ function App() {
         <UserProvider>
           <Router>
             <Routes>
-              <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
-
               <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
+              <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
 
               <Route element={<PrivateRoute />}>
                 <Route element={<AppLayout />}>

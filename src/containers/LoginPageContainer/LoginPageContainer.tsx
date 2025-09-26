@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import { LoginPage } from "@/pages";
@@ -6,30 +6,13 @@ import { LoginPage } from "@/pages";
 import { useAppRouter, useRegistration, useAuth } from "@/hooks";
 import { EAuthForm } from "@/enums";
 
-import type { IRegistrationForm } from "@/interfaces";
-
 export const LoginPageContainer = () => {
   const { loginErrorMessage, isLogging, isLoggedIn, login } = useAuth();
-  const { isCreating, registration, registrationErrorMessage } =
+  const { isCreating, registrationErrorMessage, registration } =
     useRegistration();
-  const { goToIndexPage, goToAuthorizationPage, goToDiariesPage } =
-    useAppRouter();
+  const { goToIndexPage, goToAuthorizationPage } = useAppRouter();
   const { formType } = useParams();
   const authFormVariants = Object.values(EAuthForm);
-
-  const handleRegistration = useCallback(
-    (payload: IRegistrationForm) => {
-      registration(payload)
-        .then(() => {
-          return login({
-            username: payload.username,
-            password: payload.password,
-          });
-        })
-        .then(() => goToDiariesPage());
-    },
-    [goToDiariesPage, login, registration]
-  );
 
   useEffect(() => {
     if (!authFormVariants.includes(formType as EAuthForm)) {
@@ -45,7 +28,7 @@ export const LoginPageContainer = () => {
 
   return (
     <LoginPage
-      onRegistration={handleRegistration}
+      onRegistration={registration}
       onLogin={login}
       isLoading={isLogging || isCreating}
       loginErrorMessage={loginErrorMessage || ""}

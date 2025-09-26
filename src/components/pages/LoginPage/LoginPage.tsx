@@ -100,7 +100,7 @@ export const LoginPage: React.FC<ILoginPageProps> = ({
           {formType === EAuthForm.AUTHORIZATION && (
             <>
               <ProFormText
-                name="username"
+                name="identifier"
                 fieldProps={{
                   size: "large",
                   prefix: <UserOutlined className={"prefixIcon"} />,

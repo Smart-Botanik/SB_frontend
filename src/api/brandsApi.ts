@@ -4,12 +4,8 @@ import { gql } from "graphql-request";
 
 import { brandsService } from "@/services";
 
-import type {
-  IBrand,
-  IReadBrandsDto,
-  IPagination,
-  IReadBrandsResponseDto,
-} from "@/interfaces";
+import type { IBrand, IReadBrandsDto, IPagination } from "@/interfaces";
+import { authTransport } from "./authTransport";
 
 const PAGE_OFFSET = 30;
 
@@ -17,6 +13,18 @@ export const brandsApiGrphql = createApi({
   reducerPath: "brandsApiGrphql",
   baseQuery: graphqlRequestBaseQuery({
     url: "/graphql",
+    prepareHeaders: (headers) => {
+      const token = authTransport.getToken();
+
+      headers.set("Content-Type", "application/json");
+
+      if (token.accessToken) {
+        // 3. Формат 'Bearer <token>'
+        headers.set("Authorization", `Bearer ${token.accessToken}`);
+      }
+
+      return headers;
+    },
   }),
   // tagTypes: ["Brands"],
   endpoints: (build) => ({

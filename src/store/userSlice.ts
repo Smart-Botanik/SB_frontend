@@ -9,13 +9,10 @@ import type {
   IUserUpdateRequestDto,
   ILoginForm,
   IRegistrationForm,
-  ITokens,
-  ILoggedUser,
 } from "@/interfaces";
 
 import { ELoadingState } from "@/enums";
 import { authTransport } from "@/api";
-import { loggedUserMock, tokensMock } from "@/mocks";
 
 const initialState: IUserStoreState = {
   userData: null,
@@ -38,11 +35,12 @@ export const userLogin = createAsyncThunk(
   "user/login",
   async (loginPayload: ILoginForm) => {
     try {
-      // const tokens = await authTransport.login(loginPayload);
-      const tokens: ITokens = tokensMock;
-      authTransport.setTokens(tokens);
-      // const user = await authTransport.userByToken();
-      const user: ILoggedUser = loggedUserMock;
+      const { jwt, user } = await userService.login(loginPayload);
+
+      authTransport.setTokens({
+        accessToken: jwt,
+        refreshToken: "",
+      });
 
       return user;
     } catch (e) {
@@ -56,7 +54,7 @@ export const userLogin = createAsyncThunk(
   }
 );
 
-export const loginByToken = createAsyncThunk("user/userByToken", async () => {
+export const userByToken = createAsyncThunk("user/userByToken", async () => {
   const user = authTransport.userByToken();
 
   return user;
@@ -66,12 +64,14 @@ export const userRegistration = createAsyncThunk(
   "user/registration",
   async ({ repeatedPassword, ...createUserPayload }: IRegistrationForm) => {
     try {
-      const loggedData: ILoggedUser = loggedUserMock;
-      // const {
-      //   user: { id, createdAt, email, username },
-      // } = await userService.createUser(createUserPayload);
+      const { user, jwt } = await userService.createUser(createUserPayload);
 
-      return loggedData;
+      authTransport.setTokens({
+        accessToken: jwt,
+        refreshToken: "",
+      });
+
+      return user;
     } catch (e) {
       const error = e as IAxiosError;
       const message = error.response?.data.message || "";
@@ -115,15 +115,15 @@ export const userSlice = createSlice({
         state.logging.errorMessage = action.error.message;
       })
 
-      .addCase(loginByToken.pending, (state) => {
+      .addCase(userByToken.pending, (state) => {
         state.logging.status = ELoadingState.PENDING;
       })
-      .addCase(loginByToken.fulfilled, (state, action) => {
+      .addCase(userByToken.fulfilled, (state, action) => {
         state.logging.status = ELoadingState.SUCCEEDED;
 
         state.userData = action.payload;
       })
-      .addCase(loginByToken.rejected, (state) => {
+      .addCase(userByToken.rejected, (state) => {
         state.logging.status = ELoadingState.FAILED;
       })
 

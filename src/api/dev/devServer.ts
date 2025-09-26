@@ -53,9 +53,9 @@ export const setupDevServer = () => {
     res.status(200).json(tokensMock);
   });
 
-  server.get(GET_USER_BY_TOKEN_URL).intercept((req, res) => {
-    res.status(200).json(loggedUserMock);
-  });
+  // server.get(GET_USER_BY_TOKEN_URL).intercept((req, res) => {
+  //   res.status(200).json(loggedUserMock);
+  // });
 
   // diaries
   server.get(DIARY_API_URL).intercept((req, res) => {

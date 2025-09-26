@@ -14,7 +14,8 @@ export interface IRegistrationForm extends IUserData {
   repeatedPassword: string;
 }
 
-export interface ILoginForm extends Pick<IUserData, "username"> {
+export interface ILoginForm {
+  identifier: string;
   password: string;
 }
 
@@ -23,9 +24,16 @@ export interface IUserUpdateRequestDto extends IUserData {
   oldPassword: string;
 }
 
-export interface IUserCreateRequestDto extends IRegistrationForm {}
+export interface IUserCreateRequestDto
+  extends Pick<IRegistrationForm, "username" | "email" | "password"> {}
 
-export interface IUserCreateResponseDto {
+export interface IUserLoginRequestDto
+  extends Pick<IRegistrationForm, "password"> {
+  // email or username
+  identifier: string;
+}
+
+export interface IUserResponseDto {
   jwt: string;
   user: {
     id: string;
@@ -40,8 +48,8 @@ export interface IUserCreateResponseDto {
 // export interface IGrower extends ILoggedUser {}
 
 export interface IUserService {
-  createUser: (
-    payload: IUserCreateRequestDto
-  ) => Promise<IUserCreateResponseDto>;
+  createUser: (payload: IUserCreateRequestDto) => Promise<IUserResponseDto>;
   updateUser: (payload: IUserUpdateRequestDto) => Promise<void>;
+
+  login: (payload: IUserLoginRequestDto) => Promise<IUserResponseDto>;
 }

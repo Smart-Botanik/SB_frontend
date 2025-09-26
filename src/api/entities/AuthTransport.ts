@@ -74,11 +74,11 @@ export class AuthTransport implements IAuthTransport {
     );
   }
 
-  async login({ username, password }: ILoginForm): Promise<ITokensResponse> {
+  async login({ identifier, password }: ILoginForm): Promise<ITokensResponse> {
     const response = await this.client.post<ITokensResponse>(
       SIGN_IN_WITH_LOGIN,
       {
-        username,
+        identifier,
         password,
       }
     );
@@ -144,7 +144,7 @@ export class AuthTransport implements IAuthTransport {
     );
     const tokens = keyString && JSON.parse(keyString);
 
-    if (keyString && tokens.accessToken && tokens.refreshToken) {
+    if (keyString && tokens.accessToken) {
       this.setToken(tokens);
     }
   }

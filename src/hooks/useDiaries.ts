@@ -16,11 +16,14 @@ export const useDiaries = () => {
   // const { id } = getUserState();
   // const dispatch = useDispatch();
   // const { useLazyReadPlantsQuery } =
-  const {
-    data: diaries,
-    isLoading,
-    isSuccess,
-  } = useGetDiariesPreviewsQuery("");
+  const { data, isLoading, isSuccess } = useGetDiariesPreviewsQuery({
+    start: 0,
+    limit: 30,
+  });
+  // data
+  // const diariesApi = useGetDiariesPreviewsQuery("");
+
+  // console.log("diariesApi", diariesApi);
 
   // plants.data
 
@@ -43,7 +46,7 @@ export const useDiaries = () => {
   // }, [dispatch, id]);fpla
 
   return {
-    diaries,
+    diaries: data?.data.diaries,
     isLoading,
     isLoaded: isSuccess,
   };

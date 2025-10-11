@@ -11,6 +11,7 @@ import type {
 import type { INutrientItem } from "./INutrient";
 import type { ITag } from "./ITag";
 import type { IPagination } from "./IPagination";
+import type { IFileDto } from "./IFileDto";
 
 interface ISolution {
   pH?: number;
@@ -28,10 +29,10 @@ export interface IWateringItem {
 export interface INote {
   id: string;
   title: string;
-  created: string;
+  createdAt: string;
   description: string;
-  poster?: string;
-  status: {
+  poster?: IFileDto;
+  statistics: {
     dayOrder: number;
     period: EPeriod;
     weekOrder: number;
@@ -50,10 +51,11 @@ export interface INote {
     // substrateTemp?: ITemperatureRecord;
     // tds?: ITdsRecord;
     // techniques?: ETrainingType[];
-    watering: IWateringItem[];
-    tags: ITag[];
+
     // volume?: IVolumeRecord;
   };
+  watering: IWateringItem[];
+  tags: ITag[];
 
   // photos?: IPhoto[];
 }

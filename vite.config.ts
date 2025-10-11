@@ -15,6 +15,7 @@ export default defineConfig({
       "/graphql": {
         target: "http://localhost:1337",
         changeOrigin: true,
+        secure: false,
       },
       "/uploads": {
         target: "http://localhost:1337",

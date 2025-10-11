@@ -33,8 +33,10 @@ const DiariesLoading: React.FC = () => {
 };
 
 export const DiariesPage = () => {
-  const { diaries, isLoading } = useDiaries();
+  const { diaries, isLoading, ...rest } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
+
+  console.log("diaries - isLoading - rest", diaries, isLoading, rest);
 
   return (
     <div>

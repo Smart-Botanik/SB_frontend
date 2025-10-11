@@ -3,6 +3,7 @@ import type { ERoomType, EWateringType } from "@/enums";
 import type { IProduct } from "./IProduct";
 import type { INote } from "./INote";
 import type { ILamp } from "./ILamp";
+import type { StrapiGraphQLError, StrapiGraphQLResponse } from "./IApi";
 
 export interface IDiary {
   id: string;
@@ -35,18 +36,29 @@ export interface IDiaryData
 export interface IDiaryPreview
   extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {}
 
+export interface IGetDiariesPreviewsDtoResponse
+  extends StrapiGraphQLResponse<IDiaryPreview[], "diaries"> {}
+
 export interface IDiaryCommonInfo extends Omit<IDiary, "notes"> {}
 
 export interface ICreateDiaryForm
-  extends Pick<IDiary, "title" | "description" | "created"> {}
+  extends Pick<IDiary, "title" | "description" | "created" | "roomType"> {
+  // ids
+  bloomLamps: string[];
+  vegetationLamps: string[];
+  substrates: string[];
+  plants: string[];
+  wateringType: EWateringType;
+  posterId: string;
+}
 
 export interface ICreateDiaryDto extends ICreateDiaryForm {}
 
 export interface IReadDiaryDto {
   diaryId?: string;
 }
-export interface IUpdateDiaryDto {
-  diary: IDiary;
+export interface IUpdateDiaryDto extends ICreateDiaryDto {
+  // diary: IDiary;
 }
 
 export interface IDeleteDiarytDto extends IReadDiaryDto {}

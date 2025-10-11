@@ -2,7 +2,7 @@ import React from "react";
 import { Avatar, List, Spin } from "antd";
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
 
-import { useReadBrandsInfiniteQuery, brandsApiGrphql } from "@/api";
+import { useReadBrandsInfiniteQuery } from "@/api";
 
 import { EBrandCategory } from "@/enums";
 
@@ -23,7 +23,7 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
   onSelect,
 }) => {
   const { data, isLoading, isSuccess, fetchNextPage } =
-    brandsApiGrphql.useReadBrandsInfiniteQuery({
+    useReadBrandsInfiniteQuery({
       query,
       category,
     });

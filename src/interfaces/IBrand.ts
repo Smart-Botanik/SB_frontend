@@ -9,11 +9,19 @@ export interface IBrand {
   category: EBrandCategory;
 }
 
+export interface IBrandDto extends Omit<IBrand, "id"> {
+  documentId: string;
+}
+
 export interface IReadBrandsDto {
   query: string;
   category?: EBrandCategory;
 }
 
 export interface IReadBrandsResponseDto {
+  brands: IBrandDto[];
+}
+
+export interface IBrands {
   brands: IBrand[];
 }

@@ -1,3 +1,5 @@
+export * from "./useProducts";
+export * from "./useBrands";
 export * from "./useCreatingDiary";
 export * from "./useDay";
 export * from "./useDeletingDiary";

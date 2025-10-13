@@ -117,3 +117,46 @@ export const DELETE_DIARY_MUTATION = gql`
     }
   }
 `;
+
+// products
+export const READ_PRODUCTS_QUERY = gql`
+  query ReadProductsQuery(
+    $pagination: PaginationArg
+    $category: String
+    $query: String
+  ) {
+    products(
+      pagination: $pagination
+      filters: { name: { contains: $query }, category: { eq: $category } }
+    ) {
+      name
+      avatar {
+        url
+      }
+      brand {
+        name
+        documentId
+      }
+      category
+      documentId
+    }
+  }
+`;
+
+export const READ_PRODUCT_QUERY = gql`
+  query ReadProductQuery($documentId: ID!) {
+    product(documentId: $documentId) {
+      documentId
+      name
+      category
+      brand {
+        name
+        documentId
+        category
+        avatar {
+          url
+        }
+      }
+    }
+  }
+`;

@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { Button, Card, Skeleton, Image, Flex } from "antd";
+import { Button, Card, Skeleton, Image, Flex, Pagination } from "antd";
 import classNames from "classnames";
 import { FileAddFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -33,10 +33,10 @@ const DiariesLoading: React.FC = () => {
 };
 
 export const DiariesPage = () => {
-  const { diaries, isLoading, ...rest } = useDiaries();
+  const { diaries, isLoading, page, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
-  console.log("diaries - isLoading - rest", diaries, isLoading, rest);
+  // console.log("diaries - isLoading - rest", diaries, isLoading, rest);
 
   return (
     <div>
@@ -98,6 +98,8 @@ export const DiariesPage = () => {
               </div>
             );
           })}
+
+        <Pagination current={page} total={10} size="small" onChange={setPage} />
       </div>
     </div>
   );

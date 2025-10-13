@@ -1,4 +1,12 @@
-import type { ELampType, EProductCategory, ESoilType } from "@/enums";
+import type {
+  EBrandCategory,
+  ELampType,
+  EProductCategory,
+  ESoilType,
+} from "@/enums";
+
+import type { IAvatar, StrapiGraphQLResponse } from "./IStrapiApi";
+import type { IBrand, IBrandDto } from "./IBrand";
 
 export interface ILampProperties {
   power: number;
@@ -9,29 +17,32 @@ export interface ISubstrateProperties {
   type: ESoilType;
 }
 
-export interface IProduct<P = unknown> {
+export interface IProduct {
   id: string;
   name: string;
-  // @todo Будет заменено на поле brand
-  // brand_id: string;
-  // brand_name: string;
+  avatar: IAvatar;
   category: EProductCategory;
-  props?: P;
+  brand?: IBrand;
 }
-
-export interface IProductPreview<P = unknown>
-  extends Pick<IProduct<P>, "id" | "name" | "props"> {
-  brand?: {
-    title: string;
-    avatar: string;
-  };
+export interface IProductDto extends Omit<IProduct, "id" | "brand"> {
+  documentId: string;
+  brand: IBrandDto;
 }
+export interface IProductPreviewDto extends IProductDto {}
+export interface IProductPreview extends IProduct {}
 
-export interface ILampPreview extends IProductPreview<ILampProperties> {}
+// export interface ILampPreview extends IProductPreview<ILampProperties> {}
 export interface ISubstratePreview
   extends IProductPreview<ISubstrateProperties> {}
 
 export interface IReadProductsDto {
+  brandId: string;
   query: string;
   category: EProductCategory;
 }
+
+export interface IGetProductPreviewDtoResponse
+  extends StrapiGraphQLResponse<IProductPreview, "product"> {}
+
+export interface IGetProductsDtoResponse
+  extends StrapiGraphQLResponse<IProductDto[], "products"> {}

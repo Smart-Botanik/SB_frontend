@@ -2,7 +2,7 @@ import React from "react";
 import { Avatar, List, Spin } from "antd";
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
 
-import { useReadBrandsInfiniteQuery } from "@/api";
+import { useBrands } from "@/hooks";
 
 import { EBrandCategory } from "@/enums";
 
@@ -22,11 +22,7 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
   query,
   onSelect,
 }) => {
-  const { data, isLoading, isSuccess, fetchNextPage } =
-    useReadBrandsInfiniteQuery({
-      query,
-      category,
-    });
+  const { brands, isLoading, fetchNextPage } = useBrands(query, category);
 
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
@@ -36,7 +32,6 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
       }
     },
   });
-  const brands = data?.pages.reduce((acc, cur) => [...acc, ...cur], []);
 
   return (
     <List

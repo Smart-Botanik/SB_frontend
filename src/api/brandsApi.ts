@@ -13,7 +13,11 @@ const PAGE_OFFSET = 30;
 
 const brandsApi = api.injectEndpoints({
   endpoints: (build) => ({
-    readBrands: build.infiniteQuery<IBrand[], IReadBrandsDto, IPagination>({
+    readBrands: build.infiniteQuery<
+      IReadBrandsResponseDto,
+      IReadBrandsDto,
+      IPagination
+    >({
       infiniteQueryOptions: {
         initialPageParam: {
           start: 0,
@@ -37,12 +41,6 @@ const brandsApi = api.injectEndpoints({
             },
           },
         };
-      },
-      transformResponse: (response: IReadBrandsResponseDto): IBrand[] => {
-        return response.brands.map(({ documentId, ...rest }) => ({
-          ...rest,
-          id: documentId,
-        }));
       },
     }),
   }),

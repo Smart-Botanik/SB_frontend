@@ -1,4 +1,6 @@
-import type { EBrandCategory } from "../enums/EBrandCategory";
+import type { StrapiGraphQLResponse } from "./IStrapiApi";
+
+import type { EBrandCategory } from "@/enums";
 
 export interface IBrand {
   id: string;
@@ -18,10 +20,13 @@ export interface IReadBrandsDto {
   category?: EBrandCategory;
 }
 
-export interface IReadBrandsResponseDto {
-  brands: IBrandDto[];
-}
+// export interface IReadBrandsResponseDto {
+//   brands: IBrandDto[];
+// }
 
 export interface IBrands {
   brands: IBrand[];
 }
+
+export interface IReadBrandsResponseDto
+  extends StrapiGraphQLResponse<IBrandDto[], "brands"> {}

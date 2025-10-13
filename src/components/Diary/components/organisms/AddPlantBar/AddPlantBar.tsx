@@ -20,6 +20,7 @@ export const AddPlantBar = () => {
           title="Добавить растение"
           productCategory={EProductCategory.SEED}
           brandCategory={EBrandCategory.BREADER}
+          onSelect={console.log}
           open={isOpened}
           onCancel={closeModal}
         />

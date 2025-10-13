@@ -1,5 +1,5 @@
 // import { useEffect } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 // import { useUser } from "../../users/hooks";
@@ -11,14 +11,17 @@ import { useGetDiariesPreviewsQuery } from "@/api";
 // import { ELoadingState } from "../../../interfaces/ILoading";
 // import { ELoadingState } from "@/enums/ELoadingState";
 
+const PAGE_SIZE = 30;
+
 export const useDiaries = () => {
   // const { getUserState } = useUser();
   // const { id } = getUserState();
   // const dispatch = useDispatch();
   // const { useLazyReadPlantsQuery } =
+  const [page, setPage] = useState(1);
   const { data, isLoading, isSuccess } = useGetDiariesPreviewsQuery({
-    start: 0,
-    limit: 30,
+    start: page,
+    limit: PAGE_SIZE,
   });
   // data
   // const diariesApi = useGetDiariesPreviewsQuery("");
@@ -46,8 +49,10 @@ export const useDiaries = () => {
   // }, [dispatch, id]);fpla
 
   return {
+    page,
     diaries: data?.data.diaries,
     isLoading,
     isLoaded: isSuccess,
+    setPage,
   };
 };

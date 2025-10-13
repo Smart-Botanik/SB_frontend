@@ -16,3 +16,11 @@ export interface StrapiGraphQLResponse<Type, Path extends string> {
   data: DynamicPath<Type, Path>;
   errors?: StrapiGraphQLError[];
 }
+
+export interface IMediaSrc {
+  url: string;
+}
+
+export interface IAvatar {
+  avatar: IMediaSrc;
+}

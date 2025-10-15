@@ -1,6 +1,10 @@
 import { useCallback } from "react";
+
 import { useSelector } from "react-redux";
 
+import { type IStoreState } from "@/interfaces/IStore";
+
+import { useDeleteDiaryMutation } from "@/api";
 import { useDispatch } from "@/hooks";
 import {
   // deletePlant as deletePlantThunk,
@@ -8,10 +12,8 @@ import {
   setDeletingDiaryIdAction,
 } from "@/store";
 
-import { useDeleteDiaryMutation } from "@/api";
 
 // import { IStoreState } from "@/interfaces/IStore";
-import { type IStoreState } from "@/interfaces/IStore";
 
 export const useDeletingDiary = () => {
   const dispatch = useDispatch();

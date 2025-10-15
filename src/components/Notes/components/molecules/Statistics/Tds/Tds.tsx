@@ -2,13 +2,12 @@ import React from "react";
 
 import { SetupItem } from "@/molecules";
 
-import { useTdsUnit } from "@/hooks";
-
-import { transformTds } from "@/utils";
-import { ETdsUnit } from "@/enums";
-import tdsIconSrc from "@/assets/diarySetup/tds.svg";
-
 import type { ITdsRecord } from "@/interfaces";
+
+import tdsIconSrc from "@/assets/diarySetup/tds.svg";
+import { ETdsUnit } from "@/enums";
+import { useTdsUnit } from "@/hooks";
+import { transformTds } from "@/utils";
 
 interface ITdsProps {
   tds: ITdsRecord;

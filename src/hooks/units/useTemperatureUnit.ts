@@ -1,8 +1,8 @@
 import { useDispatch } from "react-redux";
 
+import { ETemperatureUnit } from "@/enums";
 import { useAppSelector } from "@/hooks";
 import { commonSlice } from "@/store";
-import { ETemperatureUnit } from "@/enums";
 
 export const useTemperatureUnit = () => {
   const dispatch = useDispatch();

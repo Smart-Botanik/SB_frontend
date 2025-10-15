@@ -1,12 +1,13 @@
 import React, { useState, useCallback } from "react";
+
 import { Upload, Modal } from "antd";
 import ImgCrop from "antd-img-crop";
 
+import type { IPhoto } from "@/interfaces";
 import type { RcFile } from "antd/es/upload";
 import type { UploadFile } from "antd/es/upload/interface";
 import type { UploadChangeParam } from "antd/lib/upload";
 
-import type { IPhoto } from "@/interfaces";
 
 const getBase64 = (file: RcFile): Promise<string> =>
   new Promise((resolve, reject) => {

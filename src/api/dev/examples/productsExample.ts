@@ -1,7 +1,8 @@
 import type { IProduct, IProductPreview } from "@/interfaces";
 
-// import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 import { EProductCategory } from "@/enums";
+
+// import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 
 export const generateProduct = (
   sectionItem: Partial<IProduct> = {}

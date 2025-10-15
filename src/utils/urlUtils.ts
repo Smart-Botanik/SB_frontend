@@ -12,6 +12,7 @@ import {
   NOTE_URL,
   REPORT_DIARY_PAGE_URL,
 } from "@/urls";
+
 import type { IPagination } from "../interfaces";
 
 export const buildUpUserAccountUrl = (userId = "") =>

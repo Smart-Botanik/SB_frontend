@@ -3,9 +3,10 @@ import React from "react";
 import { Input } from "antd";
 import { Field, type FieldProps, useFormikContext } from "formik";
 
+import styles from "./EditCommonDiaryInfo.module.scss";
+
 import type { IDiaryCommonInfo } from "@/interfaces";
 
-import styles from "./EditCommonDiaryInfo.module.scss";
 
 interface IEditCommonDiaryInfoProps {
   diary?: IDiaryCommonInfo;

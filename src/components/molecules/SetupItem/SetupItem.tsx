@@ -1,4 +1,5 @@
 import classNames from "classnames";
+
 import styles from "./SetupItem.module.scss";
 
 interface ISetupItemProps {

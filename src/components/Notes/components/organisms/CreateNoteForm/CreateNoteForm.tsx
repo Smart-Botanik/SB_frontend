@@ -1,5 +1,5 @@
 import React from "react";
-import { Field, type FieldProps, Form, Formik } from "formik";
+
 import {
   Divider,
   Flex,
@@ -11,10 +11,18 @@ import {
 } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
-import CalendarIcon from "@/assets/calendar.svg?react";
+import { Field, type FieldProps, Form, Formik } from "formik";
+
 
 import { PhotoController } from "@/molecules";
 
+
+
+import { PeriodTag } from "../../../../atoms";
+import { TagsRadio } from "../../../../Tags/components";
+
+
+import styles from "./CreateNoteForm.module.scss";
 import {
   Height,
   Humidity,
@@ -26,17 +34,14 @@ import {
   Schedule,
 } from "./Fields";
 import { WateringField } from "./WateringField";
-import { TagsRadio } from "../../../../Tags/components";
-import { PeriodTag } from "../../../../atoms";
-
-import { generateNote } from "@/api/dev/examples";
-import { useFeatureFlag } from "@/hooks";
-import { periodTranslations } from "@/constants";
-import { EPeriod } from "@/enums";
-
-import styles from "./CreateNoteForm.module.scss";
 
 import type { INoteForm } from "@/interfaces";
+
+import { generateNote } from "@/api/dev/examples";
+import CalendarIcon from "@/assets/calendar.svg?react";
+import { periodTranslations } from "@/constants";
+import { EPeriod } from "@/enums";
+import { useFeatureFlag } from "@/hooks";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;

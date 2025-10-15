@@ -1,10 +1,12 @@
 import React from "react";
+
 import { Flex, Input, Radio, type InputProps } from "antd";
 import { Field, type FieldProps } from "formik";
 
+import styles from "./NoteField.module.scss";
+
 import { ELengthUnit, ESmellLevel, ETdsUnit, ETemperatureUnit } from "@/enums";
 
-import styles from "./NoteField.module.scss";
 
 interface INoteFieldProps {
   placeholder: string;

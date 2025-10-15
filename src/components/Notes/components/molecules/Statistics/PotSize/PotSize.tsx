@@ -1,13 +1,13 @@
 import React from "react";
 
-import { useVolumeUnit } from "@/hooks";
 import { SetupItem } from "@/molecules";
 
-import { transformVolume } from "@/utils";
+import type { IVolumeRecord } from "@/interfaces";
+
 import potSizeIconSrc from "@/assets/diarySetup/pot_size.svg";
 import { EVolumeUnit } from "@/enums";
-
-import type { IVolumeRecord } from "@/interfaces";
+import { useVolumeUnit } from "@/hooks";
+import { transformVolume } from "@/utils";
 
 interface IPotSizeProps {
   potSize: IVolumeRecord;

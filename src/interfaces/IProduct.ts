@@ -1,3 +1,5 @@
+import type { IBrand, IBrandDto } from "./IBrand";
+import type { IAvatar, StrapiGraphQLResponse } from "./IStrapiApi";
 import type {
   EBrandCategory,
   ELampType,
@@ -5,8 +7,6 @@ import type {
   ESoilType,
 } from "@/enums";
 
-import type { IAvatar, StrapiGraphQLResponse } from "./IStrapiApi";
-import type { IBrand, IBrandDto } from "./IBrand";
 
 export interface ILampProperties {
   power: number;

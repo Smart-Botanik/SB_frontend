@@ -1,12 +1,15 @@
 import React from "react";
-import { Link, Outlet } from "react-router-dom";
-import { Layout, Typography, Tooltip, Flex, Button } from "antd";
-import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
 
-import { useAppRouter } from "@/hooks";
+import { Link, Outlet } from "react-router-dom";
+
+import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
+import { Layout, Typography, Tooltip, Flex, Button } from "antd";
+
 import { INDEX_PAGE } from "@/urls";
 
 import styles from "./AppLayout.module.scss";
+
+import { useAppRouter } from "@/hooks";
 
 const CONTAINER_WIDTH = 640;
 

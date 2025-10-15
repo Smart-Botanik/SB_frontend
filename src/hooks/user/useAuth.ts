@@ -1,11 +1,11 @@
 import { useCallback } from "react";
 
-import { userLogin } from "@/store";
-import { ELoadingState } from "@/enums";
-
 import { useAppSelector, useDispatch } from "../store";
 
 import type { ILoginForm } from "@/interfaces";
+
+import { ELoadingState } from "@/enums";
+import { userLogin } from "@/store";
 
 export const useAuth = () => {
   const dispatch = useDispatch();

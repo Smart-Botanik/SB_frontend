@@ -1,8 +1,9 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
+import type { ITag } from "@/interfaces";
+
 import { tagsService } from "@/services";
 
-import type { ITag } from "@/interfaces";
 
 export const tagsApi = createApi({
   reducerPath: "tagsApi",

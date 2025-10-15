@@ -1,20 +1,15 @@
 import React from "react";
-import {
-  Button,
-  Collapse,
-  Flex,
-  Pagination,
-  Typography,
-  type CollapseProps,
-} from "antd";
+
 import { PlusOutlined } from "@ant-design/icons";
+import { Button, Collapse, Flex, Pagination, Typography, type CollapseProps } from "antd";
 
 import { PeriodTag } from "@/atoms";
+
 import { Statistics } from "../../molecules";
 
-import { useNotes } from "@/hooks";
-
 import styles from "./NotesList.module.scss";
+
+import { useNotes } from "@/hooks";
 
 interface INotesListProps {
   diaryId?: string;
@@ -22,13 +17,10 @@ interface INotesListProps {
   onAdd?: () => void;
 }
 
-export const NotesList: React.FC<INotesListProps> = ({
-  diaryId = "",
-  onAdd,
-}) => {
+export const NotesList: React.FC<INotesListProps> = ({ diaryId = "", onAdd }) => {
   const { page, notes, isLoading, total, setPage } = useNotes(diaryId);
 
-  const items: CollapseProps["items"] = notes?.map((note) => ({
+  const items: CollapseProps["items"] = notes?.map(note => ({
     label: (
       <Flex gap={12}>
         <Typography.Text>
@@ -57,12 +49,7 @@ export const NotesList: React.FC<INotesListProps> = ({
       </Flex>
       <Collapse size="small" className={styles.collapse} items={items} />;
       <Flex justify="end">
-        <Pagination
-          size="small"
-          current={page}
-          total={total}
-          onChange={setPage}
-        />
+        <Pagination size="small" current={page} total={total} onChange={setPage} />
       </Flex>
     </Flex>
   );

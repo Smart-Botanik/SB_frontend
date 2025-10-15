@@ -1,5 +1,4 @@
 import { api } from "./api";
-
 import {
   READ_DIARIES_PREVIEW_QUERY,
   READ_DIARY_QUERY,

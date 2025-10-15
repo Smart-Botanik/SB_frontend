@@ -1,7 +1,7 @@
 import { useReadBrandsInfiniteQuery } from "../api";
 
-import type { EBrandCategory } from "@/enums";
 import type { IBrand } from "../interfaces";
+import type { EBrandCategory } from "@/enums";
 
 export const useBrands = (query: string, category: EBrandCategory) => {
   const { data, isLoading, fetchNextPage } = useReadBrandsInfiniteQuery({

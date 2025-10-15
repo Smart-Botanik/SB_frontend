@@ -1,8 +1,9 @@
 import React from "react";
 
+import { SetupItem } from "@/molecules";
+
 import scheduleIconSrc from "@/assets/diarySetup/schedule.svg";
 
-import { SetupItem } from "@/molecules";
 
 interface ILightSchdlProps {
   lightSchedule: number;

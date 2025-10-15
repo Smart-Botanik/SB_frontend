@@ -1,6 +1,6 @@
+import { GALLON, INCH, TDS_TO_PPM } from "@/constants";
 import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "@/enums";
 
-import { GALLON, INCH, TDS_TO_PPM } from "@/constants";
 
 export const transformTemperatureUnits = (
   value: number,

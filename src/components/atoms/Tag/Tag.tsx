@@ -1,6 +1,8 @@
 import React from "react";
-import { Button } from "antd";
+
 import SVG from "react-inlinesvg";
+
+import { Button } from "antd";
 
 interface ITagProps {
   checked: boolean;

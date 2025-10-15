@@ -1,6 +1,4 @@
-import type { InternalAxiosRequestConfig } from "axios";
 
-import { HttpStatus } from "@/enums";
 import {
   SIGN_IN_WITH_LOGIN,
   REFRESH_TOKEN_URL,
@@ -15,6 +13,9 @@ import type {
   ITokensResponse,
 } from "../interfaces";
 import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
+import type { InternalAxiosRequestConfig } from "axios";
+
+import { HttpStatus } from "@/enums";
 
 interface IAuthTransportOptions {
   httpTransport: IHttpTransport;

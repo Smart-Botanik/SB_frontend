@@ -3,9 +3,8 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import AirFilterIcon from "@/assets/air_filter.svg?react";
-
-import { useModalManager } from "@/hooks";
 import { EProductCategory } from "@/enums";
+import { useModalManager } from "@/hooks";
 
 export const AddAirFilter = () => {
   const { openModal, isOpened, closeModal } = useModalManager();

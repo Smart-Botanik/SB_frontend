@@ -1,10 +1,11 @@
 import { useEffect } from "react";
+
 import { useParams } from "react-router-dom";
 
 import { LoginPage } from "@/pages";
 
-import { useAppRouter, useRegistration, useAuth } from "@/hooks";
 import { EAuthForm } from "@/enums";
+import { useAppRouter, useRegistration, useAuth } from "@/hooks";
 
 export const LoginPageContainer = () => {
   const { loginErrorMessage, isLogging, isLoggedIn, login } = useAuth();

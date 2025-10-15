@@ -1,12 +1,12 @@
 import { useCallback } from "react";
 
-import { userRegistration } from "@/store";
-import { useDispatch } from "../store/useDispatch";
 import { useAppSelector } from "../store/useAppSelector";
-
-import { ELoadingState } from "@/enums";
+import { useDispatch } from "../store/useDispatch";
 
 import type { IRegistrationForm } from "@/interfaces";
+
+import { ELoadingState } from "@/enums";
+import { userRegistration } from "@/store";
 
 export const useRegistration = () => {
   const dispatch = useDispatch();

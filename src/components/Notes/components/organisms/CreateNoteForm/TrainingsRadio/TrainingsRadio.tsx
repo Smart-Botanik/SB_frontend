@@ -1,12 +1,13 @@
 import React from "react";
+
 import { Flex, Radio, Image } from "antd";
 
+import twelveIconSvg from "@/assets/12-12_technique.svg";
 import defolitationIconSvg from "@/assets/defoliation_training.svg";
 import fimmingIconSvg from "@/assets/fimming_training.svg";
 import hstIconSvg from "@/assets/hst_training.svg";
 import lstIconSvg from "@/assets/lst_training.svg";
 import mainLineIconSvg from "@/assets/main_line_training.svg";
-import twelveIconSvg from "@/assets/12-12_technique.svg";
 import scrogIconSvg from "@/assets/scrog_training.svg";
 import sogIconSvg from "@/assets/sog_training.svg";
 import toppingIconSvg from "@/assets/topping_training.svg";

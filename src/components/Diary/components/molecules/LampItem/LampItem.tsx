@@ -4,13 +4,13 @@ import { InfoItem } from "@/molecules";
 
 import { useProductPreview } from "../../../hooks";
 
-import { ELampType, EPeriod } from "@/enums";
+import type { ILampPreview } from "@/interfaces";
 
 import dnatSvg from "@/assets/dnat_lamp.svg";
-import ledSvg from "@/assets/led_lamp.svg";
 import fluoSvg from "@/assets/fluo_lamp.svg";
+import ledSvg from "@/assets/led_lamp.svg";
+import { ELampType, EPeriod } from "@/enums";
 
-import type { ILampPreview } from "@/interfaces";
 
 interface ILampItemProps {
   productId: string;

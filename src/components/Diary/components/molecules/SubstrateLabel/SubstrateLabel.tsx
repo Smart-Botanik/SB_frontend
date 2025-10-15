@@ -1,20 +1,22 @@
 import React from "react";
+
 import { Skeleton } from "antd";
 
 import { InfoItem } from "@/molecules";
 
+
 import { useProductPreview } from "../../../hooks";
 
+import type { ISubstratePreview } from "@/interfaces";
+
 import cocoSvg from "@/assets/priming/coco.svg";
+import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
 import otherSvg from "@/assets/priming/other.svg";
 import perliteSvg from "@/assets/priming/perlite.svg";
 import soilSvg from "@/assets/priming/soil.svg";
-import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
 import vermiculiteSvg from "@/assets/priming/Vermiculite.svg";
-
 import { ESoilType } from "@/enums";
 
-import type { ISubstratePreview } from "@/interfaces";
 
 interface ISubstrateLabelProps {
   productId: string;

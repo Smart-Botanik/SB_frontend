@@ -1,8 +1,10 @@
-import { authTransport } from "../authTransport";
 import { BRANDS_API_URL } from "@/urls";
-import { buildUpBrandApiUrl } from "@/utils";
+
+import { authTransport } from "../authTransport";
 
 import type { IBrand, IBrandsService } from "@/interfaces";
+
+import { buildUpBrandApiUrl } from "@/utils";
 
 const wait = () => new Promise((resolve) => setTimeout(resolve, 1000));
 

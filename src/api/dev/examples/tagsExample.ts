@@ -1,14 +1,15 @@
-import dropsIcon from "@/assets/drops.svg";
-import scrogIcon from "@/assets/scrog_training.svg";
-import sogIcon from "@/assets/sog_training.svg";
+import type { ITag } from "@/interfaces";
+
 import defoliationIcon from "@/assets/defoliation_training.svg";
+import dropsIcon from "@/assets/drops.svg";
 import fimmingIcon from "@/assets/fimming_training.svg";
 import hstIcon from "@/assets/hst_training.svg";
 import lstIcon from "@/assets/lst_training.svg";
 import mainLineIcon from "@/assets/main_line_training.svg";
+import scrogIcon from "@/assets/scrog_training.svg";
+import sogIcon from "@/assets/sog_training.svg";
 import toppingIcon from "@/assets/topping_training.svg";
 
-import type { ITag } from "@/interfaces";
 
 export const tagsExample: ITag[] = [
   {

@@ -1,9 +1,10 @@
 import React from "react";
 
 import { InfoItem } from "@/molecules";
-import { EGrowingType } from "@/enums";
 
 import indoorIcon from "@/assets/indoor.svg";
+import { EGrowingType } from "@/enums";
+
 
 const getGrowingTypeIcon = (growingType: EGrowingType) => {
   if (growingType === EGrowingType.INDOOR) {

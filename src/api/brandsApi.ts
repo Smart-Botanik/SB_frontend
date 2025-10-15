@@ -1,4 +1,5 @@
 import { api } from "./api";
+import { READ_BRANDS_QUERY } from "./graphqlQueries";
 
 import type {
   IBrand,
@@ -7,7 +8,6 @@ import type {
   IReadBrandsResponseDto,
 } from "@/interfaces";
 
-import { READ_BRANDS_QUERY } from "./graphqlQueries";
 
 const PAGE_OFFSET = 30;
 

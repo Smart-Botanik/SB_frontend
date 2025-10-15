@@ -2,6 +2,8 @@ import { LengthField } from "../LengthField";
 
 import HeightIcon from "@/assets/diarySetup/height.svg?react";
 
+
+
 // @todo Пропс дриллинг, вероятно стоит править
 interface IHeightProps {
   fieldName: string;

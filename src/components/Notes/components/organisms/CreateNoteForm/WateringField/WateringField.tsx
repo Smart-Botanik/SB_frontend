@@ -1,12 +1,13 @@
 import React from "react";
-import { Button, Card, Flex, Form, TimePicker, Typography } from "antd";
-import { Field, type FieldProps } from "formik";
-import dayjs from "dayjs";
 
+import { Button, Card, Flex, Form, TimePicker, Typography } from "antd";
+import dayjs from "dayjs";
+import { Field, type FieldProps } from "formik";
+
+import { Ph, Tds, Volume } from "../Fields";
 import { NutrientsTable } from "../NutrientsTable";
 
 import type { INote } from "@/interfaces";
-import { Ph, Tds, Volume } from "../Fields";
 
 interface IWateringFieldProps {
   name: string;

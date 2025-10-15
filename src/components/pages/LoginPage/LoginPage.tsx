@@ -1,6 +1,8 @@
 import React from "react";
-import { LockOutlined, UserOutlined, MailOutlined } from "@ant-design/icons";
+
 import { useParams } from "react-router-dom";
+
+import { LockOutlined, UserOutlined, MailOutlined } from "@ant-design/icons";
 import {
   LoginForm,
   ProConfigProvider,
@@ -8,11 +10,11 @@ import {
 } from "@ant-design/pro-components";
 import { Alert, Button, Divider, Tabs } from "antd";
 
-import { useAppRouter } from "@/hooks";
+import type { ILoginForm, IRegistrationForm } from "@/interfaces";
+
 import { APP_TITLE, requredFieldRule } from "@/constants";
 import { EAuthForm } from "@/enums";
-
-import type { ILoginForm, IRegistrationForm } from "@/interfaces";
+import { useAppRouter } from "@/hooks";
 
 interface ILoginPageProps {
   loginErrorMessage?: string;

@@ -1,4 +1,5 @@
 import React, { type PropsWithChildren } from "react";
+
 import { Typography } from "antd";
 
 import styles from "./StatisticItem.module.scss";

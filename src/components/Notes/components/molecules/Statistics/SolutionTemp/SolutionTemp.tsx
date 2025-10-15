@@ -1,13 +1,13 @@
 import React from "react";
 
-import { useTemperatureUnit } from "@/hooks";
 import { SetupItem } from "@/molecules";
+
+import type { ITemperatureRecord } from "@/interfaces";
 
 import solutionTemperatureIconSrc from "@/assets/diarySetup/solution_temperature.svg";
 import { ETemperatureUnit } from "@/enums";
+import { useTemperatureUnit } from "@/hooks";
 import { transformTemperatureUnits } from "@/utils";
-
-import type { ITemperatureRecord } from "@/interfaces";
 
 interface ISolutionTempProps {
   solutionTemp: ITemperatureRecord;

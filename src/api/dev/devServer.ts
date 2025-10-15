@@ -1,6 +1,6 @@
-import { Polly } from "@pollyjs/core";
 import FetchAdapter from "@pollyjs/adapter-fetch";
 import XHRAdapter from "@pollyjs/adapter-xhr";
+import { Polly } from "@pollyjs/core";
 import LocalStoragePersister from "@pollyjs/persister-local-storage";
 
 import {
@@ -17,7 +17,8 @@ import {
   GET_DIARY_NOTES,
   GET_BRAND_AVATAR_URL,
 } from "@/urls";
-import { loggedUserMock, tokensMock } from "@/mocks";
+
+import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 import {
   generateDiariesPreviews,
   generateDiary,
@@ -29,8 +30,8 @@ import {
   tagsExample,
   generateNotes,
 } from "@/examples";
+import { loggedUserMock, tokensMock } from "@/mocks";
 
-import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 // import { tagsExample } from "./examples";
 
 export const setupDevServer = () => {

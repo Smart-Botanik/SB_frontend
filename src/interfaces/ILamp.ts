@@ -1,6 +1,7 @@
+import { ELampType } from "../enums";
+
 import type { IProduct } from "./IProduct";
 
-import { ELampType } from "../enums";
 
 export interface ILampData {
   power: number;

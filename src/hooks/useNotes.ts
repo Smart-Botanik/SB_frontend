@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useReadNotesQuery } from "@/api";
 
 import type { IPagination } from "@/interfaces";
+
+import { useReadNotesQuery } from "@/api";
 
 const OFFSET = 15;
 

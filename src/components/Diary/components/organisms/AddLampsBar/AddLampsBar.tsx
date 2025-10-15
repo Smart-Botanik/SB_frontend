@@ -1,10 +1,11 @@
 import { AddButtonBar } from "@/molecules";
+
 import { ProductsModal } from "../../../../Modals";
 
-import { useModalManager } from "@/hooks";
-import { EProductCategory } from "@/enums";
-
 import LampIcon from "@/assets/led_lamp.svg?react";
+import { EProductCategory } from "@/enums";
+import { useModalManager } from "@/hooks";
+
 
 export const AddLampsBar = () => {
   const { openModal, isOpened, closeModal } = useModalManager();

@@ -1,18 +1,17 @@
-import { authTransport } from "@/api";
-
-import {
-  buildUpCreateNoteApiUrl,
-  buildUpDeleteNoteApiUrl,
-  buildUpGetNotes,
-  buildUpUpdateNoteApiUrl,
-} from "@/utils";
-
 import type {
   INotesService,
   INote,
   INoteForm,
   INoteFormWithReadyPhotos,
 } from "@/interfaces";
+
+import { authTransport } from "@/api";
+import {
+  buildUpCreateNoteApiUrl,
+  buildUpDeleteNoteApiUrl,
+  buildUpGetNotes,
+  buildUpUpdateNoteApiUrl,
+} from "@/utils";
 
 const wait = (ms = 1000) => new Promise((resolve) => setTimeout(resolve, ms));
 

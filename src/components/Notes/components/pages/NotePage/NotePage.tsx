@@ -1,13 +1,16 @@
 import React from "react";
-import { Typography, Divider, Dropdown, Button, Space } from "antd";
+
+import { useParams } from "react-router-dom";
+
 import {
   DeleteOutlined,
   EditOutlined,
   SettingOutlined,
 } from "@ant-design/icons";
-import { useParams } from "react-router-dom";
+import { Typography, Divider, Dropdown, Button, Space } from "antd";
 
 import { Statistics } from "../../..";
+
 import { useAppRouter, useDiaryPage } from "@/hooks";
 
 export const NotePage: React.FC = () => {

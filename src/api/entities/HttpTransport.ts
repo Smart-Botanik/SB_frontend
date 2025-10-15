@@ -1,14 +1,15 @@
 import axios from "axios";
+
+import type {
+  IHttpTransport,
+  IHttpTransportOptions,
+} from "../interfaces/common";
 import type {
   AxiosInstance,
   AxiosRequestConfig,
   InternalAxiosRequestConfig,
 } from "axios";
 
-import type {
-  IHttpTransport,
-  IHttpTransportOptions,
-} from "../interfaces/common";
 
 export class HttpTransport implements IHttpTransport {
   private readonly _client: AxiosInstance = axios.create();

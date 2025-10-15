@@ -1,7 +1,8 @@
 import React from "react";
 
-import { Modal, type ModalProps } from "antd";
 import { useParams } from "react-router-dom";
+
+import { Modal, type ModalProps } from "antd";
 
 // import { useDiaries } from "@/hooks";
 // import { useDelittingPlant } from '../../hooks/useDeletingPlant';

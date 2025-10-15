@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import { Skeleton, Image } from "antd";
 
 import { brandsService } from "@/services";

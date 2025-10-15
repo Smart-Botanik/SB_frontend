@@ -1,6 +1,6 @@
-import type { ILoginForm, ITokens, ILoggedUser } from "@/interfaces";
 import type { IHttpTransportOptions } from "./IHttpTransportOptions";
 import type { ITokensResponse } from "./ITokenResponse";
+import type { ILoginForm, ITokens, ILoggedUser } from "@/interfaces";
 
 type TDataRequest = Record<string, any>;
 

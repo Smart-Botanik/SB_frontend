@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
+
 import { useLocation, useParams } from "react-router-dom";
+
 import {
   Button,
   List,
@@ -12,12 +14,14 @@ import {
 import classNames from "classnames";
 
 import { PeriodTag } from "@/atoms";
+
 import { NotesList } from "../../../../Notes";
+
+import styles from "./DiaryPage.module.scss";
 
 import { useAppRouter, useDiaryPage } from "@/hooks";
 import { calcDayCount } from "@/utils";
 
-import styles from "./DiaryPage.module.scss";
 
 export const DiaryPage: React.FC = () => {
   const { diaryId, noteId } = useParams();

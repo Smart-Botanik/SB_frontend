@@ -1,17 +1,16 @@
+import type { IFileDto } from "./IFileDto";
+import type { INutrientItem } from "./INutrient";
+import type { IPagination } from "./IPagination";
 import type { IPhoto, IPhotoData } from "./IPhoto";
-
-import type { EPeriod, ETrainingType } from "@/enums";
-
+import type { ITag } from "./ITag";
 import type {
   ILengthRecord,
   ITdsRecord,
   ITemperatureRecord,
   IVolumeRecord,
 } from "./Records";
-import type { INutrientItem } from "./INutrient";
-import type { ITag } from "./ITag";
-import type { IPagination } from "./IPagination";
-import type { IFileDto } from "./IFileDto";
+import type { EPeriod, ETrainingType } from "@/enums";
+
 
 interface ISolution {
   pH?: number;

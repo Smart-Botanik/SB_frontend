@@ -1,10 +1,10 @@
 import React from "react";
 
-import { useLengthUnit } from "@/hooks";
 import { SetupItem } from "@/molecules";
 
 import lampDistanceIconSrc from "@/assets/diarySetup/lamp_distance.svg";
 import { ELengthUnit } from "@/enums";
+import { useLengthUnit } from "@/hooks";
 
 interface ILampDistanceProps {
   distance: number;

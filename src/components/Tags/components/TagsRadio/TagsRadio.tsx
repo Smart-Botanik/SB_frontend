@@ -1,11 +1,13 @@
 import React from "react";
-import { Button, Flex, Skeleton } from "antd";
-import { Field, useField, type FieldProps } from "formik";
+
 import SVG from "react-inlinesvg";
 
-import { useGetTagsQuery } from "@/api";
+import { Button, Flex, Skeleton } from "antd";
+import { Field, useField, type FieldProps } from "formik";
 
 import type { INote, ITag } from "@/interfaces";
+
+import { useGetTagsQuery } from "@/api";
 
 interface ITagsRadioProps {
   fieldName: string;

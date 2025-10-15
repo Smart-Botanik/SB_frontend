@@ -1,6 +1,7 @@
+import { TAGS_URL_API_URL } from "@/urls";
+
 import { authTransport } from "../authTransport";
 
-import { TAGS_URL_API_URL } from "@/urls";
 
 import type { ITagService } from "@/interfaces";
 

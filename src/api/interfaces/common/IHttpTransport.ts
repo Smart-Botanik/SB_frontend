@@ -1,6 +1,6 @@
+import type { IHttpTransportOptions } from "./IHttpTransportOptions";
 import type { AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
 
-import type { IHttpTransportOptions } from "./IHttpTransportOptions";
 
 export interface IHttpTransport {
   get<R = any>(url: string, config?: IHttpTransportOptions): Promise<R>;

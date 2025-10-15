@@ -3,9 +3,8 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
-
-import { useModalManager } from "@/hooks";
 import { EBrandCategory, EProductCategory } from "@/enums";
+import { useModalManager } from "@/hooks";
 
 export const AddPlantBar = () => {
   const { openModal, isOpened, closeModal } = useModalManager();

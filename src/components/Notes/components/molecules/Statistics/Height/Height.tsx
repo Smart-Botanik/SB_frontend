@@ -2,11 +2,10 @@ import React from "react";
 
 import { SetupItem } from "@/molecules";
 
-import { useLengthUnit } from "@/hooks";
 
 import heightIconSrc from "@/assets/diarySetup/height.svg";
-
 import { ELengthUnit } from "@/enums";
+import { useLengthUnit } from "@/hooks";
 
 interface IHeightProps {
   height: number;

@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from "react";
+
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -11,6 +12,9 @@ import {
   SEARCH_PAGE_URL,
   SIGN_UP_PAGE_FULL_URL,
 } from "@/urls";
+
+import type { EAuthForm } from "@/enums";
+
 import {
   buildUpCreateNotePage,
   buildUpDiaryPageUrl,
@@ -20,7 +24,6 @@ import {
   buildUpReportPageUrl,
   buildUpUserAccountUrl,
 } from "@/utils";
-import type { EAuthForm } from "@/enums";
 
 export const useAppRouter = () => {
   const navigate = useNavigate();

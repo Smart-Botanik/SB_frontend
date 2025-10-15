@@ -1,6 +1,8 @@
 import React from 'react';
-import { Typography } from 'antd';
+
 import { Link } from 'react-router-dom';
+
+import { Typography } from 'antd';
 import classNames from 'classnames';
 
 import styles from './InfoItem.module.scss';

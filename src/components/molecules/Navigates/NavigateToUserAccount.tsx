@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 
 import { ACCOUNT_URL } from "@/urls";
+
 import { useAuth } from "@/hooks";
 
 // import { useUser } from "../../../users/hooks";

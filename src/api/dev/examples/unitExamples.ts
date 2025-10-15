@@ -8,6 +8,8 @@ import {
   ETemperatureUnit,
 } from "@/enums/units";
 
+
+
 export const generateRecord = <U = unknown>(
   record: Partial<IRecord<U>> = {}
 ): IRecord<U> => {

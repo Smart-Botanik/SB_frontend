@@ -1,14 +1,14 @@
 import React from "react";
 
+import { InfoItem } from "@/molecules";
+
 import cocoSvg from "@/assets/priming/coco.svg";
+import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
 import otherSvg from "@/assets/priming/other.svg";
 import perliteSvg from "@/assets/priming/perlite.svg";
 import soilSvg from "@/assets/priming/soil.svg";
-import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
 import vermiculiteSvg from "@/assets/priming/Vermiculite.svg";
-
 import { ESoilType } from "@/enums";
-import { InfoItem } from "@/molecules";
 
 interface ISoilItemProps {
   percents: number;

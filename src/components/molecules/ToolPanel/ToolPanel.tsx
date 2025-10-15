@@ -1,7 +1,8 @@
 import React from "react";
+
+import { red, grey } from "@ant-design/colors";
 import { EditFilled, EyeOutlined, DeleteOutlined } from "@ant-design/icons";
 import { Button, Divider } from "antd";
-import { red, grey } from "@ant-design/colors";
 
 interface IToolPanelProps {
   isEditMode: boolean;

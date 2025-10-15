@@ -1,14 +1,14 @@
 import React from "react";
-import { Avatar, List, Spin } from "antd";
+
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
-
-import { useBrands } from "@/hooks";
-
-import { EBrandCategory } from "@/enums";
+import { Avatar, List, Spin } from "antd";
 
 import styles from "./BrandsList.module.scss";
 
 import type { IBrand } from "@/interfaces";
+
+import { EBrandCategory } from "@/enums";
+import { useBrands } from "@/hooks";
 
 interface IBrandsListProps {
   category: EBrandCategory;

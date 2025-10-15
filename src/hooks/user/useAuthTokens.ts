@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { authTransport } from "@/api";
-
 import type { ITokens } from "@/interfaces";
+
+import { authTransport } from "@/api";
 
 export const useAuthTokens = () => {
   const [tokens, setTokens] = useState<ITokens>(authTransport.getToken());

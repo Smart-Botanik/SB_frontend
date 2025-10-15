@@ -1,8 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { omit } from "lodash";
 
-import { userService } from "@/services";
-
 import type {
   IAxiosError,
   IUserStoreState,
@@ -11,8 +9,11 @@ import type {
   IRegistrationForm,
 } from "@/interfaces";
 
-import { ELoadingState } from "@/enums";
 import { authTransport } from "@/api";
+import { ELoadingState } from "@/enums";
+import { userService } from "@/services";
+
+
 
 const initialState: IUserStoreState = {
   userData: null,

@@ -1,10 +1,10 @@
 import React from "react";
 
-import { useTemperatureUnit } from "@/hooks";
 import { SetupItem } from "@/molecules";
 
 import nightTemperatureIconSrc from "@/assets/diarySetup/temperature_night.svg";
 import { ETemperatureUnit } from "@/enums";
+import { useTemperatureUnit } from "@/hooks";
 
 interface INightAirTempProps {
   temp: number;

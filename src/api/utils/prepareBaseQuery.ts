@@ -1,14 +1,16 @@
 // import { graphqlRequestBaseQuery } from "@rtk-query/graphql-request-base-query";
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
-import { authTransport } from "../authTransport";
 
 import { GRAPHQL_URL } from "../../urls";
+import { authTransport } from "../authTransport";
+
 import type {
   BaseQueryFn,
   FetchArgs,
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query";
+
 
 const baseQuery = fetchBaseQuery({
   baseUrl: "/graphql",

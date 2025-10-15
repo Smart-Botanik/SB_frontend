@@ -1,7 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { notesService } from "@/services";
-
 import type {
   ICreateNoteDto,
   INote,
@@ -9,6 +7,9 @@ import type {
   IReadNotesDto,
   IReadProductsDto,
 } from "@/interfaces";
+
+import { notesService } from "@/services";
+
 
 const PAGE_OFFSET = 30;
 

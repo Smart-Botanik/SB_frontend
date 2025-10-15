@@ -1,5 +1,6 @@
-import { authTransport } from "../authTransport";
 import { REGISTRATION_URL, EDIT_USER_URL, LOGIN_URL } from "@/urls";
+
+import { authTransport } from "../authTransport";
 
 import type { IUserResponseDto, IUserService } from "@/interfaces";
 

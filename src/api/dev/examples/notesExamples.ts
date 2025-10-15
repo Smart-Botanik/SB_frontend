@@ -1,5 +1,14 @@
 import dayjs from "dayjs";
 
+import { generateProduct } from "./productsExample";
+import { tagsExample } from "./tagsExample";
+import {
+  generateLengthRecord,
+  generateTdsRecord,
+  generateTemperatureRecord,
+  generateVolumeRecord,
+} from "./unitExamples";
+
 import type { INote, INoteForm } from "@/interfaces";
 
 import {
@@ -9,15 +18,7 @@ import {
   ETrainingType,
   EVolumeUnit,
 } from "@/enums";
-import {
-  generateLengthRecord,
-  generateTdsRecord,
-  generateTemperatureRecord,
-  generateVolumeRecord,
-} from "./unitExamples";
 
-import { tagsExample } from "./tagsExample";
-import { generateProduct } from "./productsExample";
 
 export const generateNote = (fields: Partial<INote> = {}): INote => ({
   id: "note-id-1",

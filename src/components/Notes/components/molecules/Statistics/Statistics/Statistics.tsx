@@ -1,14 +1,17 @@
 import React from "react";
+
+import { EllipsisOutlined } from "@ant-design/icons";
 import { Button, Flex, Typography, Image } from "antd";
 import dayjs from "dayjs";
-import { EllipsisOutlined } from "@ant-design/icons";
 
-import CalendarIcon from "@/assets/calendar.svg?react";
 
 import { PeriodTag, Tag } from "@/atoms";
 import { BrandAvatarAsync } from "@/molecules";
 
+
+
 import { Separator } from "../../../atoms/Separator";
+import { ChartLine } from "../../../organisms/WeekView/ChartLine";
 import { Height } from "../Height";
 import { Humidity } from "../Humidity";
 import { LampDistance } from "../LampDistance";
@@ -16,12 +19,12 @@ import { Temp } from "../Temp";
 
 import styles from "./Statistics.module.scss";
 
-import { EPeriod } from "@/enums";
-
 import type { INote } from "@/interfaces";
 
+import CalendarIcon from "@/assets/calendar.svg?react";
+import { EPeriod } from "@/enums";
+
 // @todo
-import { ChartLine } from "../../../organisms/WeekView/ChartLine";
 
 interface IStatisticsProps {
   activeNote: INote;

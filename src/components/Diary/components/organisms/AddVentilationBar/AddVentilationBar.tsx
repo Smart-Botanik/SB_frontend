@@ -3,9 +3,8 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import VentilationIcon from "@/assets/ventilation_fan.svg?react";
-
-import { useModalManager } from "@/hooks";
 import { EProductCategory } from "@/enums";
+import { useModalManager } from "@/hooks";
 
 export const AddVentilationBar = () => {
   const { openModal, isOpened, closeModal } = useModalManager();

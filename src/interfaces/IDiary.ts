@@ -1,8 +1,8 @@
-import type { ERoomType, EWateringType } from "@/enums";
 
-import type { IProduct } from "./IProduct";
 import type { INote } from "./INote";
+import type { IProduct } from "./IProduct";
 import type { StrapiGraphQLResponse } from "./IStrapiApi";
+import type { ERoomType, EWateringType } from "@/enums";
 
 export interface IDiary {
   id: string;

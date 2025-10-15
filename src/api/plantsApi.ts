@@ -1,8 +1,9 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
+import type { IProductPreview } from "@/interfaces";
+
 import { plantsService } from "@/services";
 
-import type { IProductPreview } from "@/interfaces";
 
 export const plantsApi = createApi({
   reducerPath: "plantsApi",

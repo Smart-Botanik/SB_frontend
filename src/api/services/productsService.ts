@@ -1,11 +1,13 @@
 import { gql } from "graphql-request";
 
 import { GRAPHQL_URL, PRODUCTS_API_URL } from "@/urls";
-import { buildUpProductPreviewApiUrl } from "@/utils";
+
 
 import { authTransport } from "../authTransport";
 
 import type { IProductsService, IProduct, IProductPreview } from "@/interfaces";
+
+import { buildUpProductPreviewApiUrl } from "@/utils";
 
 const PRODUCTS_QUERY = gql`
   query GetProducts($start: Int!, $limit: Int!) {

@@ -2,6 +2,8 @@ import { NoteField } from "../NoteField";
 
 import HumidityIcon from "@/assets/diarySetup/humidity.svg?react";
 
+
+
 interface IHumidityProps {
   fieldName: string;
 }

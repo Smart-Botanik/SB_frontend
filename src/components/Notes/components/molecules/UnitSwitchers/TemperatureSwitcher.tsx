@@ -1,7 +1,7 @@
 import { Radio } from "antd";
 
-import { useTemperatureUnit } from "@/hooks";
 import { ETemperatureUnit } from "@/enums";
+import { useTemperatureUnit } from "@/hooks";
 
 const options = [
   { label: "°C", value: ETemperatureUnit.C },

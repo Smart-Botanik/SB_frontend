@@ -1,8 +1,5 @@
 import { createSlice, createAsyncThunk, createAction } from "@reduxjs/toolkit";
 
-import { diariesService } from "@/services";
-
-import { ELoadingState } from "@/enums";
 
 import type {
   ICreateNoteDto,
@@ -11,6 +8,9 @@ import type {
   IExportDiaryDto,
   IUpdateNoteDto,
 } from "@/interfaces";
+
+import { ELoadingState } from "@/enums";
+import { diariesService } from "@/services";
 
 const initialState: IDiariesStoreState = {
   items: [],

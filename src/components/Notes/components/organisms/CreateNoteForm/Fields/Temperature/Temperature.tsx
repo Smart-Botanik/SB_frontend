@@ -2,6 +2,8 @@ import { TempField } from "../TempField";
 
 import TemperatureIcon from "@/assets/diarySetup/temperature.svg?react";
 
+
+
 interface ITemperatureProps {
   fieldName: string;
 }

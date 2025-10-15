@@ -1,8 +1,8 @@
 import React, { Ref, createRef, useEffect, useRef } from 'react';
 
 import { Input } from 'antd';
-import { TextAreaProps } from 'antd/lib/input';
 import { TextAreaRef } from 'antd/es/input/TextArea';
+import { TextAreaProps } from 'antd/lib/input';
 
 interface IResizebleTextareaProps extends TextAreaProps {}
 

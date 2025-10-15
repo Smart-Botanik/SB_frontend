@@ -1,36 +1,41 @@
 import { useMemo } from "react";
+
 import { Table } from "antd";
-import LightGallery from "lightgallery/react";
-import lgZoom from "lightgallery/plugins/zoom";
 import { Radio } from "antd/lib";
+import lgZoom from "lightgallery/plugins/zoom";
+import LightGallery from "lightgallery/react";
 
 import { Separator } from "../../atoms/Separator";
 import { SetupItem } from "../../molecules/SetupItem";
-
 import {
   TemperatureSwitcher,
   LengthSwitcher,
   TdsSwitcher,
   VolumeUnitSwitcher,
 } from "../../molecules/UnitSwitchers";
-import { ChartLine } from "./ChartLine";
 
-import orderIconSrc from "@/assets/diarySetup/order.svg";
+import { ChartLine } from "./ChartLine";
+import styles from "./WeekView.module.scss";
+
+import type { INote, INutrientItem } from "@/interfaces";
+
+import co2IconSrc from "@/assets/diarySetup/co2.svg";
 import heightIconSrc from "@/assets/diarySetup/height.svg";
-import scheduleIconSrc from "@/assets/diarySetup/schedule.svg";
-import temperatureIconSrc from "@/assets/diarySetup/temperature.svg";
-import phIconSrc from "@/assets/diarySetup/ph.svg";
-import smellLevelIconSrc from "@/assets/diarySetup/smell_level.svg";
-import tdsIconSrc from "@/assets/diarySetup/tds.svg";
 import humidityIconSrc from "@/assets/diarySetup/humidity.svg";
+import lampDistanceIconSrc from "@/assets/diarySetup/lamp_distance.svg";
+import orderIconSrc from "@/assets/diarySetup/order.svg";
+import phIconSrc from "@/assets/diarySetup/ph.svg";
+import potSizeIconSrc from "@/assets/diarySetup/pot_size.svg";
+import scheduleIconSrc from "@/assets/diarySetup/schedule.svg";
+import smellLevelIconSrc from "@/assets/diarySetup/smell_level.svg";
 import solutionTemperatureIconSrc from "@/assets/diarySetup/solution_temperature.svg";
 import substrateTemperatureIconSrc from "@/assets/diarySetup/substrate_temperature.svg";
+import tdsIconSrc from "@/assets/diarySetup/tds.svg";
+import temperatureIconSrc from "@/assets/diarySetup/temperature.svg";
 import nightTemperatureIconSrc from "@/assets/diarySetup/temperature_night.svg";
-import potSizeIconSrc from "@/assets/diarySetup/pot_size.svg";
 import wateringVolumeIconSrc from "@/assets/diarySetup/watering_volume.svg";
-import lampDistanceIconSrc from "@/assets/diarySetup/lamp_distance.svg";
-import co2IconSrc from "@/assets/diarySetup/co2.svg";
-
+import { periodTranslations } from "@/constants";
+import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "@/enums";
 import {
   useLengthUnit,
   useTemperatureUnit,
@@ -38,19 +43,15 @@ import {
   useVolumeUnit,
   useNutritionVolumeUnit,
 } from "@/hooks";
+import { brandsService } from "@/services";
 import {
   transformTemperatureUnits,
   transformVolume,
   transformLength,
   transformTds,
 } from "@/utils";
-import { periodTranslations } from "@/constants";
-import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "@/enums";
 
-import styles from "./WeekView.module.scss";
-import { brandsService } from "@/services";
 
-import type { INote, INutrientItem } from "@/interfaces";
 
 interface IWeekViewProps {
   // activeWeek: IWeek;

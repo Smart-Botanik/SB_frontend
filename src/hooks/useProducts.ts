@@ -1,8 +1,10 @@
 import { useReadProductsInfiniteQuery } from "../api";
+
+import type { IProduct } from "../interfaces";
+import type { EProductCategory } from "@/enums";
+
 import { renameObjKey } from "@/utils";
 
-import type { EProductCategory } from "@/enums";
-import type { IProduct } from "../interfaces";
 
 export const useProducts = (
   query: string,

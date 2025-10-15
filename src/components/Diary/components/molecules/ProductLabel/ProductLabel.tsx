@@ -1,17 +1,18 @@
 import React from "react";
+
 import { Skeleton } from "antd";
 
 import { InfoItem } from "@/molecules";
 
+
 import { useProductPreview } from "../../../hooks";
 
-import seedSvgMock from "@/assets/seedBankAvatars/710 Genetics.png";
-import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
-import defaultSvg from "@/assets/seedBankAvatars/Seedism.png";
 import conditionerSvg from "@/assets/air_conditioner.svg";
 import filterSvg from "@/assets/air_filter.svg";
+import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
+import seedSvgMock from "@/assets/seedBankAvatars/710 Genetics.png";
+import defaultSvg from "@/assets/seedBankAvatars/Seedism.png";
 import ventilationSvg from "@/assets/ventilation_fan.svg";
-
 import { EProductCategory } from "@/enums";
 
 interface IProductLabelProps {

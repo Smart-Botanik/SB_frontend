@@ -1,5 +1,4 @@
 import type { StrapiGraphQLResponse } from "./IStrapiApi";
-
 import type { EBrandCategory } from "@/enums";
 
 export interface IBrand {

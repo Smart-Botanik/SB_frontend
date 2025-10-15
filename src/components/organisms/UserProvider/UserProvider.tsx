@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 
-import { userByToken, userSlice } from "@/store";
-import { useAppSelector, useAuthTokens, useDispatch } from "@/hooks";
-
 import { authTransport } from "@/api";
+import { useAppSelector, useAuthTokens, useDispatch } from "@/hooks";
+import { userByToken, userSlice } from "@/store";
+
 
 export const UserProvider: React.FC<React.PropsWithChildren> = ({
   children,

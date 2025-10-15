@@ -2,6 +2,8 @@ import { NoteField } from "../NoteField";
 
 import ScheduleIcon from "@/assets/diarySetup/schedule.svg?react";
 
+
+
 interface IScheduleProps {
   fieldName: string;
 }

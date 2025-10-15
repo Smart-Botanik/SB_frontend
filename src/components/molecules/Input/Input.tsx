@@ -1,5 +1,4 @@
 import { red } from "@ant-design/colors";
-
 import { Input as AntdInput, type InputProps, Typography } from "antd";
 
 interface IInputProps extends InputProps {

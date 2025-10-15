@@ -1,8 +1,7 @@
-import { authTransport } from "@/api";
-
-import { buildUpProductPreviewApiUrl } from "@/utils";
-
 import type { IPlantPreview, IPlantsService } from "@/interfaces";
+
+import { authTransport } from "@/api";
+import { buildUpProductPreviewApiUrl } from "@/utils";
 
 export const plantsService: IPlantsService = {
   getPlantPreview: (plantId) => {

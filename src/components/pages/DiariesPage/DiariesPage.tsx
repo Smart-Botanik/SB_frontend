@@ -1,18 +1,21 @@
 import React from "react";
+
 import { NavLink } from "react-router-dom";
+
+import { FileAddFilled } from "@ant-design/icons";
 import { Button, Card, Skeleton, Image, Flex, Pagination } from "antd";
 import classNames from "classnames";
-import { FileAddFilled } from "@ant-design/icons";
 import dayjs from "dayjs";
-
-import { DATE_FORMAT } from "@/constants";
-import { buildUpDiaryPageUrl, countTags } from "@/utils";
-import { useAppRouter, useDiaries } from "@/hooks";
 
 import styles from "./DiariesPage.module.scss";
 
 import posterMockUrl from "@/assets/poster_mock.jpg";
 import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
+import { DATE_FORMAT } from "@/constants";
+import { useAppRouter, useDiaries } from "@/hooks";
+import { buildUpDiaryPageUrl, countTags } from "@/utils";
+
+
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);

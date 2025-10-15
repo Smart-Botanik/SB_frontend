@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 
 import { AUTH_PAGE, DIARIES_URL } from "@/urls";
+
 import { useAppSelector } from "@/hooks";
 
 export const NavigateToDiariesPage = () => {

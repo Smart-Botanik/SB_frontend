@@ -1,8 +1,8 @@
+import type { ICommonStore } from "./ICommonStore";
 import type { IDiary } from "./IDiary";
 import type { ILoadingStatus } from "./ILoading";
-import type { ILoggedUser } from "./IUser";
 import type { ITag } from "./ITag";
-import type { ICommonStore } from "./ICommonStore";
+import type { ILoggedUser } from "./IUser";
 
 export interface IDiariesStoreState {
   items: IDiary[];

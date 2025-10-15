@@ -1,13 +1,13 @@
-import { authTransport } from "@/api";
+import { CREATE_DIARY_URL, DIARIES_API_URL } from "@/urls";
 
+import type { IDiariesService, IDiary, ICreateDiaryDto } from "@/interfaces";
+
+import { authTransport } from "@/api";
 import {
   buildUpDeleteDiaryApiUrl,
   buildUpDiaryIdApiUrl,
   buildUpUpdateDiaryApiUrl,
 } from "@/utils";
-import { CREATE_DIARY_URL, DIARIES_API_URL } from "@/urls";
-
-import type { IDiariesService, IDiary, ICreateDiaryDto } from "@/interfaces";
 
 export const diariesService: IDiariesService = {
   readDiary: (diaryId = "") =>

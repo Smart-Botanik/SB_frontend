@@ -1,15 +1,15 @@
 import React from "react";
-import { Avatar, List, Spin } from "antd";
+
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
+import { Avatar, List, Spin } from "antd";
 
 // import { useReadProductsInfiniteQuery } from "@/api";
-import { useProducts } from "@/hooks";
-
-import { EProductCategory } from "@/enums";
-
 import styles from "./ProductsList.module.scss";
 
 import type { IProduct } from "@/interfaces";
+
+import { EProductCategory } from "@/enums";
+import { useProducts } from "@/hooks";
 
 interface IProductsListProps {
   category: EProductCategory;

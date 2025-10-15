@@ -1,8 +1,9 @@
+import { HorizontalSelect } from "../HorizontalSelect";
+
+import GreenHouseIcon from "@/assets/greenhouse.svg?react";
 import IndoorIcon from "@/assets/indoor.svg?react";
 import OutdoorIcon from "@/assets/outdoor.svg?react";
-import GreenHouseIcon from "@/assets/greenhouse.svg?react";
 
-import { HorizontalSelect } from "../HorizontalSelect";
 
 export const RoomTypeSelect = () => {
   return (

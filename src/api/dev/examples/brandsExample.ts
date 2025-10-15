@@ -1,7 +1,7 @@
+
 import type { IBrand } from "@/interfaces";
 
 import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
-
 import { EProductCategory } from "@/enums";
 
 const avatarMocks: Record<string, string> = {

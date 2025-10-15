@@ -1,5 +1,6 @@
-import { EAuthForm } from "@/enums";
 import { BACKEND_URL } from "./constants";
+
+import { EAuthForm } from "@/enums";
 
 // index
 export const INDEX_PAGE = "/";

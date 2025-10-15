@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+
 import { Button, Flex, Input, Modal } from "antd";
 
 import { BrandsList } from "../../../Brands/organisms";
@@ -6,9 +7,9 @@ import { ProductsList } from "../../../Products/organisms";
 
 import styles from "./ProductsModa.module.scss";
 
-import { EBrandCategory, EProductCategory } from "@/enums";
-
 import type { IBrand, IProduct } from "@/interfaces";
+
+import { EBrandCategory, EProductCategory } from "@/enums";
 
 interface IProductsModalProps {
   brandCategory: EBrandCategory;

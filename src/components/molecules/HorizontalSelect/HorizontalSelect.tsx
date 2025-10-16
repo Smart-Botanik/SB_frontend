@@ -6,6 +6,9 @@ import styles from "./HorizontalSelect.module.scss";
 
 interface HorizontalSelectButton extends PropsWithChildren {
   icon: React.ReactNode;
+  active?: boolean;
+  disabled?: boolean;
+  onClick?: () => void;
 }
 
 export const HorizontalSelect = ({ children }: PropsWithChildren) => {
@@ -17,16 +20,22 @@ export const HorizontalSelect = ({ children }: PropsWithChildren) => {
 };
 
 HorizontalSelect.Button = function HorizontalSelectButton({
+  disabled,
   icon,
   children,
+  active,
+  onClick,
 }: HorizontalSelectButton) {
   return (
     <Button
+      disabled={disabled}
       color="green"
       className={styles.roomTypeBtn}
       iconPosition="start"
       size="middle"
       block
+      type={active ? "primary" : "default"}
+      onClick={onClick}
     >
       <div className={styles.roomTypeIcon}>{icon}</div>
       {children}

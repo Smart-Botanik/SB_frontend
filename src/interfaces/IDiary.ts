@@ -1,4 +1,3 @@
-
 import type { INote } from "./INote";
 import type { IProduct } from "./IProduct";
 import type { StrapiGraphQLResponse } from "./IStrapiApi";
@@ -25,12 +24,15 @@ export interface IDiary {
   // photos: IPhoto[];
 }
 
+export interface IDiaryDto extends Omit<IDiary, "id"> {
+  documentId: string;
+}
+
 export interface IDiaryPage extends IDiary {
   nutrients: IProduct[];
 }
 
-export interface IDiaryData
-  extends Pick<IDiary, "title" | "created" | "description" | "poster"> {}
+export interface IDiaryData extends Pick<IDiary, "title" | "created" | "description" | "poster"> {}
 
 export interface IDiaryPreview
   extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {}
@@ -43,15 +45,23 @@ export interface IDiaryCommonInfo extends Omit<IDiary, "notes"> {}
 export interface ICreateDiaryForm
   extends Pick<IDiary, "title" | "description" | "created" | "roomType"> {
   // ids
+  bloomLamps: IProduct[];
+  vegetationLamps: IProduct[];
+  substrates: IProduct[];
+  plants: IProduct[];
+  wateringType: EWateringType;
+  // posterId: string;
+}
+
+export interface ICreateDiaryDto
+  extends Omit<ICreateDiaryForm, "bloomLamps" | "vegetationLamps" | "substrates" | "plants"> {
   bloomLamps: string[];
   vegetationLamps: string[];
   substrates: string[];
   plants: string[];
-  wateringType: EWateringType;
-  posterId: string;
 }
 
-export interface ICreateDiaryDto extends ICreateDiaryForm {}
+export interface ICreateDiaryResponseDto extends StrapiGraphQLResponse<IDiaryDto, "createDiary"> {}
 
 export interface IReadDiaryDto {
   diaryId?: string;

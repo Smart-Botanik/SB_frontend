@@ -1,29 +1,52 @@
-import { AddButtonBar } from "@/molecules";
+import React, { useCallback } from "react";
 
-import { ProductsModal } from "../../../../Modals";
+import { useFormikContext } from "formik";
+
+import { ProductsBar } from "../ProductsBar";
+
+import type { ICreateDiaryForm, IProduct } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
 import { EBrandCategory, EProductCategory } from "@/enums";
-import { useModalManager } from "@/hooks";
 
-export const AddPlantBar = () => {
-  const { openModal, isOpened, closeModal } = useModalManager();
+interface IAddPlantBarProps {
+  fieldName: string;
+  disabled?: boolean;
+}
+
+export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }) => {
+  const formik = useFormikContext<ICreateDiaryForm>();
+  const field = fieldName as keyof ICreateDiaryForm;
+  const plants = formik.values[field] as IProduct[];
+
+  const handleRemove = useCallback(
+    (item: IProduct) => {
+      const currentItems = formik.values[field] as IProduct[];
+      const updatedItems = currentItems.filter(product => product.id !== item.id);
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
+
+  const items =
+    plants?.map((plant: IProduct) => (
+      <ProductsBar.Item
+        key={plant.id}
+        item={plant}
+        fieldName={fieldName}
+        onRemove={() => handleRemove(plant)}
+      />
+    )) || [];
 
   return (
-    <>
-      <AddButtonBar icon={<PlantIcon />} onClick={openModal}>
-        + Добавить растение
-      </AddButtonBar>
-      {isOpened && (
-        <ProductsModal
-          title="Добавить растение"
-          productCategory={EProductCategory.SEED}
-          brandCategory={EBrandCategory.BREADER}
-          onSelect={console.log}
-          open={isOpened}
-          onCancel={closeModal}
-        />
-      )}
-    </>
+    <ProductsBar
+      disabled={disabled}
+      icon={<PlantIcon />}
+      fieldName={fieldName}
+      addText="Добавить растение"
+      items={items}
+      productCategory={EProductCategory.SEED}
+      brandCategory={EBrandCategory.BREADER}
+    />
   );
 };

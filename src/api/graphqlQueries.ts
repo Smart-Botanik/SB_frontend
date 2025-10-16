@@ -2,11 +2,7 @@ import { gql } from "graphql-request";
 
 // brands
 export const READ_BRANDS_QUERY = gql`
-  query ReadBrandsQuery(
-    $pagination: PaginationArg
-    $category: String
-    $query: String
-  ) {
+  query ReadBrandsQuery($pagination: PaginationArg, $category: String, $query: String) {
     brands(
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }
@@ -67,6 +63,7 @@ export const READ_DIARY_QUERY = gql`
 export const CREATE_DIARY_MUTATION = gql`
   mutation CreateDiaryMutation($data: DiaryInput!) {
     createDiary(data: $data) {
+      documentId
       bloomLamps {
         documentId
       }
@@ -79,9 +76,6 @@ export const CREATE_DIARY_MUTATION = gql`
         documentId
       }
       wateringType
-      poster {
-        documentId
-      }
       roomType
     }
   }
@@ -120,11 +114,7 @@ export const DELETE_DIARY_MUTATION = gql`
 
 // products
 export const READ_PRODUCTS_QUERY = gql`
-  query ReadProductsQuery(
-    $pagination: PaginationArg
-    $category: String
-    $query: String
-  ) {
+  query ReadProductsQuery($pagination: PaginationArg, $category: String, $query: String) {
     products(
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }

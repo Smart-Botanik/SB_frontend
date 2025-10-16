@@ -1,26 +1,35 @@
 import React, { type PropsWithChildren } from "react";
 
-import { Button, Flex } from "antd";
+import { Button, Flex, Typography } from "antd";
 
 interface IAddButtonBarProps extends PropsWithChildren {
   icon: React.ReactNode;
+  className?: string;
+  block?: boolean;
+  disabled?: boolean;
+
   onClick: () => void;
 }
 
 export const AddButtonBar: React.FC<IAddButtonBarProps> = ({
+  disabled,
   icon,
+  className,
   children,
+  block,
 
   onClick,
 }) => {
   return (
     <Button
+      disabled={disabled}
       color="green"
       size="middle"
-      block
+      block={block}
       style={{
-        height: "86px",
+        height: "90px",
       }}
+      className={className}
       onClick={onClick}
     >
       <Flex vertical align="center" gap={4}>
@@ -33,7 +42,7 @@ export const AddButtonBar: React.FC<IAddButtonBarProps> = ({
           {icon}
         </div>
 
-        <span>{children}</span>
+        <Typography.Text style={{ fontSize: "13px" }}>{children}</Typography.Text>
       </Flex>
     </Button>
   );

@@ -9,6 +9,7 @@ import {
 
 import type {
   ICreateDiaryDto,
+  ICreateDiaryResponseDto,
   IDeleteDiarytDto,
   IDiary,
   IDiaryPreview,
@@ -19,12 +20,9 @@ import type {
 } from "@/interfaces";
 
 export const diariesApi = api.injectEndpoints({
-  endpoints: (build) => ({
-    getDiariesPreviews: build.query<
-      IGetDiariesPreviewsDtoResponse,
-      IPagination
-    >({
-      query: (pageParam) => ({
+  endpoints: build => ({
+    getDiariesPreviews: build.query<IGetDiariesPreviewsDtoResponse, IPagination>({
+      query: pageParam => ({
         url: "",
         method: "POST",
         body: {
@@ -47,7 +45,7 @@ export const diariesApi = api.injectEndpoints({
         },
       }),
     }),
-    createDiary: build.mutation<IDiary, ICreateDiaryDto>({
+    createDiary: build.mutation<ICreateDiaryResponseDto, ICreateDiaryDto>({
       query: ({
         bloomLamps,
         vegetationLamps,
@@ -56,21 +54,22 @@ export const diariesApi = api.injectEndpoints({
         plants,
         wateringType,
         roomType,
-        posterId,
+        // posterId,
       }) => ({
         url: "",
         method: "POST",
         body: {
           query: CREATE_DIARY_MUTATION,
           variables: {
-            bloomLamps,
-            vegetationLamps,
-            description,
-            title,
-            plants,
-            wateringType,
-            roomType,
-            posterId,
+            data: {
+              bloomLamps,
+              vegetationLamps,
+              description,
+              title,
+              plants,
+              wateringType,
+              roomType,
+            },
           },
         },
       }),
@@ -84,7 +83,7 @@ export const diariesApi = api.injectEndpoints({
         plants,
         wateringType,
         roomType,
-        posterId,
+        // posterId,
       }) => ({
         url: "",
         method: "POST",
@@ -98,7 +97,7 @@ export const diariesApi = api.injectEndpoints({
             plants,
             wateringType,
             roomType,
-            posterId,
+            // posterId,
           },
         },
       }),
@@ -198,5 +197,6 @@ export const {
   useGetDiariesPreviewsQuery,
   useReadDiaryQuery,
   useCreateDiaryMutation,
+  useUpdateDiaryMutation,
   useDeleteDiaryMutation,
 } = diariesApi;

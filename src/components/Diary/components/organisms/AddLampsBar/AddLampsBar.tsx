@@ -1,28 +1,52 @@
-import { AddButtonBar } from "@/molecules";
+import React, { useCallback } from "react";
 
-import { ProductsModal } from "../../../../Modals";
+import { useFormikContext } from "formik";
+
+import { ProductsBar } from "../ProductsBar";
+
+import type { ICreateDiaryForm, IProduct } from "@/interfaces";
 
 import LampIcon from "@/assets/led_lamp.svg?react";
-import { EProductCategory } from "@/enums";
-import { useModalManager } from "@/hooks";
+import { EBrandCategory, EProductCategory } from "@/enums";
 
+interface IAddLampsBarProps {
+  fieldName: string;
+  disabled?: boolean;
+}
 
-export const AddLampsBar = () => {
-  const { openModal, isOpened, closeModal } = useModalManager();
+export const AddLampsBar: React.FC<IAddLampsBarProps> = ({ fieldName, disabled }) => {
+  const formik = useFormikContext<ICreateDiaryForm>();
+  const field = fieldName as keyof ICreateDiaryForm;
+  const lamps = formik.values[field] as IProduct[];
+
+  const handleRemove = useCallback(
+    (item: IProduct) => {
+      const currentItems = formik.values[field] as IProduct[];
+      const updatedItems = currentItems.filter(product => product.id !== item.id);
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
+
+  const items =
+    lamps?.map((lamp: IProduct) => (
+      <ProductsBar.Item
+        key={lamp.id}
+        item={lamp}
+        fieldName={fieldName}
+        onRemove={() => handleRemove(lamp)}
+      />
+    )) || [];
 
   return (
-    <>
-      <AddButtonBar icon={<LampIcon />} onClick={openModal}>
-        + Добавить лампу
-      </AddButtonBar>
-      {isOpened && (
-        <ProductsModal
-          title="Добавить лампу"
-          category={EProductCategory.VENTILATION}
-          open={isOpened}
-          onCancel={closeModal}
-        />
-      )}
-    </>
+    <ProductsBar
+      disabled={disabled}
+      icon={<LampIcon />}
+      fieldName={fieldName}
+      addText="Добавить лампу"
+      items={items}
+      productCategory={EProductCategory.LAMP}
+      brandCategory={EBrandCategory.LAMP}
+    />
   );
 };

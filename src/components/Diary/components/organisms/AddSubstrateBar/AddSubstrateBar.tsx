@@ -1,27 +1,52 @@
-import { AddButtonBar } from "@/molecules";
+import React, { useCallback } from "react";
 
-import { ProductsModal } from "../../../../Modals";
+import { useFormikContext } from "formik";
+
+import { ProductsBar } from "../ProductsBar";
+
+import type { ICreateDiaryForm, IProduct } from "@/interfaces";
 
 import SubstrateIcon from "@/assets/substrate.svg?react";
-import { EProductCategory } from "@/enums";
-import { useModalManager } from "@/hooks";
+import { EBrandCategory, EProductCategory } from "@/enums";
 
-export const AddSubstrateBar = () => {
-  const { openModal, isOpened, closeModal } = useModalManager();
+interface IAddSubstrateBarProps {
+  fieldName: string;
+  disabled?: boolean;
+}
+
+export const AddSubstrateBar: React.FC<IAddSubstrateBarProps> = ({ fieldName, disabled }) => {
+  const formik = useFormikContext<ICreateDiaryForm>();
+  const field = fieldName as keyof ICreateDiaryForm;
+  const substrates = formik.values[field] as IProduct[];
+
+  const handleRemove = useCallback(
+    (item: IProduct) => {
+      const currentItems = formik.values[field] as IProduct[];
+      const updatedItems = currentItems.filter(product => product.id !== item.id);
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
+
+  const items =
+    substrates?.map((substrate: IProduct) => (
+      <ProductsBar.Item
+        key={substrate.id}
+        item={substrate}
+        fieldName={fieldName}
+        onRemove={() => handleRemove(substrate)}
+      />
+    )) || [];
 
   return (
-    <>
-      <AddButtonBar icon={<SubstrateIcon />} onClick={openModal}>
-        + Добавить субстрат
-      </AddButtonBar>
-      {isOpened && (
-        <ProductsModal
-          title="Добавить субстрат"
-          category={EProductCategory.SUBSTRATE}
-          open={isOpened}
-          onCancel={closeModal}
-        />
-      )}
-    </>
+    <ProductsBar
+      disabled={disabled}
+      icon={<SubstrateIcon />}
+      fieldName={fieldName}
+      addText="Добавить субстрат"
+      items={items}
+      productCategory={EProductCategory.SUBSTRATE}
+      brandCategory={EBrandCategory.SUBSTRATE}
+    />
   );
 };

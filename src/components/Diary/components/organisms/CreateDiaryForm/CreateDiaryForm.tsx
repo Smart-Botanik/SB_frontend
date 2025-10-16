@@ -7,7 +7,6 @@ import { Form, Formik, Field, type FieldProps } from "formik";
 
 import { Input, RoomTypeSelect } from "@/molecules";
 
-
 import { WateringTypeSelect } from "../../molecules";
 import { AddAirFilter } from "../AddAirFilter";
 import { AddGrowTentBar } from "../AddGrowTentBar";
@@ -18,35 +17,35 @@ import { AddVentilationBar } from "../AddVentilationBar";
 
 import styles from "./CreateDiaryForm.module.scss";
 
-import type { IDiary } from "@/interfaces";
+import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 
+import { ERoomType, EWateringType } from "@/enums";
 import { useCreatingDiary, useFeatureFlag } from "@/hooks";
 
 interface ICreateDiaryFormProps {
-  // isLoading: boolean;
-  // isFailed?: boolean;
   diary?: IDiary;
-  // editMode?: boolean;
-
-  // onSubmit?: (values: ICreatePlantForm | IPlant) => void;
-  // onClose?: () => void;
 }
 
 export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
   const { isCreating: isLoading, isCreatingFailed: isFailed, createDiary } = useCreatingDiary();
   const extended = useFeatureFlag("extendedDiaryFields");
 
+  const initialValues =
+    diary ||
+    ({
+      created: dayjs(new Date()).format(),
+      bloomLamps: [],
+      vegetationLamps: [],
+      plants: [],
+      substrates: [],
+      wateringType: EWateringType.MANUAL,
+      title: "",
+      description: "",
+      roomType: ERoomType.INDOOR,
+    } as ICreateDiaryForm);
+
   return (
-    <Formik
-      onSubmit={createDiary}
-      enableReinitialize
-      initialValues={
-        diary ||
-        ({
-          created: dayjs(new Date()).format(),
-        } as IDiary)
-      }
-    >
+    <Formik onSubmit={createDiary} enableReinitialize initialValues={initialValues}>
       {({ setFieldValue, handleSubmit }) => {
         return (
           <Form onSubmit={handleSubmit}>
@@ -70,12 +69,22 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
               </div>
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Растения: " layout="vertical" rules={[{ required: true }]}>
-                  <AddPlantBar />
+                  <AddPlantBar fieldName="plants" disabled={isLoading} />
+                </AntdForm.Item>
+              </div>
+              <div className={styles.formFieldWrapper}>
+                <AntdForm.Item label="Лампы для веги: " layout="vertical">
+                  <AddLampsBar fieldName="vegetationLamps" disabled={isLoading} />
+                </AntdForm.Item>
+              </div>
+              <div className={styles.formFieldWrapper}>
+                <AntdForm.Item label="Лампы для цвета: " layout="vertical">
+                  <AddLampsBar fieldName="bloomLamps" disabled={isLoading} />
                 </AntdForm.Item>
               </div>
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Тип помещения: " layout="vertical">
-                  <RoomTypeSelect />
+                  <RoomTypeSelect fieldName="roomType" disabled={isLoading} />
                 </AntdForm.Item>
               </div>
               {extended && (
@@ -85,16 +94,7 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
                       <AddGrowTentBar />
                     </AntdForm.Item>
                   </div>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Лампы для веги: " layout="vertical">
-                      <AddLampsBar />
-                    </AntdForm.Item>
-                  </div>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Лампы для цвета: " layout="vertical">
-                      <AddLampsBar />
-                    </AntdForm.Item>
-                  </div>
+
                   <div className={styles.formFieldWrapper}>
                     <AntdForm.Item label="Вентиляторы: " layout="vertical">
                       <AddVentilationBar />
@@ -115,12 +115,12 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
                   layout="vertical"
                   rules={[{ required: true }]}
                 >
-                  <WateringTypeSelect />
+                  <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
                 </AntdForm.Item>
               </div>
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Субстрат: " layout="vertical">
-                  <AddSubstrateBar />
+                  <AddSubstrateBar fieldName="substrates" disabled={isLoading} />
                 </AntdForm.Item>
               </div>
               <div className={styles.formFieldWrapper}>

@@ -1,4 +1,5 @@
 import type { StrapiGraphQLResponse } from "./IStrapiApi";
+import type { IGraphQLResponse, IPaginationMeta } from "./IApi";
 import type { EBrandCategory } from "@/enums";
 
 export interface IBrand {
@@ -27,5 +28,13 @@ export interface IBrands {
   brands: IBrand[];
 }
 
-export interface IReadBrandsResponseDto
-  extends StrapiGraphQLResponse<IBrandDto[], "brands"> {}
+export interface IReadBrandsResponseDto {
+  data: {
+    brands: {
+      data: IBrandDto[];
+      meta: {
+        pagination: IPaginationMeta;
+      };
+    };
+  };
+}

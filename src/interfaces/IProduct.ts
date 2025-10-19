@@ -1,12 +1,7 @@
+import type { IPaginationMeta } from "./IApi";
 import type { IBrand, IBrandDto } from "./IBrand";
-import type { IAvatar, StrapiGraphQLResponse } from "./IStrapiApi";
-import type {
-  EBrandCategory,
-  ELampType,
-  EProductCategory,
-  ESoilType,
-} from "@/enums";
-
+import type { IMediaSrc } from "./IStrapiApi";
+import type { ELampType, EProductCategory, ESoilType } from "@/enums";
 
 export interface ILampProperties {
   power: number;
@@ -20,7 +15,7 @@ export interface ISubstrateProperties {
 export interface IProduct {
   id: string;
   name: string;
-  avatar: IAvatar;
+  avatar: IMediaSrc;
   category: EProductCategory;
   brand?: IBrand;
 }
@@ -28,12 +23,17 @@ export interface IProductDto extends Omit<IProduct, "id" | "brand"> {
   documentId: string;
   brand: IBrandDto;
 }
-export interface IProductPreviewDto extends IProductDto {}
-export interface IProductPreview extends IProduct {}
+export interface IProductPreviewDto extends IProductDto {
+  previewType?: string;
+}
+export interface IProductPreview extends IProduct {
+  previewType?: string;
+}
 
 // export interface ILampPreview extends IProductPreview<ILampProperties> {}
-export interface ISubstratePreview
-  extends IProductPreview<ISubstrateProperties> {}
+export interface ISubstratePreview extends IProductPreview {
+  substrateType?: string;
+}
 
 export interface IReadProductsDto {
   brandId: string;
@@ -41,8 +41,17 @@ export interface IReadProductsDto {
   category: EProductCategory;
 }
 
-export interface IGetProductPreviewDtoResponse
-  extends StrapiGraphQLResponse<IProductPreview, "product"> {}
+export interface IGetProductPreviewDtoResponse {
+  product: IProductPreview;
+}
 
-export interface IGetProductsDtoResponse
-  extends StrapiGraphQLResponse<IProductDto[], "products"> {}
+export interface IGetProductsDtoResponse {
+  data: {
+    products: {
+      data: IProductDto[];
+      meta: {
+        pagination: IPaginationMeta;
+      };
+    };
+  };
+}

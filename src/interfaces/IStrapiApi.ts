@@ -8,12 +8,10 @@ export interface StrapiGraphQLError {
   };
 }
 
-type DynamicPath<Type, Path extends string> = {
-  [K in Path]: Type;
-};
-
 export interface StrapiGraphQLResponse<Type, Path extends string> {
-  data: DynamicPath<Type, Path>;
+  data: {
+    [K in Path]: Type;
+  };
   errors?: StrapiGraphQLError[];
 }
 

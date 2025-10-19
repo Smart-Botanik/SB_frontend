@@ -1,4 +1,3 @@
 import { AxiosError } from "axios";
 
-export interface IAxiosError
-  extends AxiosError<{ statusCode: number; message: string }> {}
+export type TIAxiosError = AxiosError<{ statusCode: number; message: string }>;

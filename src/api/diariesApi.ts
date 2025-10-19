@@ -1,3 +1,5 @@
+import { omit } from "lodash";
+
 import { api } from "./api";
 import {
   READ_DIARIES_PREVIEW_QUERY,
@@ -9,31 +11,52 @@ import {
 
 import type {
   ICreateDiaryDto,
-  ICreateDiaryResponseDto,
+  TCreateDiaryResponseDto,
   IDeleteDiarytDto,
   IDiary,
-  IDiaryPreview,
-  IGetDiariesPreviewsDtoResponse,
-  IPagination,
-  IReadDiaryDto,
-  IUpdateDiaryDto,
+  IReadDiaryRequestDto,
+  TGetDiariesPreviewsResponseDto,
+  TReadDiaryResponseDto,
+  IUpdateDiaryRequestDto,
+  TUpdateDiaryResponseDto,
+  TPaginationParams,
+  IGetDiariesPreviewsResponse,
 } from "@/interfaces";
 
 export const diariesApi = api.injectEndpoints({
   endpoints: build => ({
-    getDiariesPreviews: build.query<IGetDiariesPreviewsDtoResponse, IPagination>({
-      query: pageParam => ({
+    getDiariesPreviews: build.query<IGetDiariesPreviewsResponse, TPaginationParams>({
+      query: pagination => ({
         url: "",
         method: "POST",
         body: {
           query: READ_DIARIES_PREVIEW_QUERY,
           variables: {
-            pagination: pageParam,
+            pagination,
           },
         },
       }),
+      transformResponse: (
+        response: TGetDiariesPreviewsResponseDto
+      ): IGetDiariesPreviewsResponse => {
+        const pagination = response.data.diaries_connection.pageInfo;
+        const diaries = response.data.diaries_connection.nodes.map(diary => ({
+          ...omit(diary, "documentId"),
+          id: diary.documentId,
+          plants:
+            diary.plants?.map(plant => ({
+              ...plant,
+              id: plant.documentId,
+            })) ?? [],
+        }));
+
+        return {
+          diaries,
+          pagination,
+        };
+      },
     }),
-    readDiary: build.query<IDiary, IReadDiaryDto>({
+    readDiary: build.query<IDiary, IReadDiaryRequestDto>({
       query: ({ diaryId }) => ({
         url: "",
         method: "POST",
@@ -44,8 +67,14 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
+      transformResponse: (response: TReadDiaryResponseDto): IDiary => {
+        return {
+          ...omit(response.data.diary, "documentId"),
+          id: response.data.diary.documentId,
+        };
+      },
     }),
-    createDiary: build.mutation<ICreateDiaryResponseDto, ICreateDiaryDto>({
+    createDiary: build.mutation<IDiary, ICreateDiaryDto>({
       query: ({
         bloomLamps,
         vegetationLamps,
@@ -73,8 +102,14 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
+      transformResponse: (response: TCreateDiaryResponseDto): IDiary => {
+        return {
+          ...omit(response.data.createDiary, "documentId"),
+          id: response.data.createDiary.documentId,
+        };
+      },
     }),
-    updateDiary: build.mutation<IDiary, IUpdateDiaryDto>({
+    updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
         bloomLamps,
         vegetationLamps,
@@ -101,6 +136,12 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
+      transformResponse: (response: TUpdateDiaryResponseDto): IDiary => {
+        return {
+          ...omit(response.data.updateDiary, "documentId"),
+          id: response.data.updateDiary.documentId,
+        };
+      },
     }),
     deleteDiary: build.mutation<IDiary, IDeleteDiarytDto>({
       query: ({ diaryId }) => ({
@@ -116,83 +157,6 @@ export const diariesApi = api.injectEndpoints({
     }),
   }),
 });
-
-// export const diariesApi = createApi({
-//   reducerPath: "diariesApi",
-//   baseQuery: fetchBaseQuery(),
-//   tagTypes: ["Diaries", "Diary"],
-//   endpoints: (build) => ({
-//     getDiariesPreviews: build.query<IDiaryPreview[], string>({
-//       queryFn: async (userId: string) => {
-//         return diariesService
-//           .getDiariesPreviews()
-//           .then((data) => {
-//             return { data };
-//           })
-//           .catch((error) => {
-//             console.error(error);
-//             console.log("thrown");
-//             return { error };
-//           });
-//       },
-//       providesTags: (result) =>
-//         result
-//           ? [
-//               ...result.map(({ id }) => ({ type: "Diaries", id } as const)),
-//               { type: "Diaries", id: "LIST" },
-//             ]
-//           : [{ type: "Diaries", id: "LIST" }],
-//     }),
-//     readDiary: build.query<IDiary, IReadDiaryDto>({
-//       queryFn: async ({ diaryId }) => {
-//         return diariesService
-//           .readDiary(diaryId)
-//           .then((data) => ({ data }))
-//           .catch((error) => ({ error }));
-//       },
-//       providesTags: (result, error, { diaryId }) => [
-//         { type: "Diary", id: diaryId },
-//       ],
-//     }),
-//     createDiary: build.mutation<IDiary, ICreateDiaryDto>({
-//       queryFn: (payload) => {
-//         return diariesService
-//           .createDiary(payload)
-//           .then((data) => ({ data }))
-//           .catch((error) => ({ error }));
-//       },
-//       invalidatesTags: () => ["Diaries"],
-//     }),
-//     updateDiary: build.mutation<IDiary, IUpdateDiaryDto>({
-//       queryFn: ({ diary }) => {
-//         return diariesService
-//           .updateDiary(diary)
-//           .then((data) => ({ data }))
-//           .catch((error) => ({ error }));
-//       },
-//       invalidatesTags: (result) => [{ type: "Diaries", id: result?.id }],
-//     }),
-//     deleteDiary: build.mutation<IDeleteDiarytDto, IDeleteDiarytDto>({
-//       queryFn: ({ diaryId }) => {
-//         return diariesService
-//           .deleteDiary(diaryId)
-//           .then(() => ({
-//             data: {
-//               diaryId,
-//             },
-//           }))
-//           .catch((error) => ({ error }));
-//       },
-//       invalidatesTags: (result, error, { diaryId }) => [
-//         {
-//           type: "Diaries",
-//           id: diaryId,
-//         },
-//       ],
-//     }),
-//   }),
-// });
-
 export const {
   useGetDiariesPreviewsQuery,
   useReadDiaryQuery,

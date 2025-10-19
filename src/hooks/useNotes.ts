@@ -16,12 +16,14 @@ export const useNotes = (diaryId: string, startPage = 1) => {
       start: page,
       limit: page * OFFSET,
     });
-  const { data: notes, isLoading } = useReadNotesQuery({ diaryId, pagination });
+  const { data, isLoading } = useReadNotesQuery({ diaryId, pagination });
   const total = 50;
+
+  console.log("notes", data);
 
   return {
     page: pagination.start,
-    notes,
+    notes: data?.data.notes,
     isLoading,
     total,
 

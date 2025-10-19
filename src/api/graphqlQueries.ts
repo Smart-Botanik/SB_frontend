@@ -7,12 +7,22 @@ export const READ_BRANDS_QUERY = gql`
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }
     ) {
-      avatar {
-        url
+      data {
+        avatar {
+          url
+        }
+        name
+        category
+        documentId
       }
-      name
-      category
-      documentId
+      meta {
+        pagination {
+          total
+          page
+          pageSize
+          pageCount
+        }
+      }
     }
   }
 `;
@@ -20,13 +30,37 @@ export const READ_BRANDS_QUERY = gql`
 // diaries
 export const READ_DIARIES_PREVIEW_QUERY = gql`
   query DiariesPreviewQuery($pagination: PaginationArg) {
-    diaries(pagination: $pagination) {
-      title
-      description
-      documentId
-      poster {
-        url
+    diaries_connection(pagination: $pagination) {
+      nodes {
+        title
+        description
+        documentId
+        poster {
+          url
+        }
+        plants {
+          name
+          documentId
+          avatar {
+            url
+          }
+        }
       }
+      pageInfo {
+        total
+        page
+        pageSize
+        pageCount
+      }
+    }
+  }
+`;
+
+// Запрос для получения общего количества дневников
+export const GET_DIARIES_COUNT_QUERY = gql`
+  query GetDiariesCountQuery {
+    diaries(pagination: { limit: 1 }) {
+      title
     }
   }
 `;
@@ -35,6 +69,9 @@ export const READ_DIARY_QUERY = gql`
   query DiaryQuery($documentId: ID!) {
     diary(documentId: $documentId) {
       plants {
+        name
+        category
+        documentId
         brand {
           avatar {
             url
@@ -119,16 +156,26 @@ export const READ_PRODUCTS_QUERY = gql`
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }
     ) {
-      name
-      avatar {
-        url
-      }
-      brand {
+      data {
         name
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+        }
+        category
         documentId
       }
-      category
-      documentId
+      meta {
+        pagination {
+          total
+          page
+          pageSize
+          pageCount
+        }
+      }
     }
   }
 `;
@@ -145,6 +192,51 @@ export const READ_PRODUCT_QUERY = gql`
         category
         avatar {
           url
+        }
+      }
+    }
+  }
+`;
+
+// notes
+export const CREATE_NOTE_MUTATION = gql`
+  mutation CreateNoteMutation($data: NoteInput!) {
+    createNote(data: $data) {
+      dayOrder
+      description
+      diary {
+        documentId
+      }
+      height
+      humidity
+      lightSchedule
+      period
+      title
+      weekOrder
+    }
+  }
+`;
+
+export const READ_NOTES_QUERY = gql`
+  query ReadNotesPreviewsQuery($diaryId: ID!, $pagination: PaginationArg) {
+    notes(diaryId: $diaryId, pagination: $pagination) {
+      data {
+        documentId
+        dayOrder
+        diary {
+          documentId
+        }
+        humidity
+        period
+        title
+        weekOrder
+      }
+      meta {
+        pagination {
+          total
+          page
+          pageSize
+          pageCount
         }
       }
     }

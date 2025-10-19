@@ -1,6 +1,8 @@
+import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "./IApi";
 import type { INote } from "./INote";
-import type { IProduct } from "./IProduct";
-import type { StrapiGraphQLResponse } from "./IStrapiApi";
+import type { IProduct, IProductDto } from "./IProduct";
+import type { IMediaSrc } from "./IStrapiApi";
+import type { TRenameKeyRecursively } from "./utils";
 import type { ERoomType, EWateringType } from "@/enums";
 
 export interface IDiary {
@@ -8,7 +10,7 @@ export interface IDiary {
   title: string;
   created: string;
   description: string;
-  poster: string;
+  poster: IMediaSrc;
   plants: IProduct[];
   tents: IProduct[];
   vegetationLamps: IProduct[];
@@ -24,33 +26,43 @@ export interface IDiary {
   // photos: IPhoto[];
 }
 
-export interface IDiaryDto extends Omit<IDiary, "id"> {
-  documentId: string;
+export interface IDiaryPreview
+  extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {
+  plants: Omit<IProduct, "brand">[];
 }
 
 export interface IDiaryPage extends IDiary {
   nutrients: IProduct[];
 }
 
-export interface IDiaryData extends Pick<IDiary, "title" | "created" | "description" | "poster"> {}
-
-export interface IDiaryPreview
-  extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {}
-
-export interface IGetDiariesPreviewsDtoResponse
-  extends StrapiGraphQLResponse<IDiaryPreview[], "diaries"> {}
-
-export interface IDiaryCommonInfo extends Omit<IDiary, "notes"> {}
-
 export interface ICreateDiaryForm
   extends Pick<IDiary, "title" | "description" | "created" | "roomType"> {
-  // ids
   bloomLamps: IProduct[];
   vegetationLamps: IProduct[];
   substrates: IProduct[];
   plants: IProduct[];
   wateringType: EWateringType;
-  // posterId: string;
+}
+
+// DTOs
+
+export interface IDiaryDto extends Omit<IDiary, "id"> {
+  documentId: string;
+}
+
+export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id" | "plants"> {
+  plants: IProductDto[];
+  documentId: string;
+}
+
+export type TGetDiariesPreviewsResponseDto = TGraphQLCollectionResponse<
+  IDiaryPreviewDto,
+  "diaries"
+>;
+
+export interface IGetDiariesPreviewsResponse {
+  diaries: IDiaryPreview[];
+  pagination: IPagination;
 }
 
 export interface ICreateDiaryDto
@@ -61,15 +73,16 @@ export interface ICreateDiaryDto
   plants: string[];
 }
 
-export interface ICreateDiaryResponseDto extends StrapiGraphQLResponse<IDiaryDto, "createDiary"> {}
+export type TCreateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "createDiary">;
 
-export interface IReadDiaryDto {
+export interface IReadDiaryRequestDto {
   diaryId?: string;
 }
-export interface IUpdateDiaryDto extends ICreateDiaryDto {
-  // diary: IDiary;
+export type TReadDiaryResponseDto = IGraphQLResponse<IDiaryDto, "diary">;
+export interface IUpdateDiaryRequestDto extends ICreateDiaryDto {
+  documentId: string;
 }
-
-export interface IDeleteDiarytDto extends IReadDiaryDto {}
-export interface IExportDiaryDto extends IReadDiaryDto {}
-export interface IDiaryForm extends Omit<IDiary, "id"> {}
+export type TUpdateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "updateDiary">;
+export interface IDeleteDiarytDto {
+  diaryId: string;
+}

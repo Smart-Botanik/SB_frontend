@@ -9,13 +9,9 @@ import dayjs from "dayjs";
 
 import styles from "./DiariesPage.module.scss";
 
-import posterMockUrl from "@/assets/poster_mock.jpg";
-import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
-import { DATE_FORMAT } from "@/constants";
+import posterDefaultUrl from "@/assets/diary_default.png";
 import { useAppRouter, useDiaries } from "@/hooks";
-import { buildUpDiaryPageUrl, countTags } from "@/utils";
-
-
+import { buildUpDiaryPageUrl } from "@/utils";
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
@@ -36,10 +32,10 @@ const DiariesLoading: React.FC = () => {
 };
 
 export const DiariesPage = () => {
-  const { diaries, isLoading, page, setPage } = useDiaries();
+  const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
-  // console.log("diaries - isLoading - rest", diaries, isLoading, rest);
+  console.log("diaries - isLoading - rest", diaries);
 
   return (
     <div>
@@ -57,19 +53,10 @@ export const DiariesPage = () => {
       <div className={styles.listWrapper}>
         {!isLoading &&
           diaries?.map((diary, i) => {
-            // const tags = diary ? countTags(diary) : [];
-
             return (
               <div className={styles.diaryItem} key={diary.id}>
                 <NavLink to={buildUpDiaryPageUrl(diary.id)}>
-                  <Card
-                    title={diary.title}
-                    variant="borderless"
-                    hoverable
-                    // style={{
-                    //   cursor: "pointer",
-                    // }}
-                  >
+                  <Card title={diary.title} variant="borderless" hoverable>
                     <div>
                       <Flex vertical>
                         <span className={styles.date}>
@@ -77,7 +64,7 @@ export const DiariesPage = () => {
                         </span>
                         <Image
                           className={styles.image}
-                          src={posterMockUrl}
+                          src={diary.poster?.url || posterDefaultUrl}
                           alt="diary poster"
                           preview={false}
                         />
@@ -85,15 +72,19 @@ export const DiariesPage = () => {
 
                       <div>{diary.description} </div>
 
-                      <Flex align="center" justify="center" vertical gap={4}>
-                        <div>
-                          <img
-                            className={styles.breaderLogo}
-                            src={seedBankMock}
-                            alt={"diary poster - #" + i}
-                          />
-                          <span>00 seeds</span>
-                        </div>
+                      <Flex gap={4} justify="center">
+                        {diary.plants.slice(0, 3).map((plant, index, array) => (
+                          <Flex align="center" justify="center" gap={4} key={plant.id}>
+                            <img
+                              className={styles.breaderLogo}
+                              src={plant.avatar?.url}
+                              alt={"diary poster - #" + index}
+                            />
+                            <span>
+                              {plant.name} {index < array.length - 1 ? "," : ""}
+                            </span>
+                          </Flex>
+                        ))}
                       </Flex>
                     </div>
                   </Card>
@@ -102,7 +93,15 @@ export const DiariesPage = () => {
             );
           })}
 
-        <Pagination current={page} total={10} size="small" onChange={setPage} />
+        <Flex justify="end">
+          <Pagination
+            pageSize={pagination.pageSize}
+            current={pagination.page}
+            total={pagination.total}
+            size="small"
+            onChange={setPage}
+          />
+        </Flex>
       </div>
     </div>
   );

@@ -3,18 +3,18 @@ import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./graphqlQueries";
 
 import type {
   IPagination,
-  IProductPreview,
   IReadProductsDto,
   IGetProductsDtoResponse,
   IGetProductPreviewDtoResponse,
+  TPaginationParams,
 } from "@/interfaces";
 
 const PAGE_OFFSET = 30;
 
 const productsApi = api.injectEndpoints({
-  endpoints: (build) => ({
+  endpoints: build => ({
     getProductPreview: build.query<IGetProductPreviewDtoResponse, string>({
-      query: (productId) => {
+      query: productId => {
         return {
           url: "",
           method: "POST",
@@ -27,36 +27,43 @@ const productsApi = api.injectEndpoints({
         };
       },
     }),
-    readProducts: build.infiniteQuery<
-      IGetProductsDtoResponse,
-      IReadProductsDto,
-      IPagination
-    >({
-      infiniteQueryOptions: {
-        initialPageParam: {
-          start: 0,
-          limit: PAGE_OFFSET,
-        },
-        getNextPageParam: (lastPage, allPages, lastPageParam) => ({
-          start: lastPageParam.start + PAGE_OFFSET,
-          limit: PAGE_OFFSET,
-        }),
-      },
-      query: ({ pageParam, queryArg: { category, query } }) => {
-        return {
-          url: "",
-          method: "POST",
-          body: {
-            query: READ_PRODUCTS_QUERY,
-            variables: {
-              pagination: pageParam,
-              category,
-              query,
-            },
+    readProducts: build.infiniteQuery<IGetProductsDtoResponse, IReadProductsDto, TPaginationParams>(
+      {
+        infiniteQueryOptions: {
+          initialPageParam: {
+            page: 1,
+            pageSize: PAGE_OFFSET,
           },
-        };
-      },
-    }),
+          getNextPageParam: (lastPage, allPages, lastPageParam) => {
+            const nextPage = lastPageParam.page + 1;
+            const totalPages = lastPage.data.products.meta.pagination.pageCount;
+
+            if (nextPage > totalPages) {
+              return undefined; // Нет следующей страницы
+            }
+
+            return {
+              page: nextPage,
+              pageSize: PAGE_OFFSET,
+            };
+          },
+        },
+        query: ({ pageParam, queryArg: { category, query } }) => {
+          return {
+            url: "",
+            method: "POST",
+            body: {
+              query: READ_PRODUCTS_QUERY,
+              variables: {
+                pagination: pageParam,
+                category,
+                query,
+              },
+            },
+          };
+        },
+      }
+    ),
   }),
 });
 
@@ -114,5 +121,4 @@ const productsApi = api.injectEndpoints({
 //   }),
 // });
 
-export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } =
-  productsApi;
+export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } = productsApi;

@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { omit } from "lodash";
 
 import type {
-  IAxiosError,
+  TIAxiosError,
   IUserStoreState,
   IUserUpdateRequestDto,
   ILoginForm,
@@ -12,8 +12,6 @@ import type {
 import { authTransport } from "@/api";
 import { ELoadingState } from "@/enums";
 import { userService } from "@/services";
-
-
 
 const initialState: IUserStoreState = {
   userData: null,
@@ -32,28 +30,25 @@ const initialState: IUserStoreState = {
   },
 };
 
-export const userLogin = createAsyncThunk(
-  "user/login",
-  async (loginPayload: ILoginForm) => {
-    try {
-      const { jwt, user } = await userService.login(loginPayload);
+export const userLogin = createAsyncThunk("user/login", async (loginPayload: ILoginForm) => {
+  try {
+    const { jwt, user } = await userService.login(loginPayload);
 
-      authTransport.setTokens({
-        accessToken: jwt,
-        refreshToken: "",
-      });
+    authTransport.setTokens({
+      accessToken: jwt,
+      refreshToken: "",
+    });
 
-      return user;
-    } catch (e) {
-      const error = e as IAxiosError;
-      const message = error.response?.data.message || "";
+    return user;
+  } catch (e) {
+    const error = e as TIAxiosError;
+    const message = error.response?.data.message || "";
 
-      if (error.response?.data.statusCode !== 500) {
-        throw message;
-      }
+    if (error.response?.data.statusCode !== 500) {
+      throw message;
     }
   }
-);
+});
 
 export const userByToken = createAsyncThunk("user/userByToken", async () => {
   const user = authTransport.userByToken();
@@ -74,7 +69,7 @@ export const userRegistration = createAsyncThunk(
 
       return user;
     } catch (e) {
-      const error = e as IAxiosError;
+      const error = e as TIAxiosError;
       const message = error.response?.data.message || "";
 
       throw message;
@@ -98,11 +93,11 @@ export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    clearUser: (state) => {
+    clearUser: state => {
       state.userData = null;
     },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
       .addCase(userLogin.pending, (state, payload) => {
         state.logging.status = ELoadingState.PENDING;
@@ -116,7 +111,7 @@ export const userSlice = createSlice({
         state.logging.errorMessage = action.error.message;
       })
 
-      .addCase(userByToken.pending, (state) => {
+      .addCase(userByToken.pending, state => {
         state.logging.status = ELoadingState.PENDING;
       })
       .addCase(userByToken.fulfilled, (state, action) => {
@@ -124,11 +119,11 @@ export const userSlice = createSlice({
 
         state.userData = action.payload;
       })
-      .addCase(userByToken.rejected, (state) => {
+      .addCase(userByToken.rejected, state => {
         state.logging.status = ELoadingState.FAILED;
       })
 
-      .addCase(userRegistration.pending, (state) => {
+      .addCase(userRegistration.pending, state => {
         state.creating.status = ELoadingState.PENDING;
       })
       .addCase(userRegistration.fulfilled, (state, action) => {

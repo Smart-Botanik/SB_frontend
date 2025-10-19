@@ -1,5 +1,5 @@
 import type { INote, INoteForm } from "../INote";
-import type { IPagination } from "../IPagination";
+import type { IPagination } from "../IApi";
 
 export interface INotesService {
   readNotes: (diaryId: string, pagination: IPagination) => Promise<INote[]>;

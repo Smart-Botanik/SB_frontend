@@ -5,5 +5,6 @@ export * from "./getNoun";
 export * from "./getRandomFlatColor";
 export * from "./makeDiaryGallery";
 export * from "./renameObjKey";
+export * from "./renameProp";
 export * from "./transformUnits";
 export * from "./urlUtils";

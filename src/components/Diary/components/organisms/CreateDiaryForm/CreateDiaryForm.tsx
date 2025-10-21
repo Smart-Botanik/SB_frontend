@@ -38,10 +38,8 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
       vegetationLamps: [],
       plants: [],
       substrates: [],
-      wateringType: EWateringType.MANUAL,
       title: "",
       description: "",
-      roomType: ERoomType.INDOOR,
     } as ICreateDiaryForm);
 
   return (

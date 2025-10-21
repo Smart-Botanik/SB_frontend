@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
-import { Button, Flex, Input, Modal } from "antd";
+import { ArrowLeftOutlined } from "@ant-design/icons";
+import { Button, Flex, Input, Modal, Image } from "antd";
 
 import { BrandsList } from "../../../Brands/organisms";
 import { ProductsList } from "../../../Products/organisms";
@@ -46,24 +47,25 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
         </div>
       }
     >
-      <Flex
-        className={styles.inputWrapper}
-        vertical={false}
-        align="center"
-        gap={14}
-      >
+      <Flex className={styles.inputWrapper} vertical={false} align="center" gap={14}>
         {choosenBrand && (
-          <img
-            className={styles.chooseBrandImg}
-            src={choosenBrand.avatar}
-            alt="Selected Brand Image"
-          />
+          <>
+            <Button
+              icon={<ArrowLeftOutlined color="#000" />}
+              size="small"
+              variant="text"
+              color="default"
+              onClick={() => setChoosenBrand(undefined)}
+            />
+            <img
+              className={styles.chooseBrandImg}
+              src={choosenBrand.avatar.url}
+              alt="Selected Brand Image"
+            />
+          </>
         )}
-        <Input
-          placeholder="Поиск..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+
+        <Input placeholder="Поиск..." value={query} onChange={e => setQuery(e.target.value)} />
       </Flex>
 
       <div>
@@ -75,11 +77,7 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
             onSelect={onSelect}
           />
         ) : (
-          <BrandsList
-            category={brandCategory}
-            query={query}
-            onSelect={setChoosenBrand}
-          />
+          <BrandsList category={brandCategory} query={query} onSelect={setChoosenBrand} />
         )}
       </div>
     </Modal>

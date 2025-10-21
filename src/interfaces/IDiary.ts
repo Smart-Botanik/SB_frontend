@@ -35,13 +35,13 @@ export interface IDiaryPage extends IDiary {
   nutrients: IProduct[];
 }
 
-export interface ICreateDiaryForm
-  extends Pick<IDiary, "title" | "description" | "created" | "roomType"> {
-  bloomLamps: IProduct[];
-  vegetationLamps: IProduct[];
-  substrates: IProduct[];
-  plants: IProduct[];
-  wateringType: EWateringType;
+export interface ICreateDiaryForm extends Pick<IDiary, "title" | "description" | "created"> {
+  roomType?: ERoomType;
+  bloomLamps?: IProduct[];
+  vegetationLamps?: IProduct[];
+  substrates?: IProduct[];
+  plants?: IProduct[];
+  wateringType?: EWateringType;
 }
 
 // DTOs

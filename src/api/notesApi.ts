@@ -9,7 +9,7 @@ import type {
   ICreateNoteRequestDto,
   IGetNotesRequestDto,
   IGetNotesResponseDto,
-  IGraphQLPaginationArg,
+  TPaginationParams,
 } from "@/interfaces";
 
 export const notesApi = api.injectEndpoints({

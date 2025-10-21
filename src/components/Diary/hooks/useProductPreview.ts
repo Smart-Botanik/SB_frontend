@@ -4,7 +4,7 @@ export const useProductPreview = (productId: string) => {
   const { data, isLoading, isError } = useGetProductPreviewQuery(productId);
 
   return {
-    preview: data,
+    preview: data?.data.product,
     isLoading,
     isError,
   };

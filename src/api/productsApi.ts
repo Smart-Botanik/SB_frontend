@@ -1,19 +1,27 @@
+import { omit } from "lodash";
+
+import { renameProp } from "../utils";
+
 import { api } from "./api";
 import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./graphqlQueries";
 
 import type {
-  IPagination,
-  IReadProductsDto,
-  IGetProductsDtoResponse,
-  IGetProductPreviewDtoResponse,
+  TReadProductsResponseDto,
   TPaginationParams,
+  IReadProductsResponse,
+  IReadProductsRequestDto,
+  IProduct,
+  TReadProductPreviewResponseDto,
+  TReadProductPreviewResponse,
+  IBrand,
 } from "@/interfaces";
 
 const PAGE_OFFSET = 30;
+const PAGE = 1;
 
 const productsApi = api.injectEndpoints({
   endpoints: build => ({
-    getProductPreview: build.query<IGetProductPreviewDtoResponse, string>({
+    getProductPreview: build.query<TReadProductPreviewResponse, string>({
       query: productId => {
         return {
           url: "",
@@ -26,99 +34,72 @@ const productsApi = api.injectEndpoints({
           },
         };
       },
+      transformResponse: (
+        response: TReadProductPreviewResponseDto
+      ): TReadProductPreviewResponse => {
+        const product: IProduct = {
+          ...omit(response.data.product, "documentId"),
+          id: response.data.product.documentId,
+          brand: {
+            ...omit(response.data.product.brand, "documentId"),
+            id: response.data.product.brand.documentId,
+          },
+        };
+
+        return { data: { product } };
+      },
     }),
-    readProducts: build.infiniteQuery<IGetProductsDtoResponse, IReadProductsDto, TPaginationParams>(
-      {
-        infiniteQueryOptions: {
-          initialPageParam: {
-            page: 1,
-            pageSize: PAGE_OFFSET,
-          },
-          getNextPageParam: (lastPage, allPages, lastPageParam) => {
-            const nextPage = lastPageParam.page + 1;
-            const totalPages = lastPage.data.products.meta.pagination.pageCount;
-
-            if (nextPage > totalPages) {
-              return undefined; // Нет следующей страницы
-            }
-
-            return {
-              page: nextPage,
-              pageSize: PAGE_OFFSET,
-            };
-          },
+    readProducts: build.infiniteQuery<
+      IReadProductsResponse,
+      IReadProductsRequestDto,
+      TPaginationParams
+    >({
+      infiniteQueryOptions: {
+        initialPageParam: {
+          page: PAGE,
+          pageSize: PAGE_OFFSET,
         },
-        query: ({ pageParam, queryArg: { category, query } }) => {
+        getNextPageParam: (lastPage, allPages, lastPageParam) => {
+          const nextPage = lastPageParam.page + 1;
+          const pageCount = lastPage.pagination.pageCount;
+
+          if (nextPage > pageCount) {
+            return undefined; // Нет следующей страницы
+          }
+
           return {
-            url: "",
-            method: "POST",
-            body: {
-              query: READ_PRODUCTS_QUERY,
-              variables: {
-                pagination: pageParam,
-                category,
-                query,
-              },
-            },
+            page: nextPage,
+            pageSize: PAGE_OFFSET,
           };
         },
-      }
-    ),
+      },
+      query: ({ pageParam, queryArg: { category, query } }) => {
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: READ_PRODUCTS_QUERY,
+            variables: {
+              pagination: pageParam,
+              category,
+              query,
+            },
+          },
+        };
+      },
+      transformResponse: (response: TReadProductsResponseDto): IReadProductsResponse => {
+        return {
+          products: response.data.products_connection.nodes.map(product => {
+            return {
+              ...renameProp(product, "documentId", "id"),
+              brand: renameProp(product.brand, "documentId", "id") satisfies IBrand,
+            } satisfies IProduct;
+          }),
+          pagination: response.data.products_connection.pageInfo,
+        };
+      },
+    }),
   }),
 });
-
-// export const productsApi = createApi({
-//   reducerPath: "productsApi",
-//   baseQuery: fetchBaseQuery(),
-//   tagTypes: ["Products", "Product"],
-//   endpoints: (build) => ({
-//     getProductPreview: build.query<IProductPreview, string>({
-//       queryFn: (productId) => {
-//         return productsService
-//           .getProductPreview(productId)
-//           .then((data) => ({ data }))
-//           .catch((error) => ({ error }));
-//       },
-//       providesTags: (result, error, productId) => [
-//         { type: "Product", id: productId },
-//       ],
-//     }),
-//     readProducts: build.infiniteQuery<
-//       IProduct[],
-//       IReadProductsDto,
-//       IPagination
-//     >({
-//       infiniteQueryOptions: {
-//         initialPageParam: {
-//           start: 0,
-//           limit: PAGE_OFFSET,
-//         },
-//         getNextPageParam: (lastPage, allPages, lastPageParam) => ({
-//           start: lastPageParam.start + PAGE_OFFSET,
-//           limit: PAGE_OFFSET,
-//         }),
-//       },
-//       queryFn: async (data) => {
-//         return productsService
-//           .getProducts(data.queryArg, data.pageParam)
-//           .then((data) => {
-//             return { data };
-//           })
-//           .catch((error) => {
-//             return { error };
-//           });
-//       },
-//       providesTags: (result) =>
-//         result
-//           ? [
-//               ...result.pages
-//                 .flat()
-//                 .map(({ id }) => ({ type: "Products", id } as const)),
-//               { type: "Products", id: "LIST" },
-//             ]
-//           : [{ type: "Products", id: "LIST" }],
-//     }),
-//   }),
-// });
 
 export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } = productsApi;

@@ -1,4 +1,4 @@
-import type { IPaginationMeta } from "./IApi";
+import type { IPagination, IGraphQLResponse, TGraphQLCollectionResponse } from "./IApi";
 import type { IBrand, IBrandDto } from "./IBrand";
 import type { IMediaSrc } from "./IStrapiApi";
 import type { ELampType, EProductCategory, ESoilType } from "@/enums";
@@ -23,35 +23,19 @@ export interface IProductDto extends Omit<IProduct, "id" | "brand"> {
   documentId: string;
   brand: IBrandDto;
 }
-export interface IProductPreviewDto extends IProductDto {
-  previewType?: string;
-}
-export interface IProductPreview extends IProduct {
-  previewType?: string;
-}
 
-// export interface ILampPreview extends IProductPreview<ILampProperties> {}
-export interface ISubstratePreview extends IProductPreview {
-  substrateType?: string;
-}
+export type TReadProductPreviewResponseDto = IGraphQLResponse<IProductDto, "product">;
+export type TReadProductPreviewResponse = IGraphQLResponse<IProduct, "product">;
 
-export interface IReadProductsDto {
+export interface IReadProductsRequestDto {
   brandId: string;
   query: string;
   category: EProductCategory;
 }
 
-export interface IGetProductPreviewDtoResponse {
-  product: IProductPreview;
-}
+export type TReadProductsResponseDto = TGraphQLCollectionResponse<IProductDto, "products">;
 
-export interface IGetProductsDtoResponse {
-  data: {
-    products: {
-      data: IProductDto[];
-      meta: {
-        pagination: IPaginationMeta;
-      };
-    };
-  };
+export interface IReadProductsResponse {
+  products: IProduct[];
+  pagination: IPagination;
 }

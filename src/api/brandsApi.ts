@@ -1,34 +1,38 @@
+import { renameProp } from "../utils/renameProp";
+
 import { api } from "./api";
 import { READ_BRANDS_QUERY } from "./graphqlQueries";
 
 import type {
   IBrand,
   IReadBrandsDto,
-  IGraphQLPaginationArg,
-  IReadBrandsResponseDto,
+  TReadBrandsResponseDto,
+  TPaginationParams,
+  TReadBrandsResponse,
 } from "@/interfaces";
 
 const PAGE_OFFSET = 30;
+const PAGE = 1;
 
 const brandsApi = api.injectEndpoints({
   endpoints: build => ({
-    readBrands: build.infiniteQuery<IReadBrandsResponseDto, IReadBrandsDto, IGraphQLPaginationArg>({
+    readBrands: build.infiniteQuery<TReadBrandsResponse, IReadBrandsDto, TPaginationParams>({
       infiniteQueryOptions: {
         initialPageParam: {
-          page: 1,
-          limit: PAGE_OFFSET,
+          page: PAGE,
+          pageSize: PAGE_OFFSET,
         },
         getNextPageParam: (lastPage, allPages, lastPageParam) => {
           const nextPage = lastPageParam.page + 1;
-          const totalPages = lastPage.data.brands.meta.pagination.pageCount;
+          const pageCount = lastPage.pagination.pageCount;
 
-          if (nextPage > totalPages) {
+          if (nextPage > pageCount) {
             return undefined; // Нет следующей страницы
           }
 
           return {
             page: nextPage,
-            limit: PAGE_OFFSET,
+            pageSize: lastPageParam.pageSize,
           };
         },
       },
@@ -44,6 +48,14 @@ const brandsApi = api.injectEndpoints({
               query,
             },
           },
+        };
+      },
+      transformResponse: (response: TReadBrandsResponseDto): TReadBrandsResponse => {
+        return {
+          brands: response.data.brands_connection.nodes.map(brand => {
+            return renameProp(brand, "documentId", "id") satisfies IBrand;
+          }),
+          pagination: response.data.brands_connection.pageInfo,
         };
       },
     }),

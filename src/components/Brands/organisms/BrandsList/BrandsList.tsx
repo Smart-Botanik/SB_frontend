@@ -17,17 +17,16 @@ interface IBrandsListProps {
   onSelect: (brand: IBrand) => void;
 }
 
-export const BrandsList: React.FC<IBrandsListProps> = ({
-  category,
-  query,
-  onSelect,
-}) => {
-  const { brands, isLoading, fetchNextPage } = useBrands(query, category);
+export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSelect }) => {
+  const { brands, isLoading, isLastPage, fetchNextPage } = useBrands(query, category);
+
+  console.log("brands", brands, isLastPage);
 
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
-    onChange: (entry) => {
-      if (entry.isIntersecting && !isLoading) {
+    onChange: entry => {
+      console.log("entry", entry, isLoading, isLastPage);
+      if (entry.isIntersecting && !isLoading && !isLastPage) {
         fetchNextPage();
       }
     },
@@ -40,10 +39,10 @@ export const BrandsList: React.FC<IBrandsListProps> = ({
       size="small"
       footer={
         <div ref={ref} className={styles.spinner}>
-          {isLoading && <Spin />}
+          <Spin spinning={!isLastPage} />
         </div>
       }
-      renderItem={(item) => (
+      renderItem={item => (
         <>
           {console.log("item", item)}
           <List.Item

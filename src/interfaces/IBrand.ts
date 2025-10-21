@@ -1,12 +1,10 @@
-import type { StrapiGraphQLResponse } from "./IStrapiApi";
-import type { IGraphQLResponse, IPaginationMeta } from "./IApi";
+import type { IPagination, TGraphQLCollectionResponse } from "./IApi";
+import type { IMediaSrc } from "./IStrapiApi";
 import type { EBrandCategory } from "@/enums";
 
 export interface IBrand {
   id: string;
-  avatar: {
-    url: string;
-  };
+  avatar: IMediaSrc;
   name: string;
   category: EBrandCategory;
 }
@@ -28,13 +26,9 @@ export interface IBrands {
   brands: IBrand[];
 }
 
-export interface IReadBrandsResponseDto {
-  data: {
-    brands: {
-      data: IBrandDto[];
-      meta: {
-        pagination: IPaginationMeta;
-      };
-    };
-  };
+export type TReadBrandsResponseDto = TGraphQLCollectionResponse<IBrandDto, "brands">;
+
+export interface TReadBrandsResponse {
+  brands: IBrand[];
+  pagination: IPagination;
 }

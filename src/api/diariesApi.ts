@@ -21,6 +21,7 @@ import type {
   TUpdateDiaryResponseDto,
   TPaginationParams,
   IGetDiariesPreviewsResponse,
+  IDiaryPreview,
 } from "@/interfaces";
 
 export const diariesApi = api.injectEndpoints({
@@ -33,6 +34,7 @@ export const diariesApi = api.injectEndpoints({
           query: READ_DIARIES_PREVIEW_QUERY,
           variables: {
             pagination,
+            sort: ["createdAt:desc"],
           },
         },
       }),
@@ -40,7 +42,7 @@ export const diariesApi = api.injectEndpoints({
         response: TGetDiariesPreviewsResponseDto
       ): IGetDiariesPreviewsResponse => {
         const pagination = response.data.diaries_connection.pageInfo;
-        const diaries = response.data.diaries_connection.nodes.map(diary => ({
+        const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
           ...omit(diary, "documentId"),
           id: diary.documentId,
           plants:

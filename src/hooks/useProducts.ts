@@ -1,34 +1,19 @@
-import { useReadProductsInfiniteQuery } from "../api";
-
-import type { IProduct } from "../interfaces";
 import type { EProductCategory } from "@/enums";
 
-import { renameObjKey } from "@/utils";
+import { useReadProductsInfiniteQuery } from "@/api";
 
-
-export const useProducts = (
-  query: string,
-  category: EProductCategory,
-  brandId: string
-) => {
+export const useProducts = (query: string, category: EProductCategory, brandId: string) => {
   const { data, fetchNextPage, isLoading } = useReadProductsInfiniteQuery({
     brandId,
     category,
     query,
   });
 
-  const products = data?.pages.reduce(
-    (acc, cur) => [
-      ...acc,
-      ...(cur.data.products?.map((product) => {
-        return {
-          ...renameObjKey(product, "documentId", "id"),
-          brand: renameObjKey(product.brand, "documentId", "id"),
-        } satisfies IProduct;
-      }) || []),
-    ],
-    [] as IProduct[]
-  );
+  const products = data?.pages.flatMap(page => page.products);
+  const pagination = data?.pages.at(-1)?.pagination;
+  const page = pagination?.page ?? 0;
+  const pageCount = pagination?.pageCount ?? 0;
+  const isLastPage = (data?.pages?.length ?? 0) > 0 && page >= pageCount;
 
-  return { products, isLoading, fetchNextPage };
+  return { products, isLoading, isLastPage, fetchNextPage };
 };

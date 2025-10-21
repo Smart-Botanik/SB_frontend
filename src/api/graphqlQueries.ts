@@ -3,11 +3,11 @@ import { gql } from "graphql-request";
 // brands
 export const READ_BRANDS_QUERY = gql`
   query ReadBrandsQuery($pagination: PaginationArg, $category: String, $query: String) {
-    brands(
+    brands_connection(
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }
     ) {
-      data {
+      nodes {
         avatar {
           url
         }
@@ -15,13 +15,11 @@ export const READ_BRANDS_QUERY = gql`
         category
         documentId
       }
-      meta {
-        pagination {
-          total
-          page
-          pageSize
-          pageCount
-        }
+      pageInfo {
+        total
+        page
+        pageSize
+        pageCount
       }
     }
   }
@@ -29,12 +27,13 @@ export const READ_BRANDS_QUERY = gql`
 
 // diaries
 export const READ_DIARIES_PREVIEW_QUERY = gql`
-  query DiariesPreviewQuery($pagination: PaginationArg) {
-    diaries_connection(pagination: $pagination) {
+  query DiariesPreviewQuery($pagination: PaginationArg, $sort: [String]) {
+    diaries_connection(pagination: $pagination, sort: $sort) {
       nodes {
         title
         description
         documentId
+        createdAt
         poster {
           url
         }
@@ -152,11 +151,11 @@ export const DELETE_DIARY_MUTATION = gql`
 // products
 export const READ_PRODUCTS_QUERY = gql`
   query ReadProductsQuery($pagination: PaginationArg, $category: String, $query: String) {
-    products(
+    products_connection(
       pagination: $pagination
       filters: { name: { contains: $query }, category: { eq: $category } }
     ) {
-      data {
+      nodes {
         name
         avatar {
           url
@@ -168,13 +167,11 @@ export const READ_PRODUCTS_QUERY = gql`
         category
         documentId
       }
-      meta {
-        pagination {
-          total
-          page
-          pageSize
-          pageCount
-        }
+      pageInfo {
+        total
+        page
+        pageSize
+        pageCount
       }
     }
   }

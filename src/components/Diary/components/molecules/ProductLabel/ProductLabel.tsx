@@ -4,8 +4,9 @@ import { Skeleton } from "antd";
 
 import { InfoItem } from "@/molecules";
 
-
 import { useProductPreview } from "../../../hooks";
+
+import type { IProduct } from "@/interfaces";
 
 import conditionerSvg from "@/assets/air_conditioner.svg";
 import filterSvg from "@/assets/air_filter.svg";
@@ -16,8 +17,7 @@ import ventilationSvg from "@/assets/ventilation_fan.svg";
 import { EProductCategory } from "@/enums";
 
 interface IProductLabelProps {
-  productId: string;
-  productCategory: EProductCategory;
+  product: IProduct;
 }
 
 const getDefaultIcon = (productCategory: EProductCategory) => {
@@ -44,19 +44,12 @@ const getDefaultIcon = (productCategory: EProductCategory) => {
   return defaultSvg;
 };
 
-export const ProductLabel: React.FC<IProductLabelProps> = ({
-  productCategory,
-  productId,
-}) => {
-  const { preview } = useProductPreview(productId);
-
-  return !preview ? (
-    <Skeleton.Avatar active size="large" shape="circle" />
-  ) : (
+export const ProductLabel: React.FC<IProductLabelProps> = ({ product }) => {
+  return (
     <InfoItem
-      icon={preview?.brand?.avatar || getDefaultIcon(productCategory)}
-      title={preview!.name}
-      subTitle={preview?.brand?.title || ""}
+      icon={product?.brand?.avatar?.url || getDefaultIcon(product.category)}
+      title={product.name}
+      subTitle={product?.brand?.name || ""}
     />
   );
 };

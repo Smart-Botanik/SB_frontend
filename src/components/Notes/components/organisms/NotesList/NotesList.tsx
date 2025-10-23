@@ -18,20 +18,29 @@ interface INotesListProps {
 }
 
 export const NotesList: React.FC<INotesListProps> = ({ diaryId = "", onAdd }) => {
-  const { page, notes, isLoading, total, setPage } = useNotes(diaryId);
+  const { notes, isLoading, pagination, setPage } = useNotes(diaryId);
 
   const items: CollapseProps["items"] = notes?.map(note => ({
     label: (
-      <Flex gap={12}>
-        <Typography.Text>
-          {note.status.dayOrder ? note.status.dayOrder + " День" : ""}
-        </Typography.Text>
-        <Typography.Text>
-          {note.status.weekOrder ? note.status.weekOrder + " Неделя" : ""}
-        </Typography.Text>
-        <Typography.Text>
-          {note.status.period ? <PeriodTag color={note.status.period} /> : ""}
-        </Typography.Text>
+      <Flex vertical gap={4}>
+        {note.title && <Typography.Text>{note.title}</Typography.Text>}
+        <Flex gap={4} align="center">
+          <Typography.Text
+            style={{
+              fontSize: 12,
+            }}
+          >
+            {note.dayOrder ? note.dayOrder + " День." : ""}
+          </Typography.Text>
+          <Typography.Text
+            style={{
+              fontSize: 12,
+            }}
+          >
+            {note.weekOrder ? note.weekOrder + " Неделя." : ""}
+          </Typography.Text>
+          <Typography.Text>{note.period ? <PeriodTag color={note.period} /> : ""}</Typography.Text>
+        </Flex>
       </Flex>
     ),
     // @todo Переименовать Statistics?
@@ -49,7 +58,12 @@ export const NotesList: React.FC<INotesListProps> = ({ diaryId = "", onAdd }) =>
       </Flex>
       <Collapse size="small" className={styles.collapse} items={items} />;
       <Flex justify="end">
-        <Pagination size="small" current={page} total={total} onChange={setPage} />
+        <Pagination
+          size="small"
+          current={pagination?.page}
+          total={pagination?.total}
+          onChange={setPage}
+        />
       </Flex>
     </Flex>
   );

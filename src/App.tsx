@@ -25,7 +25,6 @@ import {
 import { DiaryPage, DiaryPageLayout, CreateDiaryForm } from "./components/Diary";
 import { CreateNoteForm, NotePage } from "./components/Notes";
 
-import { useDiaries } from "@/hooks";
 import { persistor, store } from "@/store";
 
 import "./featureFlags";

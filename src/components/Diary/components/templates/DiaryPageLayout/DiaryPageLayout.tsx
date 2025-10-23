@@ -2,15 +2,8 @@ import React from "react";
 
 import { Outlet } from "react-router-dom";
 
-import {
-  DeleteOutlined,
-  EditOutlined,
-  ExportOutlined,
-  EyeOutlined,
-  SettingOutlined,
-} from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, SettingOutlined } from "@ant-design/icons";
 import { Breadcrumb, Button, Divider, Dropdown, Flex, Space, Typography } from "antd";
-import classNames from "classnames";
 import dayjs from "dayjs";
 
 // import { LampItem, ProductLabel, Sub }
@@ -18,18 +11,13 @@ import { SubstrateLabel, ProductLabel, LampItem } from "../..";
 
 import styles from "./DiaryPageLayout.module.scss";
 
-import { EPeriod, EProductCategory } from "@/enums";
-import { useAppRouter, useDiaryPage, useFeatureFlag } from "@/hooks";
+import { EPeriod } from "@/enums";
+import { useAppRouter, useDiaryPage } from "@/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage } = useDiaryPage();
-  const { goToViewDiaryPage, goToDiariesPage, goToEditDiaryPage, goToReportPage } = useAppRouter();
-  const extended = useFeatureFlag("extendedDiaryFields");
-
+  const { goToViewDiaryPage, goToDiariesPage, goToEditDiaryPage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
-  // const handleReportMode = () => goToReportPage(diaryPage?.id || "");
-
-  console.log(diaryPage);
 
   return (
     <>
@@ -56,22 +44,26 @@ export const DiaryPageLayout: React.FC = () => {
       />
 
       <>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginBottom: "14px",
-            overflow: "hidden",
-          }}
-        >
-          <div>
-            <Typography.Title level={4} className={styles.paragraph}>
+        <Flex vertical={false} justify="space-between" gap={14}>
+          <Flex justify="start" vertical>
+            <Typography.Title
+              level={4}
+              style={{
+                margin: 0,
+              }}
+            >
               {diaryPage?.title}
             </Typography.Title>
-            <Typography.Paragraph className={classNames(styles.paragraph, styles.created)}>
-              {dayjs(diaryPage?.created).format("MMM YYYY")}
+            <Typography.Paragraph
+              style={{
+                textAlign: "left",
+                marginBottom: 30,
+                color: "rgba(0,0,0,0.45)",
+              }}
+            >
+              {dayjs(diaryPage?.created).format("DD MMMM YYYY")}
             </Typography.Paragraph>
-          </div>
+          </Flex>
           <div>
             <Dropdown
               menu={{
@@ -111,14 +103,16 @@ export const DiaryPageLayout: React.FC = () => {
               </Button>
             </Dropdown>
           </div>
-        </div>
-        <Flex gap={12} wrap>
+        </Flex>
+        <Flex gap={24} wrap>
           {diaryPage?.plants.map(item => (
-            <ProductLabel
-              key={item.id}
-              productId={item.id}
-              productCategory={EProductCategory.SEED}
-            />
+            <ProductLabel key={item.id} product={item} />
+          ))}
+          {diaryPage?.vegetationLamps?.map(lamp => (
+            <LampItem product={lamp} period={EPeriod.VEGA} key={lamp.id} />
+          ))}
+          {diaryPage?.bloomLamps?.map(lamp => (
+            <LampItem product={lamp} period={EPeriod.BLOOM} key={lamp.id} />
           ))}
           {/* {diaryPage?.nutrients.map(item => (
             <ProductLabel

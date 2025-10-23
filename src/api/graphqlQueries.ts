@@ -67,6 +67,13 @@ export const GET_DIARIES_COUNT_QUERY = gql`
 export const READ_DIARY_QUERY = gql`
   query DiaryQuery($documentId: ID!) {
     diary(documentId: $documentId) {
+      documentId
+      title
+      description
+      createdAt
+      poster {
+        url
+      }
       plants {
         name
         category
@@ -80,18 +87,40 @@ export const READ_DIARY_QUERY = gql`
           documentId
         }
       }
-      documentId
-      notes {
-        documentId
-      }
-      poster {
-        url
-      }
       substrates {
         name
         documentId
       }
-      title
+      bloomLamps {
+        documentId
+        name
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+        }
+        category
+        avatar {
+          url
+        }
+      }
+      vegetationLamps {
+        documentId
+        name
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+        }
+        category
+        avatar {
+          url
+        }
+      }
     }
   }
 `;
@@ -215,9 +244,9 @@ export const CREATE_NOTE_MUTATION = gql`
 `;
 
 export const READ_NOTES_QUERY = gql`
-  query ReadNotesPreviewsQuery($diaryId: ID!, $pagination: PaginationArg) {
-    notes(diaryId: $diaryId, pagination: $pagination) {
-      data {
+  query ReadNotesPreviewsQuery($pagination: PaginationArg, $filters: NoteFiltersInput) {
+    notes_connection(pagination: $pagination, filters: $filters) {
+      nodes {
         documentId
         dayOrder
         diary {
@@ -228,13 +257,11 @@ export const READ_NOTES_QUERY = gql`
         title
         weekOrder
       }
-      meta {
-        pagination {
-          total
-          page
-          pageSize
-          pageCount
-        }
+      pageInfo {
+        total
+        page
+        pageSize
+        pageCount
       }
     }
   }

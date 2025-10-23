@@ -1,31 +1,29 @@
 import { useState } from "react";
 
-import type { IPagination } from "@/interfaces";
+import type { TPaginationParams } from "@/interfaces";
 
 import { useReadNotesQuery } from "@/api";
 
-const OFFSET = 15;
+const PAGE_OFFSET = 30;
+const START_PAGE = 1;
 
-export const useNotes = (diaryId: string, startPage = 1) => {
-  const [pagination, setPagination] = useState<IPagination>({
-    start: startPage,
-    limit: OFFSET,
+export const useNotes = (diaryId: string) => {
+  const [pagination, setPagination] = useState<TPaginationParams>({
+    page: START_PAGE,
+    pageSize: PAGE_OFFSET,
   });
+
   const setPage = (page: number) =>
     setPagination({
-      start: page,
-      limit: page * OFFSET,
+      page: page,
+      pageSize: page * PAGE_OFFSET,
     });
   const { data, isLoading } = useReadNotesQuery({ diaryId, pagination });
-  const total = 50;
-
-  console.log("notes", data);
 
   return {
-    page: pagination.start,
-    notes: data?.data.notes,
+    pagination: data?.pagination,
+    notes: data?.notes || [],
     isLoading,
-    total,
 
     setPage,
   };

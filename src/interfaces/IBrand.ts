@@ -18,10 +18,6 @@ export interface IReadBrandsDto {
   category?: EBrandCategory;
 }
 
-// export interface IReadBrandsResponseDto {
-//   brands: IBrandDto[];
-// }
-
 export interface IBrands {
   brands: IBrand[];
 }

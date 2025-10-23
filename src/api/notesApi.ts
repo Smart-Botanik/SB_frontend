@@ -4,12 +4,10 @@ import { api } from "./api";
 import { CREATE_NOTE_MUTATION, READ_NOTES_QUERY } from "./graphqlQueries";
 
 import type {
-  INotePreviewTransformed,
   ICreateNoteResponseDto,
-  ICreateNoteRequestDto,
   IGetNotesRequestDto,
-  IGetNotesResponseDto,
-  TPaginationParams,
+  TGetNotesResponseDto,
+  IGetNotesResponse,
 } from "@/interfaces";
 
 export const notesApi = api.injectEndpoints({
@@ -31,26 +29,39 @@ export const notesApi = api.injectEndpoints({
         },
       }),
     }),
-    readNotes: build.query<INotePreviewTransformed[], IGetNotesRequestDto>({
+    readNotes: build.query<IGetNotesResponse, IGetNotesRequestDto>({
       query: ({ diaryId, pagination }) => ({
         url: "",
         method: "POST",
         body: {
           query: READ_NOTES_QUERY,
           variables: {
-            diaryId,
             pagination,
+            filters: {
+              diary: {
+                documentId: {
+                  eq: diaryId,
+                },
+              },
+            },
           },
         },
       }),
-      transformResponse: (response: IGetNotesResponseDto): INotePreviewTransformed[] => {
-        return response.data.notes.data.map(({ diary, ...note }) => ({
+      transformResponse: (response: TGetNotesResponseDto): IGetNotesResponse => {
+        const notes = response.data.notes_connection.nodes.map(note => ({
           ...omit(note, "documentId"),
           id: note.documentId,
           diary: {
-            id: diary.documentId,
+            ...omit(note.diary, "documentId"),
+            id: note.diary.documentId,
           },
         }));
+        const pagination = response.data.notes_connection.pageInfo;
+
+        return {
+          notes,
+          pagination,
+        };
       },
     }),
   }),

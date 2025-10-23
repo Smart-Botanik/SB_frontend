@@ -1,34 +1,19 @@
 import React, { useEffect } from "react";
 
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
-import {
-  Button,
-  List,
-  Flex,
-  type CollapseProps,
-  Collapse,
-  Typography,
-  Pagination,
-} from "antd";
-import classNames from "classnames";
-
-import { PeriodTag } from "@/atoms";
+import { Flex, Typography, Divider } from "antd";
 
 import { NotesList } from "../../../../Notes";
 
 import styles from "./DiaryPage.module.scss";
 
 import { useAppRouter, useDiaryPage } from "@/hooks";
-import { calcDayCount } from "@/utils";
-
 
 export const DiaryPage: React.FC = () => {
-  const { diaryId, noteId } = useParams();
+  const { diaryId } = useParams();
   const { diaryPage } = useDiaryPage();
-
   const { goToCreateNotePage, goToDiariesPage } = useAppRouter();
-  const activeNoteId = noteId;
 
   useEffect(() => {
     if (!diaryId) {
@@ -40,19 +25,16 @@ export const DiaryPage: React.FC = () => {
     <>
       <Flex vertical>
         <Flex justify="space-between">
-          {/* {diaryPage?.description && (
-              <>
-                <Typography.Paragraph className={styles.description}>
-                  {diaryPage?.description}
-                </Typography.Paragraph>
-                <Divider />
-              </>
-            )} */}
+          {diaryPage?.description && (
+            <>
+              <Typography.Paragraph className={styles.description}>
+                {diaryPage?.description}
+              </Typography.Paragraph>
+            </>
+          )}
         </Flex>
-        <NotesList
-          diaryId={diaryId}
-          onAdd={() => goToCreateNotePage(diaryId)}
-        />
+        <Divider />
+        <NotesList diaryId={diaryId} onAdd={() => goToCreateNotePage(diaryId)} />
       </Flex>
     </>
   );

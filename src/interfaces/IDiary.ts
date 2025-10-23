@@ -12,7 +12,7 @@ export interface IDiary {
   description: string;
   poster: IMediaSrc;
   plants: IProduct[];
-  tents: IProduct[];
+  // tents: IProduct[];
   vegetationLamps: IProduct[];
   bloomLamps: IProduct[];
   // ventilationFans: IProduct[];
@@ -46,8 +46,13 @@ export interface ICreateDiaryForm extends Pick<IDiary, "title" | "description" |
 
 // DTOs
 
-export interface IDiaryDto extends Omit<IDiary, "id"> {
+export interface IDiaryDto
+  extends Omit<IDiary, "id" | "bloomLamps" | "vegetationLamps" | "plants" | "substrates"> {
   documentId: string;
+  bloomLamps: IProductDto[];
+  vegetationLamps: IProductDto[];
+  plants: IProductDto[];
+  substrates: IProductDto[];
 }
 
 export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id" | "plants"> {

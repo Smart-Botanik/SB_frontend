@@ -2,19 +2,13 @@ import React from "react";
 
 import { EllipsisOutlined } from "@ant-design/icons";
 import { Button, Flex, Typography, Image } from "antd";
-import dayjs from "dayjs";
-
 
 import { PeriodTag, Tag } from "@/atoms";
 import { BrandAvatarAsync } from "@/molecules";
 
-
-
 import { Separator } from "../../../atoms/Separator";
-import { ChartLine } from "../../../organisms/WeekView/ChartLine";
 import { Height } from "../Height";
 import { Humidity } from "../Humidity";
-import { LampDistance } from "../LampDistance";
 import { Temp } from "../Temp";
 
 import styles from "./Statistics.module.scss";
@@ -32,12 +26,13 @@ interface IStatisticsProps {
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
   // const extended = useFeatureFlag("extendedNoteFields");
+  const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temp;
 
   return (
     <Flex vertical>
       <Flex
         justify="space-between"
-        align="center"
+        align="start"
         vertical={false}
         style={{
           paddingTop: "0.35rem",
@@ -57,102 +52,102 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
               level={5}
               style={{
                 margin: 0,
+                fontSize: 12,
               }}
             >
-              {activeNote.status.dayOrder} День. {activeNote.status.weekOrder}
-              Неделя.
+              <Flex gap={6}>
+                <span>{activeNote.dayOrder} День.</span>
+                <span>{activeNote.weekOrder} Неделя.</span>
+              </Flex>
             </Typography.Title>
-            <Flex vertical>
-              {/* {activeNote.status.period.toUpperCase()} */}
-              <PeriodTag color={activeNote.status.period as EPeriod}>
-                {activeNote.status.period}
-              </PeriodTag>
-              {/* Добавить отображение даты? (Дополнительный checkbox при создании) */}
-              {/* {dayjs(activeNote.created).format("DD MMMM YYYY")} */}
-            </Flex>
+            {/* {activeNote.status.period.toUpperCase()} */}
+            <PeriodTag color={activeNote.period as EPeriod}>{activeNote.period}</PeriodTag>
+            {/* Добавить отображение даты? (Дополнительный checkbox при создании) */}
+            {/* {dayjs(activeNote.created).format("DD MMMM YYYY")} */}
           </Flex>
         </Flex>
         <Button
           icon={<EllipsisOutlined />}
           type="text"
-          onClick={(e) => {
+          onClick={e => {
             e.stopPropagation();
           }}
         />
       </Flex>
 
-      <Separator className={styles.separator} />
       <Flex justify="center">
         {activeNote.poster && (
-          <Image
-            width={180}
-            src={activeNote.poster}
-            onClick={(e) => {
-              e.stopPropagation();
-            }}
-          />
+          <>
+            <Separator className={styles.separator} />
+            <Image
+              width={180}
+              src={activeNote.poster.url}
+              onClick={e => {
+                e.stopPropagation();
+              }}
+            />
+          </>
         )}
       </Flex>
-      <Separator className={styles.separator} />
-      <Typography.Paragraph>{activeNote.description}</Typography.Paragraph>
+      {activeNote.description && (
+        <>
+          <Separator className={styles.separator} />
+          <Typography.Paragraph>{activeNote.description}</Typography.Paragraph>
+        </>
+      )}
       {/* <Separator className={styles.separator} />
        */}
-      <Separator className={styles.separator}>Статистика</Separator>
 
-      <Flex wrap className={styles.root}>
-        {activeNote.status.height && (
-          <Height height={activeNote.status.height} />
-        )}
-        {activeNote.status.humidity && (
-          <Humidity humidity={activeNote.status.humidity} />
-        )}
+      {statisticsShown && (
+        <>
+          <Separator className={styles.separator}>Статистика</Separator>
+          <Flex wrap className={styles.root}>
+            {activeNote.height && <Height height={activeNote.height} />}
+            {activeNote.humidity && <Humidity humidity={activeNote.humidity} />}
 
-        {/* {extended && (
-          <> */}
-        {/* {activeNote.status.co2 && <Co2 co2={activeNote.status.co2} />} */}
+            {/* {extended && (
+         <> */}
+            {/* {activeNote.co2 && <Co2 co2={activeNote.co2} />} */}
 
-        {/* {activeNote.status.nightAirTemp && (
-              <NightAirTemp temp={activeNote.status.nightAirTemp.value} />
-            )}
-            {activeNote.status.smell && (
-              <SmellLvl smell={activeNote.status.smell} />
-            )}
-            {activeNote.status.solutionTemp && (
-              <SolutionTemp solutionTemp={activeNote.status.solutionTemp} />
-            )}
-            {activeNote.status.substrateTemp && (
-              <SubstrateTemp substrateTemp={activeNote.status.substrateTemp} />
-            )} */}
-        {/* </>
-        )} */}
-        {activeNote.status.lampDistance && (
-          <LampDistance distance={activeNote.status.lampDistance} />
-        )}
-        {activeNote.status.temp && <Temp temp={activeNote.status.temp} />}
-      </Flex>
+            {/* {activeNote.nightAirTemp && (
+             <NightAirTemp temp={activeNote.nightAirTemp.value} />
+           )}
+           {activeNote.smell && (
+             <SmellLvl smell={activeNote.smell} />
+           )}
+           {activeNote.solutionTemp && (
+             <SolutionTemp solutionTemp={activeNote.solutionTemp} />
+           )}
+           {activeNote.substrateTemp && (
+             <SubstrateTemp substrateTemp={activeNote.substrateTemp} />
+           )} */}
+            {/* </>
+       )} */}
+            {/* {activeNote.lampDistance && (
+         <LampDistance distance={activeNote.lampDistance} />
+       )} */}
+            {activeNote.temp && <Temp temp={activeNote.temp} />}
+          </Flex>
+        </>
+      )}
 
-      {activeNote.status.tags && (
+      {activeNote.tags && (
         <div className={styles.techniques}>
           <Separator className={styles.separator}>Теги</Separator>
           <Flex wrap gap={12}>
-            {activeNote.status.tags.map((tag) => (
+            {activeNote.tags.map(tag => (
               <Tag checked key={tag.id} icon={tag.icon} name={tag.name} />
             ))}
           </Flex>
         </div>
       )}
 
-      {!!activeNote.status.watering.length && (
+      {!!activeNote?.watering?.length && (
         <div>
           <Separator className={styles.separator}>Полив</Separator>
           <Flex vertical gap={28}>
-            {activeNote.status.watering.map((watering) => {
-              console.log("watering", watering);
+            {activeNote.watering.map(watering => {
               const nutrients = watering.nutrients;
-              const totalAmount = nutrients.reduce(
-                (acc, cur) => acc + (cur.value || 0),
-                0
-              );
 
               return (
                 <Flex key={watering.id} gap={4} vertical>
@@ -164,9 +159,9 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                     {watering.createdAt}
                   </Typography.Text>
 
-                  {nutrients.map((nutrient) => (
+                  {nutrients.map(nutrient => (
                     <Flex gap={12} key={nutrient.id}>
-                      <BrandAvatarAsync brandId={nutrient.brand_id} />
+                      <BrandAvatarAsync brandId={nutrient.brand?.id || ""} />
                       <Flex
                         style={{
                           width: "100%",
@@ -183,9 +178,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                           {nutrient.name}
                         </Typography.Text>
                         <Flex gap={6} align="center" style={{ width: "90%" }}>
-                          <ChartLine
-                            percents={(nutrient.value / totalAmount) * 100}
-                          />
+                          {/* <ChartLine percents={(nutrient / totalAmount) * 100} /> */}
                           <Typography.Text
                             style={{
                               textWrap: "nowrap",

@@ -1,11 +1,10 @@
-import type { IPagination, IGraphQLResponse, IPaginationMeta } from "./IApi";
+import type { IPagination, TGraphQLCollectionResponse } from "./IApi";
 import type { IFileDto } from "./IFileDto";
 import type { INutrientItem } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
-import type { StrapiGraphQLResponse } from "./IStrapiApi";
 import type { ITag } from "./ITag";
-import type { ILengthRecord, ITdsRecord, ITemperatureRecord, IVolumeRecord } from "./Records";
-import type { EPeriod, ETrainingType } from "@/enums";
+import type { ITdsRecord, ITemperatureRecord, IVolumeRecord } from "./Records";
+import type { EPeriod } from "@/enums";
 
 interface ISolution {
   pH?: number;
@@ -55,30 +54,22 @@ export interface INote {
   // photos?: IPhoto[];
 }
 
-export interface INoteDto extends Omit<INote, "id" | "photos"> {
+export interface INoteDto extends Omit<INote, "id" | "photos" | "diary"> {
   diary: {
     documentId: string;
   };
   documentId: string;
 }
 
-export interface INotePreview
-  extends Pick<
-    INote,
-    "id" | "dayOrder" | "period" | "weekOrder" | "title" | "humidity" | "diaryId"
-  > {}
+export type TNotePreview = Pick<
+  INote,
+  "id" | "dayOrder" | "period" | "weekOrder" | "title" | "humidity"
+>;
 
-export interface INotePreviewDto extends Omit<INotePreview, "id" | "diaryId"> {
+export interface INotePreviewDto extends Omit<TNotePreview, "id" | "diaryId"> {
   documentId: string;
   diary: {
     documentId: string;
-  };
-}
-
-export interface INotePreviewTransformed extends Omit<INotePreviewDto, "documentId"> {
-  id: string;
-  diary: {
-    id: string;
   };
 }
 
@@ -94,7 +85,7 @@ export interface ICreateNoteDto {
   noteForm: INoteForm;
 }
 
-export interface ICreateNoteRequestDto extends Pick<ICreateNoteDto, "diaryId" | "noteForm"> {}
+export type TCreateNoteRequestDto = Pick<ICreateNoteDto, "diaryId" | "noteForm">;
 
 export interface ICreateNoteResponseDto {
   createNote: INoteDto;
@@ -112,16 +103,12 @@ export interface IDeleteNoteDto {
 
 export interface IGetNotesRequestDto {
   diaryId: string;
-  pagination: IGraphQLPaginationArg;
+  pagination: IPaginationParams;
 }
 
-export interface IGetNotesResponseDto {
-  data: {
-    notes: {
-      data: INotePreviewDto[];
-      meta: {
-        pagination: IPaginationMeta;
-      };
-    };
-  };
+export interface IGetNotesResponse {
+  notes: INotePreview[];
+  pagination: IPagination;
 }
+
+export type TGetNotesResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;

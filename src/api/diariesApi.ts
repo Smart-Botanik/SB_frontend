@@ -73,6 +73,50 @@ export const diariesApi = api.injectEndpoints({
         return {
           ...omit(response.data.diary, "documentId"),
           id: response.data.diary.documentId,
+          bloomLamps:
+            response.data.diary.bloomLamps?.map(lamp => ({
+              ...omit(lamp, "documentId"),
+              id: lamp.documentId,
+              brand: lamp.brand
+                ? {
+                    ...omit(lamp.brand, "documentId"),
+                    id: lamp.brand.documentId,
+                  }
+                : undefined,
+            })) ?? [],
+          vegetationLamps:
+            response.data.diary.vegetationLamps?.map(lamp => ({
+              ...omit(lamp, "documentId"),
+              id: lamp.documentId,
+              brand: lamp.brand
+                ? {
+                    ...omit(lamp.brand, "documentId"),
+                    id: lamp.brand.documentId,
+                  }
+                : undefined,
+            })) ?? [],
+          plants:
+            response.data.diary.plants?.map(plant => ({
+              ...omit(plant, "documentId"),
+              id: plant.documentId,
+              brand: plant.brand
+                ? {
+                    ...omit(plant.brand, "documentId"),
+                    id: plant.brand.documentId,
+                  }
+                : undefined,
+            })) ?? [],
+          substrates:
+            response.data.diary.substrates?.map(substrate => ({
+              ...omit(substrate, "documentId"),
+              id: substrate.documentId,
+              brand: substrate.brand
+                ? {
+                    ...omit(substrate.brand, "documentId"),
+                    id: substrate.brand.documentId,
+                  }
+                : undefined,
+            })) ?? [],
         };
       },
     }),

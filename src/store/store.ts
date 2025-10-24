@@ -6,16 +6,7 @@ import { commonSlice } from "./commonSlice";
 import { diariesSlice } from "./diariesSlice";
 import { userSlice } from "./userSlice";
 
-import {
-  api,
-  // brandsApiGrphql,
-  // diariesApi,
-  // notesApi,
-  // plantsApi,
-  // productsApi,
-  // productsGrphqlApi,
-  // tagsApi,
-} from "@/api";
+import { api } from "@/api";
 
 const persistedUserReducer = persistReducer(
   {
@@ -32,17 +23,8 @@ export const store = configureStore({
     [diariesSlice.reducerPath]: diariesSlice.reducer,
     [userSlice.reducerPath]: persistedUserReducer,
     [api.reducerPath]: api.reducer,
-    // [brandsApi.reducerPath]: brandsApi.reducer,
-    // [diariesApi.reducerPath]: diariesApi.reducer,
-    // [plantsApi.reducerPath]: plantsApi.reducer,
-    // [productsApi.reducerPath]: productsApi.reducer,
-    // [notesApi.reducerPath]: notesApi.reducer,
-    // [tagsApi.reducerPath]: tagsApi.reducer,
-    // [productsGrphqlApi.reducerPath]: productsGrphqlApi.reducer,
-    // [brandsApiGrphql.reducerPath]: brandsApiGrphql.reducer,
-    // [diariesApiGraphql.reducerPath]: diariesApiGraphql.reducer,
   },
-  middleware: (getDefaultMiddleware) =>
+  middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: false,
     }).concat(api.middleware),

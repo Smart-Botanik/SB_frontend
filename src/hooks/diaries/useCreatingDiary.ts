@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import { useAppRouter } from "./ui";
+import { useAppRouter } from "../ui";
 
-import type { ICreateDiaryForm } from "../interfaces";
+import type { ICreateDiaryForm } from "../../interfaces";
 
 import { useCreateDiaryMutation } from "@/api";
 import { ERoomType, EWateringType } from "@/enums";
@@ -36,7 +36,7 @@ export const useCreatingDiary = () => {
         substrates: substrates?.map(substrate => substrate.id) || [],
         created: created as string,
       }).then(({ data }) => {
-        goToViewDiaryPage(data?.data.createDiary.documentId);
+        goToViewDiaryPage(data?.id);
       });
     },
     [createDiary, goToViewDiaryPage]

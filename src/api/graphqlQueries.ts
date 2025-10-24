@@ -266,3 +266,16 @@ export const READ_NOTES_QUERY = gql`
     }
   }
 `;
+
+export const READ_TAGS_QUERY = gql`
+  query ReadTagsQuery {
+    tags {
+      documentId
+      name
+      icon {
+        url
+      }
+      type
+    }
+  }
+`;

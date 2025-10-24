@@ -5,9 +5,11 @@ import SVG from "react-inlinesvg";
 import { Button, Flex, Skeleton } from "antd";
 import { Field, useField, type FieldProps } from "formik";
 
+import { useTags } from "../../hooks/useTags";
+
 import type { INote, ITag } from "@/interfaces";
 
-import { useGetTagsQuery } from "@/api";
+// import { useGetTagsQuery } from "@/api";
 
 interface ITagsRadioProps {
   fieldName: string;
@@ -16,17 +18,15 @@ interface ITagsRadioProps {
 export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
   const [field, _, { setValue }] = useField<ITag[]>(fieldName);
 
-  const {
-    data: tags,
-    isLoading: tagsLoading,
-    isSuccess: tagsLoaded,
-  } = useGetTagsQuery();
+  const { tags, isLoading: tagsLoading, isSuccess: tagsLoaded } = useTags();
+
+  console.log("tags - tags - tags", tags);
 
   const onSelect = (tag: ITag) => {
-    const checked = !!field.value?.find((item) => item.id === tag.id);
+    const checked = !!field.value?.find(item => item.id === tag.id);
 
     if (checked) {
-      const value = field.value.filter((item) => item.id !== tag.id);
+      const value = field.value.filter(item => item.id !== tag.id);
       setValue(value);
       return;
     }
@@ -48,9 +48,9 @@ export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
       )}
       {tagsLoaded && (
         <Field name={fieldName}>
-          {({ field }: FieldProps<INote["status"]["tags"]>) => {
-            return tags?.map((tag) => {
-              const checked = !!field.value?.find((item) => item.id === tag.id);
+          {({ field }: FieldProps<INote["tags"]>) => {
+            return tags?.map(tag => {
+              const checked = !!field.value?.find(item => item.id === tag.id);
 
               return (
                 <Button
@@ -60,7 +60,7 @@ export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
                   }}
                   type={checked ? "primary" : "default"}
                   onClick={() => onSelect(tag)}
-                  icon={<SVG src={tag.icon} width={18} />}
+                  icon={<SVG src={tag.icon.url} width={18} />}
                 >
                   {tag.name}
                 </Button>

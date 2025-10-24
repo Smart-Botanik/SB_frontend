@@ -1,26 +1,16 @@
 import React from "react";
 
-import {
-  Divider,
-  Flex,
-  Input,
-  Typography,
-  Select,
-  Button,
-  Form as AntdForm,
-} from "antd";
+import { useParams } from "react-router-dom";
+
+import { Divider, Flex, Input, Typography, Select, Button, Form as AntdForm } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
 import { Field, type FieldProps, Form, Formik } from "formik";
 
-
 import { PhotoController } from "@/molecules";
-
-
 
 import { PeriodTag } from "../../../../atoms";
 import { TagsRadio } from "../../../../Tags/components";
-
 
 import styles from "./CreateNoteForm.module.scss";
 import {
@@ -37,37 +27,40 @@ import { WateringField } from "./WateringField";
 
 import type { INoteForm } from "@/interfaces";
 
-import { generateNote } from "@/api/dev/examples";
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { periodTranslations } from "@/constants";
 import { EPeriod } from "@/enums";
-import { useFeatureFlag } from "@/hooks";
+import { useCreatingNote, useFeatureFlag } from "@/hooks";
 
 interface ICreateNoteFormProps {
   note?: INoteForm;
 }
 
 export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
+  const { diaryId } = useParams();
   const extended = useFeatureFlag("extendedNoteFields");
-  const note = generateNote();
+  const { createNote, isLoading, error } = useCreatingNote(diaryId || "");
 
-  const initialValues =
-    note ||
-    ({
-      created: dayjs(new Date()).format(),
-      title: "",
-      description: "",
-      status: {
-        watering: [],
-      },
-    } as unknown as INoteForm);
+  const initialValues = {
+    created: dayjs(new Date()).format(),
+    // title: "",
+    // description: "",
+    // watering: [],
+    // tags: [],
+    // dayOrder: 0,
+    // period: EPeriod.DAY,
+    // weekOrder: 0,
+    // height: 0,
+    // humidity: 0,
+    // temp: {
+    //   value: 0,
+    //   unit: ETemperatureUnit.C,
+    // },
+    // lightSchedule: 0,
+  } as INoteForm;
 
   return (
-    <Formik<INoteForm>
-      enableReinitialize
-      onSubmit={console.log}
-      initialValues={initialValues}
-    >
+    <Formik<INoteForm> enableReinitialize onSubmit={console.log} initialValues={initialValues}>
       {({ setFieldValue, handleSubmit }) => (
         <Form onSubmit={handleSubmit}>
           <div className={classNames(styles.formFieldWrapper)}>
@@ -101,7 +94,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                 {({ field }: FieldProps) => (
                   <div>
                     <PhotoController
-                      onChange={(photos) => setFieldValue("photos", photos)}
+                      onChange={photos => setFieldValue("photos", photos)}
                       photos={field.value}
                       // disabled={isLoading}
                     />
@@ -145,9 +138,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
               >
                 {/* День, Неделя, Период */}
                 <AntdForm.Item
-                  label={
-                    <Typography.Text strong>Выберите день: </Typography.Text>
-                  }
+                  label={<Typography.Text strong>Выберите день: </Typography.Text>}
                   layout="vertical"
                 >
                   <Flex align="start" gap={12}>
@@ -174,9 +165,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                               // disabled={isLoading}
                               // error={isFailed}
                               value={field.value}
-                              onChange={({ target: { value } }) =>
-                                setFieldValue(field.name, value)
-                              }
+                              onChange={({ target: { value } }) => setFieldValue(field.name, value)}
                             />
                           </Flex>
                         )}
@@ -191,15 +180,13 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                               defaultValue="1"
                               size="small"
                               style={{ width: 180 }}
-                              onChange={(value) => {
+                              onChange={value => {
                                 setFieldValue(field.name, value);
                               }}
-                              options={Array.from({ length: 30 }).map(
-                                (_, i) => ({
-                                  value: i + 1 + "",
-                                  label: `Неделя: ${i + 1}`,
-                                })
-                              )}
+                              options={Array.from({ length: 30 }).map((_, i) => ({
+                                value: i + 1 + "",
+                                label: `Неделя: ${i + 1}`,
+                              }))}
                             />
                           </Flex>
                         )}
@@ -213,24 +200,16 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                             <Select
                               size="small"
                               style={{ width: 180 }}
-                              onChange={(value) => {
+                              onChange={value => {
                                 form.setFieldValue(field.name, value);
                               }}
                               labelRender={({ value, label }) => {
-                                return (
-                                  <PeriodTag color={value as EPeriod}>
-                                    {label}
-                                  </PeriodTag>
-                                );
+                                return <PeriodTag color={value as EPeriod}>{label}</PeriodTag>;
                               }}
                               optionRender={({ label, value }) => {
-                                return (
-                                  <PeriodTag color={value as EPeriod}>
-                                    {label}
-                                  </PeriodTag>
-                                );
+                                return <PeriodTag color={value as EPeriod}>{label}</PeriodTag>;
                               }}
-                              options={Object.values(EPeriod).map((period) => ({
+                              options={Object.values(EPeriod).map(period => ({
                                 value: period,
                                 label: periodTranslations[period],
                               }))}
@@ -251,9 +230,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   <Divider className={styles.divider} />
                   {/* Рост, Температура, etc... */}
                   <AntdForm.Item
-                    label={
-                      <Typography.Text strong>Характеристики: </Typography.Text>
-                    }
+                    label={<Typography.Text strong>Характеристики: </Typography.Text>}
                     layout="vertical"
                   >
                     <Flex vertical gap={8}>

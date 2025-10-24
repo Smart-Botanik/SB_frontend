@@ -1,7 +1,7 @@
-import { useReadBrandsInfiniteQuery } from "../api";
-
-import type { IBrand, IPagination } from "../interfaces";
 import type { EBrandCategory } from "@/enums";
+import type { IBrand, IPagination } from "@/interfaces";
+
+import { useReadBrandsInfiniteQuery } from "@/api";
 
 function calculateLastPage(total: number, pageSize: number) {
   if (total <= 0) {

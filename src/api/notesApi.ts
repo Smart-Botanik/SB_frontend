@@ -4,6 +4,8 @@ import { api } from "./api";
 import { CREATE_NOTE_MUTATION, READ_NOTES_QUERY } from "./graphqlQueries";
 
 import type {
+  ICreateNoteRequestDto,
+  INote,
   ICreateNoteResponseDto,
   IGetNotesRequestDto,
   TGetNotesResponseDto,
@@ -12,7 +14,7 @@ import type {
 
 export const notesApi = api.injectEndpoints({
   endpoints: build => ({
-    createNote: build.mutation<ICreateNoteResponseDto, ICreateNoteRequestDto>({
+    createNote: build.mutation<INote, ICreateNoteRequestDto>({
       query: ({ diaryId, noteForm }) => ({
         url: "",
         method: "POST",
@@ -28,6 +30,16 @@ export const notesApi = api.injectEndpoints({
           },
         },
       }),
+      transformResponse: (response: ICreateNoteResponseDto): INote => {
+        return {
+          ...omit(response.createNote, "documentId"),
+          id: response.createNote.documentId,
+          diary: {
+            ...omit(response.createNote.diary, "documentId"),
+            id: response.createNote.diary.documentId,
+          },
+        };
+      },
     }),
     readNotes: build.query<IGetNotesResponse, IGetNotesRequestDto>({
       query: ({ diaryId, pagination }) => ({

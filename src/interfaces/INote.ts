@@ -1,4 +1,4 @@
-import type { IPagination, TGraphQLCollectionResponse } from "./IApi";
+import type { TPaginationParams, TGraphQLCollectionResponse, IPagination } from "./IApi";
 import type { IFileDto } from "./IFileDto";
 import type { INutrientItem } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
@@ -73,19 +73,17 @@ export interface INotePreviewDto extends Omit<TNotePreview, "id" | "diaryId"> {
   };
 }
 
-export interface INoteForm extends Omit<INote, "id" | "photos"> {
+export interface INoteForm extends Partial<Omit<INote, "id" | "photos">> {
   photos?: IPhoto[];
 }
 export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
   photos?: IPhotoData[];
 }
 
-export interface ICreateNoteDto {
+export interface ICreateNoteRequestDto {
   diaryId: string;
   noteForm: INoteForm;
 }
-
-export type TCreateNoteRequestDto = Pick<ICreateNoteDto, "diaryId" | "noteForm">;
 
 export interface ICreateNoteResponseDto {
   createNote: INoteDto;
@@ -103,12 +101,11 @@ export interface IDeleteNoteDto {
 
 export interface IGetNotesRequestDto {
   diaryId: string;
-  pagination: IPaginationParams;
-}
-
-export interface IGetNotesResponse {
-  notes: INotePreview[];
-  pagination: IPagination;
+  pagination: TPaginationParams;
 }
 
 export type TGetNotesResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;
+export interface IGetNotesResponse {
+  notes: TNotePreview[];
+  pagination: IPagination;
+}

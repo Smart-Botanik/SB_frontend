@@ -23,6 +23,7 @@ import {
   Co2,
   Schedule,
 } from "./Fields";
+import { TitleField } from "./Fields";
 import { WateringField } from "./WateringField";
 
 import type { INoteForm } from "@/interfaces";
@@ -62,32 +63,17 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   return (
     <Formik<INoteForm> enableReinitialize onSubmit={console.log} initialValues={initialValues}>
       {({ setFieldValue, handleSubmit }) => (
-        <Form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmit} className={styles.form}>
           <div className={classNames(styles.formFieldWrapper)}>
-            <AntdForm.Item
-              label={<Typography.Text strong>Заголовок: </Typography.Text>}
-              layout="vertical"
-            >
-              <Field name="title">
-                {({ field }: FieldProps) => {
-                  return (
-                    <Input
-                      {...field}
-                      size="small"
-                      placeholder="Введите заголовок"
-                      // disabled={isLoading}
-                    />
-                  );
-                }}
-              </Field>
-            </AntdForm.Item>
+            <TitleField name="title" />
             <Divider className={styles.divider} />
           </div>
 
           <div className={styles.formFieldWrapper}>
             <AntdForm.Item
-              label={<Typography.Text strong>Фото: </Typography.Text>}
+              label={<Typography.Text strong>Фото:</Typography.Text>}
               layout="vertical"
+              style={{ marginBottom: "10px" }}
             >
               {/* @todo починить photos field  */}
               <Field name="photos">
@@ -109,6 +95,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
             <AntdForm.Item
               label={<Typography.Text strong>Описание: </Typography.Text>}
               layout="vertical"
+              style={{ marginBottom: "10px" }}
             >
               <Field name="description">
                 {({ field }: FieldProps) => {
@@ -140,6 +127,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                 <AntdForm.Item
                   label={<Typography.Text strong>Выберите день: </Typography.Text>}
                   layout="vertical"
+                  style={{ marginBottom: "10px" }}
                 >
                   <Flex align="start" gap={12}>
                     <div
@@ -232,6 +220,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   <AntdForm.Item
                     label={<Typography.Text strong>Характеристики: </Typography.Text>}
                     layout="vertical"
+                    style={{ marginBottom: "10px" }}
                   >
                     <Flex vertical gap={8}>
                       <Height fieldName="status.height" />
@@ -255,6 +244,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   <AntdForm.Item
                     label={<Typography.Text strong>Теги: </Typography.Text>}
                     layout="vertical"
+                    style={{ marginBottom: "10px" }}
                   >
                     {/* Теги */}
                     <TagsRadio fieldName="status.tags" />

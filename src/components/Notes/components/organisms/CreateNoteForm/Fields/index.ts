@@ -10,4 +10,5 @@ export * from "./SolutionTemp";
 export * from "./SubstrateTemp";
 export * from "./Tds";
 export * from "./Temperature";
+export * from "./TitleField";
 export * from "./Volume";

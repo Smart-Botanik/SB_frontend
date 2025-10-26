@@ -157,7 +157,7 @@ export const DiaryPageLayout: React.FC = () => {
             <SubstrateLabel key={substrate.id} productId={substrate.id} />
           ))}
         </Flex>
-        <Divider />
+        <Divider style={{ margin: "16px 0" }} />
       </>
 
       <Outlet />

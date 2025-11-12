@@ -2,7 +2,7 @@ import React from "react";
 
 import { SetupItem } from "@/molecules";
 
-import type { ITdsRecord } from "@/interfaces";
+import type { TTdsRecord } from "@/interfaces";
 
 import tdsIconSrc from "@/assets/diarySetup/tds.svg";
 import { ETdsUnit } from "@/enums";
@@ -10,7 +10,7 @@ import { useTdsUnit } from "@/hooks";
 import { transformTds } from "@/utils";
 
 interface ITdsProps {
-  tds: ITdsRecord;
+  tds: TTdsRecord;
 }
 
 export const Tds: React.FC<ITdsProps> = ({ tds }) => {

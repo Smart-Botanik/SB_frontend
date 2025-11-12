@@ -24,13 +24,15 @@ import {
   Schedule,
 } from "./Fields";
 import { TitleField } from "./Fields";
+import { DayOrderField } from "./Fields/DayOrderField";
+import { DescriptionField } from "./Fields/DescriptionField";
+import { PeriodField } from "./Fields/PeriodField";
+import { WeekOrderField } from "./Fields/WeekOrderField";
 import { WateringField } from "./WateringField";
 
 import type { INoteForm } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
-import { periodTranslations } from "@/constants";
-import { EPeriod } from "@/enums";
 import { useCreatingNote, useFeatureFlag } from "@/hooks";
 
 interface ICreateNoteFormProps {
@@ -40,32 +42,26 @@ interface ICreateNoteFormProps {
 export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   const { diaryId } = useParams();
   const extended = useFeatureFlag("extendedNoteFields");
-  const { createNote, isLoading, error } = useCreatingNote(diaryId || "");
+  const { createNote } = useCreatingNote(diaryId || "");
 
   const initialValues = {
+    watering: [],
+    tags: [],
     created: dayjs(new Date()).format(),
-    // title: "",
-    // description: "",
-    // watering: [],
-    // tags: [],
-    // dayOrder: 0,
-    // period: EPeriod.DAY,
-    // weekOrder: 0,
-    // height: 0,
-    // humidity: 0,
-    // temp: {
-    //   value: 0,
-    //   unit: ETemperatureUnit.C,
-    // },
-    // lightSchedule: 0,
   } as INoteForm;
 
   return (
-    <Formik<INoteForm> enableReinitialize onSubmit={console.log} initialValues={initialValues}>
+    <Formik<INoteForm> enableReinitialize onSubmit={createNote} initialValues={initialValues}>
       {({ setFieldValue, handleSubmit }) => (
         <Form onSubmit={handleSubmit} className={styles.form}>
           <div className={classNames(styles.formFieldWrapper)}>
-            <TitleField name="title" />
+            <AntdForm.Item
+              label={<Typography.Text strong>Заголовок: </Typography.Text>}
+              layout="vertical"
+              style={{ marginBottom: "10px" }}
+            >
+              <TitleField name="title" />
+            </AntdForm.Item>
             <Divider className={styles.divider} />
           </div>
 
@@ -97,19 +93,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
               layout="vertical"
               style={{ marginBottom: "10px" }}
             >
-              <Field name="description">
-                {({ field }: FieldProps) => {
-                  return (
-                    <Input.TextArea
-                      {...field}
-                      className={styles.descriptionInput}
-                      rows={2}
-                      placeholder="Введите описание"
-                      // disabled={isLoading}
-                    />
-                  );
-                }}
-              </Field>
+              <DescriptionField name="description" />
             </AntdForm.Item>
             <Divider className={styles.divider} />
           </div>
@@ -139,72 +123,9 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                       <CalendarIcon />
                     </div>
                     <Flex vertical gap={4}>
-                      <Field name="dayOrder">
-                        {({ field }: FieldProps) => (
-                          <Flex vertical={false} align="center" gap={12}>
-                            <Typography.Paragraph className={styles.orderField}>
-                              День:
-                            </Typography.Paragraph>
-                            <Input
-                              color="green"
-                              name={field.name}
-                              placeholder="№ День "
-                              size="small"
-                              // disabled={isLoading}
-                              // error={isFailed}
-                              value={field.value}
-                              onChange={({ target: { value } }) => setFieldValue(field.name, value)}
-                            />
-                          </Flex>
-                        )}
-                      </Field>
-                      <Field name="weekOrder">
-                        {({ field }: FieldProps) => (
-                          <Flex vertical={false} align="center" gap={12}>
-                            <Typography.Paragraph className={styles.orderField}>
-                              Неделя:
-                            </Typography.Paragraph>
-                            <Select
-                              defaultValue="1"
-                              size="small"
-                              style={{ width: 180 }}
-                              onChange={value => {
-                                setFieldValue(field.name, value);
-                              }}
-                              options={Array.from({ length: 30 }).map((_, i) => ({
-                                value: i + 1 + "",
-                                label: `Неделя: ${i + 1}`,
-                              }))}
-                            />
-                          </Flex>
-                        )}
-                      </Field>
-                      <Field name="period">
-                        {({ field, form }: FieldProps) => (
-                          <Flex vertical={false} align="center" gap={12}>
-                            <Typography.Paragraph className={styles.orderField}>
-                              Период:
-                            </Typography.Paragraph>
-                            <Select
-                              size="small"
-                              style={{ width: 180 }}
-                              onChange={value => {
-                                form.setFieldValue(field.name, value);
-                              }}
-                              labelRender={({ value, label }) => {
-                                return <PeriodTag color={value as EPeriod}>{label}</PeriodTag>;
-                              }}
-                              optionRender={({ label, value }) => {
-                                return <PeriodTag color={value as EPeriod}>{label}</PeriodTag>;
-                              }}
-                              options={Object.values(EPeriod).map(period => ({
-                                value: period,
-                                label: periodTranslations[period],
-                              }))}
-                            />
-                          </Flex>
-                        )}
-                      </Field>
+                      <DayOrderField name="dayOrder" />
+                      <WeekOrderField name="weekOrder" />
+                      <PeriodField name="period" />
                     </Flex>
                   </Flex>
                 </AntdForm.Item>
@@ -213,7 +134,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
 
                 <Flex vertical gap={12}>
                   {/* Раздел с поливами */}
-                  <WateringField name="status.watering" />
+                  <WateringField name="watering" />
 
                   <Divider className={styles.divider} />
                   {/* Рост, Температура, etc... */}
@@ -223,10 +144,10 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                     style={{ marginBottom: "10px" }}
                   >
                     <Flex vertical gap={8}>
-                      <Height fieldName="status.height" />
-                      <Temperature fieldName="status.temp.value" />
-                      <Humidity fieldName="status.humidity" />
-                      <Schedule fieldName="status.lightSchedule" />
+                      <Height fieldName="height" />
+                      <Temperature fieldName="temp.value" />
+                      <Humidity fieldName="humidity" />
+                      <Schedule fieldName="lightSchedule" />
 
                       {extended && (
                         <>
@@ -247,7 +168,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                     style={{ marginBottom: "10px" }}
                   >
                     {/* Теги */}
-                    <TagsRadio fieldName="status.tags" />
+                    <TagsRadio fieldName="tags" />
                   </AntdForm.Item>
                 </Flex>
               </Flex>

@@ -1,24 +1,29 @@
 import type { TPaginationParams, TGraphQLCollectionResponse, IPagination } from "./IApi";
 import type { IFileDto } from "./IFileDto";
-import type { INutrientItem } from "./INutrient";
+import type { INutrientItem, INutrientItemDto } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
 import type { ITag } from "./ITag";
-import type { ITdsRecord, ITemperatureRecord, IVolumeRecord } from "./Records";
+import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
 import type { EPeriod } from "@/enums";
 
 interface ISolution {
-  pH?: number;
-  tds?: ITdsRecord;
+  ph?: TPhRecord;
+  tds?: TTdsRecord;
   volume?: IVolumeRecord;
 }
 
 export interface IWateringItem {
   id: string;
-  nutrients: INutrientItem[];
   createdAt: string;
+  nutrients: INutrientItem[];
   solution: ISolution;
   drainage: ISolution;
 }
+
+export interface IWateringItemDto extends Omit<IWateringItem, "nutrients"> {
+  nutrients: INutrientItemDto[];
+}
+
 export interface INote {
   id: string;
   diary: {
@@ -32,33 +37,20 @@ export interface INote {
   period: EPeriod;
   weekOrder: number;
 
-  // co2?: number;
   height?: number;
   humidity?: number;
-  // lampDistance?: number;
-  temp?: ITemperatureRecord;
+  temperature?: ITemperatureRecord;
   lightSchedule?: number;
-  // nightAirTemp?: ITemperatureRecord;
-  // pH?: number;
-  // potSize?: IVolumeRecord;
-  // smell?: "0" | "1" | "2";
-  // solutionTemp?: ITemperatureRecord;
-  // substrateTemp?: ITemperatureRecord;
-  // tds?: ITdsRecord;
-  // techniques?: ETrainingType[];
-
-  // volume?: IVolumeRecord;
   watering: IWateringItem[];
   tags: ITag[];
-
-  // photos?: IPhoto[];
 }
 
-export interface INoteDto extends Omit<INote, "id" | "photos" | "diary"> {
+export interface INoteDto extends Omit<INote, "id" | "photos" | "diary" | "watering"> {
   diary: {
     documentId: string;
   };
   documentId: string;
+  watering: IWateringItemDto[];
 }
 
 export type TNotePreview = Pick<
@@ -106,6 +98,6 @@ export interface IGetNotesRequestDto {
 
 export type TGetNotesResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;
 export interface IGetNotesResponse {
-  notes: TNotePreview[];
+  notes: INote[];
   pagination: IPagination;
 }

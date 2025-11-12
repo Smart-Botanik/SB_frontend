@@ -9,7 +9,8 @@ export const useCreatingNote = (diaryId: string) => {
 
   const createNote = useCallback(
     (noteForm: INoteForm) => {
-      return createNoteMutation({ diaryId, noteForm });
+      console.log("noteForm", noteForm);
+      // return createNoteMutation({ diaryId, noteForm }).then(console.log);
     },
     [createNoteMutation, diaryId]
   );

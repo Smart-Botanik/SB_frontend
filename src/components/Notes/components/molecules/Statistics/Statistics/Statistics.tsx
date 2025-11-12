@@ -1,7 +1,7 @@
 import React from "react";
 
 import { EllipsisOutlined } from "@ant-design/icons";
-import { Button, Flex, Typography, Image } from "antd";
+import { Button, Flex, Typography, Image, Divider } from "antd";
 
 import { PeriodTag, Tag } from "@/atoms";
 import { BrandAvatarAsync } from "@/molecules";
@@ -9,6 +9,7 @@ import { BrandAvatarAsync } from "@/molecules";
 import { Separator } from "../../../atoms/Separator";
 import { Height } from "../Height";
 import { Humidity } from "../Humidity";
+import { LightSchdl } from "../LightSchdl";
 import { Temp } from "../Temp";
 
 import styles from "./Statistics.module.scss";
@@ -25,8 +26,7 @@ interface IStatisticsProps {
 }
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
-  // const extended = useFeatureFlag("extendedNoteFields");
-  const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temp;
+  const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temperature;
 
   return (
     <Flex vertical>
@@ -104,29 +104,8 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
           <Flex wrap className={styles.root}>
             {activeNote.height && <Height height={activeNote.height} />}
             {activeNote.humidity && <Humidity humidity={activeNote.humidity} />}
-
-            {/* {extended && (
-         <> */}
-            {/* {activeNote.co2 && <Co2 co2={activeNote.co2} />} */}
-
-            {/* {activeNote.nightAirTemp && (
-             <NightAirTemp temp={activeNote.nightAirTemp.value} />
-           )}
-           {activeNote.smell && (
-             <SmellLvl smell={activeNote.smell} />
-           )}
-           {activeNote.solutionTemp && (
-             <SolutionTemp solutionTemp={activeNote.solutionTemp} />
-           )}
-           {activeNote.substrateTemp && (
-             <SubstrateTemp substrateTemp={activeNote.substrateTemp} />
-           )} */}
-            {/* </>
-       )} */}
-            {/* {activeNote.lampDistance && (
-         <LampDistance distance={activeNote.lampDistance} />
-       )} */}
-            {activeNote.temp && <Temp temp={activeNote.temp} />}
+            {activeNote.lightSchedule && <LightSchdl lightSchedule={activeNote.lightSchedule} />}
+            {activeNote.temperature?.value && <Temp temp={activeNote.temperature} />}
           </Flex>
         </>
       )}
@@ -159,38 +138,134 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                     {watering.createdAt}
                   </Typography.Text>
 
-                  {nutrients.map(nutrient => (
-                    <Flex gap={12} key={nutrient.id}>
-                      <BrandAvatarAsync brandId={nutrient.brand?.id || ""} />
-                      <Flex
-                        style={{
-                          width: "100%",
-                        }}
-                        align="left"
-                        vertical
-                      >
+                  {nutrients.map(nutrient => {
+                    console.log("nutrient - nutrient", nutrient);
+                    return (
+                      <Flex gap={12} key={nutrient.id}>
+                        {nutrient.product.avatar?.url && (
+                          <img
+                            alt={`nutrient name` + nutrient.product.name}
+                            className={styles.nutrientBrandImg}
+                            src={nutrient.product.avatar.url}
+                          />
+                        )}
+                        <Flex
+                          style={{
+                            width: "100%",
+                          }}
+                          align="left"
+                          vertical
+                        >
+                          <Typography.Text
+                            strong
+                            style={{
+                              fontSize: 12,
+                            }}
+                          >
+                            {nutrient.product.name}
+                          </Typography.Text>
+                          <Flex gap={6} align="center" style={{ width: "90%" }}>
+                            {/* <ChartLine percents={(nutrient / totalAmount) * 100} /> */}
+                            <Typography.Text
+                              style={{
+                                textWrap: "nowrap",
+                                fontSize: 12,
+                              }}
+                            >
+                              {nutrient.nutrientAmout.value +
+                                `${nutrient.nutrientAmout.unit}/${nutrient.wateringAmount.unit}`}
+                            </Typography.Text>
+                          </Flex>
+                        </Flex>
+                      </Flex>
+                    );
+                  })}
+
+                  <Flex vertical>
+                    <Typography.Text
+                      strong
+                      style={{
+                        fontSize: 12,
+                      }}
+                    >
+                      Компот:
+                    </Typography.Text>
+                    <Flex gap={12}>
+                      {watering.solution.ph?.value && (
                         <Typography.Text
-                          strong
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          {nutrient.name}
+                          PH: {watering.solution.ph?.value}
                         </Typography.Text>
-                        <Flex gap={6} align="center" style={{ width: "90%" }}>
-                          {/* <ChartLine percents={(nutrient / totalAmount) * 100} /> */}
-                          <Typography.Text
-                            style={{
-                              textWrap: "nowrap",
-                              fontSize: 12,
-                            }}
-                          >
-                            {nutrient.value + "мл/л"}
-                          </Typography.Text>
-                        </Flex>
-                      </Flex>
+                      )}
+                      {watering.solution.tds?.value && (
+                        <Typography.Text
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          PPM: {watering.solution.tds?.value}
+                        </Typography.Text>
+                      )}
+                      {watering.solution.volume?.value && (
+                        <Typography.Text
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          {watering.solution.volume?.value} {watering.solution.volume?.unit}
+                        </Typography.Text>
+                      )}
                     </Flex>
-                  ))}
+                  </Flex>
+
+                  <Flex vertical>
+                    <Typography.Text
+                      strong
+                      style={{
+                        fontSize: 12,
+                      }}
+                    >
+                      Дренаж:
+                    </Typography.Text>
+                    <Flex gap={12}>
+                      {watering.drainage.ph?.value && (
+                        <Typography.Text
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          PH: {watering.drainage.ph?.value}
+                        </Typography.Text>
+                      )}
+                      {watering.drainage.tds?.value && (
+                        <Typography.Text
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          PPM: {watering.drainage.tds?.value}
+                        </Typography.Text>
+                      )}
+                      {watering.drainage.volume?.value && (
+                        <Typography.Text
+                          style={{
+                            fontSize: 12,
+                          }}
+                        >
+                          {watering.drainage.volume?.value} {watering.drainage.volume?.unit}
+                        </Typography.Text>
+                      )}
+                    </Flex>
+                  </Flex>
+
+                  <Divider
+                    style={{
+                      margin: "12px 0 ",
+                    }}
+                  />
                 </Flex>
               );
             })}

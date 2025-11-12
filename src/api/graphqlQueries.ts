@@ -248,14 +248,81 @@ export const READ_NOTES_QUERY = gql`
     notes_connection(pagination: $pagination, filters: $filters) {
       nodes {
         documentId
-        dayOrder
+        title
+        description
+        poster {
+          url
+        }
         diary {
           documentId
         }
-        humidity
+        dayOrder
         period
-        title
         weekOrder
+        height
+        humidity
+        lightSchedule
+        temperature {
+          value
+          unit
+        }
+        watering {
+          id
+          drainage {
+            ph {
+              value
+              unit
+            }
+            tds {
+              value
+              unit
+            }
+            volume {
+              value
+              unit
+            }
+          }
+          solution {
+            ph {
+              value
+              unit
+            }
+            tds {
+              value
+              unit
+            }
+            volume {
+              value
+              unit
+            }
+          }
+          nutrients {
+            id
+            watering_amount {
+              value
+              unit
+            }
+            nutrient_amount {
+              value
+              unit
+            }
+            product {
+              brand {
+                documentId
+                name
+                avatar {
+                  url
+                }
+                category
+              }
+              category
+              avatar {
+                url
+              }
+              name
+            }
+          }
+        }
       }
       pageInfo {
         total

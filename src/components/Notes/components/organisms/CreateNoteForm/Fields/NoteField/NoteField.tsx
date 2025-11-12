@@ -1,12 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 
 import { Flex, Input, Radio, type InputProps } from "antd";
-import { Field, type FieldProps } from "formik";
+import { useField, useFormikContext } from "formik";
 
 import styles from "./NoteField.module.scss";
 
 import { ELengthUnit, ESmellLevel, ETdsUnit, ETemperatureUnit } from "@/enums";
-
 
 interface INoteFieldProps {
   placeholder: string;
@@ -14,16 +13,8 @@ interface INoteFieldProps {
   fieldName: string;
 
   radioGroup?: {
-    defaultOption?:
-      | ETdsUnit
-      | ELengthUnit
-      | ETemperatureUnit
-      | ESmellLevel
-      | string;
-    options: [
-      string,
-      ELengthUnit | ETdsUnit | ETemperatureUnit | ESmellLevel | string
-    ][];
+    defaultOption?: ETdsUnit | ELengthUnit | ETemperatureUnit | ESmellLevel | string;
+    options: [string, ELengthUnit | ETdsUnit | ETemperatureUnit | ESmellLevel | string][];
   };
   withInput?: boolean;
   inputProps?: InputProps;
@@ -37,9 +28,12 @@ export const NoteField: React.FC<INoteFieldProps> = ({
   withInput = true,
   inputProps = {},
 }) => {
+  const [field] = useField(fieldName);
+  const { setFieldValue } = useFormikContext();
+  const value = useMemo(() => field.value || "", [field.value]);
+
   const defaultOpt =
-    radioGroup?.defaultOption ||
-    (radioGroup && Object.values(radioGroup.options)[0]);
+    radioGroup?.defaultOption || (radioGroup && Object.values(radioGroup.options)[0]);
 
   return (
     <Flex vertical={false} align="center" gap={12}>
@@ -54,30 +48,15 @@ export const NoteField: React.FC<INoteFieldProps> = ({
         }}
       >
         {withInput && (
-          <Field name={fieldName}>
-            {({ form, field }: FieldProps) => {
-              return (
-                <Input
-                  placeholder={placeholder}
-                  // style={{
-                  //   height: "30px",
-                  // }}
-                  value={field.value}
-                  onChange={(e) =>
-                    form.setFieldValue(fieldName, e.target.value)
-                  }
-                  {...inputProps}
-                />
-              );
-            }}
-          </Field>
+          <Input
+            placeholder={placeholder}
+            value={value}
+            onChange={e => setFieldValue(fieldName, e.target.value)}
+            {...inputProps}
+          />
         )}
         {radioGroup && (
-          <Radio.Group
-            onChange={console.log}
-            defaultValue={defaultOpt}
-            size="small"
-          >
+          <Radio.Group onChange={console.log} defaultValue={defaultOpt} size="small">
             {radioGroup.options.map(([key, value]) => (
               <Radio.Button key={value} value={value}>
                 {key}

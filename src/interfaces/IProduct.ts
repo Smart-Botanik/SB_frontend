@@ -17,7 +17,7 @@ export interface IProduct {
   name: string;
   avatar: IMediaSrc;
   category: EProductCategory;
-  brand?: IBrand;
+  brand: IBrand;
 }
 export interface IProductDto extends Omit<IProduct, "id" | "brand"> {
   documentId: string;

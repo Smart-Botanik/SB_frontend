@@ -1,9 +1,17 @@
-// import type { ENutrientUnit, EVolumeUnit } from "@/enums";
+import type { ENutrientUnit, EVolumeUnit } from "../enums";
+import type { IProduct, IProductDto } from "./IProduct";
+import type { IRecord } from "./Records";
 
-import type { IProduct } from "./IProduct";
+export interface INutrientItem {
+  id: string;
+  nutrientAmout: IRecord<ENutrientUnit>;
+  wateringAmount: IRecord<EVolumeUnit>;
+  product: IProduct;
+}
 
-export interface INutrientItem extends IProduct {
-  value?: number;
-  // nutrientUnit: ENutrientUnit;
-  // volumeUnit: EVolumeUnit;
+export interface INutrientItemDto {
+  id: string;
+  nutrient_amount: IRecord<ENutrientUnit>;
+  watering_amount: IRecord<EVolumeUnit>;
+  product: IProductDto;
 }

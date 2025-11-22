@@ -1,4 +1,9 @@
-import type { TPaginationParams, TGraphQLCollectionResponse, IPagination } from "./IApi";
+import type {
+  TPaginationParams,
+  TGraphQLCollectionResponse,
+  IPagination,
+  IGraphQLResponse,
+} from "./IApi";
 import type { IFileDto } from "./IFileDto";
 import type { INutrientItem, INutrientItemDto } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
@@ -6,7 +11,7 @@ import type { ITag } from "./ITag";
 import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
 import type { EPeriod } from "@/enums";
 
-interface ISolution {
+export interface ISolution {
   ph?: TPhRecord;
   tds?: TTdsRecord;
   volume?: IVolumeRecord;
@@ -15,6 +20,8 @@ interface ISolution {
 export interface IWateringItem {
   id: string;
   createdAt: string;
+  // ex: 00:00 AM
+  createdTime: string;
   nutrients: INutrientItem[];
   solution: ISolution;
   drainage: ISolution;
@@ -65,7 +72,18 @@ export interface INotePreviewDto extends Omit<TNotePreview, "id" | "diaryId"> {
   };
 }
 
-export interface INoteForm extends Partial<Omit<INote, "id" | "photos">> {
+export interface INoteForm
+  extends Partial<
+    Omit<
+      INote,
+      "id" | "photos" | "dayOrder" | "weekOrder" | "height" | "humidity" | "lightSchedule"
+    >
+  > {
+  dayOrder?: string;
+  weekOrder?: string;
+  height?: string;
+  humidity?: string;
+  lightSchedule?: string;
   photos?: IPhoto[];
 }
 export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
@@ -77,9 +95,7 @@ export interface ICreateNoteRequestDto {
   noteForm: INoteForm;
 }
 
-export interface ICreateNoteResponseDto {
-  createNote: INoteDto;
-}
+export type TCreateNoteResponseDto = IGraphQLResponse<INoteDto, "createNote">;
 
 export interface IUpdateNoteDto {
   diaryId: string;

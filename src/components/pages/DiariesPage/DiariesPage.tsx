@@ -52,7 +52,7 @@ export const DiariesPage = () => {
       {isLoading && <DiariesLoading />}
       <div className={styles.listWrapper}>
         {!isLoading &&
-          diaries?.map((diary, i) => {
+          diaries?.map(diary => {
             return (
               <div className={styles.diaryItem} key={diary.id}>
                 <NavLink to={buildUpDiaryPageUrl(diary.id)}>
@@ -60,7 +60,7 @@ export const DiariesPage = () => {
                     <div>
                       <Flex vertical>
                         <span className={styles.date}>
-                          {dayjs(diary.created).format("MMMM YYYY")}
+                          {dayjs(diary.createdAt).format("MMMM YYYY")}
                         </span>
                         <Image
                           className={styles.image}

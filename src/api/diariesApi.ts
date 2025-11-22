@@ -10,19 +10,44 @@ import {
 } from "./graphqlQueries";
 
 import type {
+  IBrand,
+  IBrandDto,
   ICreateDiaryDto,
-  TCreateDiaryResponseDto,
-  IDeleteDiarytDto,
   IDiary,
+  IDiaryDto,
+  IDiaryPreview,
+  IDeleteDiarytDto,
+  IGetDiariesPreviewsResponse,
   IReadDiaryRequestDto,
+  IProduct,
+  IProductDto,
+  TPaginationParams,
+  TCreateDiaryResponseDto,
   TGetDiariesPreviewsResponseDto,
   TReadDiaryResponseDto,
-  IUpdateDiaryRequestDto,
   TUpdateDiaryResponseDto,
-  TPaginationParams,
-  IGetDiariesPreviewsResponse,
-  IDiaryPreview,
+  IUpdateDiaryRequestDto,
 } from "@/interfaces";
+
+const mapBrandDtoToBrand = (brandDto: IBrandDto): IBrand => ({
+  ...omit(brandDto, "documentId"),
+  id: brandDto.documentId,
+});
+
+const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
+  ...omit(productDto, ["documentId", "brand"]),
+  id: productDto.documentId,
+  brand: mapBrandDtoToBrand(productDto.brand),
+});
+
+const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => ({
+  ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants", "substrates"]),
+  id: diaryDto.documentId,
+  bloomLamps: diaryDto.bloomLamps?.map(mapProductDtoToProduct) ?? [],
+  vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
+  plants: diaryDto.plants?.map(mapProductDtoToProduct) ?? [],
+  substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
+});
 
 export const diariesApi = api.injectEndpoints({
   endpoints: build => ({
@@ -69,56 +94,8 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
-      transformResponse: (response: TReadDiaryResponseDto): IDiary => {
-        return {
-          ...omit(response.data.diary, "documentId"),
-          id: response.data.diary.documentId,
-          bloomLamps:
-            response.data.diary.bloomLamps?.map(lamp => ({
-              ...omit(lamp, "documentId"),
-              id: lamp.documentId,
-              brand: lamp.brand
-                ? {
-                    ...omit(lamp.brand, "documentId"),
-                    id: lamp.brand.documentId,
-                  }
-                : undefined,
-            })) ?? [],
-          vegetationLamps:
-            response.data.diary.vegetationLamps?.map(lamp => ({
-              ...omit(lamp, "documentId"),
-              id: lamp.documentId,
-              brand: lamp.brand
-                ? {
-                    ...omit(lamp.brand, "documentId"),
-                    id: lamp.brand.documentId,
-                  }
-                : undefined,
-            })) ?? [],
-          plants:
-            response.data.diary.plants?.map(plant => ({
-              ...omit(plant, "documentId"),
-              id: plant.documentId,
-              brand: plant.brand
-                ? {
-                    ...omit(plant.brand, "documentId"),
-                    id: plant.brand.documentId,
-                  }
-                : undefined,
-            })) ?? [],
-          substrates:
-            response.data.diary.substrates?.map(substrate => ({
-              ...omit(substrate, "documentId"),
-              id: substrate.documentId,
-              brand: substrate.brand
-                ? {
-                    ...omit(substrate.brand, "documentId"),
-                    id: substrate.brand.documentId,
-                  }
-                : undefined,
-            })) ?? [],
-        };
-      },
+      transformResponse: (response: TReadDiaryResponseDto): IDiary =>
+        mapDiaryDtoToDiary(response.data.diary),
     }),
     createDiary: build.mutation<IDiary, ICreateDiaryDto>({
       query: ({
@@ -148,12 +125,8 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
-      transformResponse: (response: TCreateDiaryResponseDto): IDiary => {
-        return {
-          ...omit(response.data.createDiary, "documentId"),
-          id: response.data.createDiary.documentId,
-        };
-      },
+      transformResponse: (response: TCreateDiaryResponseDto): IDiary =>
+        mapDiaryDtoToDiary(response.data.createDiary),
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
@@ -178,16 +151,11 @@ export const diariesApi = api.injectEndpoints({
             plants,
             wateringType,
             roomType,
-            // posterId,
           },
         },
       }),
-      transformResponse: (response: TUpdateDiaryResponseDto): IDiary => {
-        return {
-          ...omit(response.data.updateDiary, "documentId"),
-          id: response.data.updateDiary.documentId,
-        };
-      },
+      transformResponse: (response: TUpdateDiaryResponseDto): IDiary =>
+        mapDiaryDtoToDiary(response.data.updateDiary),
     }),
     deleteDiary: build.mutation<IDiary, IDeleteDiarytDto>({
       query: ({ diaryId }) => ({

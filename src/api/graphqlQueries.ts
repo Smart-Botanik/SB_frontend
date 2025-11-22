@@ -129,19 +129,78 @@ export const CREATE_DIARY_MUTATION = gql`
   mutation CreateDiaryMutation($data: DiaryInput!) {
     createDiary(data: $data) {
       documentId
-      bloomLamps {
-        documentId
-      }
-      description
-      plants {
-        documentId
-      }
       title
-      vegetationLamps {
+      description
+      createdAt
+      poster {
+        url
+      }
+      plants {
+        name
+        category
         documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
+      vegetationLamps {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
       }
       wateringType
       roomType
+      bloomLamps {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
+      substrates {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
     }
   }
 `;
@@ -149,22 +208,79 @@ export const CREATE_DIARY_MUTATION = gql`
 export const UPDATE_DIARY_MUTATION = gql`
   mutation UpdateDiary($documentId: ID!, $data: DiaryInput!) {
     updateDiary(documentId: $documentId, data: $data) {
-      bloomLamps {
-        documentId
-      }
-      vegetationLamps {
-        documentId
-      }
-      poster {
-        documentId
-      }
-      description
-      roomType
-      plants {
-        documentId
-      }
+      documentId
       title
+      description
+      createdAt
+      poster {
+        url
+      }
+      plants {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
       wateringType
+      roomType
+      vegetationLamps {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
+      bloomLamps {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
+      substrates {
+        name
+        category
+        documentId
+        avatar {
+          url
+        }
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+          category
+        }
+      }
     }
   }
 `;
@@ -228,24 +344,94 @@ export const READ_PRODUCT_QUERY = gql`
 export const CREATE_NOTE_MUTATION = gql`
   mutation CreateNoteMutation($data: NoteInput!) {
     createNote(data: $data) {
-      dayOrder
+      documentId
+      title
       description
+      poster {
+        url
+      }
       diary {
         documentId
       }
+      dayOrder
+      period
+      weekOrder
       height
       humidity
       lightSchedule
-      period
-      title
-      weekOrder
+      temperature {
+        value
+        unit
+      }
+      tags {
+        documentId
+        name
+        icon {
+          url
+        }
+      }
+      watering {
+        drainage {
+          ph {
+            value
+            unit
+          }
+          tds {
+            value
+            unit
+          }
+          volume {
+            value
+            unit
+          }
+        }
+        solution {
+          ph {
+            value
+            unit
+          }
+          tds {
+            value
+            unit
+          }
+          volume {
+            value
+            unit
+          }
+        }
+        nutrients {
+          nutrient_amount {
+            value
+            unit
+          }
+          product {
+            brand {
+              documentId
+              name
+              avatar {
+                url
+              }
+              category
+            }
+            category
+            avatar {
+              url
+            }
+            name
+          }
+        }
+      }
     }
   }
 `;
 
 export const READ_NOTES_QUERY = gql`
-  query ReadNotesPreviewsQuery($pagination: PaginationArg, $filters: NoteFiltersInput) {
-    notes_connection(pagination: $pagination, filters: $filters) {
+  query ReadNotesPreviewsQuery(
+    $pagination: PaginationArg
+    $filters: NoteFiltersInput
+    $sort: [String]
+  ) {
+    notes_connection(pagination: $pagination, filters: $filters, sort: $sort) {
       nodes {
         documentId
         title
@@ -262,6 +448,13 @@ export const READ_NOTES_QUERY = gql`
         height
         humidity
         lightSchedule
+        tags {
+          documentId
+          name
+          icon {
+            url
+          }
+        }
         temperature {
           value
           unit
@@ -298,10 +491,6 @@ export const READ_NOTES_QUERY = gql`
           }
           nutrients {
             id
-            watering_amount {
-              value
-              unit
-            }
             nutrient_amount {
               value
               unit

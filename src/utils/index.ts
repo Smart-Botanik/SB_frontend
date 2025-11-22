@@ -1,4 +1,5 @@
 export * from "./calcDayCount";
+export * from "./cleanUpObject";
 export * from "./countTags";
 export * from "./formatDate";
 export * from "./getNoun";

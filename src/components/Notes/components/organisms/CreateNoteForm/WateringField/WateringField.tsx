@@ -2,7 +2,7 @@ import React from "react";
 
 import { Button, Card, Flex, Form, TimePicker, Typography } from "antd";
 import dayjs from "dayjs";
-import { Field, useField, useFormikContext, type FieldProps } from "formik";
+import { useField, useFormikContext } from "formik";
 
 import { Ph, Tds, Volume } from "../Fields";
 import { NutrientsTable } from "../NutrientsTable";
@@ -15,7 +15,7 @@ interface IWateringFieldProps {
 
 // @todo Watering[s]Field
 export const WateringField: React.FC<IWateringFieldProps> = ({ name }) => {
-  const { setFieldValue, isSubmitting } = useFormikContext();
+  const { setFieldValue } = useFormikContext();
   const [field] = useField(name);
   const waterings = field.value || [];
 
@@ -47,7 +47,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({ name }) => {
                 }
               >
                 <Flex gap={4} vertical>
-                  <Ph fieldName={`${name}[${i}].solution.pH`} />
+                  <Ph fieldName={`${name}[${i}].solution.pH.value`} />
                   <Tds fieldName={`${name}[${i}].solution.tds.value`} />
                   <Volume fieldName={`${name}[${i}].solution.volume.value`} />
                 </Flex>
@@ -72,7 +72,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({ name }) => {
                 }
               >
                 <Flex gap={4} vertical>
-                  <Ph fieldName={`${name}[${i}].drainage.pH`} />
+                  <Ph fieldName={`${name}[${i}].drainage.pH.value`} />
                   <Tds fieldName={`${name}[${i}].drainage.tds.value`} />
                   <Volume fieldName={`${name}[${i}].drainage.volume.value`} />
                 </Flex>
@@ -92,6 +92,9 @@ export const WateringField: React.FC<IWateringFieldProps> = ({ name }) => {
                     placeholder="Выберите время"
                     style={{
                       width: "200px",
+                    }}
+                    onChange={(_, date) => {
+                      setFieldValue(`${name}[${i}].createdTime`, date);
                     }}
                     defaultOpenValue={dayjs("00:00:00", "HH:mm:ss")}
                   />

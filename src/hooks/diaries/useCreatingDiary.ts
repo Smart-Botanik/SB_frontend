@@ -22,7 +22,6 @@ export const useCreatingDiary = () => {
       roomType,
       // posterId,
       substrates,
-      created,
     }: ICreateDiaryForm) => {
       createDiary({
         bloomLamps: bloomLamps?.map(lamp => lamp.id) || [],
@@ -34,7 +33,6 @@ export const useCreatingDiary = () => {
         roomType: roomType as ERoomType,
         // posterId: posterId as string,
         substrates: substrates?.map(substrate => substrate.id) || [],
-        created: created as string,
       }).then(({ data }) => {
         goToViewDiaryPage(data?.id);
       });

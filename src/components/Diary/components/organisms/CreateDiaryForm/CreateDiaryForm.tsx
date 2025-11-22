@@ -33,7 +33,6 @@ export const CreateDiaryForm: React.FC<ICreateDiaryFormProps> = ({ diary }) => {
   const initialValues =
     diary ||
     ({
-      created: dayjs(new Date()).format(),
       bloomLamps: [],
       vegetationLamps: [],
       plants: [],

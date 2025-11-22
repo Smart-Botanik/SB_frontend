@@ -16,7 +16,7 @@ export const Tag: React.FC<ITagProps> = ({ checked, icon, name, onClick }) => {
   return (
     <Button
       style={{
-        height: "26px",
+        height: "22px",
       }}
       type={checked ? "primary" : "default"}
       onClick={onClick}

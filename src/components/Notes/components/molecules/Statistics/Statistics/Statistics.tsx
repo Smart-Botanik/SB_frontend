@@ -92,7 +92,13 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
       {activeNote.description && (
         <>
           <Separator className={styles.separator} />
-          <Typography.Paragraph>{activeNote.description}</Typography.Paragraph>
+          <Typography.Paragraph
+            style={{
+              fontSize: "12px",
+            }}
+          >
+            {activeNote.description}
+          </Typography.Paragraph>
         </>
       )}
       {/* <Separator className={styles.separator} />
@@ -115,7 +121,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
           <Separator className={styles.separator}>Теги</Separator>
           <Flex wrap gap={12}>
             {activeNote.tags.map(tag => (
-              <Tag checked key={tag.id} icon={tag.icon} name={tag.name} />
+              <Tag checked key={tag.id} icon={tag.icon.url} name={tag.name} />
             ))}
           </Flex>
         </div>
@@ -142,7 +148,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                     console.log("nutrient - nutrient", nutrient);
                     return (
                       <Flex gap={12} key={nutrient.id}>
-                        {nutrient.product.avatar?.url && (
+                        {nutrient?.product?.avatar?.url && (
                           <img
                             alt={`nutrient name` + nutrient.product.name}
                             className={styles.nutrientBrandImg}
@@ -162,20 +168,21 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                               fontSize: 12,
                             }}
                           >
-                            {nutrient.product.name}
+                            {nutrient.product?.name}
                           </Typography.Text>
-                          <Flex gap={6} align="center" style={{ width: "90%" }}>
-                            {/* <ChartLine percents={(nutrient / totalAmount) * 100} /> */}
-                            <Typography.Text
-                              style={{
-                                textWrap: "nowrap",
-                                fontSize: 12,
-                              }}
-                            >
-                              {nutrient.nutrientAmout.value +
-                                `${nutrient.nutrientAmout.unit}/${nutrient.wateringAmount.unit}`}
-                            </Typography.Text>
-                          </Flex>
+                          {nutrient.amount?.value && (
+                            <Flex gap={6} align="center" style={{ width: "90%" }}>
+                              {/* <ChartLine percents={(nutrient / totalAmount) * 100} /> */}
+                              <Typography.Text
+                                style={{
+                                  textWrap: "nowrap",
+                                  fontSize: 12,
+                                }}
+                              >
+                                {nutrient.amount?.value + "мл/л"}
+                              </Typography.Text>
+                            </Flex>
+                          )}
                         </Flex>
                       </Flex>
                     );

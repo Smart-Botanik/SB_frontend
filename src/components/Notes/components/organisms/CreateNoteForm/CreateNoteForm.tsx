@@ -47,13 +47,22 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
   const initialValues = {
     watering: [],
     tags: [],
-    created: dayjs(new Date()).format(),
-  } as INoteForm;
+  } as Partial<INoteForm>;
 
   return (
-    <Formik<INoteForm> enableReinitialize onSubmit={createNote} initialValues={initialValues}>
+    <Formik<Partial<INoteForm>>
+      enableReinitialize
+      onSubmit={createNote}
+      initialValues={initialValues}
+    >
       {({ setFieldValue, handleSubmit }) => (
-        <Form onSubmit={handleSubmit} className={styles.form}>
+        <Form
+          onSubmit={e => {
+            e.preventDefault();
+            handleSubmit();
+          }}
+          className={styles.form}
+        >
           <div className={classNames(styles.formFieldWrapper)}>
             <AntdForm.Item
               label={<Typography.Text strong>Заголовок: </Typography.Text>}
@@ -145,7 +154,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   >
                     <Flex vertical gap={8}>
                       <Height fieldName="height" />
-                      <Temperature fieldName="temp.value" />
+                      <Temperature fieldName="temperature.value" />
                       <Humidity fieldName="humidity" />
                       <Schedule fieldName="lightSchedule" />
 
@@ -181,12 +190,7 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
                   alignSelf: "end",
                 }}
               >
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  size="small"
-                  onClick={() => handleSubmit()}
-                >
+                <Button type="primary" htmlType="submit" size="small">
                   Сохранить
                 </Button>
 

@@ -2,13 +2,12 @@ import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "
 import type { INote } from "./INote";
 import type { IProduct, IProductDto } from "./IProduct";
 import type { IMediaSrc } from "./IStrapiApi";
-import type { TRenameKeyRecursively } from "./utils";
 import type { ERoomType, EWateringType } from "@/enums";
 
 export interface IDiary {
   id: string;
   title: string;
-  created: string;
+  createdAt: string;
   description: string;
   poster: IMediaSrc;
   plants: IProduct[];
@@ -27,7 +26,7 @@ export interface IDiary {
 }
 
 export interface IDiaryPreview
-  extends Pick<IDiary, "id" | "title" | "created" | "description" | "poster"> {
+  extends Pick<IDiary, "id" | "title" | "createdAt" | "description" | "poster"> {
   plants: Omit<IProduct, "brand">[];
 }
 
@@ -35,7 +34,7 @@ export interface IDiaryPage extends IDiary {
   nutrients: IProduct[];
 }
 
-export interface ICreateDiaryForm extends Pick<IDiary, "title" | "description" | "created"> {
+export interface ICreateDiaryForm extends Pick<IDiary, "title" | "description"> {
   roomType?: ERoomType;
   bloomLamps?: IProduct[];
   vegetationLamps?: IProduct[];

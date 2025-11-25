@@ -7,7 +7,7 @@ import classNames from "classnames";
 import dayjs from "dayjs";
 import { Field, type FieldProps, Form, Formik } from "formik";
 
-import { PhotoController } from "@/molecules";
+import { PhotoController, PhotoControllerGraphQL } from "@/molecules";
 
 import { PeriodTag } from "../../../../atoms";
 import { TagsRadio } from "../../../../Tags/components";
@@ -81,17 +81,17 @@ export const CreateNoteForm: React.FC<ICreateNoteFormProps> = () => {
               style={{ marginBottom: "10px" }}
             >
               {/* @todo починить photos field  */}
-              <Field name="photos">
+              {/* <Field name="photos">
                 {({ field }: FieldProps) => (
                   <div>
-                    <PhotoController
-                      onChange={photos => setFieldValue("photos", photos)}
+                    <PhotoControllerGraphQL
+                      // onChange={photos => setFieldValue("photos", photos)}
                       photos={field.value}
                       // disabled={isLoading}
                     />
                   </div>
                 )}
-              </Field>
+              </Field> */}
             </AntdForm.Item>
             <Divider className={styles.divider} />
           </div>

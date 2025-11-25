@@ -35,6 +35,9 @@ export const DIARY_API_URL = API_PREFIX_URL + DIARY_URL;
 export const CREATE_DIARY_API_URL = DIARIES_API_URL + "/create";
 export const REPORT_DIARY_PAGE_URL = DIARY_URL + "/report";
 
+// files
+export const FILES_UPLOAD_URL = API_PREFIX_URL + "/upload";
+
 // brands
 export const COMMON_BRAND_URL = "/brand";
 export const BRANDS_API_URL = API_PREFIX_URL + "/brands";
@@ -44,14 +47,12 @@ export const GET_BRAND_AVATAR_URL = API_PREFIX_URL + BRAND_URL + "/avatar";
 // products
 export const PRODUCT_API_URL = API_PREFIX_URL + "/product";
 export const PRODUCTS_API_URL = API_PREFIX_URL + "/products";
-export const GET_PRODUCT_PREVIEW_API_URL =
-  PRODUCT_API_URL + "/:productId/preview";
+export const GET_PRODUCT_PREVIEW_API_URL = PRODUCT_API_URL + "/:productId/preview";
 
 // plants
 export const COMMON_PLANT_URL = "/plant";
 export const PLANT_URL = COMMON_PLANT_URL + "/:plantId";
-export const GET_PLANT_PREVIEW_API_URL =
-  API_PREFIX_URL + PLANT_URL + "/preview";
+export const GET_PLANT_PREVIEW_API_URL = API_PREFIX_URL + PLANT_URL + "/preview";
 
 // tags
 export const COMMON_TAGS_URL = "/tags";
@@ -75,8 +76,7 @@ export const CREATE_NOTE_URL = COMMON_NOTE_URL + "/create";
 export const EDIT_NOTE_URL = NOTE_URL + "/edit";
 export const GET_DIARY_NOTES = DIARY_URL + "/notes";
 
-export const REFRESH_TOKEN_LOCAL_STORAGE_KEY =
-  "REFRESH_TOKEN_LOCAL_STORAGE_KEY";
+export const REFRESH_TOKEN_LOCAL_STORAGE_KEY = "REFRESH_TOKEN_LOCAL_STORAGE_KEY";
 
 // growers
 export const GROWER_URL = "/grower/:growerId";
@@ -85,4 +85,4 @@ export const GROWER_URL = "/grower/:growerId";
 export const SEARCH_PAGE_URL = "/search";
 
 // graphql
-export const GRAPHQL_URL = BACKEND_URL + "/graphql";
+export const GRAPHQL_URL = "/graphql";

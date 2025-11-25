@@ -4,7 +4,6 @@ import { EllipsisOutlined } from "@ant-design/icons";
 import { Button, Flex, Typography, Image, Divider } from "antd";
 
 import { PeriodTag, Tag } from "@/atoms";
-import { BrandAvatarAsync } from "@/molecules";
 
 import { Separator } from "../../../atoms/Separator";
 import { Height } from "../Height";

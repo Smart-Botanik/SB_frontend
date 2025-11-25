@@ -1,1 +1,1 @@
-export * from './PhotoController';
+export * from "./PhotoController";

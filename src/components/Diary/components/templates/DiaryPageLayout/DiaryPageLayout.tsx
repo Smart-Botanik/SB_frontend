@@ -3,11 +3,12 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 
 import { DeleteOutlined, EditOutlined, SettingOutlined } from "@ant-design/icons";
-import { Breadcrumb, Button, Divider, Dropdown, Flex, Space, Typography } from "antd";
+import { Breadcrumb, Button, Divider, Dropdown, Flex, Skeleton, Space, Typography } from "antd";
 import dayjs from "dayjs";
 
 // import { LampItem, ProductLabel, Sub }
 import { SubstrateLabel, ProductLabel, LampItem } from "../..";
+import { InfoItem } from "../../../../molecules";
 
 import styles from "./DiaryPageLayout.module.scss";
 
@@ -15,7 +16,7 @@ import { EPeriod } from "@/enums";
 import { useAppRouter, useDiaryPage } from "@/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
-  const { diaryPage } = useDiaryPage();
+  const { diaryPage, isLoading } = useDiaryPage();
   const { goToViewDiaryPage, goToDiariesPage, goToEditDiaryPage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
 
@@ -33,12 +34,22 @@ export const DiaryPageLayout: React.FC = () => {
             href: "",
           },
           {
-            title: diaryPage?.title,
+            title: (
+              <div>
+                {diaryPage?.title ? (
+                  diaryPage?.title
+                ) : (
+                  <Skeleton.Node active style={{ width: 160, height: 18 }} />
+                )}
+              </div>
+            ),
             onClick: e => {
               e.preventDefault();
-              goToViewDiaryPage(diaryPage?.id);
+              if (diaryPage?.id) {
+                goToViewDiaryPage(diaryPage?.id);
+              }
             },
-            href: "",
+            // href: "",
           },
         ]}
       />
@@ -105,6 +116,29 @@ export const DiaryPageLayout: React.FC = () => {
           </div>
         </Flex>
         <Flex gap={24} wrap>
+          {isLoading &&
+            Array.from({ length: 5 }).map((_, i) => (
+              <InfoItem
+                key={i}
+                iconSlot={<Skeleton.Avatar size={34} />}
+                titleSlot={
+                  <Skeleton.Node
+                    style={{
+                      width: 60,
+                      height: 10,
+                    }}
+                  />
+                }
+                subTitleSlot={
+                  <Skeleton.Node
+                    style={{
+                      width: 60,
+                      height: 10,
+                    }}
+                  />
+                }
+              />
+            ))}
           {diaryPage?.plants.map(item => (
             <ProductLabel key={item.id} product={item} />
           ))}

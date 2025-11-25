@@ -1,21 +1,25 @@
-import React from 'react';
+import React from "react";
 
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
-import { Typography } from 'antd';
-import classNames from 'classnames';
+import { Typography } from "antd";
+import classNames from "classnames";
 
-import styles from './InfoItem.module.scss';
+import styles from "./InfoItem.module.scss";
 
 interface IInfoItemProps {
-  icon: string;
-  title: string;
+  icon?: string;
+  title?: string;
   titleLink?: string;
-  subTitle: string;
+  subTitle?: string;
   subTitleLink?: string;
   labelText?: string;
-  labelColor?: 'red' | 'green' | 'gray';
-  infoLabelText?: string;
+  labelColor?: "red" | "green" | "gray";
+  infoLabelText?: React.ReactElement;
+
+  iconSlot?: React.ReactNode;
+  titleSlot?: React.ReactNode;
+  subTitleSlot?: React.ReactNode;
 }
 
 export const InfoItem: React.FC<IInfoItemProps> = ({
@@ -24,77 +28,70 @@ export const InfoItem: React.FC<IInfoItemProps> = ({
   titleLink,
   subTitle,
   subTitleLink,
-  labelText = '',
+  labelText = "",
   labelColor,
-  infoLabelText = '',
+  infoLabelText = "",
+
+  iconSlot,
+  titleSlot,
+  subTitleSlot,
 }) => {
   return (
     <div className={styles.root}>
       <div className={styles.iconContainer}>
-        {!titleLink && (
+        {!iconSlot && !titleLink && (
           <img src={icon} className={styles.icon} alt={`Breader ${title}`} />
         )}
-        {titleLink && (
+        {!iconSlot && titleLink && (
           <Link to={titleLink}>
             <img src={icon} className={styles.icon} alt={`Breader ${title}`} />
           </Link>
         )}
+        {iconSlot && iconSlot}
       </div>
       <div className={styles.info}>
         <div className={styles.titleTextContainer}>
-          {!titleLink && (
-            <Typography.Text
-              className={classNames(styles.text, styles.titleText)}
-              ellipsis
-            >
+          {!titleSlot && !titleLink && (
+            <Typography.Text className={classNames(styles.text, styles.titleText)} ellipsis>
               {title}
             </Typography.Text>
           )}
-          {titleLink && (
+          {!titleSlot && titleLink && (
             <Link to={titleLink}>
-              <Typography.Text
-                className={classNames(styles.text, styles.titleText)}
-                ellipsis
-              >
+              <Typography.Text className={classNames(styles.text, styles.titleText)} ellipsis>
                 {title}
               </Typography.Text>
             </Link>
           )}
+          {titleSlot && titleSlot}
         </div>
 
         <div className={styles.titleTextContainer}></div>
-        {subTitleLink && (
+        {subTitleSlot && subTitleLink && (
           <Link to={subTitleLink}>
-            <Typography.Text
-              className={classNames(styles.text, styles.subTitleText)}
-              ellipsis
-            >
+            <Typography.Text className={classNames(styles.text, styles.subTitleText)} ellipsis>
               {subTitle}
             </Typography.Text>
           </Link>
         )}
-        {!subTitleLink && (
-          <Typography.Text
-            className={classNames(styles.text, styles.subTitleText)}
-            ellipsis
-          >
+        {!subTitleSlot && !subTitleLink && (
+          <Typography.Text className={classNames(styles.text, styles.subTitleText)} ellipsis>
             {subTitle}
           </Typography.Text>
         )}
+        {subTitleSlot && subTitleSlot}
       </div>
       {labelColor && (
         <div
           className={classNames(styles.labelTextContainer, {
-            [styles.labelTextContainer_green]: labelColor === 'green',
-            [styles.labelTextContainer_red]: labelColor === 'red',
+            [styles.labelTextContainer_green]: labelColor === "green",
+            [styles.labelTextContainer_red]: labelColor === "red",
           })}
         >
           {labelText}
         </div>
       )}
-      {infoLabelText && (
-        <div className={styles.labelTextContainer}>{infoLabelText}</div>
-      )}
+      {infoLabelText && <div className={styles.labelTextContainer}>{infoLabelText}</div>}
     </div>
   );
 };

@@ -2,9 +2,9 @@ import React from "react";
 
 import { InfoItem } from "@/molecules";
 
-import { useProductPreview } from "../../../hooks";
+// import { useProductPreview } from "../../../hooks";
 
-import type { ILampPreview, IProduct } from "@/interfaces";
+import type { IProduct } from "@/interfaces";
 
 import dnatSvg from "@/assets/dnat_lamp.svg";
 import fluoSvg from "@/assets/fluo_lamp.svg";
@@ -45,7 +45,7 @@ export const LampItem: React.FC<ILampItemProps> = ({ product, period }) => {
       power: 120,
       type: ELampType.LED,
     },
-  } as ILampPreview;
+  };
   const lampType = lampPreview.props?.type;
   const lampPower = lampPreview.props?.power;
   const periodColor = getPeriodColor(period);

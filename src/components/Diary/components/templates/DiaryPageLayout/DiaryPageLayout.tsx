@@ -9,11 +9,12 @@ import dayjs from "dayjs";
 // import { LampItem, ProductLabel, Sub }
 import { SubstrateLabel, ProductLabel, LampItem } from "../..";
 import { InfoItem } from "../../../../molecules";
+import { useDiaryPage } from "../../../hooks";
 
 import styles from "./DiaryPageLayout.module.scss";
 
 import { EPeriod } from "@/enums";
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useDiaryPage();
@@ -139,14 +140,14 @@ export const DiaryPageLayout: React.FC = () => {
                 }
               />
             ))}
-          {diaryPage?.plants.map(item => (
-            <ProductLabel key={item.id} product={item} />
+          {diaryPage?.plants.map(plant => (
+            <ProductLabel key={plant.id} product={plant} />
           ))}
-          {diaryPage?.vegetationLamps?.map(lamp => (
-            <LampItem product={lamp} period={EPeriod.VEGA} key={lamp.id} />
+          {diaryPage?.vegetationLamps.map(lamp => (
+            <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
           ))}
-          {diaryPage?.bloomLamps?.map(lamp => (
-            <LampItem product={lamp} period={EPeriod.BLOOM} key={lamp.id} />
+          {diaryPage?.bloomLamps.map(lamp => (
+            <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
           ))}
           {/* {diaryPage?.nutrients.map(item => (
             <ProductLabel
@@ -188,7 +189,7 @@ export const DiaryPageLayout: React.FC = () => {
           )} */}
 
           {diaryPage?.substrates.map(substrate => (
-            <SubstrateLabel key={substrate.id} productId={substrate.id} />
+            <SubstrateLabel key={substrate.id} product={substrate} />
           ))}
         </Flex>
         <Divider style={{ margin: "16px 0" }} />

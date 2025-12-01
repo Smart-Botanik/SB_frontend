@@ -2,12 +2,11 @@ import { useLocation } from "react-router-dom";
 
 import { Divider, Flex, Modal, Typography } from "antd";
 
+import { useDeletingDiary, useDiaryPage } from "../../../hooks";
+
 import styles from "./Diary.module.scss";
 
-import { useDeletingDiary, useDiaryPage } from "@/hooks";
 import { matchEditDiaryPage, matchViewDiaryPage } from "@/utils";
-
-
 
 export const Diary: React.FC = () => {
   const location = useLocation();

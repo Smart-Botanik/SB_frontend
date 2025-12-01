@@ -5,10 +5,11 @@ import { useParams } from "react-router-dom";
 import { Flex, Typography, Divider } from "antd";
 
 import { NotesList } from "../../../../Notes";
+import { useDiaryPage } from "../../../hooks";
 
 import styles from "./DiaryPage.module.scss";
 
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 
 export const DiaryPage: React.FC = () => {
   const { diaryId } = useParams();

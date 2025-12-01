@@ -7,7 +7,7 @@ import classNames from "classnames";
 import dayjs from "dayjs";
 import { Field, type FieldProps, Form, Formik } from "formik";
 
-import { PhotoController, PhotoControllerGraphQL } from "@/molecules";
+import { PhotoController } from "@/molecules";
 
 import { PeriodTag } from "../../../../atoms";
 import { TagsRadio } from "../../../../Tags/components";

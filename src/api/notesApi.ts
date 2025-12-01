@@ -37,7 +37,6 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
 });
 
 const mapNutrientDtoToNutrient = ({ product, ...nutrientDto }: INutrientItemDto): INutrientItem => {
-  console.log("nutrientDto", nutrientDto);
   return {
     ...omit(nutrientDto, ["nutrient_amount"]),
     amount: nutrientDto.nutrient_amount,
@@ -46,7 +45,6 @@ const mapNutrientDtoToNutrient = ({ product, ...nutrientDto }: INutrientItemDto)
 };
 
 const mapWateringDtoToWatering = (wateringDto: IWateringItemDto): IWateringItem => {
-  console.log("wateringDto", wateringDto);
   return {
     ...omit(wateringDto, "nutrients"),
     nutrients: wateringDto.nutrients.map(mapNutrientDtoToNutrient),

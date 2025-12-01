@@ -71,6 +71,8 @@ export const READ_DIARY_QUERY = gql`
       title
       description
       createdAt
+      roomType
+      wateringType
       poster {
         url
       }
@@ -88,12 +90,27 @@ export const READ_DIARY_QUERY = gql`
         }
       }
       substrates {
-        name
         documentId
+        name
+        brand {
+          name
+          documentId
+          avatar {
+            url
+          }
+        }
+        category
+        avatar {
+          url
+        }
       }
       bloomLamps {
         documentId
         name
+        properties {
+          power
+          type
+        }
         brand {
           name
           documentId
@@ -109,6 +126,10 @@ export const READ_DIARY_QUERY = gql`
       vegetationLamps {
         documentId
         name
+        properties {
+          power
+          type
+        }
         brand {
           name
           documentId

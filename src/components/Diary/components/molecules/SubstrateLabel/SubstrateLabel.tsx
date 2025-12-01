@@ -4,10 +4,9 @@ import { Skeleton } from "antd";
 
 import { InfoItem } from "@/molecules";
 
-
 import { useProductPreview } from "../../../hooks";
 
-import type { ISubstratePreview } from "@/interfaces";
+import type { IProduct, ISubstratePreview } from "@/interfaces";
 
 import cocoSvg from "@/assets/priming/coco.svg";
 import mineralWoolSvg from "@/assets/priming/mineral_wool.svg";
@@ -17,9 +16,8 @@ import soilSvg from "@/assets/priming/soil.svg";
 import vermiculiteSvg from "@/assets/priming/Vermiculite.svg";
 import { ESoilType } from "@/enums";
 
-
 interface ISubstrateLabelProps {
-  productId: string;
+  product: IProduct;
   // soilType: ESoilType;
 }
 
@@ -41,24 +39,12 @@ const substratesTranslation = {
   [ESoilType.VERMICULITE]: "Vermiculite",
 };
 
-export const SubstrateLabel: React.FC<ISubstrateLabelProps> = ({
-  productId,
-}) => {
-  const { preview } = useProductPreview(productId);
-  const substratePreview = {
-    ...preview,
-    props: {
-      type: ESoilType.COCO,
-    },
-  } as ISubstratePreview;
-
-  return !preview ? (
-    <Skeleton.Avatar active size="large" shape="circle" />
-  ) : (
+export const SubstrateLabel: React.FC<ISubstrateLabelProps> = ({ product }) => {
+  return (
     <InfoItem
-      icon={substrateIcon[substratePreview?.props?.type || ESoilType.OTHER]}
-      title={preview!.name}
-      subTitle={preview?.brand?.title || ""}
+      icon={product.avatar.url || otherSvg}
+      title={product?.name || ""}
+      subTitle={product?.brand?.name || ""}
     />
   );
 };

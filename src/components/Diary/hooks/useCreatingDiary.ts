@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import { useAppRouter } from "../ui";
+import { useAppRouter } from "../../../hooks/ui";
 
-import type { ICreateDiaryForm } from "../../interfaces";
+import type { ICreateDiaryForm } from "../../../interfaces";
 
 import { useCreateDiaryMutation } from "@/api";
 import { ERoomType, EWateringType } from "@/enums";

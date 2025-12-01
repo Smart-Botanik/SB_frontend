@@ -11,13 +11,15 @@ import classNames from "classnames";
 import dayjs from "dayjs";
 import { Field, type FieldProps, Formik } from "formik";
 
+import { useDiaryPage } from "../../../hooks";
+
 import { EditCommonDiaryInfo } from "./EditCommonDiaryInfo";
 import st from "./ReportDiaryPage.module.scss";
 import { ViewCommonDiaryInfo } from "./ViewCommonDiaryInfo";
 
 import type { IDiary } from "@/interfaces";
 
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 // import {
 //   calcDayCount,
 //   getDayCountLabel,
@@ -27,8 +29,6 @@ import { useAppRouter, useDiaryPage } from "@/hooks";
 // import { makePlantGallery } from "@/utils";
 // import { DATE_FORMAT } from "@/constants";
 
-
-
 // import {
 //   CommonTagSelectorContainer,
 //   PlantTagSelectorContainer,
@@ -36,8 +36,7 @@ import { useAppRouter, useDiaryPage } from "@/hooks";
 // import { IPlant } from "../../../../interfaces/IPlant";
 
 export const ReportDiaryPage = () => {
-  const { goToViewDiaryPage, goToDiariesPage, isEditReportDiaryPage } =
-    useAppRouter();
+  const { goToViewDiaryPage, goToDiariesPage, isEditReportDiaryPage } = useAppRouter();
   const { diaryPage } = useDiaryPage();
 
   return (
@@ -49,7 +48,7 @@ export const ReportDiaryPage = () => {
         items={[
           {
             title: "Список растений",
-            onClick: (e) => {
+            onClick: e => {
               e.preventDefault();
               goToDiariesPage();
             },
@@ -57,7 +56,7 @@ export const ReportDiaryPage = () => {
           },
           {
             title: diaryPage?.title,
-            onClick: (e) => {
+            onClick: e => {
               e.preventDefault();
               goToViewDiaryPage();
             },
@@ -99,12 +98,8 @@ export const ReportDiaryPage = () => {
                         alignItems: "start",
                       }}
                     >
-                      {!isEditReportDiaryPage && (
-                        <ViewCommonDiaryInfo diary={diaryPage} />
-                      )}
-                      {isEditReportDiaryPage && (
-                        <EditCommonDiaryInfo diary={diaryPage} />
-                      )}
+                      {!isEditReportDiaryPage && <ViewCommonDiaryInfo diary={diaryPage} />}
+                      {isEditReportDiaryPage && <EditCommonDiaryInfo diary={diaryPage} />}
                     </div>
                   </div>
                   <FloatButton.Group
@@ -121,10 +116,7 @@ export const ReportDiaryPage = () => {
                       // onClick={() => setIsEditingMode(true)}
                     />
                     <FloatButton icon={<ExportOutlined />} tooltip="Экспорт" />
-                    <FloatButton
-                      icon={<BookOutlined />}
-                      tooltip='Режим "По дням"'
-                    />
+                    <FloatButton icon={<BookOutlined />} tooltip='Режим "По дням"' />
                     <FloatButton icon={<DeleteOutlined />} tooltip="Удалить" />
                   </FloatButton.Group>
                   {isEditReportDiaryPage && (

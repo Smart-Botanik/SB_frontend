@@ -40,14 +40,17 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
   brand: mapBrandDtoToBrand(productDto.brand),
 });
 
-const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => ({
-  ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants", "substrates"]),
-  id: diaryDto.documentId,
-  bloomLamps: diaryDto.bloomLamps?.map(mapProductDtoToProduct) ?? [],
-  vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
-  plants: diaryDto.plants?.map(mapProductDtoToProduct) ?? [],
-  substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
-});
+const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
+  console.log("diaryDto", diaryDto);
+  return {
+    ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants", "substrates"]),
+    id: diaryDto.documentId,
+    bloomLamps: diaryDto.bloomLamps?.map(mapProductDtoToProduct) ?? [],
+    vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
+    plants: diaryDto.plants?.map(mapProductDtoToProduct) ?? [],
+    substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
+  };
+};
 
 export const diariesApi = api.injectEndpoints({
   endpoints: build => ({
@@ -130,6 +133,7 @@ export const diariesApi = api.injectEndpoints({
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
+        documentId,
         bloomLamps,
         vegetationLamps,
         description,
@@ -144,13 +148,16 @@ export const diariesApi = api.injectEndpoints({
         body: {
           query: UPDATE_DIARY_MUTATION,
           variables: {
-            bloomLamps,
-            vegetationLamps,
-            description,
-            title,
-            plants,
-            wateringType,
-            roomType,
+            documentId,
+            data: {
+              bloomLamps,
+              vegetationLamps,
+              description,
+              title,
+              plants,
+              wateringType,
+              roomType,
+            },
           },
         },
       }),

@@ -1,1 +1,7 @@
-export { DiaryPage, DiaryPageLayout, CreateDiaryForm } from "./components";
+export {
+  DiaryPage,
+  DiaryPageLayout,
+  CreateDiaryForm,
+  DiariesPage,
+  EditDiaryForm,
+} from "./components";

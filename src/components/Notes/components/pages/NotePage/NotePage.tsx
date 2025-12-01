@@ -2,22 +2,19 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 
-import {
-  DeleteOutlined,
-  EditOutlined,
-  SettingOutlined,
-} from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, SettingOutlined } from "@ant-design/icons";
 import { Typography, Divider, Dropdown, Button, Space } from "antd";
 
 import { Statistics } from "../../..";
+import { useDiaryPage } from "../../../../Diary/hooks";
 
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 
 export const NotePage: React.FC = () => {
   const { goToEditNotePage } = useAppRouter();
   const { noteId } = useParams();
   const { diaryPage } = useDiaryPage();
-  const activeNote = diaryPage?.notes.find((note) => note.id === noteId);
+  const activeNote = diaryPage?.notes.find(note => note.id === noteId);
 
   return (
     <div>

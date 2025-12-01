@@ -7,10 +7,12 @@ import { Button, Card, Skeleton, Image, Flex, Pagination } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
 
+import { useDiaries } from "../../../hooks";
+
 import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
-import { useAppRouter, useDiaries } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 import { buildUpDiaryPageUrl } from "@/utils";
 
 const DiariesLoading: React.FC = () => {

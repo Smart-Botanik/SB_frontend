@@ -1,10 +1,10 @@
 import { useParams } from "react-router-dom";
 
-import { useReadDiaryQuery } from "../../api/diariesApi";
+import { useDiary } from "./useDiary";
 
 export const useDiaryPage = () => {
   const { diaryId } = useParams();
-  const { data: diaryPage, isLoading } = useReadDiaryQuery({ diaryId });
+  const { data: diaryPage, isLoading } = useDiary(diaryId);
 
   return {
     diaryId,

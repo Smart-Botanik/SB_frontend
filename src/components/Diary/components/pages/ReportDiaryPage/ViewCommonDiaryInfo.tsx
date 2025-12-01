@@ -7,32 +7,21 @@ import {
   ExportOutlined,
   SettingOutlined,
 } from "@ant-design/icons";
-import {
-  Input,
-  Typography,
-  Image,
-  Divider,
-  Dropdown,
-  Button,
-  Space,
-} from "antd";
+import { Input, Typography, Image, Divider, Dropdown, Button, Space } from "antd";
 import dayjs from "dayjs";
 
 // import { DATE_FORMAT } from '../../../common/constants';
 import type { IDiary } from "@/interfaces";
 
 import { DATE_FORMAT } from "@/constants";
-import { useAppRouter, useDiaryPage } from "@/hooks";
+import { useAppRouter } from "@/hooks";
 import { calcDayCount, getDayCountLabel } from "@/utils";
-
 
 interface IViewCommonDiaryInfoProps {
   diary?: IDiary;
 }
 
-export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
-  diary,
-}) => {
+export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({ diary }) => {
   const { goToViewDiaryPage, goToReportPage } = useAppRouter();
   const diaryId = diary?.id;
   // const { diaryId } = useDiaryPage();
@@ -146,7 +135,7 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
       )} */}
 
       <Divider />
-      {diary?.notes.map((note) => {
+      {diary?.notes.map(note => {
         const dayCount = calcDayCount(diary?.created, note?.created);
 
         return (
@@ -189,7 +178,7 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({
                   }}
                 >
                   {note.photos &&
-                    note.photos.map((photo) => (
+                    note.photos.map(photo => (
                       <div style={{ margin: "4px" }} key={photo.uid}>
                         <Image width={100} src={photo.url} />
                       </div>

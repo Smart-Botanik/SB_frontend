@@ -55,8 +55,12 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
               }}
             >
               <Flex gap={6}>
-                <span>{activeNote.dayOrder} День.</span>
-                <span>{activeNote.weekOrder} Неделя.</span>
+                {activeNote.dayOrder && (
+                  <Typography.Text>{activeNote.dayOrder} День.</Typography.Text>
+                )}
+                {activeNote.weekOrder && (
+                  <Typography.Text>{activeNote.weekOrder} Неделя.</Typography.Text>
+                )}
               </Flex>
             </Typography.Title>
             {/* {activeNote.status.period.toUpperCase()} */}
@@ -113,17 +117,6 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
             {activeNote.temperature?.value && <Temp temp={activeNote.temperature} />}
           </Flex>
         </>
-      )}
-
-      {activeNote.tags && (
-        <div className={styles.techniques}>
-          <Separator className={styles.separator}>Теги</Separator>
-          <Flex wrap gap={12}>
-            {activeNote.tags.map(tag => (
-              <Tag checked key={tag.id} icon={tag.icon.url} name={tag.name} />
-            ))}
-          </Flex>
-        </div>
       )}
 
       {!!activeNote?.watering?.length && (
@@ -275,6 +268,17 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                 </Flex>
               );
             })}
+          </Flex>
+        </div>
+      )}
+
+      {!!activeNote.tags?.length && (
+        <div className={styles.techniques}>
+          <Separator className={styles.separator}>Теги</Separator>
+          <Flex wrap gap={12}>
+            {activeNote.tags.map(tag => (
+              <Tag checked key={tag.id} icon={tag.icon.url} name={tag.name} />
+            ))}
           </Flex>
         </div>
       )}

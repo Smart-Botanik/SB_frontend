@@ -22,7 +22,6 @@ import {
   buildUpEditNote,
   buildUpNoteUrl,
   buildUpReportPageUrl,
-  buildUpUserAccountUrl,
 } from "@/utils";
 
 export const useAppRouter = () => {

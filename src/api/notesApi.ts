@@ -4,7 +4,7 @@ import { ENutrientUnit } from "../enums";
 import { cleanUpObject } from "../utils";
 
 import { api } from "./api";
-import { CREATE_NOTE_MUTATION, READ_NOTES_QUERY } from "./graphqlQueries";
+import { CREATE_NOTE_MUTATION, READ_NOTES_QUERY, UPDATE_NOTE_MUTATION } from "./graphqlQueries";
 
 import type {
   IBrandDto,
@@ -16,13 +16,15 @@ import type {
   INoteForm,
   INutrientItem,
   INutrientItemDto,
+  IProduct,
   IProductDto,
+  ISolution,
+  IUpdateNoteRequestDto,
   IWateringItem,
   IWateringItemDto,
   TCreateNoteResponseDto,
   TGetNotesResponseDto,
-  ISolution,
-  IProduct,
+  TUpdateNoteResponseDto,
 } from "@/interfaces";
 
 const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
@@ -37,6 +39,7 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
 });
 
 const mapNutrientDtoToNutrient = ({ product, ...nutrientDto }: INutrientItemDto): INutrientItem => {
+  console.log("product", product);
   return {
     ...omit(nutrientDto, ["nutrient_amount"]),
     amount: nutrientDto.nutrient_amount,
@@ -104,18 +107,21 @@ const mapFormToDto = (diaryId: string, noteForm: INoteForm) =>
 export const notesApi = api.injectEndpoints({
   endpoints: build => ({
     createNote: build.mutation<INote, ICreateNoteRequestDto>({
-      query: ({ diaryId, noteForm }) => ({
-        url: "",
-        method: "POST",
-        body: {
-          query: CREATE_NOTE_MUTATION,
-          variables: {
-            data: {
-              ...mapFormToDto(diaryId, noteForm),
+      query: ({ diaryId, noteForm }) => {
+        console.log("mapFormToDto(diaryId, noteForm)", noteForm, mapFormToDto(diaryId, noteForm));
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: CREATE_NOTE_MUTATION,
+            variables: {
+              data: {
+                ...mapFormToDto(diaryId, noteForm),
+              },
             },
           },
-        },
-      }),
+        };
+      },
       invalidatesTags: [{ type: "Note", id: "LIST" }],
       transformResponse: (response: TCreateNoteResponseDto): INote => {
         return mapNoteDtoToNote(response.data.createNote);
@@ -144,7 +150,6 @@ export const notesApi = api.injectEndpoints({
         const notes = response.data.notes_connection.nodes.map(mapNoteDtoToNote);
         const pagination = response.data.notes_connection.pageInfo;
 
-        console.log("notes", notes);
         return {
           notes,
           pagination,
@@ -158,7 +163,29 @@ export const notesApi = api.injectEndpoints({
             ]
           : [{ type: "Note" as const, id: "LIST" }],
     }),
+    updateNote: build.mutation<INote, IUpdateNoteRequestDto>({
+      query: ({ diaryId, noteId, noteForm }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: UPDATE_NOTE_MUTATION,
+          variables: {
+            documentId: noteId,
+            data: mapFormToDto(diaryId, noteForm),
+          },
+        },
+      }),
+      invalidatesTags: (_result, _error, { noteId }) => {
+        console.log("invalidatesTags - noteId", noteId);
+        return [
+          { type: "Note", id: "LIST" },
+          { type: "Note", id: noteId },
+        ];
+      },
+      // transformResponse: (response: TUpdateNoteResponseDto): INote =>
+      //   mapNoteDtoToNote(response.data.updateNote),
+    }),
   }),
 });
 
-export const { useCreateNoteMutation, useReadNotesQuery } = notesApi;
+export const { useCreateNoteMutation, useReadNotesQuery, useUpdateNoteMutation } = notesApi;

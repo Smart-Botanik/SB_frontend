@@ -18,7 +18,7 @@ import { useAppRouter } from "@/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useDiaryPage();
-  const { goToViewDiaryPage, goToDiariesPage, goToEditDiaryPage } = useAppRouter();
+  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage, goToEditNotePage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
 
   return (
@@ -47,7 +47,7 @@ export const DiaryPageLayout: React.FC = () => {
             onClick: e => {
               e.preventDefault();
               if (diaryPage?.id) {
-                goToViewDiaryPage(diaryPage?.id);
+                goToDiaryPage(diaryPage?.id);
               }
             },
             // href: "",
@@ -86,21 +86,9 @@ export const DiaryPageLayout: React.FC = () => {
                     icon: <EditOutlined />,
                     onClick: handleEditMode,
                   },
-                  // {
-                  //   label: "Экспорт в JSON",
-                  //   key: "2",
-                  //   icon: <ExportOutlined />,
-                  //   // onClick: exportPlant,
-                  // },
-                  // {
-                  //   label: 'Режим "Репорт"',
-                  //   key: "3",
-                  //   icon: <EyeOutlined />,
-                  //   onClick: handleReportMode,
-                  // },
                   {
                     label: "Удалить",
-                    key: "4",
+                    key: "2",
                     icon: <DeleteOutlined />,
                   },
                 ],

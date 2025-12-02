@@ -36,7 +36,7 @@ import { useAppRouter } from "@/hooks";
 // import { IPlant } from "../../../../interfaces/IPlant";
 
 export const ReportDiaryPage = () => {
-  const { goToViewDiaryPage, goToDiariesPage, isEditReportDiaryPage } = useAppRouter();
+  const { goToDiaryPage, goToDiariesPage, isEditReportDiaryPage } = useAppRouter();
   const { diaryPage } = useDiaryPage();
 
   return (
@@ -58,7 +58,7 @@ export const ReportDiaryPage = () => {
             title: diaryPage?.title,
             onClick: e => {
               e.preventDefault();
-              goToViewDiaryPage();
+              goToDiaryPage();
             },
             href: "",
           },

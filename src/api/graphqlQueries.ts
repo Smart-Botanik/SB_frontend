@@ -446,6 +446,74 @@ export const CREATE_NOTE_MUTATION = gql`
   }
 `;
 
+export const UPDATE_NOTE_MUTATION = gql`
+  mutation UpdateNoteMutation($documentId: ID!, $data: NoteInput!) {
+    updateNote(documentId: $documentId, data: $data) {
+      documentId
+      title
+      description
+      poster {
+        url
+      }
+      diary {
+        documentId
+      }
+      dayOrder
+      period
+      weekOrder
+      height
+      humidity
+      lightSchedule
+      temperature {
+        value
+        unit
+      }
+      tags {
+        documentId
+      }
+      watering {
+        drainage {
+          ph {
+            value
+            unit
+          }
+          tds {
+            value
+            unit
+          }
+          volume {
+            value
+            unit
+          }
+        }
+        solution {
+          ph {
+            value
+            unit
+          }
+          tds {
+            value
+            unit
+          }
+          volume {
+            value
+            unit
+          }
+        }
+        nutrients {
+          nutrient_amount {
+            value
+            unit
+          }
+          product {
+            documentId
+          }
+        }
+      }
+    }
+  }
+`;
+
 export const READ_NOTES_QUERY = gql`
   query ReadNotesPreviewsQuery(
     $pagination: PaginationArg

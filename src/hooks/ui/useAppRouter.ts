@@ -47,7 +47,7 @@ export const useAppRouter = () => {
     [navigate]
   );
 
-  const goToViewDiaryPage = useCallback(
+  const goToDiaryPage = useCallback(
     (diaryId = "") => {
       navigate(buildUpDiaryPageUrl(diaryId));
     },
@@ -129,7 +129,7 @@ export const useAppRouter = () => {
       goToRegistration,
       goToReportPage,
       goToSearchPage,
-      goToViewDiaryPage,
+      goToDiaryPage,
       goToViewNotePage,
       setAuthPage,
     };
@@ -148,7 +148,7 @@ export const useAppRouter = () => {
     goToRegistration,
     goToReportPage,
     goToSearchPage,
-    goToViewDiaryPage,
+    goToDiaryPage,
     goToViewNotePage,
     setAuthPage,
   ]);

@@ -22,7 +22,7 @@ interface IViewCommonDiaryInfoProps {
 }
 
 export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({ diary }) => {
-  const { goToViewDiaryPage, goToReportPage } = useAppRouter();
+  const { goToDiaryPage, goToReportPage } = useAppRouter();
   const diaryId = diary?.id;
   // const { diaryId } = useDiaryPage();
 
@@ -69,7 +69,7 @@ export const ViewCommonDiaryInfo: React.FC<IViewCommonDiaryInfoProps> = ({ diary
                 label: 'Режим "По дням"',
                 key: "3",
                 icon: <BookOutlined />,
-                onClick: () => goToViewDiaryPage(),
+                onClick: () => goToDiaryPage(),
               },
               {
                 label: "Удалить",

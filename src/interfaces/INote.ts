@@ -97,10 +97,13 @@ export interface ICreateNoteRequestDto {
 
 export type TCreateNoteResponseDto = IGraphQLResponse<INoteDto, "createNote">;
 
-export interface IUpdateNoteDto {
+export interface IUpdateNoteRequestDto {
   diaryId: string;
-  noteData: INote;
+  noteId: string;
+  noteForm: INoteForm;
 }
+
+export type TUpdateNoteResponseDto = IGraphQLResponse<INoteDto, "updateNote">;
 
 export interface IDeleteNoteDto {
   diaryId: string;

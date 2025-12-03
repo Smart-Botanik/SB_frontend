@@ -24,7 +24,6 @@ import type {
   IWateringItemDto,
   TCreateNoteResponseDto,
   TGetNotesResponseDto,
-  TUpdateNoteResponseDto,
 } from "@/interfaces";
 
 const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
@@ -182,8 +181,6 @@ export const notesApi = api.injectEndpoints({
           { type: "Note", id: noteId },
         ];
       },
-      // transformResponse: (response: TUpdateNoteResponseDto): INote =>
-      //   mapNoteDtoToNote(response.data.updateNote),
     }),
   }),
 });

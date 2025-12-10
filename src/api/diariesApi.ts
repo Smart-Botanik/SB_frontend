@@ -41,7 +41,6 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
 });
 
 const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
-  console.log("diaryDto", diaryDto);
   return {
     ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants", "substrates"]),
     id: diaryDto.documentId,
@@ -73,11 +72,7 @@ export const diariesApi = api.injectEndpoints({
         const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
           ...omit(diary, "documentId"),
           id: diary.documentId,
-          plants:
-            diary.plants?.map(plant => ({
-              ...plant,
-              id: plant.documentId,
-            })) ?? [],
+          plants: diary.plants?.map(mapProductDtoToProduct) ?? [],
         }));
 
         return {

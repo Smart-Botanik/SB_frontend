@@ -15,7 +15,7 @@ interface IInfoItemProps {
   subTitleLink?: string;
   labelText?: string;
   labelColor?: "red" | "green" | "gray";
-  infoLabelText?: React.ReactElement;
+  infoLabelText?: React.ReactNode;
 
   iconSlot?: React.ReactNode;
   titleSlot?: React.ReactNode;

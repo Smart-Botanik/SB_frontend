@@ -3,10 +3,8 @@ import { useFormik } from "formik";
 import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 
 const initialValues: ICreateDiaryForm = {
-  created: "",
   title: "",
   description: "",
-  tags: [],
 };
 
 export const useCreateDiaryForm = (diary?: IDiary) => {

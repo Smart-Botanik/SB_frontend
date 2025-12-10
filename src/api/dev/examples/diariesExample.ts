@@ -1,12 +1,12 @@
 import { generateNotes } from "./notesExamples";
 import { generateProduct } from "./productsExample";
 
-import type { IDiaryData, IDiary, IDiaryPreview } from "@/interfaces";
+import type { IDiary, IDiaryPreview } from "@/interfaces";
 
-export const generateDiaryData = (diaryData: Partial<IDiaryData>) => ({
+export const generateDiaryData = (diaryData: Partial<IDiary>) => ({
   id: "diary-id-1",
   title: "diary-title-1",
-  created: "10.10.23",
+  createdAt: "10.10.23",
   description: "diary description",
   ...diaryData,
 });

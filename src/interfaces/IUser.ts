@@ -20,8 +20,8 @@ export interface ILoginForm {
 }
 
 export interface IUserUpdateRequestDto extends IUserData {
-  newPassword: string;
-  oldPassword: string;
+  newPassword?: string;
+  oldPassword?: string;
 }
 
 export interface IUserCreateRequestDto

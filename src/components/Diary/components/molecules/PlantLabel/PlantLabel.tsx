@@ -17,10 +17,10 @@ export const Plant: React.FC<IPlantProps> = ({ plantId }) => {
     <Skeleton.Avatar active size="large" shape="circle" />
   ) : (
     <InfoItem
-      icon={preview!.brand.avatar}
+      icon={preview!.brand.avatar.url}
       title={preview!.name}
       titleLink="#"
-      subTitle={preview!.brand.title}
+      subTitle={preview!.brand.name}
       subTitleLink="#"
     />
   );

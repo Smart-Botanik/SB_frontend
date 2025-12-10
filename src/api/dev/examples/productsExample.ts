@@ -1,6 +1,6 @@
-import type { IProduct, IProductPreview } from "@/interfaces";
+import type { IProduct } from "@/interfaces";
 
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 
 // import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
 
@@ -9,24 +9,21 @@ export const generateProduct = (
 ): IProduct => ({
   id: "product-section-id-1",
   name: "AK Auto",
-  brand_id: "brand_id-1",
-  brand_name: "Product Seeds",
+  avatar: { url: "https://example.com/avatar.png" },
+  brand: {
+    id: "brand-id-1",
+    name: "Product Seeds",
+    category: EBrandCategory.BREADER,
+    avatar: { url: "https://example.com/brand-avatar.png" },
+  },
   category: EProductCategory.SEED,
   ...sectionItem,
 });
 
 export const generateProductPreview = (
-  fields: Partial<IProductPreview> = {}
+  fields: Partial<IProduct> = {}
 ) => {
-  return {
-    id: "product-preview-id-1",
-    name: "Product Name",
-    brand: {
-      // avatar: seedBankMock,
-      title: "Brand Name",
-    },
-    ...fields,
-  };
+  return generateProduct(fields);
 };
 
 export const generateProducts = (length = 1) => {

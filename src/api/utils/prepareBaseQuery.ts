@@ -1,4 +1,3 @@
-// import { graphqlRequestBaseQuery } from "@rtk-query/graphql-request-base-query";
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
 import { GRAPHQL_URL } from "../../urls";
@@ -11,7 +10,6 @@ const baseQuery = fetchBaseQuery({
   prepareHeaders: headers => {
     const token = authTransport.getToken();
 
-    // console.log("token", token);
     if (token) {
       headers.set("authorization", `Bearer ${token.accessToken}`);
     }

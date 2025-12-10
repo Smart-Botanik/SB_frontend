@@ -28,7 +28,6 @@
     "classnames": "^2.5.1",
     "formik": "^2.4.6",
     "graphql-request": "^7.2.0",
-    "lightgallery": "^2.7.2",
     "lodash": "^4.17.21",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

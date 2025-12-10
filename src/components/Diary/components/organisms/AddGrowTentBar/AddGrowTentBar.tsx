@@ -3,7 +3,7 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import TentIcon from "@/assets/tent.svg?react";
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 import { useModalManager } from "@/hooks";
 
 export const AddGrowTentBar = () => {
@@ -17,7 +17,8 @@ export const AddGrowTentBar = () => {
       {isOpened && (
         <ProductsModal
           title="Добавить тент"
-          category={EProductCategory.VENTILATION}
+          productCategory={EProductCategory.TENT}
+          brandCategory={EBrandCategory.TENT}
           open={isOpened}
           onCancel={closeModal}
         />

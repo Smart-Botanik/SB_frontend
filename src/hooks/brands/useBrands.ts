@@ -1,15 +1,7 @@
 import type { EBrandCategory } from "@/enums";
-import type { IBrand, IPagination } from "@/interfaces";
+import type { IBrand } from "@/interfaces";
 
 import { useReadBrandsInfiniteQuery } from "@/api";
-
-function calculateLastPage(total: number, pageSize: number) {
-  if (total <= 0) {
-    return 0; // Если элементов нет, страниц тоже нет
-  }
-  // Используем Math.ceil() для округления вверх
-  return Math.ceil(total / pageSize);
-}
 
 export const useBrands = (query: string, category: EBrandCategory) => {
   const { data, isLoading, fetchNextPage } = useReadBrandsInfiniteQuery({

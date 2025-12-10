@@ -3,7 +3,7 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import AirFilterIcon from "@/assets/air_filter.svg?react";
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 import { useModalManager } from "@/hooks";
 
 export const AddAirFilter = () => {
@@ -17,7 +17,8 @@ export const AddAirFilter = () => {
       {isOpened && (
         <ProductsModal
           title="Добавить фильтр воздуха"
-          category={EProductCategory.SEED}
+          productCategory={EProductCategory.FILTER}
+          brandCategory={EBrandCategory.FILTER}
           open={isOpened}
           onCancel={closeModal}
         />

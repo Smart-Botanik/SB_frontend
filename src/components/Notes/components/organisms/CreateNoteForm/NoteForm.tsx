@@ -54,6 +54,11 @@ const getDefaultValues = (): INoteForm => ({
   height: "",
   humidity: "",
   lightSchedule: "",
+  // Extended fields defaults
+  smell: "",
+  solutionTemp: undefined,
+  substrateTemp: undefined,
+  co2: undefined,
 });
 
 const mapNoteToFormValues = (form?: INoteForm): INoteForm => {
@@ -74,7 +79,7 @@ const mapNoteToFormValues = (form?: INoteForm): INoteForm => {
     temperature: form.temperature
       ? {
           ...form.temperature,
-          value: normalizeNumericField(form.temperature.value),
+          value: normalizeNumericField(form.temperature.value) as string, // Cast as string for form
         }
       : form.temperature,
   };
@@ -177,10 +182,10 @@ export const NoteForm: React.FC<NoteFormProps> = ({
 
                       {extended && (
                         <>
-                          <Smell />
-                          <SolutionTemp />
-                          <SubstrateTemp />
-                          <Co2 />
+                          <Smell fieldName="smell" />
+                          <SolutionTemp fieldName="solutionTemp" />
+                          <SubstrateTemp fieldName="substrateTemp" />
+                          <Co2 fieldName="co2" />
                         </>
                       )}
                     </Flex>

@@ -27,7 +27,7 @@ export interface IDiary {
 
 export interface IDiaryPreview
   extends Pick<IDiary, "id" | "title" | "createdAt" | "description" | "poster"> {
-  plants: Omit<IProduct, "brand">[];
+  plants: IProduct[];
 }
 
 export interface IDiaryPage extends IDiary {

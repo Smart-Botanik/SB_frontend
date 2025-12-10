@@ -4,10 +4,7 @@ import { useParams } from "react-router-dom";
 
 import { Modal, type ModalProps } from "antd";
 
-// import { useDiaries } from "@/hooks";
-// import { useDelittingPlant } from '../../hooks/useDeletingPlant';
-
-export const DeleteDiaryModalConainer: React.FC<ModalProps> = (props) => {
+export const DeleteDiaryModalConainer: React.FC<ModalProps> = props => {
   const { diaryId } = useParams();
   // const { deletePlant } = useDelittingPlant();
 

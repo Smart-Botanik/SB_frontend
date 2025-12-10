@@ -3,7 +3,7 @@ import { AddButtonBar } from "@/molecules";
 import { ProductsModal } from "../../../../Modals";
 
 import VentilationIcon from "@/assets/ventilation_fan.svg?react";
-import { EProductCategory } from "@/enums";
+import { EBrandCategory, EProductCategory } from "@/enums";
 import { useModalManager } from "@/hooks";
 
 export const AddVentilationBar = () => {
@@ -17,7 +17,8 @@ export const AddVentilationBar = () => {
       {isOpened && (
         <ProductsModal
           title="Добавить вентилятор"
-          category={EProductCategory.VENTILATION}
+          productCategory={EProductCategory.VENTILATION}
+          brandCategory={EBrandCategory.VENTILATION}
           open={isOpened}
           onCancel={closeModal}
         />

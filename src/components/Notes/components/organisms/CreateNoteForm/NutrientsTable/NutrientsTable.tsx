@@ -11,7 +11,7 @@ import type { INutrientItem } from "@/interfaces";
 import { EBrandCategory, ENutrientUnit, EProductCategory, EVolumeUnit } from "@/enums";
 
 interface INutrientsFieldItem {
-  key: number;
+  key: number | string;
   // svg
   icon?: string;
   subTitle?: string;
@@ -41,9 +41,9 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
     () => [
       ...nutrients.map((nutrient, i) => ({
         key: i,
-        icon: nutrient.product.avatar.url,
-        subTitle: nutrient.product.brand?.name || "",
-        title: nutrient.product.name,
+        icon: nutrient.product?.avatar.url,
+        subTitle: nutrient.product?.brand?.name || "",
+        title: nutrient.product?.name,
         addButton: false,
         value: nutrient.amount?.value,
         nutrientUnit: ENutrientUnit.MLL,
@@ -64,7 +64,7 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
         key: "head",
         dataIndex: "head",
         width: "50px",
-        render: (_: undefined, { addButton, icon }: INutrientsFieldItem) => (
+        render: (_: unknown, { addButton, icon }: INutrientsFieldItem) => (
           <div>
             {addButton ? (
               <Button icon={<PlusCircleFilled />} onClick={() => setAddNutrient(true)} />
@@ -77,7 +77,7 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
       {
         dataIndex: "name",
         key: "name",
-        render: (_: undefined, { subTitle, title }: INutrientsFieldItem) => {
+        render: (_: unknown, { subTitle, title }: INutrientsFieldItem) => {
           return (
             <Flex vertical>
               <Typography.Text strong>{subTitle}</Typography.Text>
@@ -90,12 +90,10 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
         dataIndex: "value",
         key: "value",
         render: (value: string, { key, ...props }: INutrientsFieldItem) => {
-          console.log("props", props);
           return Object.hasOwn(props, "value") ? (
             <Field
               name={`${fieldName}[${key}].amount.value`}
               render={({ field, form: { setFieldValue } }: FieldProps) => {
-                console.log("field, form,fieldProps", props, field);
                 return (
                   <Input
                     value={field.value}
@@ -114,21 +112,22 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
       {
         dataIndex: "nutrientUnit",
         key: "nutrientUnit",
-        render: (_, { nutrientUnit }: INutrientsFieldItem) => {
+        render: (_: unknown, { nutrientUnit }: INutrientsFieldItem) => {
           return nutrientUnit ? <div>мл/л</div> : null;
         },
       },
       {
         dataIndex: "delete",
         key: "delete",
-        render: (_, { addButton }: INutrientsFieldItem) => {
+        render: (_: unknown, { addButton }: INutrientsFieldItem) => {
           return !addButton ? (
             <Button icon={<DeleteOutlined />} color="danger" variant="outlined" />
           ) : null;
         },
       },
     ],
-    [setAddNutrient]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fieldName, setAddNutrient]
   );
 
   return (

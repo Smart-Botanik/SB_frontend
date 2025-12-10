@@ -5,7 +5,7 @@ import { useVolumeUnit } from "@/hooks";
 
 
 const options = [
-  { label: "галлон", value: EVolumeUnit.G },
+  { label: "галлон", value: EVolumeUnit.GAL },
   { label: "л", value: EVolumeUnit.L },
 ];
 

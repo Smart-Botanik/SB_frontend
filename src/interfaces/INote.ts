@@ -9,7 +9,7 @@ import type { INutrientItem, INutrientItemDto } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
 import type { ITag } from "./ITag";
 import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
-import type { EPeriod } from "@/enums";
+import type { EPeriod, ETemperatureUnit } from "@/enums";
 
 export interface ISolution {
   ph?: TPhRecord;
@@ -76,7 +76,14 @@ export interface INoteForm
   extends Partial<
     Omit<
       INote,
-      "id" | "photos" | "dayOrder" | "weekOrder" | "height" | "humidity" | "lightSchedule"
+      | "id"
+      | "photos"
+      | "dayOrder"
+      | "weekOrder"
+      | "height"
+      | "humidity"
+      | "lightSchedule"
+      | "temperature"
     >
   > {
   dayOrder?: string;
@@ -84,6 +91,16 @@ export interface INoteForm
   height?: string;
   humidity?: string;
   lightSchedule?: string;
+  temperature?: {
+    value: string;
+    unit?: ETemperatureUnit;
+  };
+  // Extended fields
+  smell?: string;
+  solutionTemp?: any;
+  substrateTemp?: any;
+  co2?: any;
+  
   photos?: IPhoto[];
 }
 export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {

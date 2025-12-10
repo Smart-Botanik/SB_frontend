@@ -20,8 +20,6 @@ interface IBrandsListProps {
 export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSelect }) => {
   const { brands, isLoading, isLastPage, fetchNextPage } = useBrands(query, category);
 
-  console.log("brands", brands, isLastPage);
-
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
     onChange: entry => {

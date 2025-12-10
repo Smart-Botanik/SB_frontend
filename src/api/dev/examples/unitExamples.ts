@@ -4,7 +4,6 @@ import {
   EVolumeUnit,
   ETdsUnit,
   ELengthUnit,
-  ENutrientUnit,
   ETemperatureUnit,
 } from "@/enums/units";
 
@@ -42,7 +41,7 @@ export const generateTdsRecord = (
 ): IRecord<ETdsUnit> =>
   generateRecord({
     value: 10,
-    unit: ETdsUnit.ppm,
+    unit: ETdsUnit.PPM,
     ...record,
   });
 

@@ -6,12 +6,7 @@ import { type IStoreState } from "@/interfaces/IStore";
 
 import { useDeleteDiaryMutation } from "@/api";
 import { useDispatch } from "@/hooks";
-import {
-  // deletePlant as deletePlantThunk,
-  resetDeletingDiaryIdAction,
-  setDeletingDiaryIdAction,
-} from "@/store";
-
+import {} from "@/store";
 
 // import { IStoreState } from "@/interfaces/IStore";
 
@@ -22,9 +17,7 @@ export const useDeletingDiary = () => {
   //   (state: IStoreState) =>
   //     state.plantTags.deleting.status === ELoadingState.PENDING
   // );
-  const deletingDiaryId = useSelector(
-    (state: IStoreState) => state.diaries.deletingDiaryId
-  );
+  const deletingDiaryId = useSelector((state: IStoreState) => state.diaries.deletingDiaryId);
 
   // const deletePlant = useCallback(
   //   (plantId: string) => {
@@ -34,12 +27,12 @@ export const useDeletingDiary = () => {
   // );
 
   const resetDeletingDiaryId = useCallback(() => {
-    dispatch(resetDeletingDiaryIdAction());
+    // dispatch(resetDeletingDiaryIdAction());
   }, [dispatch]);
 
   const setDeletingDiaryId = useCallback(
     (diaryId: string) => {
-      dispatch(setDeletingDiaryIdAction(diaryId));
+      // dispatch(setDeletingDiaryIdAction(diaryId));
     },
     [dispatch]
   );

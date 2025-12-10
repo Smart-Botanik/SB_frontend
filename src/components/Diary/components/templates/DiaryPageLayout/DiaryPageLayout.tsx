@@ -73,7 +73,7 @@ export const DiaryPageLayout: React.FC = () => {
                 color: "rgba(0,0,0,0.45)",
               }}
             >
-              {dayjs(diaryPage?.created).format("DD MMMM YYYY")}
+              {dayjs(diaryPage?.createdAt).format("DD MMMM YYYY")}
             </Typography.Paragraph>
           </Flex>
           <div>

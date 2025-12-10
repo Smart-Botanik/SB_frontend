@@ -1,7 +1,7 @@
 import React from "react";
 
-import { DeleteOutlined, EditOutlined, EllipsisOutlined, SettingOutlined } from "@ant-design/icons";
-import { Button, Flex, Typography, Image, Divider, Dropdown, Space } from "antd";
+import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
+import { Button, Flex, Typography, Image, Divider, Dropdown } from "antd";
 
 import { PeriodTag, Tag } from "@/atoms";
 
@@ -28,8 +28,6 @@ interface IStatisticsProps {
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
   const { goToEditNotePage } = useAppRouter();
   const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temperature;
-
-  console.log("activeNote", activeNote);
 
   return (
     <Flex vertical>
@@ -164,7 +162,6 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                   </Typography.Text>
 
                   {nutrients.map(nutrient => {
-                    console.log("nutrient - nutrient", nutrient);
                     return (
                       <Flex gap={12} key={nutrient.id}>
                         {nutrient?.product?.avatar?.url && (

@@ -4,11 +4,17 @@ import { ENutrientUnit } from "../enums";
 import { cleanUpObject } from "../utils";
 
 import { api } from "./api";
-import { CREATE_NOTE_MUTATION, READ_NOTES_QUERY, UPDATE_NOTE_MUTATION } from "./graphqlQueries";
+import {
+  CREATE_NOTE_MUTATION,
+  DELETE_NOTE_MUTATION,
+  READ_NOTES_QUERY,
+  UPDATE_NOTE_MUTATION,
+} from "./graphqlQueries";
 
 import type {
   IBrandDto,
   ICreateNoteRequestDto,
+  IDeleteNoteDto,
   IGetNotesRequestDto,
   IGetNotesResponse,
   INote,
@@ -181,7 +187,25 @@ export const notesApi = api.injectEndpoints({
         ];
       },
     }),
+    deleteNote: build.mutation<void, IDeleteNoteDto>({
+      query: ({ noteId }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: DELETE_NOTE_MUTATION,
+          variables: {
+            documentId: noteId,
+          },
+        },
+      }),
+      invalidatesTags: [{ type: "Note", id: "LIST" }],
+    }),
   }),
 });
 
-export const { useCreateNoteMutation, useReadNotesQuery, useUpdateNoteMutation } = notesApi;
+export const {
+  useCreateNoteMutation,
+  useReadNotesQuery,
+  useUpdateNoteMutation,
+  useDeleteNoteMutation,
+} = notesApi;

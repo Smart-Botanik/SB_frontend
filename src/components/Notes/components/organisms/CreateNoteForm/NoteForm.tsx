@@ -6,13 +6,13 @@ import { Form, Formik } from "formik";
 import { TagsRadio } from "../../../../Tags/components";
 
 import {
-  Co2,
+  // Co2,
   Height,
   Humidity,
   Schedule,
-  Smell,
-  SolutionTemp,
-  SubstrateTemp,
+  // Smell,
+  // SolutionTemp,
+  // SubstrateTemp,
   Temperature,
 } from "./Fields";
 import { DayOrderField } from "./Fields/DayOrderField";
@@ -55,10 +55,10 @@ const getDefaultValues = (): INoteForm => ({
   humidity: "",
   lightSchedule: "",
   // Extended fields defaults
-  smell: "",
-  solutionTemp: undefined,
-  substrateTemp: undefined,
-  co2: undefined,
+  // smell: "",
+  // solutionTemp: undefined,
+  // substrateTemp: undefined,
+  // co2: undefined,
 });
 
 const mapNoteToFormValues = (form?: INoteForm): INoteForm => {
@@ -182,10 +182,10 @@ export const NoteForm: React.FC<NoteFormProps> = ({
 
                       {extended && (
                         <>
-                          <Smell fieldName="smell" />
+                          {/* <Smell fieldName="smell" />
                           <SolutionTemp fieldName="solutionTemp" />
                           <SubstrateTemp fieldName="substrateTemp" />
-                          <Co2 fieldName="co2" />
+                          <Co2 fieldName="co2" /> */}
                         </>
                       )}
                     </Flex>

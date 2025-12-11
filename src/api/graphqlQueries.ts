@@ -43,6 +43,14 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
           avatar {
             url
           }
+          brand {
+            name
+            documentId
+            avatar {
+              url
+            }
+            category
+          }
         }
       }
       pageInfo {
@@ -510,6 +518,14 @@ export const UPDATE_NOTE_MUTATION = gql`
           }
         }
       }
+    }
+  }
+`;
+
+export const DELETE_NOTE_MUTATION = gql`
+  mutation DeleteNoteMutation($documentId: ID!) {
+    deleteNote(documentId: $documentId) {
+      documentId
     }
   }
 `;

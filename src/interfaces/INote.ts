@@ -96,11 +96,11 @@ export interface INoteForm
     unit?: ETemperatureUnit;
   };
   // Extended fields
-  smell?: string;
-  solutionTemp?: any;
-  substrateTemp?: any;
-  co2?: any;
-  
+  // smell?: string;
+  // solutionTemp?: string;
+  // substrateTemp?: string;
+  // co2?: string;
+
   photos?: IPhoto[];
 }
 export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {

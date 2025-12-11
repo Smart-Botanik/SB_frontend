@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
-import { Button, Flex, Typography, Image, Divider, Dropdown } from "antd";
+import { Button, Flex, Typography, Image, Divider, Dropdown, Modal } from "antd";
 
 import { PeriodTag, Tag } from "@/atoms";
 
@@ -13,6 +13,7 @@ import { Temp } from "../Temp";
 
 import styles from "./Statistics.module.scss";
 
+import { useDeleteNoteMutation } from "@/api";
 import type { INote } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
@@ -29,8 +30,33 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
   const { goToEditNotePage } = useAppRouter();
   const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temperature;
 
+  const [deleteNote, { isLoading: isDeleting }] = useDeleteNoteMutation();
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
+  const handleDelete = async () => {
+    try {
+      await deleteNote({ noteId: activeNote.id }).unwrap();
+      setIsDeleteModalOpen(false);
+    } catch (error) {
+      console.error("Failed to delete note:", error);
+    }
+  };
+
   return (
     <Flex vertical>
+      <Modal
+        title="Удалить запись"
+        open={isDeleteModalOpen}
+        onOk={handleDelete}
+        confirmLoading={isDeleting}
+        onCancel={() => setIsDeleteModalOpen(false)}
+        okText="Удалить"
+        cancelText="Отмена"
+        okButtonProps={{ danger: true }}
+      >
+        <p>Вы уверены, что хотите удалить эту запись?</p>
+      </Modal>
+
       <Flex
         justify="space-between"
         align="start"
@@ -87,6 +113,10 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                 label: "Удалить",
                 key: "2",
                 icon: <DeleteOutlined />,
+                onClick: e => {
+                  e.domEvent.preventDefault();
+                  setIsDeleteModalOpen(true);
+                },
               },
             ],
           }}

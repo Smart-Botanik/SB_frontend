@@ -8,6 +8,7 @@ export interface IDiary {
   id: string;
   title: string;
   createdAt: string;
+  startedAt: string;
   description: string;
   poster: IMediaSrc;
   plants: IProduct[];

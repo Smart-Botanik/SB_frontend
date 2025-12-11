@@ -79,6 +79,7 @@ export const READ_DIARY_QUERY = gql`
       title
       description
       createdAt
+      startedAt
       roomType
       wateringType
       poster {

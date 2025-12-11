@@ -18,7 +18,7 @@ import { useAppRouter } from "@/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useDiaryPage();
-  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage, goToEditNotePage } = useAppRouter();
+  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
 
   return (
@@ -66,15 +66,17 @@ export const DiaryPageLayout: React.FC = () => {
             >
               {diaryPage?.title}
             </Typography.Title>
-            <Typography.Paragraph
-              style={{
-                textAlign: "left",
-                marginBottom: 30,
-                color: "rgba(0,0,0,0.45)",
-              }}
-            >
-              {dayjs(diaryPage?.createdAt).format("DD MMMM YYYY")}
-            </Typography.Paragraph>
+            {diaryPage?.startedAt && (
+              <Typography.Paragraph
+                style={{
+                  textAlign: "left",
+                  marginBottom: 30,
+                  color: "rgba(0,0,0,0.45)",
+                }}
+              >
+                {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
+              </Typography.Paragraph>
+            )}
           </Flex>
           <div>
             <Dropdown

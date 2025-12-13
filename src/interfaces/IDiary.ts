@@ -2,7 +2,7 @@ import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "
 import type { INote } from "./INote";
 import type { IProduct, IProductDto } from "./IProduct";
 import type { IMediaSrc } from "./IStrapiApi";
-import type { ERoomType, EWateringType } from "@/enums";
+import type { ERoomType, EWateringType } from "@/core/enums";
 
 export interface IDiary {
   id: string;

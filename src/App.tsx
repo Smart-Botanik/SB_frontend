@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import { PersistGate } from "redux-persist/integration/react";
 
-import { AppLayout } from "@/templates";
+import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/core/components";
+import { persistor, store } from "@/core/store";
 import {
   ACCOUNT_URL,
   AUTH_PAGE_URL,
@@ -12,30 +13,23 @@ import {
   EDIT_NOTE_URL,
   EDIT_DIARY_URL,
   INDEX_PAGE,
-  NOTE_URL,
   DIARY_URL,
   DIARIES_URL,
   SEARCH_PAGE_URL,
-} from "@/urls";
-
+} from "@/core/urls";
 import {
   DiaryPage,
   DiaryPageLayout,
   CreateDiaryForm,
   EditDiaryForm,
   DiariesPage,
-} from "./components/Diary";
-import { NavigateToDiariesPage } from "./components/molecules";
-import { PrivateRoute } from "./components/molecules";
-import { CreateNoteForm, EditNoteForm, NotePage } from "./components/Notes";
-import { UserProvider } from "./components/organisms";
-import { ProfilePage } from "./components/Profile";
-import { LoginPageContainer } from "./containers";
-import { SearchPage } from "./Searching";
+} from "@/modules/Diary";
+import { CreateNoteForm, EditNoteForm } from "@/modules/Diary/Note";
+import { SearchPage } from "@/modules/Searching";
+import { LoginPageContainer } from "@/modules/User/Auth";
+import { ProfilePage } from "@/modules/User/Profile";
 
-import { persistor, store } from "@/store";
-
-import "./featureFlags";
+import "./core/featureFlags";
 
 import "./App.css";
 
@@ -58,7 +52,6 @@ function App() {
                   <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
                   <Route element={<DiaryPageLayout />}>
                     <Route path={DIARY_URL} element={<DiaryPage />} />
-                    <Route path={NOTE_URL} element={<NotePage />} />
                     <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
                     <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
                   </Route>

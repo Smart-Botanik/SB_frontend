@@ -9,7 +9,7 @@ import type { INutrientItem, INutrientItemDto } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
 import type { ITag } from "./ITag";
 import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
-import type { EPeriod, ETemperatureUnit } from "@/enums";
+import type { EPeriod, ETemperatureUnit } from "@/core/enums";
 
 export interface ISolution {
   ph?: TPhRecord;
@@ -86,6 +86,7 @@ export interface INoteForm
       | "temperature"
     >
   > {
+  createdAt?: string;
   dayOrder?: string;
   weekOrder?: string;
   height?: string;

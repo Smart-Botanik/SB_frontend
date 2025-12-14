@@ -9,10 +9,19 @@ export default defineConfig({
   plugins: [react(), svgr()],
   test: {
     globals: true,
-    environment: "node",
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
     include: ["**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+    // Исключаем e2e тесты из vitest
+    exclude: ["**/node_modules/**", "**/e2e/**", "**/dist/**"],
+    // Настройка для обработки CSS/SCSS
+    css: true,
   },
   server: {
+    fs: {
+      // Исключаем тестовые файлы из файловой системы сервера
+      deny: ["**/*.test.tsx", "**/*.test.ts", "**/*.spec.tsx", "**/*.spec.ts"],
+    },
     proxy: {
       "/api": {
         target: "http://localhost:1337",

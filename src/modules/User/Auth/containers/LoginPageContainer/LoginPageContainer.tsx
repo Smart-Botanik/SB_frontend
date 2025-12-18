@@ -3,15 +3,17 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import { EAuthForm } from "@/core/enums";
-import { useAppRouter, useRegistration, useAuth } from "@/core/hooks";
+import { useAppRouter, useRegistration, useLogin } from "@/core/hooks";
 import { LoginPage } from "@/modules/User/Auth";
 
 export const LoginPageContainer = () => {
-  const { loginErrorMessage, isLogging, isLoggedIn, login } = useAuth();
+  const { loginErrorMessage, isLogging, isLoggedIn, login } = useLogin();
   const { isCreating, registrationErrorMessage, registration } = useRegistration();
   const { goToIndexPage, goToAuthorizationPage } = useAppRouter();
   const { formType } = useParams();
   const authFormVariants = Object.values(EAuthForm);
+
+  console.log("LoginPageContainer");
 
   useEffect(() => {
     if (!authFormVariants.includes(formType as EAuthForm)) {
@@ -35,4 +37,3 @@ export const LoginPageContainer = () => {
     />
   );
 };
-

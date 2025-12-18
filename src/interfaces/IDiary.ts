@@ -1,5 +1,4 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "./IApi";
-import type { INote } from "./INote";
 import type { IProduct, IProductDto } from "./IProduct";
 import type { IMediaSrc } from "./IStrapiApi";
 import type { ERoomType, EWateringType } from "@/core/enums";
@@ -22,7 +21,7 @@ export interface IDiary {
   substrates: IProduct[];
   roomType: ERoomType;
 
-  notes: INote[];
+  // notes: INote[];
   // photos: IPhoto[];
 }
 
@@ -35,13 +34,16 @@ export interface IDiaryPage extends IDiary {
   nutrients: IProduct[];
 }
 
-export interface ICreateDiaryForm extends Pick<IDiary, "title" | "description"> {
+export interface ICreateDiaryForm extends Partial<Omit<IDiary, "id" | "createdAt" | "poster">> {
+  title?: string;
+  description?: string;
   roomType?: ERoomType;
   bloomLamps?: IProduct[];
   vegetationLamps?: IProduct[];
   substrates?: IProduct[];
   plants?: IProduct[];
   wateringType?: EWateringType;
+  startedAt?: string;
 }
 
 // DTOs
@@ -76,6 +78,7 @@ export interface ICreateDiaryDto
   vegetationLamps: string[];
   substrates: string[];
   plants: string[];
+  user?: string;
 }
 
 export type TCreateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "createDiary">;

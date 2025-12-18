@@ -43,6 +43,7 @@ export interface INote {
   dayOrder: number;
   period: EPeriod;
   weekOrder: number;
+  dayDate?: string;
 
   height?: number;
   humidity?: number;
@@ -89,6 +90,7 @@ export interface INoteForm
   createdAt?: string;
   dayOrder?: string;
   weekOrder?: string;
+  dayDate?: string;
   height?: string;
   humidity?: string;
   lightSchedule?: string;

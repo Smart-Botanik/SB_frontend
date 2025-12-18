@@ -112,7 +112,6 @@ export const notesApi = api.injectEndpoints({
   endpoints: build => ({
     createNote: build.mutation<INote, ICreateNoteRequestDto>({
       query: ({ diaryId, noteForm }) => {
-        console.log("mapFormToDto(diaryId, noteForm)", noteForm, mapFormToDto(diaryId, noteForm));
         return {
           url: "",
           method: "POST",

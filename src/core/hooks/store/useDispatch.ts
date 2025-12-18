@@ -1,5 +1,5 @@
 import { useDispatch as useReduxDispatch } from "react-redux";
 
-import type { AppDispatch } from "store";
+import type { TAppDispatch } from "@/core/store/store";
 
-export const useDispatch = () => useReduxDispatch<AppDispatch>();
+export const useDispatch = () => useReduxDispatch<TAppDispatch>();

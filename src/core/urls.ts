@@ -1,5 +1,4 @@
 import { BACKEND_URL } from "@/core/constants";
-
 import { EAuthForm } from "@/core/enums";
 
 // index
@@ -26,7 +25,7 @@ export const EDIT_USER_URL = API_PREFIX_URL + "/users/edit-user";
 // diaries
 export const DIARIES_URL = "/diaries";
 export const COMMON_DIARY_URL = "/diary";
-export const DIARY_URL = COMMON_DIARY_URL + "/:diaryId";
+export const DIARY_URL = COMMON_DIARY_URL + "/:diaryId?";
 export const EDIT_DIARY_URL = DIARY_URL + "/edit";
 export const CREATE_DIARY_URL = DIARIES_URL + "/create";
 

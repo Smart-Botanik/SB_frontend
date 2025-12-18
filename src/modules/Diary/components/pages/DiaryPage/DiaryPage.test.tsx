@@ -116,3 +116,7 @@ describe("DiaryPage", () => {
     expect(getByText(diary.description)).toBeInTheDocument();
   });
 });
+
+
+
+

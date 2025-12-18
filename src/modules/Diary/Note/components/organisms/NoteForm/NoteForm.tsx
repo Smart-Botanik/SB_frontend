@@ -18,23 +18,27 @@ import {
 import { DateField } from "./Fields/DateField";
 import { DayOrderField } from "./Fields/DayOrderField";
 import { DescriptionField } from "./Fields/DescriptionField";
+import orderFieldStyles from "./Fields/OrderField/OrderField.module.scss";
 import { PeriodField } from "./Fields/PeriodField";
 import { TitleField } from "./Fields/TitleField";
 import { WeekOrderField } from "./Fields/WeekOrderField";
 import styles from "./NoteForm.module.scss";
 import { WateringField } from "./WateringField";
 
-import type { INoteForm } from "@/interfaces";
+import type { INote, INoteForm } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { useFeatureFlag } from "@/core/hooks";
 import { calculateNoteDayAndWeek } from "@/core/utils";
 import { mapNoteToFormValues } from "@/core/utils";
 import { useDiaryContext } from "@/modules/Diary/context";
+import { useNotes } from "@/modules/Diary/Notes/hooks";
 import { TagsRadio } from "@/modules/Tags/components";
 
 interface NoteFormProps {
   note?: INoteForm;
+  diaryStartedAt?: string;
+  lastNote?: INote;
   isFailed?: boolean;
   isLoading?: boolean;
   onCancel?: () => void;
@@ -43,27 +47,51 @@ interface NoteFormProps {
 
 export const NoteForm: React.FC<NoteFormProps> = ({
   note,
+  lastNote,
+  diaryStartedAt,
   isFailed,
   isLoading,
   onCancel,
   onSubmit,
 }) => {
   const extended = useFeatureFlag("extendedNoteFields");
-  const { startedAt: diaryStartedAt } = useDiaryContext();
+
   const initialValues = useMemo(() => mapNoteToFormValues(note), [note]);
+
+  // Получаем последнюю запись (исключая текущую, если редактируем)
 
   return (
     <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
-      {({ handleSubmit, setFieldValue, values }) => {
+      {({ handleSubmit, setFieldValue, setValues, values }) => {
         const handleAutoFill = () => {
-          if (!diaryStartedAt || !values.createdAt) {
+          if (!diaryStartedAt || !values.dayDate) {
             return;
           }
 
-          const { dayOrder, weekOrder } = calculateNoteDayAndWeek(values.createdAt, diaryStartedAt);
+          const { dayOrder, weekOrder } = calculateNoteDayAndWeek(values.dayDate, diaryStartedAt);
 
           setFieldValue("dayOrder", dayOrder.toString());
           setFieldValue("weekOrder", weekOrder.toString());
+        };
+
+        const handlePreFillFromLastNote = () => {
+          if (!lastNote) {
+            return;
+          }
+
+          const lastNoteForm = mapNoteToFormValues(lastNote);
+
+          setValues({
+            dayOrder: lastNoteForm.dayOrder,
+            weekOrder: lastNoteForm.weekOrder,
+            period: lastNoteForm.period,
+            watering: lastNoteForm.watering,
+            height: lastNoteForm.height,
+            humidity: lastNoteForm.humidity,
+            lightSchedule: lastNoteForm.lightSchedule,
+            temperature: lastNoteForm.temperature,
+            tags: lastNoteForm.tags,
+          });
         };
 
         return (
@@ -106,33 +134,20 @@ export const NoteForm: React.FC<NoteFormProps> = ({
               <Divider className={styles.divider} />
             </div>
 
-            <div className={styles.formFieldWrapper}>
-              <AntdForm.Item
-                label={<Typography.Text strong>Дата: </Typography.Text>}
-                layout="vertical"
-                style={{ marginBottom: "10px" }}
-              >
-                <Flex gap={8} align="center">
-                  <div style={{ flex: 1 }}>
-                    <DateField name="createdAt" />
-                  </div>
-                  {diaryStartedAt && (
-                    <Button
-                      disabled={!values.createdAt}
-                      onClick={handleAutoFill}
-                      size="small"
-                      type="default"
-                    >
-                      Автозаполнить
-                    </Button>
-                  )}
-                </Flex>
-              </AntdForm.Item>
-              <Divider className={styles.divider} />
-            </div>
-
             <div>
               <Flex align="start" gap={16} vertical>
+                {lastNote && (
+                  <Flex justify="flex-end" style={{ width: "100%" }}>
+                    <Button
+                      onClick={handlePreFillFromLastNote}
+                      size="small"
+                      type="default"
+                      disabled={isLoading}
+                    >
+                      Предзаполнить из последней записи
+                    </Button>
+                  </Flex>
+                )}
                 <Flex vertical gap={2} style={{ width: "100%" }}>
                   <AntdForm.Item
                     label={<Typography.Text strong>Выберите день: </Typography.Text>}
@@ -149,6 +164,26 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                         <CalendarIcon />
                       </div>
                       <Flex vertical gap={4}>
+                        <Flex vertical={false} align="center" gap={12}>
+                          <Typography.Paragraph className={orderFieldStyles.orderField}>
+                            Дата:
+                          </Typography.Paragraph>
+                          <Flex gap={8} align="center" style={{ flex: 1 }}>
+                            <div style={{ width: 180 }}>
+                              <DateField name="dayDate" />
+                            </div>
+                            {diaryStartedAt && (
+                              <Button
+                                disabled={!values.dayDate}
+                                onClick={handleAutoFill}
+                                size="small"
+                                type="default"
+                              >
+                                Автозаполнить
+                              </Button>
+                            )}
+                          </Flex>
+                        </Flex>
                         <DayOrderField name="dayOrder" />
                         <WeekOrderField name="weekOrder" />
                         <PeriodField name="period" />

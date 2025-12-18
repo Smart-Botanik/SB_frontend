@@ -22,12 +22,11 @@ import styles from "./ProfilePage.module.scss";
 import type { IUserUpdateRequestDto } from "@/interfaces";
 import type { UploadFile } from "antd/es/upload/interface";
 
+import posterDefaultUrl from "@/assets/diary_default.png";
 import { useGetDiariesPreviewsQuery } from "@/core/api";
 import { uploadFileToStrapi } from "@/core/api/filesApi";
-import posterDefaultUrl from "@/assets/diary_default.png";
 import { ELoadingState } from "@/core/enums";
-import { useAppSelector, useDispatch, useAppRouter } from "@/core/hooks";
-import { editUser } from "@/core/store";
+import { useUserEdit, useUser, useAppRouter } from "@/core/hooks";
 
 const PAGE_SIZE = 6;
 
@@ -56,10 +55,8 @@ const DiariesLoading: React.FC = () => {
 };
 
 export const ProfilePage: React.FC = () => {
-  const dispatch = useDispatch();
-  const userData = useAppSelector(state => state.user.userData);
-  const editingStatus = useAppSelector(state => state.user.editing.status);
-  const editingError = useAppSelector(state => state.user.editing.errorMessage);
+  const { userData } = useUser();
+  const { editingStatus, editingError, isEditing, onSubmit } = useUserEdit();
   const { goToDiaryPage } = useAppRouter();
 
   const [page, setPage] = React.useState(1);
@@ -78,38 +75,6 @@ export const ProfilePage: React.FC = () => {
     }),
     [userData]
   );
-
-  const isEditing = editingStatus === ELoadingState.PENDING;
-  const isFailed = editingStatus === ELoadingState.FAILED;
-
-  const handleSubmit = async (values: IProfileForm) => {
-    try {
-      let avatarUrl: string | undefined;
-
-      // Загружаем аватар, если он был выбран
-      if (values.avatarFile?.originFileObj) {
-        const uploadedFile = await uploadFileToStrapi(values.avatarFile.originFileObj);
-        avatarUrl = uploadedFile.url;
-      }
-
-      const updateData: IUserUpdateRequestDto = {
-        username: values.username,
-        email: values.email,
-        oldPassword: values.oldPassword || undefined,
-        newPassword: values.password || undefined,
-      };
-
-      await dispatch(editUser(updateData)).unwrap();
-
-      // Обновляем аватар в пользовательских данных, если был загружен
-      if (avatarUrl && userData) {
-        // Здесь можно обновить аватар через отдельный API вызов, если необходимо
-        // Для простоты, просто обновляем локально
-      }
-    } catch (error) {
-      console.error("Ошибка при обновлении профиля:", error);
-    }
-  };
 
   const handleAvatarChange = async (
     file: UploadFile,
@@ -137,11 +102,7 @@ export const ProfilePage: React.FC = () => {
       <Typography.Title level={2}>Профиль</Typography.Title>
 
       <Card className={styles.profileCard}>
-        <Formik<IProfileForm>
-          enableReinitialize
-          initialValues={initialValues}
-          onSubmit={handleSubmit}
-        >
+        <Formik<IProfileForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
           {({ values, setFieldValue, handleSubmit: formikHandleSubmit }) => (
             <Form
               onSubmit={e => {
@@ -256,11 +217,11 @@ export const ProfilePage: React.FC = () => {
 
                 {/* Кнопки */}
                 <Flex justify="flex-end" gap={8}>
-                  {isFailed && (
+                  {/* {isFailed && (
                     <Typography.Text type="danger" style={{ marginRight: "auto" }}>
                       {editingError || "Ошибка при сохранении. Попробуйте еще раз."}
                     </Typography.Text>
-                  )}
+                  )} */}
                   <Button type="primary" htmlType="submit" loading={isEditing} disabled={isEditing}>
                     Сохранить
                   </Button>
@@ -326,4 +287,3 @@ export const ProfilePage: React.FC = () => {
     </div>
   );
 };
-

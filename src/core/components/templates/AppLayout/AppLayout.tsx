@@ -3,17 +3,77 @@ import React from "react";
 import { Link, Outlet } from "react-router-dom";
 
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
-import { Layout, Typography, Tooltip, Flex, Button } from "antd";
+import { Layout, Typography, Tooltip, Dropdown, Avatar, Flex, Button } from "antd";
+import type { MenuProps } from "antd";
 
 import styles from "./AppLayout.module.scss";
 
-import { useAppRouter } from "@/core/hooks";
+import { useAppRouter, useUser } from "@/core/hooks";
 import { INDEX_PAGE } from "@/core/urls";
+import { useDispatch } from "react-redux";
+import { authTransport } from "@/core/api";
+import { userSlice } from "@/core/store";
 
 const CONTAINER_WIDTH = 640;
 
 export const AppLayout: React.FC = () => {
-  const { goToIndexPage, goToProfile, goToSearchPage } = useAppRouter();
+  const { goToIndexPage, goToProfile, goToSearchPage, goToCreateDiaryPage, goToAuth } = useAppRouter();
+  const { userData, isLoggedIn } = useUser();
+  const dispatch = useDispatch();
+
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'user',
+      label: (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Avatar src={userData?.avatarSrc} alt={userData?.username || ''}>
+            {userData?.username?.[0]?.toUpperCase()}
+          </Avatar>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ fontWeight: 600 }}>{userData?.username}</span>
+            <span style={{ fontSize: 12, opacity: 0.7 }}>{userData?.email}</span>
+          </div>
+        </div>
+      ),
+    },
+    { type: 'divider' },
+    {
+      key: 'new-diary',
+      label: 'Начать новый дневник',
+    },
+    {
+      key: 'theme',
+      label: 'Выбрать тему (светлая - темная)',
+      disabled: true,
+    },
+    {
+      key: 'settings',
+      label: 'Настройки',
+    },
+    {
+      key: 'logout',
+      label: 'Выход',
+    },
+  ];
+
+  const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
+    switch (key) {
+      case 'user':
+      case 'settings':
+        goToProfile();
+        break;
+      case 'new-diary':
+        goToCreateDiaryPage();
+        break;
+      case 'logout':
+        authTransport.logout();
+        dispatch(userSlice.actions.clearUser());
+        goToIndexPage();
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <Layout
@@ -48,15 +108,28 @@ export const AppLayout: React.FC = () => {
               />
             </Tooltip>
 
-            <Tooltip title="Профиль">
-              <Button
-                onClick={goToProfile}
-                color="green"
-                variant="solid"
-                shape="circle"
-                icon={<UserOutlined />}
-              />
-            </Tooltip>
+            {isLoggedIn ? (
+              <Dropdown menu={{ items: menuItems, onClick: handleMenuClick }} trigger={["click"]} placement="bottomRight">
+                <Tooltip title="Профиль">
+                  <Button
+                    color="green"
+                    variant="solid"
+                    shape="circle"
+                    icon={<UserOutlined />}
+                  />
+                </Tooltip>
+              </Dropdown>
+            ) : (
+              <Tooltip title="Профиль">
+                <Button
+                  onClick={goToAuth}
+                  color="green"
+                  variant="solid"
+                  shape="circle"
+                  icon={<UserOutlined />}
+                />
+              </Tooltip>
+            )}
           </Flex>
         </Flex>
       </Layout.Header>

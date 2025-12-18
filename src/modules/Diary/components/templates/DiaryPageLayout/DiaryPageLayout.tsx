@@ -36,10 +36,10 @@ export const DiaryPageLayout: React.FC = () => {
           {
             title: (
               <div>
-                {diaryPage?.title ? (
-                  diaryPage?.title
-                ) : (
+                {isLoading ? (
                   <Skeleton.Node active style={{ width: 160, height: 18 }} />
+                ) : (
+                  diaryPage?.title
                 )}
               </div>
             ),
@@ -73,7 +73,7 @@ export const DiaryPageLayout: React.FC = () => {
                   color: "rgba(0,0,0,0.45)",
                 }}
               >
-                {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
+                Время начала цикла: {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
               </Typography.Paragraph>
             )}
           </Flex>
@@ -187,6 +187,7 @@ export const DiaryPageLayout: React.FC = () => {
       <DiaryContext.Provider
         value={{
           startedAt: diaryPage?.startedAt,
+          // diaryDescription: diaryPage?.description,
           id: diaryPage?.id,
         }}
       >

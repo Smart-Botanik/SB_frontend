@@ -4,11 +4,12 @@ import type { ICreateDiaryForm } from "@/interfaces";
 
 import { useCreateDiaryMutation } from "@/core/api";
 import { ERoomType, EWateringType } from "@/core/enums";
-import { useAppRouter } from "@/core/hooks";
+import { useAppRouter, useAppSelector } from "@/core/hooks";
 
 export const useCreatingDiary = () => {
   const [createDiary, { isLoading, isError }] = useCreateDiaryMutation();
   const { goToDiaryPage } = useAppRouter();
+  const userId = useAppSelector(state => state.user.userData?.id);
 
   const handleCreateDiary = useCallback(
     ({
@@ -19,10 +20,12 @@ export const useCreatingDiary = () => {
       plants,
       wateringType,
       roomType,
+      startedAt,
       // posterId,
       substrates,
     }: ICreateDiaryForm) => {
       createDiary({
+        startedAt,
         bloomLamps: bloomLamps?.map(lamp => lamp.id) || [],
         vegetationLamps: vegetationLamps?.map(lamp => lamp.id) || [],
         description,
@@ -32,11 +35,12 @@ export const useCreatingDiary = () => {
         roomType: roomType as ERoomType,
         // posterId: posterId as string,
         substrates: substrates?.map(substrate => substrate.id) || [],
+        user: userId,
       }).then(({ data }) => {
         goToDiaryPage(data?.id);
       });
     },
-    [createDiary, goToDiaryPage]
+    [createDiary, goToDiaryPage, userId]
   );
 
   return {

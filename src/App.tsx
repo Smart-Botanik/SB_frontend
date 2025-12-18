@@ -51,7 +51,7 @@ function App() {
                   <Route path={CREATE_DIARY_URL} element={<CreateDiaryForm />} />
                   <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
                   <Route element={<DiaryPageLayout />}>
-                    <Route path={DIARY_URL} element={<DiaryPage />} />
+                    <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
                     <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
                     <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
                   </Route>

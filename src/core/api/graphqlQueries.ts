@@ -155,6 +155,7 @@ export const READ_DIARY_QUERY = gql`
   }
 `;
 
+// @todo проверить нужен ли plants в запросе при создании
 export const CREATE_DIARY_MUTATION = gql`
   mutation CreateDiaryMutation($data: DiaryInput!) {
     createDiary(data: $data) {
@@ -162,6 +163,7 @@ export const CREATE_DIARY_MUTATION = gql`
       title
       description
       createdAt
+      startedAt
       poster {
         url
       }
@@ -319,6 +321,53 @@ export const DELETE_DIARY_MUTATION = gql`
   mutation DeleteDiary($documentId: ID!) {
     deleteDiary(documentId: $documentId) {
       documentId
+    }
+  }
+`;
+
+// user
+export const GET_CURRENT_USER_QUERY = gql`
+  query CurrentUser {
+    me {
+      id
+      username
+      email
+    }
+  }
+`;
+
+export const UPDATE_USER_MUTATION = gql`
+  mutation UpdateUser($data: UpdateUserInput!) {
+    updateUser(data: $data) {
+      id
+      username
+      email
+    }
+  }
+`;
+
+export const LOGIN_MUTATION = gql`
+  mutation Login($input: UsersPermissionsLoginInput!) {
+    login(input: $input) {
+      jwt
+      user {
+        id
+        username
+        email
+      }
+    }
+  }
+`;
+
+export const REGISTER_MUTATION = gql`
+  mutation Register($input: UsersPermissionsRegisterInput!) {
+    register(input: $input) {
+      jwt
+      user {
+        id
+        username
+        email
+      }
     }
   }
 `;

@@ -2,11 +2,11 @@ import React from "react";
 
 import { Navigate, type RouteProps, Outlet } from "react-router-dom";
 
-import { useAuth } from "@/core/hooks";
+import { useLogin } from "@/core/hooks";
 import { AUTH_PAGE } from "@/core/urls";
 
 export const PrivateRoute: React.FC<RouteProps> = () => {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn } = useLogin();
 
   if (!isLoggedIn) {
     return <Navigate to={AUTH_PAGE} />;

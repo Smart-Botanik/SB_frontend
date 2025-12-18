@@ -1,5 +1,7 @@
 import { omit } from "lodash";
 
+import { cleanUpObject } from "../utils";
+
 import { api } from "./api";
 import {
   READ_DIARIES_PREVIEW_QUERY,
@@ -104,25 +106,47 @@ export const diariesApi = api.injectEndpoints({
         plants,
         wateringType,
         roomType,
+        startedAt,
+        user,
         // posterId,
-      }) => ({
-        url: "",
-        method: "POST",
-        body: {
-          query: CREATE_DIARY_MUTATION,
-          variables: {
-            data: {
-              bloomLamps,
-              vegetationLamps,
-              description,
-              title,
-              plants,
-              wateringType,
-              roomType,
+      }) => {
+        const data = cleanUpObject({
+          bloomLamps,
+          vegetationLamps,
+          description,
+          title,
+          plants,
+          wateringType,
+          roomType,
+          startedAt,
+        });
+
+        if (startedAt) {
+          data.startedAt = startedAt;
+        }
+
+        if (user) {
+          data.user = user;
+        }
+
+        // Удаляем undefined значения, чтобы они не попадали в GraphQL запрос
+        Object.keys(data).forEach(key => {
+          if (data[key] === undefined) {
+            delete data[key];
+          }
+        });
+
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: CREATE_DIARY_MUTATION,
+            variables: {
+              data,
             },
           },
-        },
-      }),
+        };
+      },
       transformResponse: (response: TCreateDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.createDiary),
     }),
@@ -136,26 +160,42 @@ export const diariesApi = api.injectEndpoints({
         plants,
         wateringType,
         roomType,
+        startedAt,
         // posterId,
-      }) => ({
-        url: "",
-        method: "POST",
-        body: {
-          query: UPDATE_DIARY_MUTATION,
-          variables: {
-            documentId,
-            data: {
-              bloomLamps,
-              vegetationLamps,
-              description,
-              title,
-              plants,
-              wateringType,
-              roomType,
+      }) => {
+        const data: any = {
+          bloomLamps,
+          vegetationLamps,
+          description,
+          title,
+          plants,
+          wateringType,
+          roomType,
+        };
+
+        if (startedAt) {
+          data.startedAt = startedAt;
+        }
+
+        // Удаляем undefined значения, чтобы они не попадали в GraphQL запрос
+        Object.keys(data).forEach(key => {
+          if (data[key] === undefined) {
+            delete data[key];
+          }
+        });
+
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: UPDATE_DIARY_MUTATION,
+            variables: {
+              documentId,
+              data,
             },
           },
-        },
-      }),
+        };
+      },
       transformResponse: (response: TUpdateDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.updateDiary),
     }),

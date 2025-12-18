@@ -1,11 +1,3 @@
-
-import {
-  SIGN_IN_WITH_LOGIN,
-  REFRESH_TOKEN_URL,
-  REFRESH_TOKEN_LOCAL_STORAGE_KEY,
-  GET_USER_BY_TOKEN_URL,
-} from "@/core/urls";
-
 import type {
   IAuthTransport,
   IHttpTransport,
@@ -16,6 +8,12 @@ import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
 import type { InternalAxiosRequestConfig } from "axios";
 
 import { HttpStatus } from "@/core/enums";
+import {
+  SIGN_IN_WITH_LOGIN,
+  REFRESH_TOKEN_URL,
+  REFRESH_TOKEN_LOCAL_STORAGE_KEY,
+  GET_USER_BY_TOKEN_URL,
+} from "@/core/urls";
 
 interface IAuthTransportOptions {
   httpTransport: IHttpTransport;
@@ -31,12 +29,7 @@ export class AuthTransport implements IAuthTransport {
   private onRefreshTokenSubscribers: { (...args: any): void }[] = [];
   public client: IHttpTransport;
 
-  constructor({
-    httpTransport,
-    refreshToken,
-    token,
-    window,
-  }: IAuthTransportOptions) {
+  constructor({ httpTransport, refreshToken, token, window }: IAuthTransportOptions) {
     this.client = httpTransport;
     this.window = window;
 
@@ -57,9 +50,7 @@ export class AuthTransport implements IAuthTransport {
     this.onRefreshTokenSubscribers.push(listener);
 
     return () =>
-      this.onRefreshTokenSubscribers.filter(
-        (logoutListener) => logoutListener !== listener
-      );
+      this.onRefreshTokenSubscribers.filter(logoutListener => logoutListener !== listener);
   }
 
   userByToken() {
@@ -67,27 +58,22 @@ export class AuthTransport implements IAuthTransport {
   }
 
   updateToken(refreshToken: string): Promise<ITokensResponse> {
-    return this.client.post<ITokensResponse, { refreshToken: string }>(
-      REFRESH_TOKEN_URL,
-      {
-        refreshToken,
-      }
-    );
+    return this.client.post<ITokensResponse, { refreshToken: string }>(REFRESH_TOKEN_URL, {
+      refreshToken,
+    });
   }
 
   async login({ identifier, password }: ILoginForm): Promise<ITokensResponse> {
-    const response = await this.client.post<ITokensResponse>(
-      SIGN_IN_WITH_LOGIN,
-      {
-        identifier,
-        password,
-      }
-    );
+    const response = await this.client.post<ITokensResponse>(SIGN_IN_WITH_LOGIN, {
+      identifier,
+      password,
+    });
 
     return response;
   }
 
   logout() {
+    console.log("logout called");
     this.clearToken();
   }
 
@@ -140,9 +126,7 @@ export class AuthTransport implements IAuthTransport {
     this.addAuthRequestMiddleware();
     this.addAuthResponseMiddleware();
 
-    const keyString = this.window.localStorage.getItem(
-      REFRESH_TOKEN_LOCAL_STORAGE_KEY
-    );
+    const keyString = this.window.localStorage.getItem(REFRESH_TOKEN_LOCAL_STORAGE_KEY);
     const tokens = keyString && JSON.parse(keyString);
 
     if (keyString && tokens.accessToken) {
@@ -151,7 +135,7 @@ export class AuthTransport implements IAuthTransport {
   }
 
   private notifyRefreshTokenSubscribers() {
-    this.onRefreshTokenSubscribers.forEach((subscriber) => subscriber());
+    this.onRefreshTokenSubscribers.forEach(subscriber => subscriber());
   }
 
   private addAuthRequestMiddleware(): void {
@@ -162,14 +146,14 @@ export class AuthTransport implements IAuthTransport {
         }
         return this.subscribeConfig(config) as InternalAxiosRequestConfig;
       },
-      (e) => Promise.reject(e)
+      e => Promise.reject(e)
     );
   }
 
   private addAuthResponseMiddleware(): void {
     this.client.responseMiddleware(
-      (r) => r,
-      async (error) => {
+      r => r,
+      async error => {
         if (
           !this.refreshToken ||
           error.response.status !== HttpStatus.UNAUTHORIZED ||
@@ -179,9 +163,7 @@ export class AuthTransport implements IAuthTransport {
         }
 
         try {
-          const { refreshToken, accessToken } = await this.updateToken(
-            this.refreshToken
-          );
+          const { refreshToken, accessToken } = await this.updateToken(this.refreshToken);
 
           this.setToken({ refreshToken, accessToken });
         } catch (e) {
@@ -200,9 +182,7 @@ export class AuthTransport implements IAuthTransport {
     );
   }
 
-  private subscribeConfig(
-    config?: IHttpTransportOptions
-  ): IHttpTransportOptions {
+  private subscribeConfig(config?: IHttpTransportOptions): IHttpTransportOptions {
     const newConfig = config || { headers: {} };
 
     return {

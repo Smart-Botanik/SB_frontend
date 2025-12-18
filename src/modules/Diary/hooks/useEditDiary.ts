@@ -22,6 +22,7 @@ export const useEditDiary = (diaryId?: string) => {
       plants,
       wateringType,
       roomType,
+      startedAt,
       substrates,
     }: ICreateDiaryForm) => {
       if (!diaryId) {
@@ -37,6 +38,7 @@ export const useEditDiary = (diaryId?: string) => {
         plants: plants?.map(plant => plant.id) ?? [],
         wateringType: wateringType as EWateringType,
         roomType: roomType as ERoomType,
+        startedAt,
         substrates: substrates?.map(substrate => substrate.id) ?? [],
       }).then(() => {
         goToDiaryPage(diaryId);

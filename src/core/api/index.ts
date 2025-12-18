@@ -7,3 +7,4 @@ export * from "./filesApi";
 export * from "./notesApi";
 export * from "./productsApi";
 export * from "./tagsApi";
+export * from "./userApi";

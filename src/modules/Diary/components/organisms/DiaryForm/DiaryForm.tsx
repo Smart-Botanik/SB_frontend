@@ -45,6 +45,7 @@ const getDefaultValues = (): ICreateDiaryForm => ({
   description: "",
   roomType: undefined,
   wateringType: undefined,
+  startedAt: undefined,
 });
 
 const mapDiaryToFormValues = ({
@@ -56,7 +57,8 @@ const mapDiaryToFormValues = ({
   description,
   wateringType,
   roomType,
-}: IDiary): ICreateDiaryForm => ({
+  startedAt,
+}: Partial<IDiary>): ICreateDiaryForm => ({
   bloomLamps,
   vegetationLamps,
   plants,
@@ -65,11 +67,13 @@ const mapDiaryToFormValues = ({
   description,
   wateringType,
   roomType,
+  startedAt,
 });
 
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
   const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
+
 
   return (
     <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
@@ -89,6 +93,34 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                       value={field.value}
                       onChange={({ target: { value } }) => setFieldValue("title", value)}
                     />
+                  )}
+                </Field>
+              </AntdForm.Item>
+            </div>
+            <div className={styles.formFieldWrapper}>
+              <AntdForm.Item label="Дата начала: " layout="vertical">
+                <Field name="startedAt">
+                  {({ field }: FieldProps) => (
+                    <Tooltip
+                      title="Добавление startedAt расширяет возможнсти к автозаполнению"
+                      trigger="hover"
+                    >
+                      <DatePicker
+                        placeholder="Дата начала дневника"
+                        value={field.value ? dayjs(field.value) : null}
+                        onChange={date => {
+                          if (date) {
+                            setFieldValue("startedAt", date.format("YYYY-MM-DD"));
+                          } else {
+                            setFieldValue("startedAt", undefined);
+                          }
+                        }}
+                        size="middle"
+                        format={DATE_FORMAT}
+                        disabled={isLoading}
+                        style={{ width: "100%" }}
+                      />
+                    </Tooltip>
                   )}
                 </Field>
               </AntdForm.Item>
@@ -146,17 +178,19 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
               </AntdForm.Item>
             </div>
             <div className={styles.formFieldWrapper}>
-              <Field name="description">
-                {({ field }: FieldProps) => (
-                  <AntdInput.TextArea
-                    rows={5}
-                    disabled={isLoading}
-                    placeholder="Введите описание"
-                    value={field.value}
-                    onChange={({ target: { value } }) => setFieldValue("description", value)}
-                  />
-                )}
-              </Field>
+              <AntdForm.Item label="Описание: " layout="vertical">
+                <Field name="description">
+                  {({ field }: FieldProps) => (
+                    <AntdInput.TextArea
+                      rows={5}
+                      disabled={isLoading}
+                      placeholder="Введите описание"
+                      value={field.value}
+                      onChange={({ target: { value } }) => setFieldValue("description", value)}
+                    />
+                  )}
+                </Field>
+              </AntdForm.Item>
             </div>
             {/* <Divider /> */}
             {/* <Field name="photos">
@@ -170,28 +204,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   </div>
                 )}
               </Field> */}
-
-            <div className={styles.formFieldWrapper}>
-              <Tooltip title="Добавление startedAt расширяет возможнсти к предзаполнению">
-                <Field name="startedAt">
-                  {({ field }: FieldProps) => (
-                    <DatePicker
-                      placeholder="Дата начала дневника"
-                      value={dayjs(field.value)}
-                      onChange={date => {
-                        if (date) {
-                          setFieldValue("startedAt", date);
-                        } else {
-                          setFieldValue("startedAt", undefined);
-                        }
-                      }}
-                      size="small"
-                      format={DATE_FORMAT}
-                    />
-                  )}
-                </Field>
-              </Tooltip>
-            </div>
             <Divider
               style={{
                 margin: "12px 0",

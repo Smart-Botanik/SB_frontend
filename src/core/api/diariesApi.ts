@@ -1,6 +1,4 @@
-import { omit } from "lodash";
-
-import { cleanUpObject } from "../utils";
+import { cleanUpObject, omit } from "../utils";
 
 import { api } from "./api";
 import {
@@ -107,7 +105,6 @@ export const diariesApi = api.injectEndpoints({
         wateringType,
         roomType,
         startedAt,
-        user,
         // posterId,
       }) => {
         const data = cleanUpObject({
@@ -119,21 +116,6 @@ export const diariesApi = api.injectEndpoints({
           wateringType,
           roomType,
           startedAt,
-        });
-
-        if (startedAt) {
-          data.startedAt = startedAt;
-        }
-
-        if (user) {
-          data.user = user;
-        }
-
-        // Удаляем undefined значения, чтобы они не попадали в GraphQL запрос
-        Object.keys(data).forEach(key => {
-          if (data[key] === undefined) {
-            delete data[key];
-          }
         });
 
         return {
@@ -161,9 +143,8 @@ export const diariesApi = api.injectEndpoints({
         wateringType,
         roomType,
         startedAt,
-        // posterId,
       }) => {
-        const data: any = {
+        const data = {
           bloomLamps,
           vegetationLamps,
           description,
@@ -171,18 +152,8 @@ export const diariesApi = api.injectEndpoints({
           plants,
           wateringType,
           roomType,
+          startedAt,
         };
-
-        if (startedAt) {
-          data.startedAt = startedAt;
-        }
-
-        // Удаляем undefined значения, чтобы они не попадали в GraphQL запрос
-        Object.keys(data).forEach(key => {
-          if (data[key] === undefined) {
-            delete data[key];
-          }
-        });
 
         return {
           url: "",

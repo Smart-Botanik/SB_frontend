@@ -1,6 +1,5 @@
-import { omit } from "lodash";
-
 import { READ_TAGS_QUERY } from "./graphqlQueries";
+import { omit } from "../utils";
 
 import type { ITag, TReadTagsResponseDto } from "@/interfaces";
 

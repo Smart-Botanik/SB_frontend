@@ -1,7 +1,5 @@
-import { omit } from "lodash";
-
 import { ENutrientUnit } from "../enums";
-import { cleanUpObject } from "../utils";
+import { cleanUpObject, omit } from "../utils";
 
 import { api } from "./api";
 import {

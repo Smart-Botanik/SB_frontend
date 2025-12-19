@@ -3,14 +3,29 @@ import React from "react";
 import { useParams } from "react-router-dom";
 
 import { LockOutlined, UserOutlined, MailOutlined } from "@ant-design/icons";
-import { LoginForm, ProConfigProvider, ProFormText } from "@ant-design/pro-components";
-import { Alert, Button, Divider, Tabs } from "antd";
+import {
+  Alert,
+  Button,
+  Col,
+  Divider,
+  Flex,
+  Form,
+  Input,
+  Layout,
+  Row,
+  Space,
+  Tabs,
+  Typography,
+} from "antd";
 
 import type { ILoginForm, IRegistrationForm } from "@/interfaces";
 
 import { APP_TITLE, requredFieldRule } from "@/core/constants";
 import { EAuthForm } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
+
+const { Title } = Typography;
+const { Content } = Layout;
 
 interface ILoginPageProps {
   loginErrorMessage?: string;
@@ -33,160 +48,123 @@ export const LoginPage: React.FC<ILoginPageProps> = ({
   const formType = params.formType;
   const isAuthForm = formType === EAuthForm.AUTHORIZATION;
   const isRegistrationForm = formType === EAuthForm.REGISTRATION;
+  const [form] = Form.useForm();
+
+  const handleFinish = async (values: ILoginForm | IRegistrationForm) => {
+    if (isRegistrationForm) {
+      onRegistration(values as IRegistrationForm);
+    }
+
+    if (isAuthForm) {
+      onLogin(values as ILoginForm);
+    }
+  };
 
   return (
-    <ProConfigProvider hashed={false}>
-      <div style={{ backgroundColor: "white" }}>
-        <LoginForm
-          onFinish={async (values: ILoginForm | IRegistrationForm) => {
-            if (isRegistrationForm) {
-              onRegistration(values as IRegistrationForm);
-            }
-
-            if (isAuthForm) {
-              onLogin(values as ILoginForm);
-            }
-          }}
-          disabled={isLoading}
-          title={APP_TITLE}
-          submitter={{
-            render: () => {
-              return (
-                <div>
-                  {isAuthForm && (
-                    <Button
-                      key="next"
-                      block
-                      type="primary"
-                      style={{
-                        margin: "0 auto",
-                      }}
-                      htmlType="submit"
-                    >
+    <Layout style={{ backgroundColor: "white", minHeight: "100vh" }}>
+      <Content>
+        <Row justify="center" align="middle" style={{ minHeight: "100vh" }}>
+          <Col
+            xs={22}
+            sm={20}
+            md={16}
+            lg={12}
+            xl={10}
+            style={{ maxWidth: "400px", minWidth: "320px", width: "100%" }}
+          >
+            <Space direction="vertical" size="large" style={{ width: "100%" }}>
+              <Title level={2} style={{ textAlign: "center", marginBottom: 0 }}>
+                {APP_TITLE}
+              </Title>
+              <Tabs
+                centered
+                activeKey={formType}
+                onChange={setAuthPage}
+                items={[
+                  {
+                    key: EAuthForm.AUTHORIZATION,
+                    label: "Авторизоваться",
+                  },
+                  {
+                    key: EAuthForm.REGISTRATION,
+                    label: "Регистрация",
+                  },
+                ]}
+              />
+              <Form
+                form={form}
+                onFinish={handleFinish}
+                disabled={isLoading}
+                layout="vertical"
+                size="large"
+              >
+                {formType === EAuthForm.AUTHORIZATION && (
+                  <>
+                    <Form.Item name="identifier" rules={[requredFieldRule]}>
+                      <Input
+                        prefix={<UserOutlined className={"prefixIcon"} />}
+                        placeholder="Введите username"
+                      />
+                    </Form.Item>
+                    <Form.Item name="password" rules={[requredFieldRule]}>
+                      <Input.Password
+                        prefix={<LockOutlined className={"prefixIcon"} />}
+                        placeholder="Пароль"
+                      />
+                    </Form.Item>
+                    {loginErrorMessage && <Alert description={loginErrorMessage} type="error" />}
+                    <Divider style={{ margin: "12px 0" }} />
+                    <Flex justify="space-between" align="center" style={{ marginBottom: "16px" }}>
+                      <span>У вас нет аккаунта?</span>
+                      <Button type="link" onClick={goToRegistration}>
+                        Зарегистрироваться
+                      </Button>
+                    </Flex>
+                    <Button block type="primary" htmlType="submit">
                       Войти
                     </Button>
-                  )}
-                  {isRegistrationForm && (
-                    <Button
-                      key="next"
-                      block
-                      type="primary"
-                      style={{
-                        margin: "0 auto",
-                      }}
-                      htmlType="submit"
-                    >
+                  </>
+                )}
+                {formType === EAuthForm.REGISTRATION && (
+                  <>
+                    <Form.Item name="username" rules={[requredFieldRule]}>
+                      <Input
+                        prefix={<UserOutlined className={"prefixIcon"} />}
+                        placeholder="Введите username"
+                      />
+                    </Form.Item>
+                    <Form.Item name="email" rules={[requredFieldRule]}>
+                      <Input
+                        prefix={<MailOutlined className={"prefixIcon"} />}
+                        placeholder="Введите email"
+                      />
+                    </Form.Item>
+                    <Form.Item name="password" rules={[requredFieldRule]}>
+                      <Input.Password
+                        prefix={<LockOutlined className={"prefixIcon"} />}
+                        placeholder="Пароль"
+                      />
+                    </Form.Item>
+                    <Form.Item name="repeatedPassword" rules={[requredFieldRule]}>
+                      <Input.Password
+                        prefix={<LockOutlined className={"prefixIcon"} />}
+                        placeholder="Пароль"
+                      />
+                    </Form.Item>
+                    {registrationErrorMessage && (
+                      <Alert description={registrationErrorMessage} type="error" />
+                    )}
+                    <Divider />
+                    <Button block type="primary" htmlType="submit">
                       Регистрация
                     </Button>
-                  )}
-                </div>
-              );
-            },
-          }}
-        >
-          <Tabs
-            style={{
-              padding: "22px 0",
-            }}
-            centered
-            activeKey={formType}
-            onChange={setAuthPage}
-          >
-            <Tabs.TabPane key={EAuthForm.AUTHORIZATION} tab="Авторизоваться" />
-            <Tabs.TabPane key={EAuthForm.REGISTRATION} tab="Регистрация" />
-          </Tabs>
-          {formType === EAuthForm.AUTHORIZATION && (
-            <>
-              <ProFormText
-                name="identifier"
-                fieldProps={{
-                  size: "large",
-                  prefix: <UserOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Введите username"
-                rules={[requredFieldRule]}
-              />
-              <ProFormText.Password
-                name="password"
-                fieldProps={{
-                  size: "large",
-                  prefix: <LockOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Пароль"
-                rules={[requredFieldRule]}
-              />
-              {loginErrorMessage && <Alert description={loginErrorMessage} type="error" />}
-              <Divider
-                style={{
-                  margin: "12px 0",
-                }}
-              />
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "16px",
-                }}
-              >
-                У вас нет аккаунта?
-                <Button type="link" onClick={goToRegistration}>
-                  Зарегистрироваться
-                </Button>
-              </div>
-            </>
-          )}
-          {formType === EAuthForm.REGISTRATION && (
-            <>
-              <ProFormText
-                name="username"
-                fieldProps={{
-                  size: "large",
-                  prefix: <UserOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Введите username"
-                rules={[requredFieldRule]}
-              />
-              <ProFormText
-                name="email"
-                fieldProps={{
-                  size: "large",
-                  prefix: <MailOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Введите email"
-                rules={[requredFieldRule]}
-              />
-              <ProFormText.Password
-                name="password"
-                fieldProps={{
-                  size: "large",
-                  prefix: <LockOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Пароль"
-                rules={[requredFieldRule]}
-              />
-              <ProFormText.Password
-                name="repeatedPassword"
-                fieldProps={{
-                  size: "large",
-                  prefix: <LockOutlined className={"prefixIcon"} />,
-                }}
-                placeholder="Пароль"
-                rules={[requredFieldRule]}
-              />
-              {registrationErrorMessage && (
-                <Alert description={registrationErrorMessage} type="error" />
-              )}
-              <Divider />
-            </>
-          )}
-        </LoginForm>
-      </div>
-    </ProConfigProvider>
+                  </>
+                )}
+              </Form>
+            </Space>
+          </Col>
+        </Row>
+      </Content>
+    </Layout>
   );
 };
-
-
-
-
-

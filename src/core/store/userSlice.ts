@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { omit } from "lodash";
+import { omit } from "../utils";
 
 import type {
   TIAxiosError,

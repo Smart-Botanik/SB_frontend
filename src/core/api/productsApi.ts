@@ -1,6 +1,4 @@
-import { omit } from "lodash";
-
-import { renameProp } from "../utils";
+import { omit, renameProp } from "../utils";
 
 import { api } from "./api";
 import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./graphqlQueries";

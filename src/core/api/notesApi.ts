@@ -5,6 +5,7 @@ import { api } from "./api";
 import {
   CREATE_NOTE_MUTATION,
   DELETE_NOTE_MUTATION,
+  READ_LAST_NOTE_QUERY,
   READ_NOTES_QUERY,
   UPDATE_NOTE_MUTATION,
 } from "./graphqlQueries";
@@ -13,6 +14,8 @@ import type {
   IBrandDto,
   ICreateNoteRequestDto,
   IDeleteNoteDto,
+  IGetLastNoteRequestDto,
+  IGetLastNoteResponse,
   IGetNotesRequestDto,
   IGetNotesResponse,
   INote,
@@ -27,6 +30,7 @@ import type {
   IWateringItem,
   IWateringItemDto,
   TCreateNoteResponseDto,
+  TGetLastNoteResponseDto,
   TGetNotesResponseDto,
 } from "@/interfaces";
 
@@ -76,27 +80,32 @@ const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
   };
 };
 
-const mapFormToDto = (diaryId: string, noteForm: INoteForm) =>
-  cleanUpObject({
+const mapFormToDto = (diaryId: string, noteForm: INoteForm) => {
+  console.log("noteForm", noteForm);
+  return cleanUpObject({
     ...noteForm,
-    watering: noteForm.watering?.map(watering => ({
-      drainage: mapSolutionToRequest(watering.drainage),
-      solution: mapSolutionToRequest(watering.solution),
-      nutrients:
-        watering.nutrients?.map(nutrient => ({
-          nutrient_amount: nutrient.amount
-            ? {
-                value: +nutrient.amount,
-                unit: ENutrientUnit.MLL,
-              }
-            : null,
-          product: nutrient.id,
-        })) || [],
-    })),
+    watering: noteForm.watering?.map(watering => {
+      console.log("watering", watering);
+      return {
+        drainage: watering.drainage && mapSolutionToRequest(watering.drainage),
+        solution: watering.solution && mapSolutionToRequest(watering.solution),
+        nutrients:
+          watering.nutrients?.map(nutrient => ({
+            nutrient_amount: nutrient.amount
+              ? {
+                  value: +nutrient.amount.value,
+                  unit: ENutrientUnit.MLL,
+                }
+              : null,
+            product: nutrient.product?.id || null,
+          })) || [],
+      };
+    }),
     temperature: noteForm.temperature && {
       ...noteForm.temperature,
       value: +noteForm.temperature.value,
     },
+    dayDate: noteForm.dayDate,
     dayOrder: noteForm.dayOrder && +noteForm.dayOrder,
     weekOrder: noteForm.weekOrder && +noteForm.weekOrder,
     height: noteForm.height && +noteForm.height,
@@ -105,6 +114,7 @@ const mapFormToDto = (diaryId: string, noteForm: INoteForm) =>
     diary: diaryId,
     tags: noteForm.tags && noteForm.tags.map(tag => tag.id),
   });
+};
 
 export const notesApi = api.injectEndpoints({
   endpoints: build => ({
@@ -197,11 +207,55 @@ export const notesApi = api.injectEndpoints({
       }),
       invalidatesTags: [{ type: "Note", id: "LIST" }],
     }),
+    readLastNote: build.query<IGetLastNoteResponse, IGetLastNoteRequestDto>({
+      query: ({ diaryId, currentNoteId }) => {
+        const filters: Record<string, any> = {
+          diary: {
+            documentId: {
+              eq: diaryId,
+            },
+          },
+        };
+
+        // Исключаем текущую запись, если она указана
+        if (currentNoteId) {
+          filters.documentId = {
+            ne: currentNoteId,
+          };
+        }
+
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: READ_LAST_NOTE_QUERY,
+            variables: {
+              filters,
+              sort: ["createdAt:desc"],
+            },
+          },
+        };
+      },
+      transformResponse: (response: TGetLastNoteResponseDto): IGetLastNoteResponse => {
+        const lastNoteDto = response.data.notes_connection.nodes[0];
+        return {
+          lastNote: lastNoteDto ? mapNoteDtoToNote(lastNoteDto) : undefined,
+        };
+      },
+      providesTags: result =>
+        result?.lastNote
+          ? [
+              { type: "Note" as const, id: result.lastNote.id },
+              { type: "Note" as const, id: "LIST" },
+            ]
+          : [{ type: "Note" as const, id: "LIST" }],
+    }),
   }),
 });
 
 export const {
   useCreateNoteMutation,
+  useReadLastNoteQuery,
   useReadNotesQuery,
   useUpdateNoteMutation,
   useDeleteNoteMutation,

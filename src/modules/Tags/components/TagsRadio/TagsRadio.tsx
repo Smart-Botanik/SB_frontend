@@ -22,8 +22,6 @@ export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
   const onSelect = (tag: ITag) => {
     const checked = checkedTags?.includes(tag.id);
 
-    console.log("checked - checked - checked", checked);
-
     if (checked) {
       const value = field.value.filter(item => item.id !== tag.id);
       setFieldValue(fieldName, value);

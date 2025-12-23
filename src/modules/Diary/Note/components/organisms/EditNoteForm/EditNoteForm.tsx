@@ -2,6 +2,7 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 
+// import { NoteForm } from "../NoteForm";
 import { NoteForm } from "../NoteForm";
 
 import { useAppRouter } from "@/core/hooks";
@@ -14,8 +15,7 @@ export const EditNoteForm: React.FC = () => {
   const { id: diaryId } = useDiaryContext();
   const { goToViewNotePage } = useAppRouter();
   const { editNote, isFailed, isLoading, isSaving, note } = useEditNote(diaryId, noteId);
-  const lastNote = useLastNote(diaryId, noteId);
-  // const { startedAt: diaryStartedAt, id: diaryId } = useDiaryContext();
+  const { lastNote } = useLastNote(diaryId, noteId);
 
   if (!diaryId || !noteId) {
     return null;
@@ -32,7 +32,6 @@ export const EditNoteForm: React.FC = () => {
   return (
     <NoteForm
       note={note}
-      lastNote={lastNote}
       isFailed={isFailed}
       isLoading={isLoading || isSaving}
       onCancel={() => goToViewNotePage(diaryId, noteId)}

@@ -1,11 +1,5 @@
 import React from "react";
 
-import { Skeleton } from "antd";
-
-import { InfoItem } from "@/core/components/molecules";
-
-import { useProductPreview } from "@/modules/Diary/hooks";
-
 import type { IProduct } from "@/interfaces";
 
 import conditionerSvg from "@/assets/air_conditioner.svg";
@@ -14,6 +8,7 @@ import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
 import seedSvgMock from "@/assets/seedBankAvatars/710 Genetics.png";
 import defaultSvg from "@/assets/seedBankAvatars/Seedism.png";
 import ventilationSvg from "@/assets/ventilation_fan.svg";
+import { InfoItem } from "@/core/components/molecules";
 import { EProductCategory } from "@/core/enums";
 
 interface IProductLabelProps {
@@ -45,7 +40,6 @@ const getDefaultIcon = (productCategory: EProductCategory) => {
 };
 
 export const ProductLabel: React.FC<IProductLabelProps> = ({ product }) => {
-  console.log("product", product);
   return (
     <InfoItem
       icon={product?.brand?.avatar?.url || getDefaultIcon(product.category)}

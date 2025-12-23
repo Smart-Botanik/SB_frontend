@@ -4,7 +4,6 @@ export const loggedUserMock: ILoggedUser = {
   id: "user-id-1",
   username: "AlovingUser",
   email: "user@mail.ru",
-  createdAt: "2025-07-12",
 };
 
 export const tokensMock: ITokens = {

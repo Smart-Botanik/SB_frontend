@@ -32,6 +32,7 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
 }) => {
   const [query, setQuery] = useState("");
   const [choosenBrand, setChoosenBrand] = useState<IBrand>();
+  console.log("choosenBrand", choosenBrand);
 
   return (
     <Modal
@@ -50,10 +51,9 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
         {choosenBrand && (
           <>
             <Button
-              icon={<ArrowLeftOutlined color="#000" />}
+              icon={<ArrowLeftOutlined style={{ color: "#000" }} />}
               size="small"
-              variant="text"
-              color="default"
+              type="text"
               onClick={() => setChoosenBrand(undefined)}
             />
             <img
@@ -64,7 +64,11 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
           </>
         )}
 
-        <Input placeholder="Поиск..." value={query} onChange={e => setQuery(e.target.value)} />
+        <Input
+          placeholder="Поиск..."
+          value={query}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
+        />
       </Flex>
 
       <div>

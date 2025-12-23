@@ -13,6 +13,8 @@ import type {
   IBrand,
   IBrandDto,
   ICreateDiaryDto,
+  ICreateDiaryForm,
+  ICreateDiaryRequestDto,
   IDiary,
   IDiaryDto,
   IDiaryPreview,
@@ -48,6 +50,21 @@ const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
     vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
     plants: diaryDto.plants?.map(mapProductDtoToProduct) ?? [],
     substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
+  };
+};
+
+const mapFormToDto = (diaryForm: ICreateDiaryForm, userId?: string): ICreateDiaryDto => {
+  const baseDto = cleanUpObject(
+    omit(diaryForm, ["bloomLamps", "vegetationLamps", "substrates", "plants"])
+  );
+
+  return {
+    ...baseDto,
+    bloomLamps: diaryForm.bloomLamps?.map(lamp => lamp.id) || [],
+    vegetationLamps: diaryForm.vegetationLamps?.map(lamp => lamp.id) || [],
+    plants: diaryForm.plants?.map(plant => plant.id) || [],
+    substrates: diaryForm.substrates?.map(substrate => substrate.id) || [],
+    ...(userId && { user: userId }),
   };
 };
 
@@ -95,36 +112,15 @@ export const diariesApi = api.injectEndpoints({
       transformResponse: (response: TReadDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.diary),
     }),
-    createDiary: build.mutation<IDiary, ICreateDiaryDto>({
-      query: ({
-        bloomLamps,
-        vegetationLamps,
-        description,
-        title,
-        plants,
-        wateringType,
-        roomType,
-        startedAt,
-        // posterId,
-      }) => {
-        const data = cleanUpObject({
-          bloomLamps,
-          vegetationLamps,
-          description,
-          title,
-          plants,
-          wateringType,
-          roomType,
-          startedAt,
-        });
-
+    createDiary: build.mutation<IDiary, ICreateDiaryRequestDto>({
+      query: ({ diaryForm, userId }) => {
         return {
           url: "",
           method: "POST",
           body: {
             query: CREATE_DIARY_MUTATION,
             variables: {
-              data,
+              data: mapFormToDto(diaryForm, userId),
             },
           },
         };

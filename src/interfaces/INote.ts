@@ -126,7 +126,6 @@ export interface IUpdateNoteRequestDto {
 export type TUpdateNoteResponseDto = IGraphQLResponse<INoteDto, "updateNote">;
 
 export interface IDeleteNoteDto {
-  diaryId: string;
   noteId: string;
 }
 
@@ -139,4 +138,14 @@ export type TGetNotesResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">
 export interface IGetNotesResponse {
   notes: INote[];
   pagination: IPagination;
+}
+
+export interface IGetLastNoteRequestDto {
+  diaryId: string;
+  currentNoteId?: string;
+}
+
+export type TGetLastNoteResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;
+export interface IGetLastNoteResponse {
+  lastNote: INote | undefined;
 }

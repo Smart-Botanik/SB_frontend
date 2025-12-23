@@ -19,7 +19,6 @@ export const generateDiaryPreview = (diary: Partial<IDiaryPreview> = {}) =>
 
 export const generateDiary = (diary: Partial<IDiary> = {}) =>
   generateDiaryData({
-    notes: generateNotes(20),
     plants: [generateProduct({})],
     // vegetationLamps: [generateProduct({})],
     // bloomLamps: [generateProduct({})],

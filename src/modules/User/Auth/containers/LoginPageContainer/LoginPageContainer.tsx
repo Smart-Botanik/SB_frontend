@@ -13,8 +13,6 @@ export const LoginPageContainer = () => {
   const { formType } = useParams();
   const authFormVariants = Object.values(EAuthForm);
 
-  console.log("LoginPageContainer");
-
   useEffect(() => {
     if (!authFormVariants.includes(formType as EAuthForm)) {
       goToAuthorizationPage();
@@ -37,4 +35,12 @@ export const LoginPageContainer = () => {
     />
   );
 };
+
+
+
+
+
+
+
+
 

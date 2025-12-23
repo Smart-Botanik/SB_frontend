@@ -18,7 +18,6 @@ export function createTestDiary(overrides?: Partial<IDiary>): IDiary {
     description: overrides?.description || "Описание тестового дневника",
     poster: overrides?.poster || {
       url: "https://example.com/poster.jpg",
-      alternativeText: "Poster",
     },
     plants: overrides?.plants || [],
     vegetationLamps: overrides?.vegetationLamps || [],
@@ -26,7 +25,6 @@ export function createTestDiary(overrides?: Partial<IDiary>): IDiary {
     substrates: overrides?.substrates || [],
     wateringType: overrides?.wateringType || EWateringType.MANUAL,
     roomType: overrides?.roomType || ERoomType.INDOOR,
-    notes: overrides?.notes || [],
   };
 }
 
@@ -150,7 +148,6 @@ export function createFullDiary(): IDiary {
     title: "Полный дневник с данными",
     description: "Это описание содержит много информации о дневнике выращивания растений",
     startedAt: new Date("2024-01-15").toISOString(),
-    notes: createTestNotes(5, "test-diary-id"),
   });
 }
 
@@ -162,9 +159,16 @@ export function createMinimalDiary(): IDiary {
     title: "Минимальный дневник",
     description: "",
     startedAt: "",
-    notes: [],
   });
 }
+
+
+
+
+
+
+
+
 
 
 

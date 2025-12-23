@@ -61,6 +61,7 @@ export const DiaryPageLayout: React.FC = () => {
               level={4}
               style={{
                 margin: 0,
+                textAlign: "left",
               }}
             >
               {diaryPage?.title}
@@ -73,7 +74,7 @@ export const DiaryPageLayout: React.FC = () => {
                   color: "rgba(0,0,0,0.45)",
                 }}
               >
-                Время начала цикла: {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
+                Старт: {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
               </Typography.Paragraph>
             )}
           </Flex>

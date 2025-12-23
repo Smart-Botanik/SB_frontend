@@ -1,4 +1,4 @@
-import type { ENutrientUnit, EVolumeUnit } from "../enums";
+import type { ENutrientUnit, EVolumeUnit } from "@/core/enums";
 import type { IProduct, IProductDto } from "./IProduct";
 import type { IRecord } from "./Records";
 

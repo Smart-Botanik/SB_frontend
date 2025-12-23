@@ -1,4 +1,3 @@
-import { BACKEND_URL } from "@/core/constants";
 import { EAuthForm } from "@/core/enums";
 
 // index

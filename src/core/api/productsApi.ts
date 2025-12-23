@@ -71,7 +71,24 @@ const productsApi = api.injectEndpoints({
           };
         },
       },
-      query: ({ pageParam, queryArg: { category, query } }) => {
+      query: ({ pageParam, queryArg: { category, query, brandId } }) => {
+        // Строим фильтры динамически
+        const filters: {
+          name?: { contains: string };
+          category?: { eq: string };
+          brand?: { documentId: { eq: string } };
+        } = {
+          name: { contains: query },
+          category: { eq: category },
+        };
+
+        // Добавляем фильтр по бренду только если brandId передан и не пустой
+        if (brandId) {
+          filters.brand = {
+            documentId: { eq: brandId },
+          };
+        }
+
         return {
           url: "",
           method: "POST",
@@ -79,8 +96,7 @@ const productsApi = api.injectEndpoints({
             query: READ_PRODUCTS_QUERY,
             variables: {
               pagination: pageParam,
-              category,
-              query,
+              filters,
             },
           },
         };

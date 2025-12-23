@@ -19,13 +19,10 @@ import { Form, Formik } from "formik";
 
 import styles from "./ProfilePage.module.scss";
 
-import type { IUserUpdateRequestDto } from "@/interfaces";
 import type { UploadFile } from "antd/es/upload/interface";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
 import { useGetDiariesPreviewsQuery } from "@/core/api";
-import { uploadFileToStrapi } from "@/core/api/filesApi";
-import { ELoadingState } from "@/core/enums";
 import { useUserEdit, useUser, useAppRouter } from "@/core/hooks";
 
 const PAGE_SIZE = 6;
@@ -56,7 +53,7 @@ const DiariesLoading: React.FC = () => {
 
 export const ProfilePage: React.FC = () => {
   const { userData } = useUser();
-  const { editingStatus, editingError, isEditing, onSubmit } = useUserEdit();
+  const { isEditing, onSubmit } = useUserEdit();
   const { goToDiaryPage } = useAppRouter();
 
   const [page, setPage] = React.useState(1);
@@ -120,16 +117,11 @@ export const ProfilePage: React.FC = () => {
                   <Flex align="center" gap={16}>
                     <Avatar
                       size={60}
-                      src={
-                        values.avatarFile?.thumbUrl ||
-                        values.avatarFile?.preview ||
-                        userData?.avatarSrc
-                      }
+                      src={values.avatarFile?.thumbUrl || values.avatarFile?.preview}
                       style={{ backgroundColor: "#87d068" }}
                     >
                       {!values.avatarFile?.thumbUrl &&
                         !values.avatarFile?.preview &&
-                        !userData?.avatarSrc &&
                         userData?.username?.[0]?.toUpperCase()}
                     </Avatar>
                     <ImgCrop rotationSlider>
@@ -287,4 +279,5 @@ export const ProfilePage: React.FC = () => {
     </div>
   );
 };
+
 

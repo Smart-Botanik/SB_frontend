@@ -3,6 +3,9 @@ import type { IGraphQLResponse } from "./IApi";
 interface IUserData {
   email: string;
   username: string;
+  avatar?: {
+    url: string;
+  };
 }
 
 export interface ILoggedUser extends IUserData {

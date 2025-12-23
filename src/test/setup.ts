@@ -7,8 +7,8 @@ const isVitestContext = () => {
     // Проверяем наличие vitest глобальных переменных
     return (
       typeof globalThis !== "undefined" &&
-      (globalThis.vi !== undefined ||
-        globalThis.vitest !== undefined ||
+      ((globalThis as any).vi !== undefined ||
+        (globalThis as any).vitest !== undefined ||
         (typeof process !== "undefined" && process.env.VITEST === "true"))
     );
   } catch {

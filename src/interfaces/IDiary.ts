@@ -81,6 +81,11 @@ export interface ICreateDiaryDto
   user?: string;
 }
 
+export interface ICreateDiaryRequestDto {
+  diaryForm: ICreateDiaryForm;
+  userId?: string;
+}
+
 export type TCreateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "createDiary">;
 
 export interface IReadDiaryRequestDto {

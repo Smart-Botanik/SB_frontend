@@ -374,11 +374,8 @@ export const REGISTER_MUTATION = gql`
 
 // products
 export const READ_PRODUCTS_QUERY = gql`
-  query ReadProductsQuery($pagination: PaginationArg, $category: String, $query: String) {
-    products_connection(
-      pagination: $pagination
-      filters: { name: { contains: $query }, category: { eq: $category } }
-    ) {
+  query ReadProductsQuery($pagination: PaginationArg, $filters: ProductFiltersInput) {
+    products_connection(pagination: $pagination, filters: $filters) {
       nodes {
         name
         avatar {
@@ -484,6 +481,7 @@ export const CREATE_NOTE_MUTATION = gql`
             unit
           }
           product {
+            documentId
             brand {
               documentId
               name
@@ -651,6 +649,7 @@ export const READ_NOTES_QUERY = gql`
               unit
             }
             product {
+              documentId
               brand {
                 documentId
                 name
@@ -673,6 +672,96 @@ export const READ_NOTES_QUERY = gql`
         page
         pageSize
         pageCount
+      }
+    }
+  }
+`;
+
+export const READ_LAST_NOTE_QUERY = gql`
+  query ReadLastNoteQuery($filters: NoteFiltersInput, $sort: [String]) {
+    notes_connection(pagination: { page: 1, pageSize: 1 }, filters: $filters, sort: $sort) {
+      nodes {
+        documentId
+        title
+        description
+        poster {
+          url
+        }
+        diary {
+          documentId
+        }
+        dayOrder
+        period
+        weekOrder
+        height
+        humidity
+        lightSchedule
+        dayDate
+        temperature {
+          value
+          unit
+        }
+        tags {
+          documentId
+          name
+          icon {
+            url
+          }
+        }
+        watering {
+          id
+          drainage {
+            ph {
+              value
+              unit
+            }
+            tds {
+              value
+              unit
+            }
+            volume {
+              value
+              unit
+            }
+          }
+          solution {
+            ph {
+              value
+              unit
+            }
+            tds {
+              value
+              unit
+            }
+            volume {
+              value
+              unit
+            }
+          }
+          nutrients {
+            id
+            nutrient_amount {
+              value
+              unit
+            }
+            product {
+              documentId
+              brand {
+                documentId
+                name
+                avatar {
+                  url
+                }
+                category
+              }
+              category
+              avatar {
+                url
+              }
+              name
+            }
+          }
+        }
       }
     }
   }

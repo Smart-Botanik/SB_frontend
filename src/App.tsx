@@ -1,6 +1,7 @@
 import { Provider } from "react-redux";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import { ConfigProvider, App as AntdApp } from "antd";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/core/components";
@@ -35,33 +36,37 @@ import "./App.css";
 
 function App() {
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persistor} loading={null}>
-        <UserProvider>
-          <Router>
-            <Routes>
-              <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
-              <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
+    <ConfigProvider>
+      <AntdApp>
+        <Provider store={store}>
+          <PersistGate persistor={persistor} loading={null}>
+            <UserProvider>
+              <Router>
+                <Routes>
+                  <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
+                  <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
 
-              <Route element={<PrivateRoute />}>
-                <Route element={<AppLayout />}>
-                  <Route path={ACCOUNT_URL + "/*"} element={<ProfilePage />} />
-                  <Route path={SEARCH_PAGE_URL} element={<SearchPage />} />
-                  <Route path={DIARIES_URL} element={<DiariesPage />} />
-                  <Route path={CREATE_DIARY_URL} element={<CreateDiaryForm />} />
-                  <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
-                  <Route element={<DiaryPageLayout />}>
-                    <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
-                    <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
-                    <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
+                  <Route element={<PrivateRoute />}>
+                    <Route element={<AppLayout />}>
+                      <Route path={ACCOUNT_URL + "/*"} element={<ProfilePage />} />
+                      <Route path={SEARCH_PAGE_URL} element={<SearchPage />} />
+                      <Route path={DIARIES_URL} element={<DiariesPage />} />
+                      <Route path={CREATE_DIARY_URL} element={<CreateDiaryForm />} />
+                      <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
+                      <Route element={<DiaryPageLayout />}>
+                        <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
+                        <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
+                        <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
+                      </Route>
+                    </Route>
                   </Route>
-                </Route>
-              </Route>
-            </Routes>
-          </Router>
-        </UserProvider>
-      </PersistGate>
-    </Provider>
+                </Routes>
+              </Router>
+            </UserProvider>
+          </PersistGate>
+        </Provider>
+      </AntdApp>
+    </ConfigProvider>
   );
 }
 

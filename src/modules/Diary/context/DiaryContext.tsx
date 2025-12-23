@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from "react";
+import { createContext, useContext } from "react";
 
 /**
  * Публичный API модуля Diary для использования другими модулями
@@ -33,7 +33,3 @@ export const useDiaryContext = (): IDiaryContextValue => {
 
   return context;
 };
-
-
-
-

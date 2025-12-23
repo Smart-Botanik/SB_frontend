@@ -35,6 +35,69 @@ const isINote = (value: INote | INoteForm): value is INote => {
 };
 
 /**
+ * Маппинг поля watering из INote или INoteForm
+ */
+export const mapWateringToFormValues = (noteOrForm?: INote | INoteForm): INoteForm["watering"] => {
+  if (!noteOrForm) {
+    return [];
+  }
+
+  if (isINote(noteOrForm)) {
+    return noteOrForm.watering ?? [];
+  }
+
+  return noteOrForm.watering ?? [];
+};
+
+/**
+ * Маппинг характеристик (height, humidity, lightSchedule, temperature, tags) из INote или INoteForm
+ */
+export const mapCharacteristicsToFormValues = (
+  noteOrForm?: INote | INoteForm
+): Pick<INoteForm, "height" | "humidity" | "lightSchedule" | "temperature" | "tags"> => {
+  if (!noteOrForm) {
+    return {
+      height: undefined,
+      humidity: undefined,
+      lightSchedule: undefined,
+      temperature: undefined,
+      tags: [],
+    };
+  }
+
+  if (isINote(noteOrForm)) {
+    const note = noteOrForm;
+    return {
+      height: normalizeNumericField(note.height),
+      humidity: normalizeNumericField(note.humidity),
+      lightSchedule: normalizeNumericField(note.lightSchedule),
+      temperature: note.temperature
+        ? {
+            ...note.temperature,
+            value: normalizeNumericField(note.temperature.value) as string,
+          }
+        : undefined,
+      tags: note.tags ?? [],
+    };
+  }
+
+  // Иначе это INoteForm - нормализуем значения
+  const form = noteOrForm;
+  return {
+    height: normalizeNumericField(form.height),
+    humidity: normalizeNumericField(form.humidity),
+    lightSchedule: normalizeNumericField(form.lightSchedule),
+    temperature: form.temperature
+      ? {
+          ...form.temperature,
+          value: normalizeNumericField(form.temperature.value) as string,
+        }
+      : undefined,
+    tags: form.tags ?? [],
+  };
+};
+
+/**
  * Универсальная функция для преобразования INote или INoteForm в нормализованный INoteForm
  * Включает проверки на null и undefined для всех полей
  */

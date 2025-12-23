@@ -12,10 +12,9 @@ import {
 export const buildUpUserAccountUrl = (userId = "") => ACCOUNT_URL + `/${userId}`;
 
 const prepareDiaryPage = (url: string = "", diaryId: string) =>
-  url.replace(":diaryId", diaryId + "");
+  url.replace(":diaryId?", diaryId + "");
 
 const prepareNotePage = (url = "", diaryId: string, noteId: string) => {
-  console.log("prepareDiaryPage(url, diaryId)", prepareDiaryPage(url, diaryId));
   return prepareDiaryPage(url, diaryId).replace(":noteId", noteId + "");
 };
 

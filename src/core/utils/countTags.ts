@@ -1,9 +1,10 @@
-import type { IDiary, ITag } from "@/interfaces";
+import type { ITag } from "@/interfaces";
+import type { INote } from "@/interfaces/INote";
 
-export const countTags = (diary: IDiary) => {
-  const tags = diary.notes.reduce((acc, cur) => {
+export const countTags = (notes: INote[]) => {
+  const tags = notes.reduce((acc: ITag[], cur: INote) => {
     const uniqueTags = cur.tags.filter(
-      (tag) => !acc.find((accTag) => accTag.id === tag.id)
+      (tag: ITag) => !acc.find((accTag: ITag) => accTag.id === tag.id)
     );
 
     return [...acc, ...uniqueTags];

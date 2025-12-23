@@ -25,6 +25,7 @@ const DiariesLoading: React.FC = () => {
           className={classNames(styles.cardSkeleton, styles.diaryItem)}
           style={{
             height: "160px",
+            width: "100%",
           }}
         />
       ))}

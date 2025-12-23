@@ -3,8 +3,10 @@ import React, { useMemo } from "react";
 import { Button, Divider, Flex, Typography, Form as AntdForm } from "antd";
 import { Form, Formik } from "formik";
 
-// import { useDia }
-
+import {
+  AutofillTitleAndDescriptionButton,
+  AutofillCharacteristicsButton,
+} from "./components/Autofill";
 import {
   // Co2,
   Height,
@@ -14,31 +16,26 @@ import {
   // SolutionTemp,
   // SubstrateTemp,
   Temperature,
-} from "./Fields";
-import { DateField } from "./Fields/DateField";
-import { DayOrderField } from "./Fields/DayOrderField";
-import { DescriptionField } from "./Fields/DescriptionField";
-import orderFieldStyles from "./Fields/OrderField/OrderField.module.scss";
-import { PeriodField } from "./Fields/PeriodField";
-import { TitleField } from "./Fields/TitleField";
-import { WeekOrderField } from "./Fields/WeekOrderField";
+} from "./components/Fields";
+import { DateField } from "./components/Fields/DateField";
+import { DayOrderField } from "./components/Fields/DayOrderField";
+import { DescriptionField } from "./components/Fields/DescriptionField";
+import orderFieldStyles from "./components/Fields/OrderField/OrderField.module.scss";
+import { PeriodField } from "./components/Fields/PeriodField";
+import { TitleField } from "./components/Fields/TitleField";
+import { WeekOrderField } from "./components/Fields/WeekOrderField";
+import { WateringField } from "./components/WateringField";
 import styles from "./NoteForm.module.scss";
-import { WateringField } from "./WateringField";
 
-import type { INote, INoteForm } from "@/interfaces";
+import type { INoteForm } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
-import { useFeatureFlag } from "@/core/hooks";
-import { calculateNoteDayAndWeek } from "@/core/utils";
 import { mapNoteToFormValues } from "@/core/utils";
-import { useDiaryContext } from "@/modules/Diary/context";
-import { useNotes } from "@/modules/Diary/Notes/hooks";
 import { TagsRadio } from "@/modules/Tags/components";
 
 interface NoteFormProps {
+  autofillEnabled?: boolean;
   note?: INoteForm;
-  diaryStartedAt?: string;
-  lastNote?: INote;
   isFailed?: boolean;
   isLoading?: boolean;
   onCancel?: () => void;
@@ -47,53 +44,17 @@ interface NoteFormProps {
 
 export const NoteForm: React.FC<NoteFormProps> = ({
   note,
-  lastNote,
-  diaryStartedAt,
+  autofillEnabled,
   isFailed,
   isLoading,
   onCancel,
   onSubmit,
 }) => {
-  const extended = useFeatureFlag("extendedNoteFields");
-
   const initialValues = useMemo(() => mapNoteToFormValues(note), [note]);
-
-  // Получаем последнюю запись (исключая текущую, если редактируем)
 
   return (
     <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
-      {({ handleSubmit, setFieldValue, setValues, values }) => {
-        const handleAutoFill = () => {
-          if (!diaryStartedAt || !values.dayDate) {
-            return;
-          }
-
-          const { dayOrder, weekOrder } = calculateNoteDayAndWeek(values.dayDate, diaryStartedAt);
-
-          setFieldValue("dayOrder", dayOrder.toString());
-          setFieldValue("weekOrder", weekOrder.toString());
-        };
-
-        const handlePreFillFromLastNote = () => {
-          if (!lastNote) {
-            return;
-          }
-
-          const lastNoteForm = mapNoteToFormValues(lastNote);
-
-          setValues({
-            dayOrder: lastNoteForm.dayOrder,
-            weekOrder: lastNoteForm.weekOrder,
-            period: lastNoteForm.period,
-            watering: lastNoteForm.watering,
-            height: lastNoteForm.height,
-            humidity: lastNoteForm.humidity,
-            lightSchedule: lastNoteForm.lightSchedule,
-            temperature: lastNoteForm.temperature,
-            tags: lastNoteForm.tags,
-          });
-        };
-
+      {({ handleSubmit }) => {
         return (
           <Form
             onSubmit={e => {
@@ -103,11 +64,16 @@ export const NoteForm: React.FC<NoteFormProps> = ({
           >
             <div className={styles.formFieldWrapper}>
               <AntdForm.Item
-                label={<Typography.Text strong>Заголовок: </Typography.Text>}
+                label={
+                  <Flex align="center" gap={8}>
+                    <Typography.Text strong>Заголовок: </Typography.Text>
+                    {autofillEnabled && <AutofillTitleAndDescriptionButton disabled={isLoading} />}
+                  </Flex>
+                }
                 layout="vertical"
                 style={{ marginBottom: "10px" }}
               >
-                <TitleField name="title" />
+                <TitleField name="title" disabled={isLoading} />
               </AntdForm.Item>
               <Divider className={styles.divider} />
             </div>
@@ -129,28 +95,20 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                 layout="vertical"
                 style={{ marginBottom: "10px" }}
               >
-                <DescriptionField name="description" />
+                <DescriptionField name="description" disabled={isLoading} />
               </AntdForm.Item>
               <Divider className={styles.divider} />
             </div>
 
             <div>
               <Flex align="start" gap={16} vertical>
-                {lastNote && (
-                  <Flex justify="flex-end" style={{ width: "100%" }}>
-                    <Button
-                      onClick={handlePreFillFromLastNote}
-                      size="small"
-                      type="default"
-                      disabled={isLoading}
-                    >
-                      Предзаполнить из последней записи
-                    </Button>
-                  </Flex>
-                )}
                 <Flex vertical gap={2} style={{ width: "100%" }}>
                   <AntdForm.Item
-                    label={<Typography.Text strong>Выберите день: </Typography.Text>}
+                    label={
+                      <Flex align="center" gap={8}>
+                        <Typography.Text strong>Выберите день: </Typography.Text>
+                      </Flex>
+                    }
                     layout="vertical"
                     style={{ marginBottom: "10px" }}
                   >
@@ -163,30 +121,20 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                       >
                         <CalendarIcon />
                       </div>
-                      <Flex vertical gap={4}>
-                        <Flex vertical={false} align="center" gap={12}>
+                      <Flex vertical gap={8}>
+                        <Flex vertical={false} align="start" gap={12}>
                           <Typography.Paragraph className={orderFieldStyles.orderField}>
                             Дата:
                           </Typography.Paragraph>
-                          <Flex gap={8} align="center" style={{ flex: 1 }}>
+                          <Flex gap={4} vertical style={{ flex: 1 }}>
                             <div style={{ width: 180 }}>
-                              <DateField name="dayDate" />
+                              <DateField name="dayDate" disabled={isLoading} />
                             </div>
-                            {diaryStartedAt && (
-                              <Button
-                                disabled={!values.dayDate}
-                                onClick={handleAutoFill}
-                                size="small"
-                                type="default"
-                              >
-                                Автозаполнить
-                              </Button>
-                            )}
                           </Flex>
                         </Flex>
-                        <DayOrderField name="dayOrder" />
-                        <WeekOrderField name="weekOrder" />
-                        <PeriodField name="period" />
+                        <DayOrderField name="dayOrder" disabled={isLoading} />
+                        <WeekOrderField name="weekOrder" disabled={isLoading} />
+                        <PeriodField name="period" disabled={isLoading} />
                       </Flex>
                     </Flex>
                   </AntdForm.Item>
@@ -194,29 +142,33 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                   <Divider className={styles.divider} />
 
                   <Flex vertical gap={12}>
-                    <WateringField name="watering" />
+                    <Flex vertical gap={8}>
+                      <WateringField
+                        autofillEnabled={autofillEnabled}
+                        name="watering"
+                        disabled={isLoading}
+                      />
+                    </Flex>
 
                     <Divider className={styles.divider} />
 
                     <AntdForm.Item
-                      label={<Typography.Text strong>Характеристики: </Typography.Text>}
+                      label={
+                        <Flex align="center" gap={8}>
+                          <Typography.Text strong>Характеристики: </Typography.Text>
+                          {autofillEnabled && (
+                            <AutofillCharacteristicsButton disabled={isLoading} />
+                          )}
+                        </Flex>
+                      }
                       layout="vertical"
                       style={{ marginBottom: "10px" }}
                     >
                       <Flex vertical gap={8}>
-                        <Height fieldName="height" />
-                        <Temperature fieldName="temperature.value" />
-                        <Humidity fieldName="humidity" />
-                        <Schedule fieldName="lightSchedule" />
-
-                        {extended && (
-                          <>
-                            {/* <Smell fieldName="smell" />
-                          <SolutionTemp fieldName="solutionTemp" />
-                          <SubstrateTemp fieldName="substrateTemp" />
-                          <Co2 fieldName="co2" /> */}
-                          </>
-                        )}
+                        <Height fieldName="height" disabled={isLoading} />
+                        <Temperature fieldName="temperature.value" disabled={isLoading} />
+                        <Humidity fieldName="humidity" disabled={isLoading} />
+                        <Schedule fieldName="lightSchedule" disabled={isLoading} />
                       </Flex>
                     </AntdForm.Item>
 
@@ -231,9 +183,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                     </AntdForm.Item>
                   </Flex>
                 </Flex>
-
                 <Divider className={styles.divider} />
-
                 <Flex
                   gap={8}
                   style={{

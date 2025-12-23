@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
 import { Button, Flex, Typography, Image, Divider, Dropdown, Modal } from "antd";
 
-import { Separator } from "@/modules/Diary/Note/components";
 import { Height } from "../Height";
 import { Humidity } from "../Humidity";
 import { LightSchdl } from "../LightSchdl";
@@ -18,6 +17,7 @@ import { useDeleteNoteMutation } from "@/core/api";
 import { PeriodTag, Tag } from "@/core/components/atoms";
 import { EPeriod } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
+import { Separator } from "@/modules/Diary/Note/components";
 
 // @todo
 
@@ -27,7 +27,7 @@ interface IStatisticsProps {
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
   const { goToEditNotePage } = useAppRouter();
-  const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temperature;
+  const statisticsShown = !!(activeNote.height || activeNote.humidity || activeNote.temperature);
 
   const [deleteNote, { isLoading: isDeleting }] = useDeleteNoteMutation();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -161,7 +161,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
       {/* <Separator className={styles.separator} />
        */}
 
-      {statisticsShown && (
+      {!!statisticsShown && (
         <>
           <Separator className={styles.separator}>Статистика</Separator>
           <Flex wrap className={styles.root}>
@@ -191,6 +191,8 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                   </Typography.Text>
 
                   {nutrients.map(nutrient => {
+                    console.log("nutrient", nutrient);
+
                     return (
                       <Flex gap={12} key={nutrient.id}>
                         {nutrient?.product?.avatar?.url && (
@@ -243,31 +245,31 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                       Компот:
                     </Typography.Text>
                     <Flex gap={12}>
-                      {watering.solution.ph?.value && (
+                      {watering.solution?.ph?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          PH: {watering.solution.ph?.value}
+                          PH: {watering.solution?.ph?.value}
                         </Typography.Text>
                       )}
-                      {watering.solution.tds?.value && (
+                      {watering.solution?.tds?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          PPM: {watering.solution.tds?.value}
+                          PPM: {watering.solution?.tds?.value}
                         </Typography.Text>
                       )}
-                      {watering.solution.volume?.value && (
+                      {watering.solution?.volume?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          {watering.solution.volume?.value} {watering.solution.volume?.unit}
+                          {watering.solution?.volume?.value} {watering.solution?.volume?.unit}
                         </Typography.Text>
                       )}
                     </Flex>
@@ -283,31 +285,31 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                       Дренаж:
                     </Typography.Text>
                     <Flex gap={12}>
-                      {watering.drainage.ph?.value && (
+                      {watering.drainage?.ph?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          PH: {watering.drainage.ph?.value}
+                          PH: {watering.drainage?.ph?.value}
                         </Typography.Text>
                       )}
-                      {watering.drainage.tds?.value && (
+                      {watering.drainage?.tds?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          PPM: {watering.drainage.tds?.value}
+                          PPM: {watering.drainage?.tds?.value}
                         </Typography.Text>
                       )}
-                      {watering.drainage.volume?.value && (
+                      {watering.drainage?.volume?.value && (
                         <Typography.Text
                           style={{
                             fontSize: 12,
                           }}
                         >
-                          {watering.drainage.volume?.value} {watering.drainage.volume?.unit}
+                          {watering.drainage?.volume?.value} {watering.drainage?.volume?.unit}
                         </Typography.Text>
                       )}
                     </Flex>

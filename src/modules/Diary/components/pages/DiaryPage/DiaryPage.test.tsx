@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 
 import { render } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import "@testing-library/jest-dom/vitest";
 
 import { createFullDiary, createMinimalDiary } from "../../../../../../e2e/helpers/test-data";
 
@@ -57,7 +58,9 @@ describe("DiaryPage", () => {
   it("should render DiaryPage with full data snapshot", () => {
     const fullDiary = createFullDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: fullDiary,
+      isLoading: false,
     });
 
     const { container } = renderDiaryPage();
@@ -67,7 +70,9 @@ describe("DiaryPage", () => {
   it("should render DiaryPage with minimal data snapshot", () => {
     const minimalDiary = createMinimalDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: minimalDiary,
+      isLoading: false,
     });
 
     const { container } = renderDiaryPage();
@@ -77,7 +82,9 @@ describe("DiaryPage", () => {
   it("should render DiaryPage with no description snapshot", () => {
     const diaryWithoutDescription = createMinimalDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: diaryWithoutDescription,
+      isLoading: false,
     });
 
     const { container } = renderDiaryPage();
@@ -87,7 +94,9 @@ describe("DiaryPage", () => {
   it("should render NotesList component", () => {
     const diary = createMinimalDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: diary,
+      isLoading: false,
     });
 
     const { getByTestId } = renderDiaryPage("test-diary-123");
@@ -97,7 +106,9 @@ describe("DiaryPage", () => {
   it("should not render description when it is empty", () => {
     const diary = createMinimalDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: diary,
+      isLoading: false,
     });
 
     const { container } = renderDiaryPage();
@@ -109,13 +120,23 @@ describe("DiaryPage", () => {
   it("should render description when it exists", () => {
     const diary = createFullDiary() as IDiaryPage;
     vi.mocked(useGetDiaryPage).mockReturnValue({
+      diaryId: "test-diary-id",
       diaryPage: diary,
+      isLoading: false,
     });
 
     const { getByText } = renderDiaryPage();
     expect(getByText(diary.description)).toBeInTheDocument();
   });
 });
+
+
+
+
+
+
+
+
 
 
 

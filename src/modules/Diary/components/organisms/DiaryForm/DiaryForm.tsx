@@ -26,7 +26,7 @@ import styles from "./DiaryForm.module.scss";
 import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 
 import { Input, RoomTypeSelect } from "@/core/components";
-import { DATE_FORMAT } from "@/core/constants";
+import { DATE_FORMAT, ISO_DATE_FORMAT } from "@/core/constants";
 import { useFeatureFlag } from "@/core/hooks";
 
 interface DiaryFormProps {
@@ -74,7 +74,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
   const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
 
-
   return (
     <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
       {({ setFieldValue, handleSubmit }) => (
@@ -110,7 +109,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                         value={field.value ? dayjs(field.value) : null}
                         onChange={date => {
                           if (date) {
-                            setFieldValue("startedAt", date.format("YYYY-MM-DD"));
+                            setFieldValue("startedAt", date.format(ISO_DATE_FORMAT));
                           } else {
                             setFieldValue("startedAt", undefined);
                           }

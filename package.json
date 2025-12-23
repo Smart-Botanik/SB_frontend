@@ -25,7 +25,7 @@
     "@reduxjs/toolkit": "^2.8.2",
     "@rtk-query/graphql-request-base-query": "^2.3.1",
     "@siberiacancode/reactuse": "^0.2.29",
-    "antd": "^5.26.7",
+    "antd": "^6.0.0",
     "antd-img-crop": "^4.25.0",
     "axios": "^1.11.0",
     "classnames": "^2.5.1",

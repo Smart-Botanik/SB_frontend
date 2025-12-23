@@ -1,19 +1,16 @@
 import dayjs from "dayjs";
 
-import { DATE_FORMAT } from "@/core/constants";
-
 /**
  * Рассчитывает день и неделю заметки на основе даты создания заметки и даты начала дневника
- * @param noteCreatedAt - Дата создания заметки (строка в формате DATE_FORMAT)
- * @param diaryStartedAt - Дата начала дневника (строка в формате ISO date или DATE_FORMAT)
+ * @param noteCreatedAt - Дата создания заметки
+ * @param diaryStartedAt - Дата начала дневника
  * @returns Объект с dayOrder и weekOrder
  */
 export const calculateNoteDayAndWeek = (
   noteCreatedAt: string,
   diaryStartedAt: string
 ): { dayOrder: number; weekOrder: number } => {
-  // Парсим дату заметки (формат DD.MM.YY)
-  const noteDate = dayjs(noteCreatedAt, DATE_FORMAT);
+  const noteDate = dayjs(noteCreatedAt);
 
   // Парсим дату начала дневника (формат ISO date YYYY-MM-DD)
   const diaryStartDate = dayjs(diaryStartedAt);

@@ -47,7 +47,7 @@ export const ToolPanel: React.FC<IToolPanelProps> = ({
       />
       <Button
         size="middle"
-        icon={<DeleteOutlined color="#fff" />}
+        icon={<DeleteOutlined style={{ color: "#fff" }} />}
         style={{
           background: red[4],
           color: "#fff",

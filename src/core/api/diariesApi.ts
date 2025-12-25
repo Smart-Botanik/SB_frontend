@@ -1,4 +1,9 @@
-import { cleanUpObject, omit } from "../utils";
+import { omit } from "../utils";
+import {
+  mapDiaryDtoToDiary,
+  mapDiaryFormToDto,
+  mapProductDtoToProduct,
+} from "../utils/form/diaryFormUtils";
 
 import { api } from "./api";
 import {
@@ -9,20 +14,14 @@ import {
   DELETE_DIARY_MUTATION,
 } from "./graphqlQueries";
 
+import type { TId } from "@/interfaces";
 import type {
-  IBrand,
-  IBrandDto,
-  ICreateDiaryDto,
-  ICreateDiaryForm,
   ICreateDiaryRequestDto,
   IDiary,
-  IDiaryDto,
   IDiaryPreview,
-  IDeleteDiarytDto,
+  IDeleteDiaryRequestDto,
   IGetDiariesPreviewsResponse,
   IReadDiaryRequestDto,
-  IProduct,
-  IProductDto,
   TPaginationParams,
   TCreateDiaryResponseDto,
   TGetDiariesPreviewsResponseDto,
@@ -30,43 +29,6 @@ import type {
   TUpdateDiaryResponseDto,
   IUpdateDiaryRequestDto,
 } from "@/interfaces";
-
-const mapBrandDtoToBrand = (brandDto: IBrandDto): IBrand => ({
-  ...omit(brandDto, "documentId"),
-  id: brandDto.documentId,
-});
-
-const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
-  ...omit(productDto, ["documentId", "brand"]),
-  id: productDto.documentId,
-  brand: mapBrandDtoToBrand(productDto.brand),
-});
-
-const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
-  return {
-    ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants", "substrates"]),
-    id: diaryDto.documentId,
-    bloomLamps: diaryDto.bloomLamps?.map(mapProductDtoToProduct) ?? [],
-    vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
-    plants: diaryDto.plants?.map(mapProductDtoToProduct) ?? [],
-    substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
-  };
-};
-
-const mapFormToDto = (diaryForm: ICreateDiaryForm, userId?: string): ICreateDiaryDto => {
-  const baseDto = cleanUpObject(
-    omit(diaryForm, ["bloomLamps", "vegetationLamps", "substrates", "plants"])
-  );
-
-  return {
-    ...baseDto,
-    bloomLamps: diaryForm.bloomLamps?.map(lamp => lamp.id) || [],
-    vegetationLamps: diaryForm.vegetationLamps?.map(lamp => lamp.id) || [],
-    plants: diaryForm.plants?.map(plant => plant.id) || [],
-    substrates: diaryForm.substrates?.map(substrate => substrate.id) || [],
-    ...(userId && { user: userId }),
-  };
-};
 
 export const diariesApi = api.injectEndpoints({
   endpoints: build => ({
@@ -77,7 +39,11 @@ export const diariesApi = api.injectEndpoints({
         body: {
           query: READ_DIARIES_PREVIEW_QUERY,
           variables: {
-            pagination,
+            pagination: {
+              ...pagination,
+              pageSize: 2,
+              page: pagination.page ?? 1,
+            },
             sort: ["createdAt:desc"],
           },
         },
@@ -111,8 +77,9 @@ export const diariesApi = api.injectEndpoints({
       }),
       transformResponse: (response: TReadDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.diary),
+      providesTags: result => (result ? [{ type: "Diary", id: result.id }] : []),
     }),
-    createDiary: build.mutation<IDiary, ICreateDiaryRequestDto>({
+    createDiary: build.mutation<TId, ICreateDiaryRequestDto>({
       query: ({ diaryForm, userId }) => {
         return {
           url: "",
@@ -120,13 +87,14 @@ export const diariesApi = api.injectEndpoints({
           body: {
             query: CREATE_DIARY_MUTATION,
             variables: {
-              data: mapFormToDto(diaryForm, userId),
+              data: mapDiaryFormToDto(diaryForm, userId),
             },
           },
         };
       },
-      transformResponse: (response: TCreateDiaryResponseDto): IDiary =>
-        mapDiaryDtoToDiary(response.data.createDiary),
+      transformResponse: (response: TCreateDiaryResponseDto): TId => ({
+        id: response.data.createDiary.documentId,
+      }),
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
@@ -165,8 +133,9 @@ export const diariesApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdateDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.updateDiary),
+      invalidatesTags: (_result, _error, { documentId }) => [{ type: "Diary", id: documentId }],
     }),
-    deleteDiary: build.mutation<IDiary, IDeleteDiarytDto>({
+    deleteDiary: build.mutation<IDiary, IDeleteDiaryRequestDto>({
       query: ({ diaryId }) => ({
         url: "",
         method: "POST",

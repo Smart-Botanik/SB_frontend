@@ -2,6 +2,8 @@ import { useCallback, useMemo } from "react";
 
 import { useNavigate } from "react-router-dom";
 
+import type { EAuthForm } from "@/core/enums";
+
 import {
   ACCOUNT_URL,
   AUTHRORIZATION_URL,
@@ -12,9 +14,6 @@ import {
   SEARCH_PAGE_URL,
   SIGN_UP_PAGE_FULL_URL,
 } from "@/core/urls";
-
-import type { EAuthForm } from "@/core/enums";
-
 import {
   buildUpCreateNotePage,
   buildUpDiaryPageUrl,

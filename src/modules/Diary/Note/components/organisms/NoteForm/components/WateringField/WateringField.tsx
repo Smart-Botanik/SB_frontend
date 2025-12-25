@@ -1,5 +1,6 @@
 import React from "react";
 
+import { DeleteOutlined } from "@ant-design/icons";
 import { Button, Card, Flex, Form, TimePicker, Typography } from "antd";
 import dayjs from "dayjs";
 import { useField, useFormikContext } from "formik";
@@ -25,6 +26,11 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
   const { setFieldValue } = useFormikContext();
   const [field] = useField(name);
   const waterings = field.value || [];
+
+  const handleRemoveWatering = (index: number) => {
+    const newWaterings = waterings.filter((_: IWateringItem, i: number) => i !== index);
+    setFieldValue(field.name, newWaterings);
+  };
 
   return (
     <Card
@@ -52,6 +58,20 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
       <Flex vertical gap={24}>
         {waterings.map((watering: IWateringItem, i: number) => (
           <div key={i}>
+            {waterings.length > 0 && (
+              <Flex justify="flex-end" style={{ marginBottom: 8 }}>
+                <Button
+                  type="text"
+                  danger
+                  size="small"
+                  icon={<DeleteOutlined />}
+                  onClick={() => handleRemoveWatering(i)}
+                  disabled={disabled}
+                >
+                  Удалить полив
+                </Button>
+              </Flex>
+            )}
             <NutrientsTable key={watering.id} fieldName={`${name}[${i}].nutrients`} />
             <Flex gap={12} vertical>
               <Card

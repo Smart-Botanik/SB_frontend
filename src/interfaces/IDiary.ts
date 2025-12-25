@@ -96,6 +96,6 @@ export interface IUpdateDiaryRequestDto extends ICreateDiaryDto {
   documentId: string;
 }
 export type TUpdateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "updateDiary">;
-export interface IDeleteDiarytDto {
+export interface IDeleteDiaryRequestDto {
   diaryId: string;
 }

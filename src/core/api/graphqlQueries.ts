@@ -155,84 +155,10 @@ export const READ_DIARY_QUERY = gql`
   }
 `;
 
-// @todo проверить нужен ли plants в запросе при создании
 export const CREATE_DIARY_MUTATION = gql`
   mutation CreateDiaryMutation($data: DiaryInput!) {
     createDiary(data: $data) {
       documentId
-      title
-      description
-      createdAt
-      startedAt
-      poster {
-        url
-      }
-      plants {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      vegetationLamps {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      wateringType
-      roomType
-      bloomLamps {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      substrates {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
     }
   }
 `;
@@ -241,78 +167,6 @@ export const UPDATE_DIARY_MUTATION = gql`
   mutation UpdateDiary($documentId: ID!, $data: DiaryInput!) {
     updateDiary(documentId: $documentId, data: $data) {
       documentId
-      title
-      description
-      createdAt
-      poster {
-        url
-      }
-      plants {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      wateringType
-      roomType
-      vegetationLamps {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      bloomLamps {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
-      substrates {
-        name
-        category
-        documentId
-        avatar {
-          url
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-          category
-        }
-      }
     }
   }
 `;

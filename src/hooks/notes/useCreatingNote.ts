@@ -2,22 +2,22 @@ import { useCallback } from "react";
 
 import { useAppRouter } from "../ui";
 
-import type { INoteForm } from "../../interfaces";
+import type { INoteForm } from "@/interfaces";
 
 import { useCreateNoteMutation } from "@/api/notesApi";
 
 export const useCreatingNote = (diaryId: string) => {
-  const [createNoteMutation, { isLoading, error }] = useCreateNoteMutation();
-  const { goToViewDiaryPage } = useAppRouter();
+  const [createNoteMutation, { isLoading, isError }] = useCreateNoteMutation();
+  const { goToDiaryPage } = useAppRouter();
 
   const createNote = useCallback(
     (noteForm: INoteForm) => {
       return createNoteMutation({ diaryId, noteForm }).then(() => {
-        goToViewDiaryPage(diaryId);
+        goToDiaryPage(diaryId);
       });
     },
-    [createNoteMutation, diaryId, goToViewDiaryPage]
+    [createNoteMutation, diaryId, goToDiaryPage]
   );
 
-  return { createNote, isLoading, error };
+  return { createNote, isLoading, isFailed: isError };
 };

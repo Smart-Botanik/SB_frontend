@@ -9,7 +9,7 @@ import { ERoomType, EWateringType } from "@/enums";
 
 export const useCreatingDiary = () => {
   const [createDiary, { isLoading, isError }] = useCreateDiaryMutation();
-  const { goToViewDiaryPage } = useAppRouter();
+  const { goToDiaryPage } = useAppRouter();
 
   const handleCreateDiary = useCallback(
     ({
@@ -34,10 +34,10 @@ export const useCreatingDiary = () => {
         // posterId: posterId as string,
         substrates: substrates?.map(substrate => substrate.id) || [],
       }).then(({ data }) => {
-        goToViewDiaryPage(data?.id);
+        goToDiaryPage(data?.id);
       });
     },
-    [createDiary, goToViewDiaryPage]
+    [createDiary, goToDiaryPage]
   );
 
   return {

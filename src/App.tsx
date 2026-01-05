@@ -27,7 +27,7 @@ import {
 } from "./components/Diary";
 import { NavigateToDiariesPage } from "./components/molecules";
 import { PrivateRoute } from "./components/molecules";
-import { CreateNoteForm, NotePage } from "./components/Notes";
+import { CreateNoteForm, EditNoteForm, NotePage } from "./components/Notes";
 import { UserProvider } from "./components/organisms";
 import { LoginPageContainer } from "./containers";
 
@@ -58,7 +58,7 @@ function App() {
                     <Route path={DIARY_URL} element={<DiaryPage />} />
                     <Route path={NOTE_URL} element={<NotePage />} />
                     <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
-                    <Route path={EDIT_NOTE_URL} element={<CreateNoteForm />} />
+                    <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
                   </Route>
                 </Route>
               </Route>

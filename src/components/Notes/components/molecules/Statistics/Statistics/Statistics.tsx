@@ -1,7 +1,7 @@
 import React from "react";
 
-import { EllipsisOutlined } from "@ant-design/icons";
-import { Button, Flex, Typography, Image, Divider } from "antd";
+import { DeleteOutlined, EditOutlined, EllipsisOutlined, SettingOutlined } from "@ant-design/icons";
+import { Button, Flex, Typography, Image, Divider, Dropdown, Space } from "antd";
 
 import { PeriodTag, Tag } from "@/atoms";
 
@@ -17,6 +17,7 @@ import type { INote } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { EPeriod } from "@/enums";
+import { useAppRouter } from "@/hooks";
 
 // @todo
 
@@ -25,7 +26,10 @@ interface IStatisticsProps {
 }
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
+  const { goToEditNotePage } = useAppRouter();
   const statisticsShown = activeNote.height || activeNote.humidity || activeNote.temperature;
+
+  console.log("activeNote", activeNote);
 
   return (
     <Flex vertical>
@@ -69,13 +73,36 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
             {/* {dayjs(activeNote.created).format("DD MMMM YYYY")} */}
           </Flex>
         </Flex>
-        <Button
-          icon={<EllipsisOutlined />}
-          type="text"
-          onClick={e => {
-            e.stopPropagation();
+        <Dropdown
+          menu={{
+            items: [
+              {
+                label: "Редактировать",
+                key: "1",
+                icon: <EditOutlined />,
+                onClick: e => {
+                  e.domEvent.preventDefault();
+                  goToEditNotePage(activeNote.diary.id, activeNote.id);
+                },
+              },
+              {
+                label: "Удалить",
+                key: "2",
+                icon: <DeleteOutlined />,
+              },
+            ],
           }}
-        />
+          trigger={["click"]}
+        >
+          <Button
+            icon={<EllipsisOutlined />}
+            type="text"
+            size="small"
+            onClick={e => {
+              e.stopPropagation();
+            }}
+          />
+        </Dropdown>
       </Flex>
 
       <Flex justify="center">

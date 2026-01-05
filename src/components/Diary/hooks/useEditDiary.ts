@@ -12,7 +12,7 @@ import { useAppRouter } from "@/hooks";
 export const useEditDiary = (diaryId?: string) => {
   const { data, isLoading } = useDiary(diaryId);
   const [updateDiary, { isLoading: isSaving, isError: isFailed }] = useUpdateDiaryMutation();
-  const { goToViewDiaryPage } = useAppRouter();
+  const { goToDiaryPage } = useAppRouter();
 
   const editDiary = useCallback(
     ({
@@ -40,10 +40,10 @@ export const useEditDiary = (diaryId?: string) => {
         roomType: roomType as ERoomType,
         substrates: substrates?.map(substrate => substrate.id) ?? [],
       }).then(() => {
-        goToViewDiaryPage(diaryId);
+        goToDiaryPage(diaryId);
       });
     },
-    [diaryId, goToViewDiaryPage, updateDiary]
+    [diaryId, goToDiaryPage, updateDiary]
   );
 
   return {

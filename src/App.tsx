@@ -29,7 +29,9 @@ import { NavigateToDiariesPage } from "./components/molecules";
 import { PrivateRoute } from "./components/molecules";
 import { CreateNoteForm, EditNoteForm, NotePage } from "./components/Notes";
 import { UserProvider } from "./components/organisms";
+import { ProfilePage } from "./components/Profile";
 import { LoginPageContainer } from "./containers";
+import { SearchPage } from "./Searching";
 
 import { persistor, store } from "@/store";
 
@@ -49,8 +51,8 @@ function App() {
 
               <Route element={<PrivateRoute />}>
                 <Route element={<AppLayout />}>
-                  <Route path={ACCOUNT_URL + "/*"} element={<div>PRofile Page</div>} />
-                  <Route path={SEARCH_PAGE_URL} element={<div>Search Page</div>} />
+                  <Route path={ACCOUNT_URL + "/*"} element={<ProfilePage />} />
+                  <Route path={SEARCH_PAGE_URL} element={<SearchPage />} />
                   <Route path={DIARIES_URL} element={<DiariesPage />} />
                   <Route path={CREATE_DIARY_URL} element={<CreateDiaryForm />} />
                   <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />

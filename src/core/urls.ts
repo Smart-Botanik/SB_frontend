@@ -47,10 +47,11 @@ export const PRODUCT_API_URL = API_PREFIX_URL + "/product";
 export const PRODUCTS_API_URL = API_PREFIX_URL + "/products";
 export const GET_PRODUCT_PREVIEW_API_URL = PRODUCT_API_URL + "/:productId/preview";
 
-// plants
-export const COMMON_PLANT_URL = "/plant";
-export const PLANT_URL = COMMON_PLANT_URL + "/:plantId";
-export const GET_PLANT_PREVIEW_API_URL = API_PREFIX_URL + PLANT_URL + "/preview";
+// plants (вложенные в diary)
+export const COMMON_PLANT_URL = DIARY_URL + "/plant";
+export const PLANT_URL = COMMON_PLANT_URL + "/:plantId?";
+export const CREATE_PLANT_URL = COMMON_PLANT_URL + "/create";
+export const EDIT_PLANT_URL = PLANT_URL + "/edit";
 
 // tags
 export const COMMON_TAGS_URL = "/tags";
@@ -67,9 +68,9 @@ export const TAGS_URL_API_URL = API_PREFIX_URL + COMMON_TAGS_URL;
 // export const PLANTS_API_URL = API_PREFIX_URL + "/plants";
 // export const CREATE_PLANT_API_URL = PLANTS_API_URL + "/create";
 
-// notes
-export const COMMON_NOTE_URL = DIARY_URL + "/note";
-export const NOTE_URL = COMMON_NOTE_URL + "/:noteId";
+// notes (вложенные в plant)
+export const COMMON_NOTE_URL = PLANT_URL + "/note";
+export const NOTE_URL = COMMON_NOTE_URL + "/:noteId?";
 export const CREATE_NOTE_URL = COMMON_NOTE_URL + "/create";
 export const EDIT_NOTE_URL = NOTE_URL + "/edit";
 export const GET_DIARY_NOTES = DIARY_URL + "/notes";

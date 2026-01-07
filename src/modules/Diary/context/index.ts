@@ -1,5 +1,1 @@
-export { DiaryContext, useDiaryContext, type IDiaryContextValue } from "./DiaryContext";
-
-
-
-
+export { PlantContext, usePlantContext, type IPlantContextValue } from "./PlantContext";

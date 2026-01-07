@@ -1,5 +1,5 @@
 export enum EPeriod {
-  GERMINTATION = 'germintation',
+  GERMINTATION = 'germentation',
   HARVEST = 'harvest',
   VEGA = 'vega',
   BLOOM = 'bloom',

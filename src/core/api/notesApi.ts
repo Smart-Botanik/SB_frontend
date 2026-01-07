@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 import { ENutrientUnit } from "../enums";
 import { cleanUpObject, omit } from "../utils";
 
@@ -61,11 +63,11 @@ const mapWateringDtoToWatering = (wateringDto: IWateringItemDto): IWateringItem 
 };
 
 const mapNoteDtoToNote = (noteDto: INoteDto): INote => ({
-  ...omit(noteDto, ["documentId", "diary", "watering"]),
+  ...omit(noteDto, ["documentId", "plant", "watering"]),
   id: noteDto.documentId,
-  diary: {
-    ...omit(noteDto.diary, "documentId"),
-    id: noteDto.diary.documentId,
+  plant: {
+    ...omit(noteDto.plant, "documentId"),
+    id: noteDto.plant.documentId,
   },
   watering: noteDto.watering.map(mapWateringDtoToWatering),
 });
@@ -73,20 +75,49 @@ const mapNoteDtoToNote = (noteDto: INoteDto): INote => ({
 const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
   const { ph, tds, volume } = solution;
 
-  return {
+  return cleanUpObject({
     ...(ph && { ph: { ...ph, value: +ph.value } }),
     ...(tds && { tds: { ...tds, value: +tds.value } }),
     ...(volume && { volume: { ...volume, value: +volume.value } }),
-  };
+  });
 };
 
-const mapFormToDto = (diaryId: string, noteForm: INoteForm) => {
-  console.log("noteForm", noteForm);
+/**
+ * Преобразует форму заметки в DTO для создания или обновления
+ * @param plantId - ID растения
+ * @param noteForm - Форма заметки (INoteForm не содержит id)
+ * @returns DTO для отправки в GraphQL мутацию
+ *
+ * Примечание: documentId не включается в DTO:
+ * - При создании: documentId генерируется на сервере
+ * - При обновлении: documentId передается отдельно в variables.documentId
+ */
+const mapFormToDto = (plantId: string, noteForm: INoteForm) => {
   return cleanUpObject({
-    ...noteForm,
+    // Базовые поля
+    title: noteForm.title,
+    description: noteForm.description,
+    createdAt: noteForm.createdAt,
+    period: noteForm.period,
+    // Поля даты и порядка
+    dayDate: noteForm.dayDate,
+    dayOrder: noteForm.dayOrder && +noteForm.dayOrder,
+    weekOrder: noteForm.weekOrder && +noteForm.weekOrder,
+    // Числовые поля
+    height: noteForm.height && +noteForm.height,
+    humidity: noteForm.humidity && +noteForm.humidity,
+    lightSchedule: noteForm.lightSchedule && +noteForm.lightSchedule,
+    // Температура
+    temperature: noteForm.temperature && {
+      ...noteForm.temperature,
+      value: +noteForm.temperature.value,
+    },
+    // Полив  createdTime
     watering: noteForm.watering?.map(watering => {
-      console.log("watering", watering);
+      console.log("watering - createdTime", dayjs(watering.createdTime).format("HH:mm:ss.SSS"));
+
       return {
+        createdTime: watering.createdTime,
         drainage: watering.drainage && mapSolutionToRequest(watering.drainage),
         solution: watering.solution && mapSolutionToRequest(watering.solution),
         nutrients:
@@ -101,17 +132,8 @@ const mapFormToDto = (diaryId: string, noteForm: INoteForm) => {
           })) || [],
       };
     }),
-    temperature: noteForm.temperature && {
-      ...noteForm.temperature,
-      value: +noteForm.temperature.value,
-    },
-    dayDate: noteForm.dayDate,
-    dayOrder: noteForm.dayOrder && +noteForm.dayOrder,
-    weekOrder: noteForm.weekOrder && +noteForm.weekOrder,
-    height: noteForm.height && +noteForm.height,
-    humidity: noteForm.humidity && +noteForm.humidity,
-    lightSchedule: noteForm.lightSchedule && +noteForm.lightSchedule,
-    diary: diaryId,
+    // Связи
+    plant: plantId,
     tags: noteForm.tags && noteForm.tags.map(tag => tag.id),
   });
 };
@@ -119,7 +141,7 @@ const mapFormToDto = (diaryId: string, noteForm: INoteForm) => {
 export const notesApi = api.injectEndpoints({
   endpoints: build => ({
     createNote: build.mutation<INote, ICreateNoteRequestDto>({
-      query: ({ diaryId, noteForm }) => {
+      query: ({ plantId, noteForm }) => {
         return {
           url: "",
           method: "POST",
@@ -127,7 +149,7 @@ export const notesApi = api.injectEndpoints({
             query: CREATE_NOTE_MUTATION,
             variables: {
               data: {
-                ...mapFormToDto(diaryId, noteForm),
+                ...mapFormToDto(plantId, noteForm),
               },
             },
           },
@@ -139,7 +161,7 @@ export const notesApi = api.injectEndpoints({
       },
     }),
     readNotes: build.query<IGetNotesResponse, IGetNotesRequestDto>({
-      query: ({ diaryId, pagination }) => ({
+      query: ({ plantId, pagination }) => ({
         url: "",
         method: "POST",
         body: {
@@ -148,9 +170,9 @@ export const notesApi = api.injectEndpoints({
             pagination,
             sort: ["createdAt:desc"],
             filters: {
-              diary: {
+              plant: {
                 documentId: {
-                  eq: diaryId,
+                  eq: plantId,
                 },
               },
             },
@@ -175,19 +197,18 @@ export const notesApi = api.injectEndpoints({
           : [{ type: "Note" as const, id: "LIST" }],
     }),
     updateNote: build.mutation<INote, IUpdateNoteRequestDto>({
-      query: ({ diaryId, noteId, noteForm }) => ({
+      query: ({ plantId, noteId, noteForm }) => ({
         url: "",
         method: "POST",
         body: {
           query: UPDATE_NOTE_MUTATION,
           variables: {
             documentId: noteId,
-            data: mapFormToDto(diaryId, noteForm),
+            data: mapFormToDto(plantId, noteForm),
           },
         },
       }),
       invalidatesTags: (_result, _error, { noteId }) => {
-        console.log("invalidatesTags - noteId", noteId);
         return [
           { type: "Note", id: "LIST" },
           { type: "Note", id: noteId },
@@ -208,11 +229,11 @@ export const notesApi = api.injectEndpoints({
       invalidatesTags: [{ type: "Note", id: "LIST" }],
     }),
     readLastNote: build.query<IGetLastNoteResponse, IGetLastNoteRequestDto>({
-      query: ({ diaryId, currentNoteId }) => {
-        const filters: Record<string, any> = {
-          diary: {
+      query: ({ plantId, currentNoteId }) => {
+        const filters: Record<string, unknown> = {
+          plant: {
             documentId: {
-              eq: diaryId,
+              eq: plantId,
             },
           },
         };

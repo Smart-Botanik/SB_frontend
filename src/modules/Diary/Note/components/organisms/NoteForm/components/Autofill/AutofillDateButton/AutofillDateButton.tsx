@@ -1,9 +1,10 @@
 import React from "react";
 
-import { HistoryOutlined } from "@ant-design/icons";
-import { Button, Tooltip } from "antd";
+import { Tooltip } from "antd";
 
 import { useFillDate } from "../../../hooks/useFillDate";
+
+import { DashedButton } from "@/core/components/molecules";
 
 interface IAutofillDateButtonProps {
   disabled?: boolean;
@@ -21,15 +22,14 @@ export const AutofillDateButton: React.FC<IAutofillDateButtonProps> = ({ disable
 
   return (
     <Tooltip title="Автоматически заполнить дату">
-      <Button
-        type="default"
+      <DashedButton
         size="small"
         onClick={handleAutoFill}
         disabled={disabled}
         style={{ padding: 0, height: "auto" }}
       >
         Автозаполнение
-      </Button>
+      </DashedButton>
     </Tooltip>
   );
 };

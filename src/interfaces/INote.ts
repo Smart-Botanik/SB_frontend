@@ -33,7 +33,7 @@ export interface IWateringItemDto extends Omit<IWateringItem, "nutrients"> {
 
 export interface INote {
   id: string;
-  diary: {
+  plant: {
     id: string;
   };
   title: string;
@@ -53,8 +53,8 @@ export interface INote {
   tags: ITag[];
 }
 
-export interface INoteDto extends Omit<INote, "id" | "photos" | "diary" | "watering"> {
-  diary: {
+export interface INoteDto extends Omit<INote, "id" | "photos" | "plant" | "watering"> {
+  plant: {
     documentId: string;
   };
   documentId: string;
@@ -66,9 +66,9 @@ export type TNotePreview = Pick<
   "id" | "dayOrder" | "period" | "weekOrder" | "title" | "humidity"
 >;
 
-export interface INotePreviewDto extends Omit<TNotePreview, "id" | "diaryId"> {
+export interface INotePreviewDto extends Omit<TNotePreview, "id"> {
   documentId: string;
-  diary: {
+  plant: {
     documentId: string;
   };
 }
@@ -111,14 +111,14 @@ export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
 }
 
 export interface ICreateNoteRequestDto {
-  diaryId: string;
+  plantId: string;
   noteForm: INoteForm;
 }
 
 export type TCreateNoteResponseDto = IGraphQLResponse<INoteDto, "createNote">;
 
 export interface IUpdateNoteRequestDto {
-  diaryId: string;
+  plantId: string;
   noteId: string;
   noteForm: INoteForm;
 }
@@ -130,7 +130,7 @@ export interface IDeleteNoteDto {
 }
 
 export interface IGetNotesRequestDto {
-  diaryId: string;
+  plantId: string;
   pagination: TPaginationParams;
 }
 
@@ -141,7 +141,7 @@ export interface IGetNotesResponse {
 }
 
 export interface IGetLastNoteRequestDto {
-  diaryId: string;
+  plantId: string;
   currentNoteId?: string;
 }
 

@@ -1,9 +1,9 @@
 import { useReadLastNoteQuery } from "@/core/api";
 
-export const useLastNote = (diaryId?: string, currentNoteId?: string) => {
+export const useLastNote = (plantId?: string, currentNoteId?: string) => {
   const { data, isLoading } = useReadLastNoteQuery(
-    { diaryId: diaryId ?? "", currentNoteId },
-    { skip: !diaryId }
+    { plantId: plantId ?? "", currentNoteId },
+    { skip: !plantId }
   );
 
   return {

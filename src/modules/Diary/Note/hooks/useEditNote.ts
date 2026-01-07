@@ -5,12 +5,10 @@ import { useNotes } from "../../Notes/hooks";
 import type { INoteForm } from "@/interfaces";
 
 import { useUpdateNoteMutation } from "@/core/api";
-import { useAppRouter } from "@/core/hooks";
 import { mapNoteToFormValues } from "@/core/utils";
 
-export const useEditNote = (diaryId = "", noteId = "") => {
-  const { goToDiaryPage } = useAppRouter();
-  const { notes, isLoading: isNotesLoading } = useNotes(diaryId);
+export const useEditNote = (plantId = "", noteId = "") => {
+  const { notes, isLoading: isNotesLoading } = useNotes(plantId);
   const [updateNote, { isLoading: isSaving, isError: isFailed }] = useUpdateNoteMutation();
 
   const currentNote = useMemo(
@@ -25,19 +23,20 @@ export const useEditNote = (diaryId = "", noteId = "") => {
 
   const editNote = useCallback(
     (values: INoteForm) => {
-      if (!diaryId || !noteId) {
+      if (!plantId || !noteId) {
         return Promise.resolve();
       }
 
       return updateNote({
-        diaryId: diaryId,
+        plantId: plantId,
         noteId: noteId,
         noteForm: values,
       }).then(() => {
-        goToDiaryPage(diaryId);
+        // После редактирования возвращаемся на страницу растения
+        // goToDiaryPage будет обновлен позже для работы с plantId
       });
     },
-    [goToDiaryPage, diaryId, noteId, updateNote]
+    [plantId, noteId, updateNote]
   );
 
   return {

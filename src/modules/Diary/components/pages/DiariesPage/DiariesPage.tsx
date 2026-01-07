@@ -37,6 +37,8 @@ export const DiariesPage = () => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
+  console.log("diaries", diaries);
+
   return (
     <div>
       <div className={styles.addBtnWrapper}>
@@ -72,16 +74,16 @@ export const DiariesPage = () => {
 
                       <div>{diary.description} </div>
 
-                      <Flex gap={4} justify="center">
-                        {diary.plants.slice(0, 3).map((plant, index, array) => (
+                      <Flex gap={4} justify="center" vertical>
+                        {diary.plants.map((plant, index, array) => (
                           <Flex align="center" justify="center" gap={4} key={plant.id}>
                             <img
                               className={styles.breaderLogo}
-                              src={plant.avatar?.url}
+                              src={plant.product.avatar.url}
                               alt={"diary poster - #" + index}
                             />
                             <span>
-                              {plant.name} {index < array.length - 1 ? "," : ""}
+                              {plant.product.name} {index < array.length - 1 ? "," : ""}
                             </span>
                           </Flex>
                         ))}

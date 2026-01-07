@@ -2,8 +2,6 @@ import { NoteField } from "../NoteField";
 
 import TdsIcon from "@/assets/diarySetup/tds.svg?react";
 
-
-
 interface IPhProps {
   fieldName: string;
 }

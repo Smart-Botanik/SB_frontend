@@ -1,7 +1,9 @@
 import React from "react";
 
 import { HistoryOutlined } from "@ant-design/icons";
-import { Button, Tooltip } from "antd";
+import { Tooltip } from "antd";
+
+import { DashedButton } from "@/core/components/molecules";
 
 import { useFillCharacteristics } from "../../../hooks/useFillCharacteristics";
 
@@ -16,8 +18,7 @@ export const AutofillCharacteristicsButton: React.FC<IAutofillCharacteristicsBut
 
   return (
     <Tooltip title="Использовать данные прошлой записи">
-      <Button
-        type="default"
+      <DashedButton
         size="small"
         icon={<HistoryOutlined />}
         onClick={handleFillCharacteristics}

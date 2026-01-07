@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+import { useParams } from "react-router-dom";
+
 import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
 import { Button, Flex, Typography, Image, Divider, Dropdown, Modal } from "antd";
 
@@ -27,6 +29,7 @@ interface IStatisticsProps {
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
   const { goToEditNotePage } = useAppRouter();
+  const { diaryId, plantId } = useParams();
   const statisticsShown = !!(activeNote.height || activeNote.humidity || activeNote.temperature);
 
   const [deleteNote, { isLoading: isDeleting }] = useDeleteNoteMutation();
@@ -105,7 +108,9 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
                 icon: <EditOutlined />,
                 onClick: e => {
                   e.domEvent.preventDefault();
-                  goToEditNotePage(activeNote.diary.id, activeNote.id);
+                  if (diaryId && plantId) {
+                    goToEditNotePage(diaryId, plantId, activeNote.id);
+                  }
                 },
               },
               {

@@ -7,7 +7,7 @@ import { useReadNotesQuery } from "@/core/api";
 const PAGE_OFFSET = 30;
 const START_PAGE = 1;
 
-export const useNotes = (diaryId?: string) => {
+export const useNotes = (plantId?: string) => {
   const [pagination, setPagination] = useState<TPaginationParams>({
     page: START_PAGE,
     pageSize: PAGE_OFFSET,
@@ -19,8 +19,8 @@ export const useNotes = (diaryId?: string) => {
       pageSize: page * PAGE_OFFSET,
     });
   const { data, isLoading } = useReadNotesQuery(
-    { diaryId: diaryId ?? "", pagination },
-    { skip: !diaryId }
+    { plantId: plantId ?? "", pagination },
+    { skip: !plantId }
   );
 
   return {

@@ -1,0 +1,56 @@
+.statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statisticsItem {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label {
+  text-align: left;
+  min-width: 240px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.value {
+  text-align: left;
+  color: rgba(0, 0, 0, 0.85);
+  flex: 1;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(0, 0, 0, 0.45);
+
+  &:hover {
+    border-color: #4096ff;
+    color: #4096ff;
+    background-color: rgba(64, 150, 255, 0.06);
+  }
+}
+
+.emptyState {
+  padding: 16px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+  border: 1px dashed #d9d9d9;
+  border-radius: 6px;
+}

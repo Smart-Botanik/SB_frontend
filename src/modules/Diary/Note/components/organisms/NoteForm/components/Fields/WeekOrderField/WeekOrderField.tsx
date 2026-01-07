@@ -22,7 +22,7 @@ export const WeekOrderField: React.FC<IWeekOrderFieldProps> = ({ name, disabled 
           disabled={isSubmitting || disabled}
           defaultValue="1"
           value={field.value}
-          size="small"
+          size="middle"
           style={{ width: 180 }}
           onChange={value => {
             setFieldValue(field.name, value);

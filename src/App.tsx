@@ -11,19 +11,25 @@ import {
   AUTH_PAGE_URL,
   CREATE_NOTE_URL,
   CREATE_DIARY_URL,
+  CREATE_PLANT_URL,
   EDIT_NOTE_URL,
   EDIT_DIARY_URL,
+  EDIT_PLANT_URL,
   INDEX_PAGE,
   DIARY_URL,
   DIARIES_URL,
+  PLANT_URL,
   SEARCH_PAGE_URL,
 } from "@/core/urls";
 import {
   DiaryPage,
   DiaryPageLayout,
   CreateDiaryForm,
+  CreatePlantForm,
   EditDiaryForm,
+  EditPlantForm,
   DiariesPage,
+  PlantPage,
 } from "@/modules/Diary";
 import { CreateNoteForm, EditNoteForm } from "@/modules/Diary/Note";
 import { SearchPage } from "@/modules/Searching";
@@ -55,6 +61,9 @@ function App() {
                       <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
                       <Route element={<DiaryPageLayout />}>
                         <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
+                        <Route path={PLANT_URL + "/*"} element={<PlantPage />} />
+                        <Route path={CREATE_PLANT_URL} element={<CreatePlantForm />} />
+                        <Route path={EDIT_PLANT_URL} element={<EditPlantForm />} />
                         <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
                         <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
                       </Route>

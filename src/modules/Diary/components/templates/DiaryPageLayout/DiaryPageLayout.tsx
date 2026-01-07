@@ -2,23 +2,23 @@ import React from "react";
 
 import { Outlet } from "react-router-dom";
 
-import { DeleteOutlined, EditOutlined, SettingOutlined } from "@ant-design/icons";
-import { Breadcrumb, Button, Divider, Dropdown, Flex, Skeleton, Space, Typography } from "antd";
+import { DeleteOutlined, EditOutlined, PlusOutlined, SettingOutlined } from "@ant-design/icons";
+import { Breadcrumb, Divider, Dropdown, Flex, Skeleton, Typography } from "antd";
 import dayjs from "dayjs";
 
 import styles from "./DiaryPageLayout.module.scss";
 
-import { InfoItem } from "@/core/components/molecules";
+import { DashedButton, InfoItem } from "@/core/components/molecules";
 import { EPeriod } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
-import { SubstrateLabel, ProductLabel, LampItem } from "@/modules/Diary/components";
-import { DiaryContext } from "@/modules/Diary/context";
+import { LampItem, PlantItem } from "@/modules/Diary/components";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
-  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage } = useAppRouter();
+  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage, goToCreatePlantPage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
+  const diaryId = diaryPage?.id || "";
 
   return (
     <>
@@ -66,7 +66,7 @@ export const DiaryPageLayout: React.FC = () => {
             >
               {diaryPage?.title}
             </Typography.Title>
-            {diaryPage?.startedAt && (
+            {diaryPage?.createdAt && (
               <Typography.Paragraph
                 style={{
                   textAlign: "left",
@@ -74,7 +74,7 @@ export const DiaryPageLayout: React.FC = () => {
                   color: "rgba(0,0,0,0.45)",
                 }}
               >
-                Старт: {dayjs(diaryPage?.startedAt).format("DD MMMM YYYY")}
+                Создан: {dayjs(diaryPage?.createdAt).format("DD MMMM YYYY")}
               </Typography.Paragraph>
             )}
           </Flex>
@@ -97,12 +97,7 @@ export const DiaryPageLayout: React.FC = () => {
               }}
               trigger={["click"]}
             >
-              <Button size="small">
-                <Space>
-                  Настройки
-                  <SettingOutlined />
-                </Space>
-              </Button>
+              <DashedButton icon={<SettingOutlined />}>Настройки</DashedButton>
             </Dropdown>
           </div>
         </Flex>
@@ -130,15 +125,29 @@ export const DiaryPageLayout: React.FC = () => {
                 }
               />
             ))}
-          {diaryPage?.plants.map(plant => (
-            <ProductLabel key={plant.id} product={plant} />
-          ))}
-          {diaryPage?.vegetationLamps.map(lamp => (
-            <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
-          ))}
-          {diaryPage?.bloomLamps.map(lamp => (
-            <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
-          ))}
+          <Flex vertical gap={26}>
+            <Flex gap={16} align="center">
+              {diaryPage?.plants?.map(plant => (
+                <PlantItem key={plant.id} plant={plant} diaryId={diaryId} />
+              ))}
+              <DashedButton
+                className={styles.addPlantButton}
+                icon={<PlusOutlined />}
+                onClick={() => goToCreatePlantPage(diaryId)}
+              >
+                Добавить растение
+              </DashedButton>
+            </Flex>
+            <Flex gap={16}>
+              {diaryPage?.vegetationLamps.map(lamp => (
+                <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
+              ))}
+              {diaryPage?.bloomLamps.map(lamp => (
+                <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
+              ))}
+            </Flex>
+          </Flex>
+
           {/* {diaryPage?.nutrients.map(item => (
             <ProductLabel
               key={item.id}
@@ -178,22 +187,14 @@ export const DiaryPageLayout: React.FC = () => {
             </>
           )} */}
 
-          {diaryPage?.substrates.map(substrate => (
+          {/* {diaryPage?.substrates.map(substrate => (
             <SubstrateLabel key={substrate.id} product={substrate} />
-          ))}
+          ))} */}
         </Flex>
         <Divider style={{ margin: "16px 0" }} />
       </>
 
-      <DiaryContext.Provider
-        value={{
-          startedAt: diaryPage?.startedAt,
-          // diaryDescription: diaryPage?.description,
-          id: diaryPage?.id,
-        }}
-      >
-        <Outlet />
-      </DiaryContext.Provider>
+      <Outlet />
     </>
   );
 };

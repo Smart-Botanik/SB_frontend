@@ -23,7 +23,7 @@ export const PeriodField: React.FC<IPeriodFieldProps> = ({ name, disabled }) => 
       element={
         <Select
           disabled={isSubmitting || disabled}
-          size="small"
+          size="middle"
           style={{ width: 180 }}
           onChange={value => {
             setFieldValue(field.name, value);

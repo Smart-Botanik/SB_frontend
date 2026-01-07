@@ -1,5 +1,5 @@
 export enum EPlantPeriod {
-  GERM = "germintation",
+  GERM = "germentation",
   VEGA = "vegetation",
   BLOOM = "bloom",
   HARVEST = "harvest",

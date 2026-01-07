@@ -7,6 +7,7 @@ export * from "./ELampType";
 export * from "./ELoadingState";
 export * from "./EPeriod";
 export * from "./EPlantPeriod";
+export * from "./EPotType";
 export * from "./EProductCategory";
 export * from "./ERoomType";
 export * from "./ESmellLevel";

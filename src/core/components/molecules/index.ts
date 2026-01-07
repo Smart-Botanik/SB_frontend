@@ -1,4 +1,5 @@
 export * from "./AddButtonBar";
+export * from "./DashedButton";
 export * from "./HorizontalSelect";
 
 export * from "./InfoItem";

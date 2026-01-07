@@ -7,16 +7,7 @@ import {
   AutofillTitleAndDescriptionButton,
   AutofillCharacteristicsButton,
 } from "./components/Autofill";
-import {
-  // Co2,
-  Height,
-  Humidity,
-  Schedule,
-  // Smell,
-  // SolutionTemp,
-  // SubstrateTemp,
-  Temperature,
-} from "./components/Fields";
+import { Height, Humidity, Schedule, Temperature } from "./components/Fields";
 import { DateField } from "./components/Fields/DateField";
 import { DayOrderField } from "./components/Fields/DayOrderField";
 import { DescriptionField } from "./components/Fields/DescriptionField";

@@ -10,8 +10,8 @@ import { mapNoteToFormValues } from "@/core/utils";
 import { useLastNote } from "@/modules/Diary/Notes/hooks";
 
 export const useFillWatering = () => {
-  const { diaryId } = useParams();
-  const { lastNote } = useLastNote(diaryId);
+  const { plantId } = useParams();
+  const { lastNote } = useLastNote(plantId);
   const { setFieldValue } = useFormikContext<INoteForm>();
 
   const handleFillWatering = useCallback(() => {

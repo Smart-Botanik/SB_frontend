@@ -10,7 +10,6 @@ import {
   Tooltip,
 } from "antd";
 import classNames from "classnames";
-import dayjs from "dayjs";
 import { Form, Formik, Field, type FieldProps } from "formik";
 
 import { WateringTypeSelect } from "../../molecules";
@@ -18,7 +17,7 @@ import { AddAirFilter } from "../AddAirFilter";
 import { AddGrowTentBar } from "../AddGrowTentBar";
 import { AddLampsBar } from "../AddLampsBar";
 import { AddPlantBar } from "../AddPlantBar";
-import { AddSubstrateBar } from "../AddSubstrateBar";
+// import { AddSubstrateBar } from "../AddSubstrateBar";
 import { AddVentilationBar } from "../AddVentilationBar";
 
 import styles from "./DiaryForm.module.scss";
@@ -26,7 +25,6 @@ import styles from "./DiaryForm.module.scss";
 import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 
 import { Input, RoomTypeSelect } from "@/core/components";
-import { DATE_FORMAT, ISO_DATE_FORMAT } from "@/core/constants";
 import { useFeatureFlag } from "@/core/hooks";
 
 interface DiaryFormProps {
@@ -40,34 +38,31 @@ const getDefaultValues = (): ICreateDiaryForm => ({
   bloomLamps: [],
   vegetationLamps: [],
   plants: [],
-  substrates: [],
+  // substrates: [],
   title: "",
   description: "",
   roomType: undefined,
   wateringType: undefined,
-  startedAt: undefined,
 });
 
 const mapDiaryToFormValues = ({
   bloomLamps,
   vegetationLamps,
   plants,
-  substrates,
+  // substrates,
   title,
   description,
   wateringType,
   roomType,
-  startedAt,
 }: Partial<IDiary>): ICreateDiaryForm => ({
   bloomLamps,
   vegetationLamps,
   plants,
-  substrates,
+  // substrates,
   title,
   description,
   wateringType,
   roomType,
-  startedAt,
 });
 
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
@@ -92,34 +87,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                       value={field.value}
                       onChange={({ target: { value } }) => setFieldValue("title", value)}
                     />
-                  )}
-                </Field>
-              </AntdForm.Item>
-            </div>
-            <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Дата начала: " layout="vertical">
-                <Field name="startedAt">
-                  {({ field }: FieldProps) => (
-                    <Tooltip
-                      title="Добавление startedAt расширяет возможнсти к автозаполнению"
-                      trigger="hover"
-                    >
-                      <DatePicker
-                        placeholder="Дата начала дневника"
-                        value={field.value ? dayjs(field.value) : null}
-                        onChange={date => {
-                          if (date) {
-                            setFieldValue("startedAt", date.format(ISO_DATE_FORMAT));
-                          } else {
-                            setFieldValue("startedAt", undefined);
-                          }
-                        }}
-                        size="middle"
-                        format={DATE_FORMAT}
-                        disabled={isLoading}
-                        style={{ width: "100%" }}
-                      />
-                    </Tooltip>
                   )}
                 </Field>
               </AntdForm.Item>
@@ -171,11 +138,11 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                 <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
               </AntdForm.Item>
             </div>
-            <div className={styles.formFieldWrapper}>
+            {/* <div className={styles.formFieldWrapper}>
               <AntdForm.Item label="Субстрат: " layout="vertical">
                 <AddSubstrateBar fieldName="substrates" disabled={isLoading} />
               </AntdForm.Item>
-            </div>
+            </div> */}
             <div className={styles.formFieldWrapper}>
               <AntdForm.Item label="Описание: " layout="vertical">
                 <Field name="description">

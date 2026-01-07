@@ -2,17 +2,15 @@ import React, { useCallback } from "react";
 
 import { useFormikContext } from "formik";
 
-import { AddButtonBar } from "@/core/components/molecules";
-
-import { ProductsModal } from "@/modules/Modals";
-
 import styles from "./ProductsBar.module.scss";
 
 import type { ICreateDiaryForm, IProduct } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
+import { AddButtonBar } from "@/core/components/molecules";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { useModalManager } from "@/core/hooks";
+import { ProductsModal } from "@/modules/Modals";
 
 interface IProductsBarProps {
   fieldName: string;

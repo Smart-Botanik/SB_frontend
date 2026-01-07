@@ -30,13 +30,15 @@ interface IProductsBarItemProps {
   onRemove?: () => void;
 }
 
-const getInitials = (name: string) => {
-  return name
-    .split(" ")
-    .map(word => word.charAt(0))
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+const getInitials = (name = "") => {
+  return name.length > 0
+    ? name
+        .split(" ")
+        .map(word => word.charAt(0))
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
+    : "";
 };
 
 export const ProductsBar = ({
@@ -51,13 +53,14 @@ export const ProductsBar = ({
   const { openModal, isOpened, closeModal } = useModalManager();
   const formik = useFormikContext<ICreateDiaryForm>();
   const field = fieldName as keyof ICreateDiaryForm;
+  const formikValues = formik.values[field] as IProduct[] | undefined;
 
   const handleSelect = useCallback(
     (item: IProduct) => {
-      formik.setFieldValue(field, [...(formik.values[field] || []), item]);
+      formik.setFieldValue(field, [...(formikValues || []), { product: item }]);
       closeModal();
     },
-    [closeModal, field, formik]
+    [closeModal, field, formikValues, formik]
   );
 
   const handleRemove = useCallback(
@@ -77,12 +80,7 @@ export const ProductsBar = ({
       <div className={hasItems ? styles.productsBarWithItems : styles.productsBar}>
         {items.map((item, index) => (
           <div key={index} className={styles.item}>
-            {React.isValidElement(item)
-              ? React.cloneElement(item, {
-                  ...(item.props as IProductsBarItemProps),
-                  onRemove: () => handleRemove((item.props as IProductsBarItemProps).item),
-                } as Partial<IProductsBarItemProps>)
-              : item}
+            {item}
           </div>
         ))}
 
@@ -112,7 +110,7 @@ export const ProductsBar = ({
 
 const ProductsBarItem: React.FC<IProductsBarItemProps> = ({ item, onRemove }) => {
   return (
-    <Button className={styles.item}>
+    <div className={styles.item}>
       <Button
         icon={<CloseOutlined />}
         size="small"
@@ -122,7 +120,7 @@ const ProductsBarItem: React.FC<IProductsBarItemProps> = ({ item, onRemove }) =>
       <div className={styles.logo}>{getInitials(item.name)}</div>
       <div className={styles.productName}>{item.name}</div>
       <div className={styles.brandName}>{item.brand?.name || "Бренд"}</div>
-    </Button>
+    </div>
   );
 };
 

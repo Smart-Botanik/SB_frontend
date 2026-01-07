@@ -32,7 +32,6 @@ export const ProductsModal: React.FC<IProductsModalProps> = ({
 }) => {
   const [query, setQuery] = useState("");
   const [choosenBrand, setChoosenBrand] = useState<IBrand>();
-  console.log("choosenBrand", choosenBrand);
 
   return (
     <Modal

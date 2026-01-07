@@ -1,7 +1,9 @@
 import React from "react";
 
 import { HistoryOutlined } from "@ant-design/icons";
-import { Button, Tooltip } from "antd";
+import { Tooltip } from "antd";
+
+import { DashedButton } from "@/core/components/molecules";
 
 import { useFillWatering } from "../../../hooks/useFillWatering";
 
@@ -19,8 +21,7 @@ export const AutofillWateringButton: React.FC<IAutofillWateringButtonProps> = ({
 
   return (
     <Tooltip title="Использовать данные прошлой записи">
-      <Button
-        type="default"
+      <DashedButton
         size="small"
         icon={<HistoryOutlined />}
         onClick={handleFillWatering}

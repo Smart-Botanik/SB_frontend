@@ -9,8 +9,8 @@ import type { INoteForm } from "@/interfaces";
 import { useLastNote } from "@/modules/Diary/Notes/hooks";
 
 export const useFillTitleAndDescription = () => {
-  const { diaryId, noteId } = useParams();
-  const { lastNote } = useLastNote(diaryId, noteId);
+  const { plantId, noteId } = useParams();
+  const { lastNote } = useLastNote(plantId, noteId);
   const { setFieldValue } = useFormikContext<INoteForm>();
 
   const handleFillTitleAndDescription = useCallback(() => {

@@ -32,9 +32,9 @@ vi.mock("@/core/hooks", () => ({
 }));
 
 vi.mock("@/modules/Diary/Notes/components", () => ({
-  NotesList: ({ diaryId, onAdd }: { diaryId?: string; onAdd?: () => void }) => (
+  NotesList: ({ plantId, onAdd }: { plantId?: string; onAdd?: () => void }) => (
     <div data-testid="notes-list">
-      <div>NotesList for diary: {diaryId}</div>
+      <div>NotesList for plant: {plantId}</div>
       <button onClick={onAdd}>Add Note</button>
     </div>
   ),

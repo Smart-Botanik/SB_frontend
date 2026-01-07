@@ -38,18 +38,28 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
           url
         }
         plants {
-          name
           documentId
-          avatar {
-            url
-          }
-          brand {
-            name
+          title
+          startedAt
+          potType
+          potSize
+          period
+          periodDays
+          product {
             documentId
+            name
+            category
             avatar {
               url
             }
-            category
+            brand {
+              documentId
+              name
+              category
+              avatar {
+                url
+              }
+            }
           }
         }
       }
@@ -79,40 +89,50 @@ export const READ_DIARY_QUERY = gql`
       title
       description
       createdAt
-      startedAt
       roomType
       wateringType
       poster {
         url
       }
       plants {
-        name
-        category
         documentId
-        brand {
-          avatar {
-            url
-          }
+        startedAt
+        potType
+        potSize
+        period
+        periodDays
+        product {
+          documentId
           name
           category
-          documentId
-        }
-      }
-      substrates {
-        documentId
-        name
-        brand {
-          name
-          documentId
           avatar {
             url
           }
-        }
-        category
-        avatar {
-          url
+          brand {
+            documentId
+            name
+            category
+            avatar {
+              url
+            }
+          }
         }
       }
+      # substrates {
+      #   documentId
+      #   name
+      #   brand {
+      #     name
+      #     documentId
+      #     avatar {
+      #       url
+      #     }
+      #   }
+      #   category
+      #   avatar {
+      #     url
+      #   }
+      # }
       bloomLamps {
         documentId
         name
@@ -280,7 +300,7 @@ export const CREATE_NOTE_MUTATION = gql`
       poster {
         url
       }
-      diary {
+      plant {
         documentId
       }
       dayOrder
@@ -365,7 +385,7 @@ export const UPDATE_NOTE_MUTATION = gql`
       poster {
         url
       }
-      diary {
+      plant {
         documentId
       }
       dayOrder
@@ -446,7 +466,7 @@ export const READ_NOTES_QUERY = gql`
         poster {
           url
         }
-        diary {
+        plant {
           documentId
         }
         dayOrder
@@ -455,6 +475,7 @@ export const READ_NOTES_QUERY = gql`
         height
         humidity
         lightSchedule
+        techniques
         tags {
           documentId
           name
@@ -541,7 +562,7 @@ export const READ_LAST_NOTE_QUERY = gql`
         poster {
           url
         }
-        diary {
+        plant {
           documentId
         }
         dayOrder
@@ -615,6 +636,97 @@ export const READ_LAST_NOTE_QUERY = gql`
               name
             }
           }
+        }
+      }
+    }
+  }
+`;
+
+// plants
+export const READ_PLANT_QUERY = gql`
+  query ReadPlantQuery($documentId: ID!) {
+    plant(documentId: $documentId) {
+      documentId
+      title
+      startedAt
+      potType
+      potSize
+      period
+      periodDays
+      product {
+        documentId
+        name
+        category
+        avatar {
+          url
+        }
+        brand {
+          documentId
+          name
+          avatar {
+            url
+          }
+          category
+        }
+      }
+    }
+  }
+`;
+
+export const CREATE_PLANT_MUTATION = gql`
+  mutation CreatePlantMutation($data: PlantInput!) {
+    createPlant(data: $data) {
+      documentId
+      title
+      startedAt
+      potType
+      potSize
+      period
+      periodDays
+      product {
+        documentId
+        name
+        category
+        avatar {
+          url
+        }
+        brand {
+          documentId
+          name
+          avatar {
+            url
+          }
+          category
+        }
+      }
+    }
+  }
+`;
+
+export const UPDATE_PLANT_MUTATION = gql`
+  mutation UpdatePlantMutation($documentId: ID!, $data: PlantInput!) {
+    updatePlant(documentId: $documentId, data: $data) {
+      documentId
+      title
+      startedAt
+      potType
+      potSize
+      period
+      periodDays
+      product {
+        documentId
+        name
+        category
+        avatar {
+          url
+        }
+        brand {
+          documentId
+          name
+          avatar {
+            url
+          }
+          category
         }
       }
     }

@@ -27,7 +27,7 @@ export const TempField: React.FC<ITempFieldProps> = ({
       //   ]),
       // }}
       inputProps={{
-        size: "small",
+        size: "middle",
         type: "number",
       }}
       icon={icon}

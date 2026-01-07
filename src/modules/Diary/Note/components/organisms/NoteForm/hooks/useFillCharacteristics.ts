@@ -10,8 +10,8 @@ import { mapCharacteristicsToFormValues } from "@/core/utils/form/noteFormUtils"
 import { useLastNote } from "@/modules/Diary/Notes/hooks";
 
 export const useFillCharacteristics = () => {
-  const { diaryId, noteId } = useParams();
-  const { lastNote } = useLastNote(diaryId, noteId);
+  const { plantId, noteId } = useParams();
+  const { lastNote } = useLastNote(plantId, noteId);
   const { setValues, values } = useFormikContext<INoteForm>();
 
   const handleFillCharacteristics = useCallback(() => {

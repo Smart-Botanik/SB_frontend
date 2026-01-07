@@ -2,29 +2,49 @@ import { useCallback } from "react";
 
 import type { ICreateDiaryForm } from "@/interfaces";
 
-import { useCreateDiaryMutation } from "@/core/api";
-import { useAppRouter, useAppSelector } from "@/core/hooks";
+import { useCreateDiaryMutation, useCreatePlantMutation } from "@/core/api";
+import { useAppRouter } from "@/core/hooks";
 
 export const useCreatingDiary = () => {
-  const [createDiary, { isLoading, isError }] = useCreateDiaryMutation();
+  const [createDiary, { isLoading: isCreatingDiary, isError: isDiaryError }] =
+    useCreateDiaryMutation();
+  const [createPlant, { isLoading: isCreatingPlant }] = useCreatePlantMutation();
   const { goToDiaryPage } = useAppRouter();
-  const userId = useAppSelector(state => state.user.userData?.id);
 
   const handleCreateDiary = useCallback(
-    (diaryForm: ICreateDiaryForm) => {
-      createDiary({
-        diaryForm,
-        userId,
-      }).then(({ data }) => {
-        goToDiaryPage(data?.id);
-      });
+    async (diaryForm: ICreateDiaryForm) => {
+      try {
+        // Шаг 1: Создать Diary
+        const diaryData = await createDiary({
+          diaryForm,
+        }).unwrap();
+
+        // Шаг 2: Создать Plant для каждого выбранного продукта
+        if (diaryData?.id && diaryForm.plants && diaryForm.plants.length > 0) {
+          await Promise.all(
+            diaryForm.plants.map(product =>
+              createPlant({
+                diaryId: diaryData.id,
+                plantForm: {
+                  product: product,
+                  // Остальные поля будут заполнены позже на странице Diary
+                },
+              }).unwrap()
+            )
+          );
+        }
+
+        goToDiaryPage(diaryData?.id);
+      } catch (error) {
+        console.error("Failed to create diary or plants:", error);
+      }
     },
-    [createDiary, goToDiaryPage, userId]
+    [createDiary, createPlant, goToDiaryPage]
   );
 
   return {
-    isCreating: isLoading,
-    isCreatingFailed: isError,
+    isCreating: isCreatingDiary || isCreatingPlant,
+    isCreatingFailed: isDiaryError,
     createDiary: handleCreateDiary,
   };
 };

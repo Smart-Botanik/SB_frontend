@@ -1,9 +1,5 @@
 import { omit } from "../utils";
-import {
-  mapDiaryDtoToDiary,
-  mapDiaryFormToDto,
-  mapProductDtoToProduct,
-} from "../utils/form/diaryFormUtils";
+import { mapDiaryDtoToDiary, mapDiaryFormToDto } from "../utils/form/diaryFormUtils";
 
 import { api } from "./api";
 import {
@@ -13,6 +9,7 @@ import {
   UPDATE_DIARY_MUTATION,
   DELETE_DIARY_MUTATION,
 } from "./graphqlQueries";
+import { mapPlantDtoToPlant } from "./plantsApi";
 
 import type { TId } from "@/interfaces";
 import type {
@@ -41,7 +38,6 @@ export const diariesApi = api.injectEndpoints({
           variables: {
             pagination: {
               ...pagination,
-              pageSize: 2,
               page: pagination.page ?? 1,
             },
             sort: ["createdAt:desc"],
@@ -53,9 +49,9 @@ export const diariesApi = api.injectEndpoints({
       ): IGetDiariesPreviewsResponse => {
         const pagination = response.data.diaries_connection.pageInfo;
         const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
-          ...omit(diary, "documentId"),
+          ...omit(diary, ["documentId", "plants"]),
           id: diary.documentId,
-          plants: diary.plants?.map(mapProductDtoToProduct) ?? [],
+          plants: diary.plants?.map(mapPlantDtoToPlant) ?? [],
         }));
 
         return {
@@ -80,14 +76,14 @@ export const diariesApi = api.injectEndpoints({
       providesTags: result => (result ? [{ type: "Diary", id: result.id }] : []),
     }),
     createDiary: build.mutation<TId, ICreateDiaryRequestDto>({
-      query: ({ diaryForm, userId }) => {
+      query: ({ diaryForm }) => {
         return {
           url: "",
           method: "POST",
           body: {
             query: CREATE_DIARY_MUTATION,
             variables: {
-              data: mapDiaryFormToDto(diaryForm, userId),
+              data: mapDiaryFormToDto(diaryForm),
             },
           },
         };
@@ -106,7 +102,6 @@ export const diariesApi = api.injectEndpoints({
         plants,
         wateringType,
         roomType,
-        startedAt,
       }) => {
         const data = {
           bloomLamps,
@@ -116,7 +111,6 @@ export const diariesApi = api.injectEndpoints({
           plants,
           wateringType,
           roomType,
-          startedAt,
         };
 
         return {

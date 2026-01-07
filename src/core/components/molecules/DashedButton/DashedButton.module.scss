@@ -1,0 +1,17 @@
+.dashedButton {
+  color: #8c8c8c;
+  transition: color 0.2s ease;
+
+  :global(.anticon) {
+    color: #8c8c8c;
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.85);
+
+    :global(.anticon) {
+      color: rgba(0, 0, 0, 0.85);
+    }
+  }
+}

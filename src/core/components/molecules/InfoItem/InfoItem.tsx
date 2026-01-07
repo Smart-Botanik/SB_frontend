@@ -20,6 +20,8 @@ interface IInfoItemProps {
   iconSlot?: React.ReactNode;
   titleSlot?: React.ReactNode;
   subTitleSlot?: React.ReactNode;
+  onClick?: () => void;
+  style?: React.CSSProperties;
 }
 
 export const InfoItem: React.FC<IInfoItemProps> = ({
@@ -35,9 +37,11 @@ export const InfoItem: React.FC<IInfoItemProps> = ({
   iconSlot,
   titleSlot,
   subTitleSlot,
+  onClick,
+  style,
 }) => {
   return (
-    <div className={styles.root}>
+    <div className={styles.root} onClick={onClick} style={style}>
       <div className={styles.iconContainer}>
         {!iconSlot && !titleLink && (
           <img src={icon} className={styles.icon} alt={`Breader ${title}`} />

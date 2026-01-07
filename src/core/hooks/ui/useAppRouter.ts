@@ -16,10 +16,13 @@ import {
 } from "@/core/urls";
 import {
   buildUpCreateNotePage,
+  buildUpCreatePlantPage,
   buildUpDiaryPageUrl,
   buildUpEditDiaryPage,
   buildUpEditNote,
+  buildUpEditPlantPage,
   buildUpNoteUrl,
+  buildUpPlantPageUrl,
   buildUpReportPageUrl,
 } from "@/core/utils";
 
@@ -33,15 +36,15 @@ export const useAppRouter = () => {
   }, [navigate]);
 
   const goToEditNotePage = useCallback(
-    (diaryId = "", noteId = "") => {
-      navigate(buildUpEditNote(diaryId, noteId));
+    (diaryId = "", plantId = "", noteId = "") => {
+      navigate(buildUpEditNote(diaryId, plantId, noteId));
     },
     [navigate]
   );
 
   const goToViewNotePage = useCallback(
-    (diaryId = "", noteId = "") => {
-      navigate(buildUpNoteUrl(diaryId, noteId));
+    (diaryId = "", plantId = "", noteId = "") => {
+      navigate(buildUpNoteUrl(diaryId, plantId, noteId));
     },
     [navigate]
   );
@@ -54,15 +57,15 @@ export const useAppRouter = () => {
   );
 
   const goToNotePage = useCallback(
-    (diaryId: string, noteId: string) => {
-      navigate(buildUpNoteUrl(diaryId, noteId));
+    (diaryId: string, plantId: string, noteId: string) => {
+      navigate(buildUpNoteUrl(diaryId, plantId, noteId));
     },
     [navigate]
   );
 
   const goToCreateNotePage = useCallback(
-    (diaryId = "") => {
-      navigate(buildUpCreateNotePage(diaryId));
+    (diaryId = "", plantId = "") => {
+      navigate(buildUpCreateNotePage(diaryId, plantId));
     },
     [navigate]
   );
@@ -88,6 +91,27 @@ export const useAppRouter = () => {
   const goToCreateDiaryPage = useCallback(() => {
     navigate(CREATE_DIARY_URL);
   }, [navigate]);
+
+  const goToPlantPage = useCallback(
+    (diaryId: string, plantId: string) => {
+      navigate(buildUpPlantPageUrl(diaryId, plantId));
+    },
+    [navigate]
+  );
+
+  const goToEditPlantPage = useCallback(
+    (diaryId: string, plantId: string) => {
+      navigate(buildUpEditPlantPage(diaryId, plantId));
+    },
+    [navigate]
+  );
+
+  const goToCreatePlantPage = useCallback(
+    (diaryId: string) => {
+      navigate(buildUpCreatePlantPage(diaryId));
+    },
+    [navigate]
+  );
 
   const isEditReportDiaryPage = location.pathname.endsWith("/report/edit");
 
@@ -119,11 +143,14 @@ export const useAppRouter = () => {
       goToAuthorizationPage,
       goToCreateDiaryPage,
       goToCreateNotePage,
+      goToCreatePlantPage,
       goToDiariesPage,
       goToEditDiaryPage,
       goToEditNotePage,
+      goToEditPlantPage,
       goToIndexPage,
       goToNotePage,
+      goToPlantPage,
       goToProfile,
       goToRegistration,
       goToReportPage,
@@ -138,11 +165,14 @@ export const useAppRouter = () => {
     goToAuthorizationPage,
     goToCreateDiaryPage,
     goToCreateNotePage,
+    goToCreatePlantPage,
     goToDiariesPage,
     goToEditDiaryPage,
     goToEditNotePage,
+    goToEditPlantPage,
     goToIndexPage,
     goToNotePage,
+    goToPlantPage,
     goToProfile,
     goToRegistration,
     goToReportPage,

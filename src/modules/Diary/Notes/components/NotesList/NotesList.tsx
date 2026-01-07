@@ -1,23 +1,24 @@
 import React from "react";
 
 import { PlusOutlined } from "@ant-design/icons";
-import { Button, Collapse, Flex, Pagination, Typography, type CollapseProps } from "antd";
+import { Collapse, Flex, Pagination, Typography, type CollapseProps } from "antd";
 
 import { useNotes } from "../../hooks";
 
 import styles from "./NotesList.module.scss";
 
 import { PeriodTag } from "@/core/components/atoms";
+import { DashedButton } from "@/core/components/molecules";
 import { Statistics } from "@/modules/Diary/Note/components";
 
 interface INotesListProps {
-  diaryId?: string;
+  plantId?: string;
 
   onAdd?: () => void;
 }
 
-export const NotesList: React.FC<INotesListProps> = ({ diaryId = "", onAdd }) => {
-  const { notes, isLoading, pagination, setPage } = useNotes(diaryId);
+export const NotesList: React.FC<INotesListProps> = ({ plantId = "", onAdd }) => {
+  const { notes, isLoading, pagination, setPage } = useNotes(plantId);
 
   const items: CollapseProps["items"] = notes?.map(note => ({
     label: (
@@ -51,9 +52,9 @@ export const NotesList: React.FC<INotesListProps> = ({ diaryId = "", onAdd }) =>
     <Flex vertical gap={10}>
       {isLoading && "isLoading"}
       <Flex justify="end" align="center">
-        <Button size="small" icon={<PlusOutlined />} onClick={onAdd}>
+        <DashedButton icon={<PlusOutlined />} onClick={onAdd}>
           Добавить новую запись
-        </Button>
+        </DashedButton>
       </Flex>
       <Collapse size="small" className={styles.collapse} items={items} />;
       <Flex justify="end">

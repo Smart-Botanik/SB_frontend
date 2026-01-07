@@ -2,19 +2,13 @@ import React from "react";
 
 import { NoteField } from "../NoteField";
 
-import { EVolumeUnit } from "@/core/enums";
-
 interface IVolumeFieldProps {
   fieldName: string;
   placeholder: string;
   icon: React.ReactElement;
 }
 
-export const VolumeField: React.FC<IVolumeFieldProps> = ({
-  fieldName,
-  placeholder,
-  icon,
-}) => {
+export const VolumeField: React.FC<IVolumeFieldProps> = ({ fieldName, placeholder, icon }) => {
   return (
     <NoteField
       fieldName={fieldName}

@@ -1,6 +1,5 @@
 import React from "react";
 
-import { InfoItem } from "@/core/components/molecules";
 
 import training1212svg from "@/assets/12-12_technique.svg";
 import defoliationSvg from "@/assets/defoliation_training.svg";
@@ -11,6 +10,7 @@ import mainLainingSvg from "@/assets/main_line_training.svg";
 import scrogSvg from "@/assets/scrog_training.svg";
 import sogSvg from "@/assets/sog_training.svg";
 import toppingSvg from "@/assets/topping_training.svg";
+import { InfoItem } from "@/core/components/molecules";
 import { ETrainingType } from "@/core/enums";
 
 

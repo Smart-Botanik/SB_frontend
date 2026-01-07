@@ -23,7 +23,6 @@ export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSele
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
     onChange: entry => {
-      console.log("entry", entry, isLoading, isLastPage);
       if (entry.isIntersecting && !isLoading && !isLastPage) {
         fetchNextPage();
       }
@@ -42,7 +41,6 @@ export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSele
       }
       renderItem={item => (
         <>
-          {console.log("item", item)}
           <List.Item
             key={item.id}
             onClick={() => onSelect(item)}

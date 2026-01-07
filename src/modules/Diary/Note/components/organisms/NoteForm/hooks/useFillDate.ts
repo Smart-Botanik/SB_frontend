@@ -7,20 +7,20 @@ import type { INoteForm } from "@/interfaces";
 
 import { ISO_DATE_FORMAT } from "@/core/constants";
 import { calculateNoteDayAndWeek } from "@/core/utils";
-import { useDiaryContext } from "@/modules/Diary/context";
+import { usePlantContext } from "@/modules/Diary/context";
 
 export const useFillDate = () => {
-  const { startedAt: diaryStartedAt } = useDiaryContext();
+  const { startedAt: plantStartedAt } = usePlantContext();
   const { setFieldValue, values } = useFormikContext<INoteForm>();
 
   const handleAutoFill = useCallback(() => {
-    if (!diaryStartedAt) {
+    if (!plantStartedAt) {
       return;
     }
 
     if (!values.dayDate) {
       const today = dayjs(new Date()).format(ISO_DATE_FORMAT);
-      const { dayOrder, weekOrder } = calculateNoteDayAndWeek(today, diaryStartedAt);
+      const { dayOrder, weekOrder } = calculateNoteDayAndWeek(today, plantStartedAt);
 
       // console.log()
 
@@ -31,14 +31,14 @@ export const useFillDate = () => {
       return;
     }
 
-    const { dayOrder, weekOrder } = calculateNoteDayAndWeek(values.dayDate, diaryStartedAt);
+    const { dayOrder, weekOrder } = calculateNoteDayAndWeek(values.dayDate, plantStartedAt);
 
     setFieldValue("dayOrder", dayOrder.toString());
     setFieldValue("weekOrder", weekOrder.toString());
-  }, [diaryStartedAt, values.dayDate, setFieldValue]);
+  }, [plantStartedAt, values.dayDate, setFieldValue]);
 
   return {
     handleAutoFill,
-    autofillEnabled: !!diaryStartedAt,
+    autofillEnabled: !!plantStartedAt,
   };
 };

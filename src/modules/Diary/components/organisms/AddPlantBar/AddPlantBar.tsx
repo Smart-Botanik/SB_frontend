@@ -4,6 +4,8 @@ import { useFormikContext } from "formik";
 
 import { ProductsBar } from "../ProductsBar";
 
+import type { IPlant } from "@/interfaces/IPlant";
+
 import type { ICreateDiaryForm, IProduct } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
@@ -17,22 +19,23 @@ interface IAddPlantBarProps {
 export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }) => {
   const formik = useFormikContext<ICreateDiaryForm>();
   const field = fieldName as keyof ICreateDiaryForm;
-  const plants = formik.values[field] as IProduct[];
+  const plants = formik.values[field] as IPlant[] | undefined;
 
   const handleRemove = useCallback(
-    (item: IProduct) => {
-      const currentItems = formik.values[field] as IProduct[];
-      const updatedItems = currentItems.filter(product => product.id !== item.id);
+    (item: IPlant) => {
+      const currentItems = plants as IPlant[];
+      const updatedItems = currentItems.filter(plant => plant.id !== item.id);
+
       formik.setFieldValue(field, updatedItems);
     },
-    [field, formik]
+    [field, formik, plants]
   );
 
   const items =
-    plants?.map((plant: IProduct) => (
+    plants?.map((plant: IPlant) => (
       <ProductsBar.Item
         key={plant.id}
-        item={plant}
+        item={plant.product}
         fieldName={fieldName}
         onRemove={() => handleRemove(plant)}
       />

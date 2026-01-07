@@ -1,4 +1,4 @@
-import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "@/enums";
+import { ELengthUnit, ETdsUnit, ETemperatureUnit, EVolumeUnit } from "@/core/enums";
 
 export interface ICommonStore {
   volumeUnit: EVolumeUnit;

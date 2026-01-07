@@ -1,4 +1,4 @@
-import { ELampType } from "../enums";
+import { ELampType } from "@/core/enums";
 
 import type { IProduct } from "./IProduct";
 

@@ -1,6 +1,6 @@
 import type { IPagination, TGraphQLCollectionResponse } from "./IApi";
 import type { IMediaSrc } from "./IStrapiApi";
-import type { EBrandCategory } from "@/enums";
+import type { EBrandCategory } from "@/core/enums";
 
 export interface IBrand {
   id: string;

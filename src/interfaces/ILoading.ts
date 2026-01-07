@@ -1,4 +1,4 @@
-import { ELoadingState } from "@/enums/ELoadingState";
+import { ELoadingState } from "@/core/enums/ELoadingState";
 
 export interface ILoadingStatus {
   status: ELoadingState;

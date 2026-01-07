@@ -9,7 +9,7 @@ import type { INutrientItem, INutrientItemDto } from "./INutrient";
 import type { IPhoto, IPhotoData } from "./IPhoto";
 import type { ITag } from "./ITag";
 import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
-import type { EPeriod } from "@/enums";
+import type { EPeriod, ETemperatureUnit } from "@/core/enums";
 
 export interface ISolution {
   ph?: TPhRecord;
@@ -33,7 +33,7 @@ export interface IWateringItemDto extends Omit<IWateringItem, "nutrients"> {
 
 export interface INote {
   id: string;
-  diary: {
+  plant: {
     id: string;
   };
   title: string;
@@ -43,6 +43,7 @@ export interface INote {
   dayOrder: number;
   period: EPeriod;
   weekOrder: number;
+  dayDate?: string;
 
   height?: number;
   humidity?: number;
@@ -52,8 +53,8 @@ export interface INote {
   tags: ITag[];
 }
 
-export interface INoteDto extends Omit<INote, "id" | "photos" | "diary" | "watering"> {
-  diary: {
+export interface INoteDto extends Omit<INote, "id" | "photos" | "plant" | "watering"> {
+  plant: {
     documentId: string;
   };
   documentId: string;
@@ -65,9 +66,9 @@ export type TNotePreview = Pick<
   "id" | "dayOrder" | "period" | "weekOrder" | "title" | "humidity"
 >;
 
-export interface INotePreviewDto extends Omit<TNotePreview, "id" | "diaryId"> {
+export interface INotePreviewDto extends Omit<TNotePreview, "id"> {
   documentId: string;
-  diary: {
+  plant: {
     documentId: string;
   };
 }
@@ -76,14 +77,33 @@ export interface INoteForm
   extends Partial<
     Omit<
       INote,
-      "id" | "photos" | "dayOrder" | "weekOrder" | "height" | "humidity" | "lightSchedule"
+      | "id"
+      | "photos"
+      | "dayOrder"
+      | "weekOrder"
+      | "height"
+      | "humidity"
+      | "lightSchedule"
+      | "temperature"
     >
   > {
+  createdAt?: string;
   dayOrder?: string;
   weekOrder?: string;
+  dayDate?: string;
   height?: string;
   humidity?: string;
   lightSchedule?: string;
+  temperature?: {
+    value: string;
+    unit?: ETemperatureUnit;
+  };
+  // Extended fields
+  // smell?: string;
+  // solutionTemp?: string;
+  // substrateTemp?: string;
+  // co2?: string;
+
   photos?: IPhoto[];
 }
 export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
@@ -91,14 +111,14 @@ export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
 }
 
 export interface ICreateNoteRequestDto {
-  diaryId: string;
+  plantId: string;
   noteForm: INoteForm;
 }
 
 export type TCreateNoteResponseDto = IGraphQLResponse<INoteDto, "createNote">;
 
 export interface IUpdateNoteRequestDto {
-  diaryId: string;
+  plantId: string;
   noteId: string;
   noteForm: INoteForm;
 }
@@ -106,12 +126,11 @@ export interface IUpdateNoteRequestDto {
 export type TUpdateNoteResponseDto = IGraphQLResponse<INoteDto, "updateNote">;
 
 export interface IDeleteNoteDto {
-  diaryId: string;
   noteId: string;
 }
 
 export interface IGetNotesRequestDto {
-  diaryId: string;
+  plantId: string;
   pagination: TPaginationParams;
 }
 
@@ -119,4 +138,14 @@ export type TGetNotesResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">
 export interface IGetNotesResponse {
   notes: INote[];
   pagination: IPagination;
+}
+
+export interface IGetLastNoteRequestDto {
+  plantId: string;
+  currentNoteId?: string;
+}
+
+export type TGetLastNoteResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;
+export interface IGetLastNoteResponse {
+  lastNote: INote | undefined;
 }

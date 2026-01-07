@@ -1,7 +1,7 @@
 import type { IPagination } from "../IApi";
-import type { IProduct, IProductPreview, IReadProductsDto } from "../IProduct";
+import type { IProduct, IReadProductsRequestDto } from "../IProduct";
 
 export interface IProductsService {
-  getProductPreview: (productId: string) => Promise<IProductPreview>;
-  getProducts: (data: IReadProductsDto, pagination: IPagination) => Promise<IProduct[]>;
+  getProductPreview: (productId: string) => Promise<IProduct>;
+  getProducts: (data: IReadProductsRequestDto, pagination: IPagination) => Promise<IProduct[]>;
 }

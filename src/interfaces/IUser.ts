@@ -1,12 +1,15 @@
+import type { IGraphQLResponse } from "./IApi";
+
 interface IUserData {
   email: string;
   username: string;
+  avatar?: {
+    url: string;
+  };
 }
 
 export interface ILoggedUser extends IUserData {
   id: string;
-  avatarSrc?: string;
-  createdAt: string;
 }
 
 export interface IRegistrationForm extends IUserData {
@@ -20,18 +23,11 @@ export interface ILoginForm {
 }
 
 export interface IUserUpdateRequestDto extends IUserData {
-  newPassword: string;
-  oldPassword: string;
+  newPassword?: string;
+  oldPassword?: string;
 }
 
-export interface IUserCreateRequestDto
-  extends Pick<IRegistrationForm, "username" | "email" | "password"> {}
-
-export interface IUserLoginRequestDto
-  extends Pick<IRegistrationForm, "password"> {
-  // email or username
-  identifier: string;
-}
+export type TUserCreateRequestDto = Pick<IRegistrationForm, "username" | "email" | "password">;
 
 export interface IUserResponseDto {
   jwt: string;
@@ -43,13 +39,18 @@ export interface IUserResponseDto {
   };
 }
 
+export type TUserLoginResponseDto = IGraphQLResponse<IUserResponseDto, "login">;
+export type TUserRegisterResponseDto = IGraphQLResponse<IUserResponseDto, "register">;
+export type TGetCurrentUserResponseDto = IGraphQLResponse<ILoggedUser, "me">;
+export type TUserUpdateResponseDto = IGraphQLResponse<ILoggedUser, "updateUser">;
+
 // сущности другого порядка, в случае создания гровер борда или комментариев
 // export interface IAuthor extends ILoggedUser {}
 // export interface IGrower extends ILoggedUser {}
 
-export interface IUserService {
-  createUser: (payload: IUserCreateRequestDto) => Promise<IUserResponseDto>;
-  updateUser: (payload: IUserUpdateRequestDto) => Promise<void>;
+// export interface IUserService {
+//   createUser: (payload: IUserCreateRequestDto) => Promise<IUserResponseDto>;
+//   updateUser: (payload: IUserUpdateRequestDto) => Promise<void>;
 
-  login: (payload: IUserLoginRequestDto) => Promise<IUserResponseDto>;
-}
+//   login: (payload: IUserLoginRequestDto) => Promise<IUserResponseDto>;
+// }

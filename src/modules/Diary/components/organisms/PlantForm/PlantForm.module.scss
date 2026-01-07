@@ -1,0 +1,23 @@
+.titleInput {
+  font-size: 24px;
+}
+
+.formFieldWrapper {
+  max-width: 100%;
+  margin-bottom: 12px;
+
+  > div {
+    max-width: 100%;
+  }
+}
+
+.actionWrappers {
+  display: flex;
+  justify-content: end;
+}
+
+.form {
+  :global .ant-form-item {
+    margin-bottom: 12px !important;
+  }
+}

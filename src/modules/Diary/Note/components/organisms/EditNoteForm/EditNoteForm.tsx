@@ -2,7 +2,6 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 
-// import { NoteForm } from "../NoteForm";
 import { NoteForm } from "../NoteForm";
 
 import { useAppRouter } from "@/core/hooks";
@@ -14,7 +13,11 @@ export const EditNoteForm: React.FC = () => {
   const { diaryId, plantId, noteId } = useParams();
   const { plant } = usePlant();
   const { goToViewNotePage } = useAppRouter();
-  const { editNote, isFailed, isLoading, isSaving, note } = useEditNote(plantId || "", noteId);
+  const { editNote, isFailed, isLoading, isSaving, note } = useEditNote(
+    diaryId,
+    plantId || "",
+    noteId
+  );
 
   if (!plantId || !noteId) {
     return null;

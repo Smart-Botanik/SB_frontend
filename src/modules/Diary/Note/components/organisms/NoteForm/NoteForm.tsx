@@ -7,7 +7,7 @@ import {
   AutofillTitleAndDescriptionButton,
   AutofillCharacteristicsButton,
 } from "./components/Autofill";
-import { Height, Humidity, Schedule, Temperature } from "./components/Fields";
+import { Height, Humidity, Schedule, TechniquesRadio, Temperature } from "./components/Fields";
 import { DateField } from "./components/Fields/DateField";
 import { DayOrderField } from "./components/Fields/DayOrderField";
 import { DescriptionField } from "./components/Fields/DescriptionField";
@@ -161,6 +161,16 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                         <Humidity fieldName="humidity" disabled={isLoading} />
                         <Schedule fieldName="lightSchedule" disabled={isLoading} />
                       </Flex>
+                    </AntdForm.Item>
+
+                    <Divider className={styles.divider} />
+
+                    <AntdForm.Item
+                      label={<Typography.Text strong>Техники: </Typography.Text>}
+                      layout="vertical"
+                      style={{ marginBottom: "10px" }}
+                    >
+                      <TechniquesRadio fieldName="techniques" disabled={isLoading} />
                     </AntdForm.Item>
 
                     <Divider className={styles.divider} />

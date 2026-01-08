@@ -2,15 +2,15 @@ import React from "react";
 
 import { InfoItem } from "@/core/components/molecules";
 
-import training1212svg from "@/assets/12-12_technique.svg";
-import defoliationSvg from "@/assets/defoliation_training.svg";
-import fimmingSvg from "@/assets/fimming_training.svg";
-import hstSvg from "@/assets/hst_training.svg";
-import lstSvg from "@/assets/lst_training.svg";
-import mainLainingSvg from "@/assets/main_line_training.svg";
-import scrogSvg from "@/assets/scrog_training.svg";
-import sogSvg from "@/assets/sog_training.svg";
-import toppingSvg from "@/assets/topping_training.svg";
+import training1212svg from "@/assets/techniques/12-12_technique.svg";
+import defoliationSvg from "@/assets/techniques/defoliation_training.svg";
+import fimmingSvg from "@/assets/techniques/fimming_training.svg";
+import hstSvg from "@/assets/techniques/hst_training.svg";
+import lstSvg from "@/assets/techniques/lst_training.svg";
+import mainLainingSvg from "@/assets/techniques/main_line_training.svg";
+import scrogSvg from "@/assets/techniques/scrog_training.svg";
+import sogSvg from "@/assets/techniques/sog_training.svg";
+import toppingSvg from "@/assets/techniques/topping_training.svg";
 import { ETrainingType } from "@/core/enums";
 
 

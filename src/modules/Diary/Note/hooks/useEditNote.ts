@@ -5,9 +5,11 @@ import { useNotes } from "../../Notes/hooks";
 import type { INoteForm } from "@/interfaces";
 
 import { useUpdateNoteMutation } from "@/core/api";
+import { useAppRouter } from "@/core/hooks";
 import { mapNoteToFormValues } from "@/core/utils";
 
-export const useEditNote = (plantId = "", noteId = "") => {
+export const useEditNote = (diaryId = "", plantId = "", noteId = "") => {
+  const { goToPlantPage } = useAppRouter();
   const { notes, isLoading: isNotesLoading } = useNotes(plantId);
   const [updateNote, { isLoading: isSaving, isError: isFailed }] = useUpdateNoteMutation();
 
@@ -32,11 +34,10 @@ export const useEditNote = (plantId = "", noteId = "") => {
         noteId: noteId,
         noteForm: values,
       }).then(() => {
-        // После редактирования возвращаемся на страницу растения
-        // goToDiaryPage будет обновлен позже для работы с plantId
+        goToPlantPage(diaryId ?? "", plantId);
       });
     },
-    [plantId, noteId, updateNote]
+    [plantId, noteId, updateNote, diaryId, goToPlantPage]
   );
 
   return {

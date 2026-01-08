@@ -1,0 +1,31 @@
+import React from "react";
+
+import { Flex } from "antd";
+
+import { Tag } from "@/core/components/atoms";
+import { Separator } from "@/modules/Diary/Note/components";
+
+import styles from "./NoteTagsSection.module.scss";
+
+import type { INote } from "@/interfaces";
+
+interface INoteTagsSectionProps {
+  tags: INote["tags"];
+}
+
+export const NoteTagsSection: React.FC<INoteTagsSectionProps> = ({ tags }) => {
+  if (!tags?.length) {
+    return null;
+  }
+
+  return (
+    <div className={styles.techniques}>
+      <Separator className={styles.separator}>Теги</Separator>
+      <Flex wrap gap={12}>
+        {tags.map(tag => (
+          <Tag checked key={tag.id} icon={tag.icon.url} name={tag.name} />
+        ))}
+      </Flex>
+    </div>
+  );
+};

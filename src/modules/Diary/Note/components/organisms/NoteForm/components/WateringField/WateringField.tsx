@@ -1,6 +1,9 @@
 import React from "react";
 
-import { Card, Flex, Form, TimePicker, Typography } from "antd";
+// import { DeleteOutlined } from "@ant-design/icons";
+import { DeleteOutlined } from "@ant-design/icons";
+import { Button, Card, Flex, Form, TimePicker, Typography } from "antd";
+// import { Button } from "antd";
 import dayjs from "dayjs";
 import { useField, useFormikContext } from "formik";
 
@@ -54,7 +57,25 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
       <Flex vertical gap={24}>
         {waterings.map((watering: IWateringItem, i: number) => (
           <div key={i}>
-            <NutrientsTable key={watering.id} fieldName={`${name}[${i}].nutrients`} />
+            <NutrientsTable
+              key={watering.id}
+              fieldName={`${name}[${i}].nutrients`}
+              headerExtra={
+                <Button
+                  type="text"
+                  danger
+                  icon={<DeleteOutlined />}
+                  disabled={disabled}
+                  onClick={() => {
+                    const updatedWaterings = waterings.filter(
+                      (_: IWateringItem, index: number) => index !== i
+                    );
+                    setFieldValue(field.name, updatedWaterings);
+                  }}
+                  style={{ flexShrink: 0 }}
+                />
+              }
+            />
             <Flex gap={12} vertical>
               <Card
                 variant="borderless"
@@ -123,6 +144,13 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
                     style={{
                       width: "200px",
                     }}
+                    value={
+                      watering.createdTime
+                        ? dayjs.isDayjs(watering.createdTime)
+                          ? watering.createdTime
+                          : dayjs(watering.createdTime, "HH:mm:ss")
+                        : null
+                    }
                     onChange={(_, date) => {
                       setFieldValue(`${name}[${i}].createdTime`, date);
                     }}

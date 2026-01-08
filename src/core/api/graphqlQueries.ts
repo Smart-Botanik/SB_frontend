@@ -309,6 +309,7 @@ export const CREATE_NOTE_MUTATION = gql`
       height
       humidity
       lightSchedule
+      techniques
       temperature {
         value
         unit
@@ -321,6 +322,7 @@ export const CREATE_NOTE_MUTATION = gql`
         }
       }
       watering {
+        createdTime
         drainage {
           ph {
             value
@@ -394,6 +396,7 @@ export const UPDATE_NOTE_MUTATION = gql`
       height
       humidity
       lightSchedule
+      techniques
       temperature {
         value
         unit
@@ -402,6 +405,7 @@ export const UPDATE_NOTE_MUTATION = gql`
         documentId
       }
       watering {
+        createdTime
         drainage {
           ph {
             value
@@ -489,6 +493,7 @@ export const READ_NOTES_QUERY = gql`
         }
         watering {
           id
+          createdTime
           drainage {
             ph {
               value
@@ -585,6 +590,7 @@ export const READ_LAST_NOTE_QUERY = gql`
         }
         watering {
           id
+          createdTime
           drainage {
             ph {
               value

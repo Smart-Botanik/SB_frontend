@@ -11,6 +11,7 @@ const normalizeNumericField = (value?: string | number | null) => {
 const getDefaultValues = (): INoteForm => ({
   watering: [],
   tags: [],
+  techniques: [],
   title: "",
   description: "",
   createdAt: undefined,
@@ -128,6 +129,7 @@ export const mapNoteToFormValues = (noteOrForm?: INote | INoteForm): INoteForm =
         : undefined,
       watering: note.watering ?? [],
       tags: note.tags ?? [],
+      techniques: note.techniques ?? [],
     };
   }
 
@@ -141,6 +143,7 @@ export const mapNoteToFormValues = (noteOrForm?: INote | INoteForm): INoteForm =
     createdAt: form.createdAt ?? undefined,
     watering: form.watering ?? [],
     tags: form.tags ?? [],
+    techniques: form.techniques ?? [],
     period: form.period ?? undefined,
     dayOrder: normalizeNumericField(form.dayOrder),
     weekOrder: normalizeNumericField(form.weekOrder),

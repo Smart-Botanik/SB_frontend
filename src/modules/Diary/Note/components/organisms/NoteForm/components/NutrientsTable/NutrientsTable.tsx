@@ -25,9 +25,10 @@ interface INutrientsFieldItem {
 
 interface INutrientsTableProps {
   fieldName: string;
+  headerExtra?: React.ReactNode;
 }
 
-export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) => {
+export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, headerExtra }) => {
   const [field, _, { setValue }] = useField<INutrientItem[]>(fieldName);
   const nutrients = useMemo(() => field.value || [], [field.value]);
   const [addNutrient, setAddNutrient] = useState(false);
@@ -142,15 +143,18 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName }) =>
           <Table
             size="small"
             title={() => (
-              <Typography.Title
-                level={5}
-                style={{
-                  margin: 0,
-                  padding: 0,
-                }}
-              >
-                Удобрения
-              </Typography.Title>
+              <Flex justify="center" align="center" gap={14}>
+                <Typography.Title
+                  level={5}
+                  style={{
+                    margin: 0,
+                    padding: 0,
+                  }}
+                >
+                  Удобрения
+                </Typography.Title>
+                {headerExtra}
+              </Flex>
             )}
             showHeader={false}
             columns={columns}

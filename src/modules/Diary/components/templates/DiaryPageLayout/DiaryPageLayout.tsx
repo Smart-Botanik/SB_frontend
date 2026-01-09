@@ -1,58 +1,62 @@
 import React from "react";
 
-import { Outlet } from "react-router-dom";
+import { Outlet, useParams } from "react-router-dom";
 
 import { DeleteOutlined, EditOutlined, PlusOutlined, SettingOutlined } from "@ant-design/icons";
-import { Breadcrumb, Divider, Dropdown, Flex, Skeleton, Typography } from "antd";
+import { Divider, Dropdown, Flex, Skeleton, Typography } from "antd";
 import dayjs from "dayjs";
 
 import styles from "./DiaryPageLayout.module.scss";
 
+import GreenHouseIcon from "@/assets/greenhouse.svg?react";
+import IndoorIcon from "@/assets/indoor.svg?react";
+import OutdoorIcon from "@/assets/outdoor.svg?react";
+import WateringAeroIcon from "@/assets/watering_types/watering_aeroponics.svg?react";
+import WateringDripIcon from "@/assets/watering_types/watering_drip.svg?react";
+import WateringHydroIcon from "@/assets/watering_types/watering_hydroponics.svg?react";
+import WateringManualIcon from "@/assets/watering_types/watering_manual.svg?react";
 import { DashedButton, InfoItem } from "@/core/components/molecules";
-import { EPeriod } from "@/core/enums";
+import { EPeriod, ERoomType, EWateringType } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
-import { LampItem, PlantItem } from "@/modules/Diary/components";
+import { DiaryBreadcrumbs, LampItem, PlantItem } from "@/modules/Diary/components";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
+
+const roomTypeIcons = {
+  [ERoomType.INDOOR]: <IndoorIcon />,
+  [ERoomType.OUTDOOR]: <OutdoorIcon />,
+  [ERoomType.GREENHOUSE]: <GreenHouseIcon />,
+};
+
+const roomTypeTranslations = {
+  [ERoomType.INDOOR]: "В помещении",
+  [ERoomType.OUTDOOR]: "Под солнцем",
+  [ERoomType.GREENHOUSE]: "Теплица",
+};
+
+const wateringTypeIcons = {
+  [EWateringType.MANUAL]: <WateringManualIcon />,
+  [EWateringType.DRIP]: <WateringDripIcon />,
+  [EWateringType.HYDROPONICS]: <WateringHydroIcon />,
+  [EWateringType.AEROPONICS]: <WateringAeroIcon />,
+};
+
+const wateringTypeTranslations = {
+  [EWateringType.MANUAL]: "Ручной полив",
+  [EWateringType.DRIP]: "Капельный",
+  [EWateringType.HYDROPONICS]: "Гидропоника",
+  [EWateringType.AEROPONICS]: "Аэропоника",
+};
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
-  const { goToDiaryPage, goToDiariesPage, goToEditDiaryPage, goToCreatePlantPage } = useAppRouter();
+  const { diaryId } = useParams();
+  const { goToEditDiaryPage, goToCreatePlantPage } = useAppRouter();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
-  const diaryId = diaryPage?.id || "";
+  const normalizedDiaryId = diaryPage?.id || diaryId || "";
 
   return (
     <>
-      <Breadcrumb
-        className={styles.breadCrumps}
-        items={[
-          {
-            title: "Список растений",
-            onClick: e => {
-              e.preventDefault();
-              goToDiariesPage();
-            },
-            href: "",
-          },
-          {
-            title: (
-              <div>
-                {isLoading ? (
-                  <Skeleton.Node active style={{ width: 160, height: 18 }} />
-                ) : (
-                  diaryPage?.title
-                )}
-              </div>
-            ),
-            onClick: e => {
-              e.preventDefault();
-              if (diaryPage?.id) {
-                goToDiaryPage(diaryPage?.id);
-              }
-            },
-            // href: "",
-          },
-        ]}
-      />
+      <DiaryBreadcrumbs />
 
       <>
         <Flex vertical={false} justify="space-between" gap={14}>
@@ -126,25 +130,44 @@ export const DiaryPageLayout: React.FC = () => {
               />
             ))}
           <Flex vertical gap={26}>
-            <Flex gap={16} align="center">
+            <Flex gap={16} align="center" wrap>
               {diaryPage?.plants?.map(plant => (
-                <PlantItem key={plant.id} plant={plant} diaryId={diaryId} />
+                <PlantItem key={plant.id} plant={plant} diaryId={normalizedDiaryId} />
               ))}
               <DashedButton
                 className={styles.addPlantButton}
                 icon={<PlusOutlined />}
-                onClick={() => goToCreatePlantPage(diaryId)}
+                onClick={() => goToCreatePlantPage(normalizedDiaryId)}
               >
                 Добавить растение
               </DashedButton>
             </Flex>
-            <Flex gap={16}>
-              {diaryPage?.vegetationLamps.map(lamp => (
-                <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
-              ))}
-              {diaryPage?.bloomLamps.map(lamp => (
-                <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
-              ))}
+            <Flex gap={20} wrap>
+              {(diaryPage?.roomType === ERoomType.INDOOR ||
+                diaryPage?.roomType === ERoomType.GREENHOUSE) && (
+                <>
+                  {diaryPage?.vegetationLamps.map(lamp => (
+                    <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
+                  ))}
+                  {diaryPage?.bloomLamps.map(lamp => (
+                    <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
+                  ))}
+                </>
+              )}
+              {diaryPage?.roomType && (
+                <InfoItem
+                  iconSlot={roomTypeIcons[diaryPage.roomType]}
+                  title={roomTypeTranslations[diaryPage.roomType]}
+                  subTitle="Тип помещения"
+                />
+              )}
+              {diaryPage?.wateringType && (
+                <InfoItem
+                  iconSlot={wateringTypeIcons[diaryPage.wateringType]}
+                  title={wateringTypeTranslations[diaryPage.wateringType]}
+                  subTitle="Способ полива"
+                />
+              )}
             </Flex>
           </Flex>
 

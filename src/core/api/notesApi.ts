@@ -107,6 +107,9 @@ const mapFormToDto = (plantId: string, noteForm: INoteForm) => {
     height: noteForm.height && +noteForm.height,
     humidity: noteForm.humidity && +noteForm.humidity,
     lightSchedule: noteForm.lightSchedule && +noteForm.lightSchedule,
+    // Техники - отправляем массив только если он не пустой
+    techniques:
+      noteForm.techniques && noteForm.techniques.length > 0 ? noteForm.techniques : undefined,
     // Температура
     temperature: noteForm.temperature && {
       ...noteForm.temperature,
@@ -114,10 +117,15 @@ const mapFormToDto = (plantId: string, noteForm: INoteForm) => {
     },
     // Полив  createdTime
     watering: noteForm.watering?.map(watering => {
-      console.log("watering - createdTime", dayjs(watering.createdTime).format("HH:mm:ss.SSS"));
+      // Преобразуем createdTime в строку формата "HH:mm:ss"
+      // TimePicker возвращает dayjs объект, который нужно преобразовать в строку
+      const createdTime =
+        watering.createdTime && dayjs.isDayjs(watering.createdTime)
+          ? dayjs(watering.createdTime).format("HH:mm:ss")
+          : watering.createdTime;
 
       return {
-        createdTime: watering.createdTime,
+        createdTime,
         drainage: watering.drainage && mapSolutionToRequest(watering.drainage),
         solution: watering.solution && mapSolutionToRequest(watering.solution),
         nutrients:

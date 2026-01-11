@@ -6,12 +6,16 @@ import type { EPeriod, EPotType } from "@/core/enums";
 export interface IPlant {
   id: string;
   title?: string;
-  startedAt: string;
-  potType: EPotType;
-  potSize: number;
-  period: EPeriod;
-  periodDays: number;
+  startedAt?: string;
+  potType?: EPotType;
+  potSize?: number;
+  period?: EPeriod;
+  periodDays?: number;
   product: IProduct;
+}
+
+export interface ITemporaryPlant extends Pick<IPlant, "product"> {
+  _tempId: string;
 }
 
 // DTOs
@@ -58,6 +62,8 @@ export type TUpdatePlantResponseDto = IGraphQLResponse<IPlantDto, "updatePlant">
 export interface IDeletePlantRequestDto {
   plantId: string;
 }
+
+export type TDeletePlantResponseDto = IGraphQLResponse<{ documentId: string }, "deletePlant">;
 
 export interface IGetPlantsRequestDto {
   diaryId: string;

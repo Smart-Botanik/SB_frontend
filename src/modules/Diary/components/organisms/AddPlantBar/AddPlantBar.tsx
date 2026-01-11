@@ -1,15 +1,17 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 
+import { CheckCircleOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { useFormikContext } from "formik";
 
 import { ProductsBar } from "../ProductsBar";
 
-import type { IPlant } from "@/interfaces/IPlant";
+import { DeletePlantModal } from "./DeletePlantModal";
 
-import type { ICreateDiaryForm, IProduct } from "@/interfaces";
+import type { ICreateDiaryForm, IPlant, IProduct, ITemporaryPlant } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
+import { generateTempId } from "@/core/utils";
 
 interface IAddPlantBarProps {
   fieldName: string;
@@ -19,37 +21,120 @@ interface IAddPlantBarProps {
 export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }) => {
   const formik = useFormikContext<ICreateDiaryForm>();
   const field = fieldName as keyof ICreateDiaryForm;
-  const plants = formik.values[field] as IPlant[] | undefined;
+  const plants = formik.values[field] as (IPlant | ITemporaryPlant)[] | undefined;
 
-  const handleRemove = useCallback(
-    (item: IPlant) => {
-      const currentItems = plants as IPlant[];
-      const updatedItems = currentItems.filter(plant => plant.id !== item.id);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [plantToDelete, setPlantToDelete] = useState<IPlant | null>(null);
+
+  const handleRemoveFromForm = useCallback(
+    (item: IPlant | ITemporaryPlant) => {
+      const currentItems = formik.values[field] as (IPlant | ITemporaryPlant)[];
+      // Удаляем по временному ID для ITemporaryPlant, по id для IPlant
+      const identifier = "_tempId" in item ? item._tempId : item.id;
+
+      const updatedItems = currentItems.filter(plant => {
+        if ("_tempId" in plant) {
+          // ITemporaryPlant: сравниваем по _tempId
+          return plant._tempId !== identifier;
+        } else {
+          // IPlant: сравниваем по id
+          return plant.id !== identifier;
+        }
+      });
 
       formik.setFieldValue(field, updatedItems);
     },
-    [field, formik, plants]
+    [field, formik]
   );
 
+  const handleRemove = useCallback(
+    (item: IPlant | ITemporaryPlant) => {
+      // Если это новое растение (ITemporaryPlant) - удаляем сразу без модалки
+      if ("_tempId" in item) {
+        handleRemoveFromForm(item);
+        return;
+      }
+
+      // Если это сохраненное растение (IPlant) - показываем модальное окно
+      setPlantToDelete(item);
+      setDeleteModalOpen(true);
+    },
+    [handleRemoveFromForm]
+  );
+
+  const handleSelect = useCallback(
+    (item: IProduct) => {
+      const currentItems = formik.values[field] as (IPlant | ITemporaryPlant)[];
+      // Для новых растений при редактировании создаем ITemporaryPlant
+      // ITemporaryPlant имеет структуру { product: IProduct, _tempId: string }
+      const newPlant: ITemporaryPlant = {
+        product: item,
+        _tempId: generateTempId(),
+      };
+      const updatedItems = [...currentItems, newPlant];
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
+
+  // Модалка удаления
+  const closeDeleteModal = useCallback(() => {
+    setDeleteModalOpen(false);
+    setPlantToDelete(null);
+  }, []);
+
+  const handleConfirmDelete = useCallback(() => {
+    if (plantToDelete) {
+      handleRemoveFromForm(plantToDelete);
+      closeDeleteModal();
+    }
+  }, [plantToDelete, handleRemoveFromForm, closeDeleteModal]);
+
   const items =
-    plants?.map((plant: IPlant) => (
-      <ProductsBar.Item
-        key={plant.id}
-        item={plant.product}
-        fieldName={fieldName}
-        onRemove={() => handleRemove(plant)}
-      />
-    )) || [];
+    plants?.map((plant: IPlant | ITemporaryPlant) => {
+      // Используем временный ID для key, если это ITemporaryPlant, иначе обычный ID из IPlant
+      const key = "_tempId" in plant ? plant._tempId : plant.id;
+      // Определяем статус: сохраненное растение или новое
+      const isSaved = !("_tempId" in plant);
+      // Иконка статуса: CheckCircleOutlined для сохраненного, PlusCircleOutlined для нового
+      const statusIcon = isSaved ? (
+        <CheckCircleOutlined style={{ color: "#52c41a" }} />
+      ) : (
+        <PlusCircleOutlined style={{ color: "#1890ff" }} />
+      );
+      // Текст для tooltip в зависимости от статуса
+      const statusIconTooltip = isSaved
+        ? "Растение сохранено в базе данных. При удалении будет выполнено удаление из базы данных."
+        : "Новое растение. Будет создано при сохранении дневника. Можно удалить без подтверждения.";
+
+      return (
+        <ProductsBar.Item
+          key={key}
+          item={plant.product}
+          onRemove={() => handleRemove(plant)}
+          statusIcon={statusIcon}
+          statusIconTooltip={statusIconTooltip}
+        />
+      );
+    }) || [];
 
   return (
-    <ProductsBar
-      disabled={disabled}
-      icon={<PlantIcon />}
-      fieldName={fieldName}
-      addText="Добавить растение"
-      items={items}
-      productCategory={EProductCategory.SEED}
-      brandCategory={EBrandCategory.BREADER}
-    />
+    <>
+      <ProductsBar
+        onSelect={handleSelect}
+        disabled={disabled}
+        icon={<PlantIcon />}
+        addText="Добавить растение"
+        items={items}
+        productCategory={EProductCategory.SEED}
+        brandCategory={EBrandCategory.BREADER}
+      />
+      <DeletePlantModal
+        open={deleteModalOpen}
+        onConfirm={handleConfirmDelete}
+        onClose={closeDeleteModal}
+        plant={plantToDelete as IPlant}
+      />
+    </>
   );
 };

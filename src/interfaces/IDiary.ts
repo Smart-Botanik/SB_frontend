@@ -1,5 +1,5 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "./IApi";
-import type { IPlant, IPlantDto } from "./IPlant";
+import type { IPlant, IPlantDto, ITemporaryPlant } from "./IPlant";
 import type { IProduct, IProductDto } from "./IProduct";
 import type { IMediaSrc } from "./IStrapiApi";
 import type { ERoomType, EWateringType } from "@/core/enums";
@@ -42,8 +42,15 @@ export interface ICreateDiaryForm
   bloomLamps?: IProduct[];
   vegetationLamps?: IProduct[];
   // substrates?: IProduct[];
-  plants?: IProduct[]; // При создании дневника выбираются продукты, растения создаются позже
+  plants?: IPlant[] | ITemporaryPlant[]; // При создании дневника выбираются продукты, растения создаются позже
   wateringType?: EWateringType;
+}
+
+export interface ICreateDiaryFormDto
+  extends Omit<ICreateDiaryForm, "bloomLamps" | "vegetationLamps" | "plants"> {
+  bloomLamps: string[];
+  vegetationLamps: string[];
+  plants: string[];
 }
 
 // DTOs

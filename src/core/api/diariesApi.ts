@@ -127,7 +127,10 @@ export const diariesApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdateDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.updateDiary),
-      invalidatesTags: (_result, _error, { documentId }) => [{ type: "Diary", id: documentId }],
+      invalidatesTags: (_result, _error, { documentId }) => [
+        { type: "Diary", id: documentId },
+        { type: "Diary", id: "LIST" },
+      ],
     }),
     deleteDiary: build.mutation<IDiary, IDeleteDiaryRequestDto>({
       query: ({ diaryId }) => ({

@@ -18,8 +18,6 @@ export const useDiaries = () => {
     pageSize: PAGE_SIZE,
   });
 
-  console.log("data", data);
-
   return {
     pagination: data?.pagination ?? DEFAULT_PAGINATION,
     diaries: data?.diaries ?? [],

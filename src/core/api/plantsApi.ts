@@ -1,7 +1,12 @@
 import { cleanUpObject, omit } from "../utils";
 
 import { api } from "./api";
-import { CREATE_PLANT_MUTATION, READ_PLANT_QUERY, UPDATE_PLANT_MUTATION } from "./graphqlQueries";
+import {
+  CREATE_PLANT_MUTATION,
+  DELETE_PLANT_MUTATION,
+  READ_PLANT_QUERY,
+  UPDATE_PLANT_MUTATION,
+} from "./graphqlQueries";
 
 import type { IBrandDto } from "@/interfaces/IBrand";
 import type { IProduct, IProductDto } from "@/interfaces/IProduct";
@@ -9,11 +14,13 @@ import type { IProduct, IProductDto } from "@/interfaces/IProduct";
 import type { TId } from "@/interfaces";
 import type {
   ICreatePlantRequestDto,
+  IDeletePlantRequestDto,
   IPlant,
   IPlantDto,
   IReadPlantRequestDto,
   IUpdatePlantRequestDto,
   TCreatePlantResponseDto,
+  TDeletePlantResponseDto,
   TReadPlantResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
@@ -29,11 +36,13 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
   brand: mapBrandDtoToBrand(productDto.brand),
 });
 
-export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => ({
-  ...omit(plantDto, ["documentId", "product"]),
-  id: plantDto.documentId,
-  product: mapProductDtoToProduct(plantDto.product),
-});
+export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => {
+  return {
+    ...omit(plantDto, ["documentId", "product"]),
+    id: plantDto.documentId,
+    product: mapProductDtoToProduct(plantDto.product),
+  };
+};
 
 const mapPlantFormToDto = (plantForm: ICreatePlantRequestDto["plantForm"], diaryId?: string) => {
   return cleanUpObject({
@@ -124,7 +133,34 @@ export const plantsApi = api.injectEndpoints({
         return tags;
       },
     }),
+    deletePlant: build.mutation<TId, IDeletePlantRequestDto>({
+      query: ({ plantId }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: DELETE_PLANT_MUTATION,
+          variables: {
+            documentId: plantId,
+          },
+        },
+      }),
+      transformResponse: (response: TDeletePlantResponseDto): TId => ({
+        id: response.data.deletePlant.documentId,
+      }),
+      invalidatesTags: (_result, _error, { plantId }) => {
+        return [
+          { type: "Plant", id: plantId },
+          { type: "Plant", id: "LIST" },
+          { type: "Diary", id: "LIST" },
+        ];
+      },
+    }),
   }),
 });
 
-export const { useCreatePlantMutation, useReadPlantQuery, useUpdatePlantMutation } = plantsApi;
+export const {
+  useCreatePlantMutation,
+  useDeletePlantMutation,
+  useReadPlantQuery,
+  useUpdatePlantMutation,
+} = plantsApi;

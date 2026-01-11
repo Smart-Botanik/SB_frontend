@@ -31,7 +31,7 @@ import {
   DiariesPage,
   PlantPage,
 } from "@/modules/Diary";
-import { CreateNoteForm, EditNoteForm } from "@/modules/Diary/Note";
+import { CreateNoteForm, EditNoteForm } from "@/modules/Plants/Note";
 import { SearchPage } from "@/modules/Searching";
 import { LoginPageContainer } from "@/modules/User/Auth";
 import { ProfilePage } from "@/modules/User/Profile";

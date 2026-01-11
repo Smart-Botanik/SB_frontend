@@ -27,24 +27,27 @@ export const AddLampsBar: React.FC<IAddLampsBarProps> = ({ fieldName, disabled }
     },
     [field, formik]
   );
+  const handleSelect = useCallback(
+    (item: IProduct) => {
+      const currentItems = formik.values[field] as IProduct[];
+      const updatedItems = [...currentItems, item];
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
 
   const items =
     lamps?.map((lamp: IProduct) => (
-      <ProductsBar.Item
-        key={lamp.id}
-        item={lamp}
-        fieldName={fieldName}
-        onRemove={() => handleRemove(lamp)}
-      />
+      <ProductsBar.Item key={lamp.id} item={lamp} onRemove={() => handleRemove(lamp)} />
     )) || [];
 
   return (
     <ProductsBar
       disabled={disabled}
       icon={<LampIcon />}
-      fieldName={fieldName}
       addText="Добавить лампу"
       items={items}
+      onSelect={handleSelect}
       productCategory={EProductCategory.LAMP}
       brandCategory={EBrandCategory.LAMP}
     />

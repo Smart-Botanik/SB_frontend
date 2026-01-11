@@ -739,6 +739,14 @@ export const UPDATE_PLANT_MUTATION = gql`
   }
 `;
 
+export const DELETE_PLANT_MUTATION = gql`
+  mutation DeletePlantMutation($documentId: ID!) {
+    deletePlant(documentId: $documentId) {
+      documentId
+    }
+  }
+`;
+
 export const READ_TAGS_QUERY = gql`
   query ReadTagsQuery {
     tags {

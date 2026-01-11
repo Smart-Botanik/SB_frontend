@@ -19,6 +19,7 @@ import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 import { Input, RoomTypeSelect } from "@/core/components";
 import { ERoomType } from "@/core/enums";
 import { useFeatureFlag } from "@/core/hooks";
+import { mapDiaryToFormValues } from "@/core/utils";
 
 interface DiaryFormProps {
   diary?: IDiary;
@@ -36,26 +37,6 @@ const getDefaultValues = (): ICreateDiaryForm => ({
   description: "",
   roomType: undefined,
   wateringType: undefined,
-});
-
-const mapDiaryToFormValues = ({
-  bloomLamps,
-  vegetationLamps,
-  // plants, // Не маппим plants, т.к. в IDiary это IPlant[], а в ICreateDiaryForm это IProduct[]
-  // substrates,
-  title,
-  description,
-  wateringType,
-  roomType,
-}: Partial<IDiary>): ICreateDiaryForm => ({
-  bloomLamps,
-  vegetationLamps,
-  plants: [], // При редактировании plants уже созданы, поэтому не передаем их в форму
-  // substrates,
-  title,
-  description,
-  wateringType,
-  roomType,
 });
 
 const RoomTypeWatcher: React.FC = () => {

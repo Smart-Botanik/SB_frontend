@@ -11,6 +11,7 @@ import styles from "./AppLayout.module.scss";
 import type { MenuProps } from "antd";
 
 import { authTransport } from "@/core/api";
+import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
 import { userSlice } from "@/core/store";
 import { INDEX_PAGE } from "@/core/urls";
@@ -137,6 +138,7 @@ export const AppLayout: React.FC = () => {
       <Layout>
         <Layout.Content className={styles.content}>
           <Outlet />
+          <ModalsManager />
         </Layout.Content>
       </Layout>
     </Layout>

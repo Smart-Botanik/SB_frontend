@@ -11,6 +11,7 @@ export const Humidity: React.FC<IHumidityProps> = ({ fieldName, disabled }) => {
   return (
     <NoteField
       fieldName={fieldName}
+      inputId="humidity"
       placeholder="Влажность воздуха"
       // radioGroup={{
       //   defaultOption: "percent",

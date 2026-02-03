@@ -20,14 +20,19 @@ interface IProductsBarProps {
   productCategory: EProductCategory;
   brandCategory: EBrandCategory;
   disabled?: boolean;
+  limit?: number;
+  addButtonId?: string;
   onSelect: (item: IProduct) => void;
+  getItemId?: (index: number, item: React.ReactElement) => string | undefined;
 }
 
 interface IProductsBarItemProps {
   item: IProduct;
-  onRemove?: () => void;
   statusIcon?: React.ReactNode;
   statusIconTooltip?: string;
+  removeButtonId?: string;
+
+  onRemove?: () => void;
 }
 
 export const ProductsBar = ({
@@ -37,35 +42,15 @@ export const ProductsBar = ({
   productCategory,
   brandCategory,
   disabled,
+  limit = 10,
+  addButtonId,
   onSelect,
+  getItemId,
 }: IProductsBarProps) => {
   const { openModal, isOpened, closeModal } = useModalManager();
 
-  // Multiple mode: работает с массивом
-  // const formikValues =
-  //   mode === "multiple"
-  //     ? ((formik.values as Record<string, unknown>)[fieldName] as IProduct[] | undefined)
-  //     : undefined;
-
-  // // Single mode: читаем значение из formik, если singleValue не передан
-  // const singleFormikValue =
-  //   mode === "single"
-  //     ? ((formik.values as Record<string, unknown>)[fieldName] as IProduct | undefined)
-  //     : undefined;
-  // const currentSingleValue = singleValue ?? singleFormikValue;
-
   const handleSelect = useCallback(
     (item: IProduct) => {
-      // if (mode === "single") {
-      //   if (onSingleSelect) {
-      //     onSingleSelect(item);
-      //   } else {
-      //     formik.setFieldValue(fieldName, item);
-      //   }
-      // } else {
-      //   // Multiple mode: добавляем в массив
-      //   formik.setFieldValue(fieldName, [...(formikValues || []), item]);
-      // }
       if (onSelect) {
         onSelect(item);
       }
@@ -74,50 +59,35 @@ export const ProductsBar = ({
     [closeModal, onSelect]
   );
 
-  // Для single mode используем currentSingleValue, для multiple - items
-  // const hasItems = mode === "single" ? !!currentSingleValue : items.length > 0;
-
   return (
     <>
       <Flex gap={16} wrap>
-        {/* <div className={hasItems ? styles.productsBarWithItems : styles.productsBar}> */}
-        {/* {mode === "single" && currentSingleValue && (
-          <div className={styles.item}>
-            <Button
-              icon={<CloseOutlined />}
-              size="small"
-              className={styles.removeButton}
-              onClick={() => {
-                if (onSingleRemove) {
-                  onSingleRemove();
-                } else {
-                  formik.setFieldValue(fieldName, undefined);
-                }
-              }}
-            />
-            <div className={styles.logo}>{getInitials(currentSingleValue.name)}</div>
-            <div className={styles.productName}>{currentSingleValue.name}</div>
-            <div className={styles.brandName}>{currentSingleValue.brand?.name || "Бренд"}</div>
-          </div>
-        )} */}
+        {items.map((item, index) => {
+          const itemId = getItemId ? getItemId(index, item) : undefined;
+          return (
+            <div key={index} className={styles.item} id={itemId}>
+              {item}
+            </div>
+          );
+        })}
 
-        {/* {mode === "multiple" && */}
-        {items.map((item, index) => (
-          <div key={index} className={styles.item}>
-            {item}
-          </div>
-        ))}
-        {/* // ))} */}
-
-        <AddButtonBar
-          disabled={disabled}
-          // block={!hasItems}
-          // className={hasItems ? styles.addButtonInline : styles.addButton}
-          icon={icon}
-          onClick={openModal}
-        >
-          + {addText}
-        </AddButtonBar>
+        {limit && items.length < limit && (
+          <AddButtonBar
+            id={
+              addButtonId ||
+              (addText === "Добавить растение"
+                ? "add-plant-btn"
+                : addText === "Добавить лампу"
+                  ? "add-lamp-btn"
+                  : undefined)
+            }
+            disabled={disabled}
+            icon={icon}
+            onClick={openModal}
+          >
+            + {addText}
+          </AddButtonBar>
+        )}
       </Flex>
       {isOpened && (
         <ProductsModal
@@ -138,11 +108,13 @@ const ProductsBarItem: React.FC<IProductsBarItemProps> = ({
   onRemove,
   statusIcon,
   statusIconTooltip,
+  removeButtonId,
 }) => {
   return (
     <div className={styles.item}>
       <Button
         icon={<CloseOutlined />}
+        id={removeButtonId || "remove-product-btn"}
         size="small"
         className={styles.removeButton}
         onClick={onRemove}

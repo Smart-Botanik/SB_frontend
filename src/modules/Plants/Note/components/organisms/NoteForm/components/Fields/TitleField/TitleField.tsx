@@ -12,6 +12,7 @@ export const TitleField: React.FC<ITitleFieldProps> = ({ name, disabled }) => {
 
   return (
     <Input
+      id="note-title-input"
       disabled={isSubmitting || disabled}
       size="middle"
       placeholder="Введите заголовок"

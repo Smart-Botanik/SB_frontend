@@ -1,6 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 
-import { Button, Divider, Alert, Form as AntdForm, DatePicker, InputNumber, Select } from "antd";
+import {
+  Button,
+  Divider,
+  Alert,
+  Form as AntdForm,
+  DatePicker,
+  InputNumber,
+  Select,
+  Modal,
+} from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
 import { Form, Formik, Field, type FieldProps } from "formik";
@@ -73,49 +82,79 @@ export const PlantForm: React.FC<PlantFormProps> = ({
   onCancel,
 }) => {
   const initialValues = plant ? mapPlantToFormValues(plant) : getDefaultValues();
+  const [removeProductModalOpen, setRemoveProductModalOpen] = useState(false);
 
   return (
     <Formik<ICreatePlantForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
       {({ setFieldValue, handleSubmit, values }) => (
-        <Form onSubmit={handleSubmit}>
-          <div className={styles.form}>
-            <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Заголовок: " layout="vertical">
-                <Field name="title">
-                  {({ field }: FieldProps) => (
-                    <Input
-                      color="green"
-                      placeholder="Введите заголовок"
-                      size="middle"
-                      disabled={isLoading}
-                      error={isFailed}
-                      value={field.value}
-                      onChange={({ target: { value } }) => setFieldValue("title", value)}
-                    />
-                  )}
-                </Field>
-              </AntdForm.Item>
-            </div>
+          <Form onSubmit={handleSubmit}>
+            <div className={styles.form}>
+              <div className={styles.formFieldWrapper}>
+                <AntdForm.Item label="Заголовок: " layout="vertical">
+                  <Field name="title">
+                    {({ field }: FieldProps) => (
+                      <Input
+                        id="plant-title-input"
+                        color="green"
+                        placeholder="Введите заголовок"
+                        size="middle"
+                        disabled={isLoading}
+                        error={isFailed}
+                        value={field.value}
+                        onChange={({ target: { value } }) => setFieldValue("title", value)}
+                      />
+                    )}
+                  </Field>
+                </AntdForm.Item>
+              </div>
 
-            <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Продукт: " layout="vertical" rules={[{ required: true }]}>
-                <ProductsBar
-                  // mode="single"
-                  onSelect={value => setFieldValue("product", value)}
-                  addText="Добавить растение"
-                  icon={<PlantIcon />}
-                  productCategory={EProductCategory.SEED}
-                  brandCategory={EBrandCategory.BREADER}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            </div>
+              <div className={styles.formFieldWrapper}>
+                <AntdForm.Item label="Продукт: " layout="vertical" rules={[{ required: true }]}>
+                  <ProductsBar
+                    limit={1}
+                    onSelect={value => setFieldValue("product", value)}
+                    addText="Добавить растение"
+                    addButtonId="plant-product-add-btn"
+                    icon={<PlantIcon />}
+                    productCategory={EProductCategory.SEED}
+                    brandCategory={EBrandCategory.BREADER}
+                    disabled={isLoading}
+                    items={
+                      values.product
+                        ? [
+                            <ProductsBar.Item
+                              key={values.product.id}
+                              item={values.product}
+                              onRemove={() => setRemoveProductModalOpen(true)}
+                            />,
+                          ]
+                        : []
+                    }
+                  />
+                </AntdForm.Item>
+              </div>
+
+              <Modal
+                title="Подтвердите удаление"
+                open={removeProductModalOpen}
+                onOk={() => {
+                  setFieldValue("product", undefined);
+                  setRemoveProductModalOpen(false);
+                }}
+                onCancel={() => setRemoveProductModalOpen(false)}
+                okText="Удалить"
+                cancelText="Отмена"
+                okButtonProps={{ danger: true, id: "confirm-remove-product-btn" }}
+              >
+                <p>Удалить продукт из формы?</p>
+              </Modal>
 
             <div className={styles.formFieldWrapper}>
               <AntdForm.Item label="Дата начала: " layout="vertical">
                 <Field name="startedAt">
                   {({ field }: FieldProps) => (
                     <DatePicker
+                      id="plant-started-at-picker"
                       placeholder="Дата начала"
                       value={field.value ? dayjs(field.value) : null}
                       onChange={date => {
@@ -140,6 +179,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                 <Field name="potType">
                   {({ field }: FieldProps) => (
                     <Select
+                      id="plant-pot-type-select"
                       placeholder="Выберите тип горшка"
                       value={field.value}
                       onChange={value => setFieldValue("potType", value)}
@@ -157,6 +197,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                 <Field name="potSize">
                   {({ field }: FieldProps) => (
                     <InputNumber
+                      id="plant-pot-size-input"
                       placeholder="Размер горшка"
                       value={field.value}
                       onChange={value => setFieldValue("potSize", value ?? undefined)}
@@ -174,6 +215,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                 <Field name="period">
                   {({ field }: FieldProps) => (
                     <Select
+                      id="plant-period-select"
                       placeholder="Выберите период"
                       value={field.value}
                       onChange={value => setFieldValue("period", value)}
@@ -191,6 +233,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                 <Field name="periodDays">
                   {({ field }: FieldProps) => (
                     <InputNumber
+                      id="plant-period-days-input"
                       placeholder="Количество дней"
                       value={field.value}
                       onChange={value => setFieldValue("periodDays", value ?? undefined)}
@@ -209,7 +252,13 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               }}
             />
             <div className={classNames(styles.formFieldWrapper, styles.actionWrappers)}>
-              <Button disabled={isLoading} size="middle" type="primary" htmlType="submit">
+              <Button
+                id="plant-submit-btn"
+                disabled={isLoading}
+                size="middle"
+                type="primary"
+                htmlType="submit"
+              >
                 Сохранить
               </Button>
               {onCancel && (

@@ -37,6 +37,7 @@ export const DateField: React.FC<IDateFieldProps> = ({
       <DatePicker
         disabled={isSubmitting || disabled}
         format={DATE_FORMAT}
+        id="dayDate"
         onChange={handleChange}
         placeholder={placeholder}
         size="middle"

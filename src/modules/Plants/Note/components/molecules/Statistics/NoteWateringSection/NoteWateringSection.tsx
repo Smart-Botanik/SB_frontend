@@ -1,6 +1,7 @@
 import React from "react";
 
 import { Divider, Flex, Typography } from "antd";
+import dayjs from "dayjs";
 
 import styles from "./NoteWateringSection.module.scss";
 
@@ -17,6 +18,8 @@ export const NoteWateringSection: React.FC<INoteWateringSectionProps> = ({ water
     return null;
   }
 
+  // watering[0].
+
   return (
     <Flex style={{ padding: "0.25rem 0.85rem" }} vertical>
       <Separator className={styles.separator}>Полив</Separator>
@@ -26,13 +29,17 @@ export const NoteWateringSection: React.FC<INoteWateringSectionProps> = ({ water
 
           return (
             <Flex key={wateringItem.id} gap={4} vertical>
-              <Typography.Text
-                style={{
-                  fontSize: 14,
-                }}
-              >
-                {wateringItem.createdAt}
-              </Typography.Text>
+              {wateringItem.createdTime && (
+                <Typography.Text
+                  style={{
+                    fontSize: 14,
+                    marginBottom: 12,
+                  }}
+                >
+                  Время полива{" "}
+                  <strong>{dayjs(wateringItem.createdTime, "HH:mm:ss.SSS").format("HH:mm")}</strong>
+                </Typography.Text>
+              )}
 
               {nutrients.map(nutrient => {
                 return (
@@ -59,7 +66,7 @@ export const NoteWateringSection: React.FC<INoteWateringSectionProps> = ({ water
                       >
                         {nutrient.product?.name}
                       </Typography.Text>
-                      {nutrient.amount?.value && (
+                      {!!nutrient.amount?.value && (
                         <Flex gap={6} align="center" style={{ width: "90%" }}>
                           <Typography.Text
                             style={{

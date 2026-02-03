@@ -34,9 +34,6 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
         description
         documentId
         createdAt
-        poster {
-          url
-        }
         plants {
           documentId
           title
@@ -91,9 +88,6 @@ export const READ_DIARY_QUERY = gql`
       createdAt
       roomType
       wateringType
-      poster {
-        url
-      }
       plants {
         documentId
         startedAt
@@ -295,85 +289,6 @@ export const CREATE_NOTE_MUTATION = gql`
   mutation CreateNoteMutation($data: NoteInput!) {
     createNote(data: $data) {
       documentId
-      title
-      description
-      poster {
-        url
-      }
-      plant {
-        documentId
-      }
-      dayOrder
-      period
-      weekOrder
-      height
-      humidity
-      lightSchedule
-      techniques
-      temperature {
-        value
-        unit
-      }
-      tags {
-        documentId
-        name
-        icon {
-          url
-        }
-      }
-      watering {
-        createdTime
-        drainage {
-          ph {
-            value
-            unit
-          }
-          tds {
-            value
-            unit
-          }
-          volume {
-            value
-            unit
-          }
-        }
-        solution {
-          ph {
-            value
-            unit
-          }
-          tds {
-            value
-            unit
-          }
-          volume {
-            value
-            unit
-          }
-        }
-        nutrients {
-          nutrient_amount {
-            value
-            unit
-          }
-          product {
-            documentId
-            brand {
-              documentId
-              name
-              avatar {
-                url
-              }
-              category
-            }
-            category
-            avatar {
-              url
-            }
-            name
-          }
-        }
-      }
     }
   }
 `;
@@ -382,68 +297,6 @@ export const UPDATE_NOTE_MUTATION = gql`
   mutation UpdateNoteMutation($documentId: ID!, $data: NoteInput!) {
     updateNote(documentId: $documentId, data: $data) {
       documentId
-      title
-      description
-      poster {
-        url
-      }
-      plant {
-        documentId
-      }
-      dayOrder
-      period
-      weekOrder
-      height
-      humidity
-      lightSchedule
-      techniques
-      temperature {
-        value
-        unit
-      }
-      tags {
-        documentId
-      }
-      watering {
-        createdTime
-        drainage {
-          ph {
-            value
-            unit
-          }
-          tds {
-            value
-            unit
-          }
-          volume {
-            value
-            unit
-          }
-        }
-        solution {
-          ph {
-            value
-            unit
-          }
-          tds {
-            value
-            unit
-          }
-          volume {
-            value
-            unit
-          }
-        }
-        nutrients {
-          nutrient_amount {
-            value
-            unit
-          }
-          product {
-            documentId
-          }
-        }
-      }
     }
   }
 `;
@@ -467,9 +320,6 @@ export const READ_NOTES_QUERY = gql`
         documentId
         title
         description
-        poster {
-          url
-        }
         plant {
           documentId
         }
@@ -486,6 +336,14 @@ export const READ_NOTES_QUERY = gql`
           icon {
             url
           }
+        }
+        photos {
+          documentId
+          name
+          url
+          width
+          height
+          formats
         }
         temperature {
           value
@@ -564,9 +422,6 @@ export const READ_LAST_NOTE_QUERY = gql`
         documentId
         title
         description
-        poster {
-          url
-        }
         plant {
           documentId
         }

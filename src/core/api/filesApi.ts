@@ -21,93 +21,27 @@ export interface IUploadFileResponse {
 }
 
 /**
- * Загружает файл в Strapi через GraphQL
- * Использует GraphQL multipart request specification
- *
- * @param file - Файл для загрузки
- * @returns Promise с данными загруженного файла
- */
-export const uploadFileToStrapi = async (file: RcFile | File): Promise<IUploadedFile> => {
-  const token = authTransport.getToken();
-
-  // Создаем FormData для multipart запроса
-  const formData = new FormData();
-
-  // GraphQL мутация
-  const mutation = `
-    mutation UploadFile($file: Upload!) {
-      upload(file: $file) {
-        id
-        documentId
-        name
-        url
-        mime
-        size
-      }
-    }
-  `;
-
-  // Создаем operations объект согласно GraphQL multipart request specification
-  const operations = JSON.stringify({
-    query: mutation,
-    variables: {
-      file: null, // Файл будет передан отдельно
-    },
-  });
-
-  // Создаем map для связи файла с переменной
-  const map = JSON.stringify({
-    "0": ["variables.file"],
-  });
-
-  // Добавляем части в FormData
-  formData.append("operations", operations);
-  formData.append("map", map);
-  formData.append("0", file);
-
-  // Выполняем запрос
-  const response = await fetch(GRAPHQL_URL, {
-    method: "POST",
-    headers: {
-      Authorization: token.accessToken ? `Bearer ${token.accessToken}` : "",
-      // Apollo Server требует anti-CSRF заголовок при multipart/form-data
-      "apollo-require-preflight": "true",
-      "x-apollo-operation-name": "UploadFile",
-      // НЕ устанавливаем Content-Type - браузер сделает это автоматически с boundary
-    },
-    body: formData,
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || "Ошибка загрузки файла");
-  }
-
-  const result: IUploadFileResponse = await response.json();
-
-  if (result.data?.upload) {
-    return result.data.upload;
-  }
-
-  throw new Error("Неожиданный формат ответа от сервера");
-};
-
-/**
  * Загружает файл в Strapi через REST endpoint `/api/files/images`
  * Используется, когда GraphQL недоступен или не требуется
  */
 export const uploadFileViaRest = async (file: RcFile | File): Promise<IUploadedFile> => {
-  const token = authTransport.getToken();
   const formData = new FormData();
   formData.append("files", file);
 
-  const response = await fetch(FILES_UPLOAD_URL, {
-    method: "POST",
-    headers: {
-      ...(token.accessToken ? { Authorization: `Bearer ${token.accessToken}` } : {}),
-    },
-    body: formData,
-  });
+  authTransport
+    .post(FILES_UPLOAD_URL, formData)
+    .then(response => {
+      return response.data;
+    })
+    .catch(error => {
+      throw new Error(error.message || "Ошибка загрузки файла");
+    });
+
+  const response = await authTransport.post(FILES_UPLOAD_URL, formData);
+
+  if (response.status !== 200) {
+    throw new Error("Ошибка загрузки файла");
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));

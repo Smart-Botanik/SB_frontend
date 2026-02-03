@@ -4,7 +4,7 @@ import { Flex, Modal } from "antd";
 
 import { NoteDescription } from "../NoteDescription";
 import { NoteHeader } from "../NoteHeader";
-import { NotePoster } from "../NotePoster";
+import { NotePhotosGrid } from "./NotePhotosGrid";
 import { NoteStatisticsSection } from "../NoteStatisticsSection";
 import { NoteTagsSection } from "../NoteTagsSection";
 import { NoteTechniquesSection } from "../NoteTechniquesSection";
@@ -49,7 +49,7 @@ export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
       </Modal>
 
       <NoteHeader note={activeNote} onDelete={() => setIsDeleteModalOpen(true)} />
-      <NotePoster posterUrl={activeNote.poster?.url} />
+      <NotePhotosGrid photos={activeNote.photos} />
       <NoteDescription description={activeNote.description} />
       <NoteStatisticsSection note={activeNote} />
       <NoteWateringSection watering={activeNote.watering} />

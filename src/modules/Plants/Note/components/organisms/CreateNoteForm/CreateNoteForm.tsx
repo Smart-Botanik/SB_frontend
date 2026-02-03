@@ -7,7 +7,7 @@ import { NoteForm } from "../NoteForm";
 import { useAppRouter } from "@/core/hooks";
 import { PlantContext } from "@/modules/Plants/context";
 import { usePlant } from "@/core/hooks";
-import { useCreatingNote } from "@/modules/Plants/Note";
+import { useCreateNote } from "@/modules/Plants/Note";
 import { useLastNote } from "@/modules/Plants/Notes/hooks";
 
 export const CreateNoteForm: React.FC = () => {
@@ -15,10 +15,8 @@ export const CreateNoteForm: React.FC = () => {
   const normalizedPlantId = plantId ?? "";
   const { plant } = usePlant();
   const { goToPlantPage } = useAppRouter();
-  const { createNote, isFailed, isLoading } = useCreatingNote();
+  const { createNote, isFailed, isLoading } = useCreateNote();
   const { lastNote, isLoading: isLoadingLastNote } = useLastNote(normalizedPlantId);
-
-  console.log("lastNote", lastNote);
 
   if (!normalizedPlantId) {
     return null;

@@ -37,14 +37,13 @@ export const DiariesPage = () => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
-  console.log("diaries", diaries);
-
   return (
     <div>
       <div className={styles.addBtnWrapper}>
         <Button
           color="green"
           variant="solid"
+          id="add-diary-btn"
           icon={<FileAddFilled />}
           onClick={goToCreateDiaryPage}
         >
@@ -79,11 +78,11 @@ export const DiariesPage = () => {
                           <Flex align="center" justify="center" gap={4} key={plant.id}>
                             <img
                               className={styles.breaderLogo}
-                              src={plant.product.avatar.url}
+                              src={plant.product?.avatar.url}
                               alt={"diary poster - #" + index}
                             />
                             <span>
-                              {plant.product.name} {index < array.length - 1 ? "," : ""}
+                              {plant.product?.name} {index < array.length - 1 ? "," : ""}
                             </span>
                           </Flex>
                         ))}

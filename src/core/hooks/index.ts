@@ -8,4 +8,4 @@ export * from "./useModalManager";
 export * from "./useEditPlant";
 export * from "./useEditNote";
 export * from "./usePlant";
-export * from "./usePlantDelete";
+export * from "./useDeletePlant";

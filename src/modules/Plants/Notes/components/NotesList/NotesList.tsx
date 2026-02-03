@@ -52,7 +52,7 @@ export const NotesList: React.FC<INotesListProps> = ({ plantId = "", onAdd }) =>
     <Flex vertical gap={10}>
       {isLoading && "isLoading"}
       <Flex justify="end" align="center">
-        <DashedButton icon={<PlusOutlined />} onClick={onAdd}>
+        <DashedButton id="add-note-button" icon={<PlusOutlined />} onClick={onAdd}>
           Добавить новую запись
         </DashedButton>
       </Flex>

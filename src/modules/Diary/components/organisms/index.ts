@@ -8,6 +8,7 @@ export * from "./CreateDiaryForm";
 export * from "@/modules/Plants/components/organisms/CreatePlantForm";
 export * from "./Diary";
 export * from "./DiaryCommonInfo";
+export * from "./DeleteDiaryModal";
 export * from "./EditDiaryForm";
 export * from "@/modules/Plants/components/organisms/PlantForm";
 export * from "@/modules/Plants/components/organisms/PlantStatistics";

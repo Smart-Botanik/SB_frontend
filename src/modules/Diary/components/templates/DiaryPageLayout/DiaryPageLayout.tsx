@@ -17,7 +17,8 @@ import WateringHydroIcon from "@/assets/watering_types/watering_hydroponics.svg?
 import WateringManualIcon from "@/assets/watering_types/watering_manual.svg?react";
 import { DashedButton, InfoItem } from "@/core/components/molecules";
 import { EPeriod, ERoomType, EWateringType } from "@/core/enums";
-import { useAppRouter } from "@/core/hooks";
+import { useAppRouter, useDispatch } from "@/core/hooks";
+import { diariesSlice } from "@/core/store";
 import { DiaryBreadcrumbs, LampItem, PlantItem } from "@/modules/Diary/components";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
@@ -50,8 +51,14 @@ const wateringTypeTranslations = {
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
   const { diaryId } = useParams();
-  const { goToEditDiaryPage, goToCreatePlantPage } = useAppRouter();
+  const { goToEditDiaryPage, goToCreatePlantPage, goToPlantPage } = useAppRouter();
+  const dispatch = useDispatch();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
+  const handleDeleteDiary = () => {
+    if (normalizedDiaryId) {
+      dispatch(diariesSlice.actions.setDeleteDiaryId(normalizedDiaryId));
+    }
+  };
   const normalizedDiaryId = diaryPage?.id || diaryId || "";
 
   return (
@@ -84,6 +91,7 @@ export const DiaryPageLayout: React.FC = () => {
           </Flex>
           <div>
             <Dropdown
+              className="settings-dropdown"
               menu={{
                 items: [
                   {
@@ -96,12 +104,15 @@ export const DiaryPageLayout: React.FC = () => {
                     label: "Удалить",
                     key: "2",
                     icon: <DeleteOutlined />,
+                    onClick: handleDeleteDiary,
                   },
                 ],
               }}
               trigger={["click"]}
             >
-              <DashedButton icon={<SettingOutlined />}>Настройки</DashedButton>
+              <DashedButton icon={<SettingOutlined />} id="settings-dropdown-button">
+                Настройки
+              </DashedButton>
             </Dropdown>
           </div>
         </Flex>
@@ -132,9 +143,15 @@ export const DiaryPageLayout: React.FC = () => {
           <Flex vertical gap={26}>
             <Flex gap={16} align="center" wrap>
               {diaryPage?.plants?.map(plant => (
-                <PlantItem key={plant.id} plant={plant} diaryId={normalizedDiaryId} />
+                <PlantItem
+                  key={plant.id}
+                  plantId={plant.id}
+                  product={plant.product}
+                  onClick={() => goToPlantPage(normalizedDiaryId, plant.id)}
+                />
               ))}
               <DashedButton
+                id="add-plant-button"
                 className={styles.addPlantButton}
                 icon={<PlusOutlined />}
                 onClick={() => goToCreatePlantPage(normalizedDiaryId)}

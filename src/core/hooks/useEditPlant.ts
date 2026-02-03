@@ -15,6 +15,7 @@ export const useEditPlant = (plantId?: string) => {
 
   const editPlant = useCallback(
     (plantForm: ICreatePlantForm) => {
+      console.log(plantForm);
       if (!plantId) {
         return;
       }

@@ -12,7 +12,7 @@ import { InfoItem } from "../InfoItem";
 import { EProductCategory } from "@/core/enums";
 
 interface IProductLabelProps {
-  product: IProduct;
+  product?: IProduct;
 }
 
 const getDefaultIcon = (productCategory: EProductCategory) => {

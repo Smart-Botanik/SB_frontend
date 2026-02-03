@@ -14,6 +14,9 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   // Игнорируем unit тесты из src/
+  // Тесты находятся в подпапках:
+  // - tests/ad-hoc/ - поведенческие тесты (полные сценарии)
+  // - tests/e2e/ - детальные тесты интерфейса (перед коммитами)
   testIgnore: ["**/src/**", "**/node_modules/**"],
   /* Run tests in files in parallel */
   fullyParallel: true,

@@ -23,6 +23,7 @@ export const AutofillDateButton: React.FC<IAutofillDateButtonProps> = ({ disable
   return (
     <Tooltip title="Автоматически заполнить дату">
       <DashedButton
+        id="autofill-date-button"
         size="small"
         onClick={handleAutoFill}
         disabled={disabled}

@@ -17,6 +17,7 @@ export const DescriptionField: React.FC<IDescriptionFieldProps> = ({ name, disab
   return (
     <Input.TextArea
       {...field}
+      id="note-description-textarea"
       className={styles.descriptionInput}
       disabled={isSubmitting || disabled}
       rows={4}

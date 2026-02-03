@@ -20,6 +20,7 @@ export const DayOrderField: React.FC<IDayOrderFieldProps> = ({ name, disabled })
         <Input
           disabled={isSubmitting || disabled}
           color="green"
+          id="dayOrder"
           name={field.name}
           placeholder="№ День "
           size="middle"

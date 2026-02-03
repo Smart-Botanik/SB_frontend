@@ -113,57 +113,5 @@ export const userSlice = createSlice({
   },
   extraReducers: builder => {
     builder;
-    // .addCase(userLogin.pending, (state, payload) => {
-    //   state.logging.status = ELoadingState.PENDING;
-    // })
-    // .addCase(userLogin.fulfilled, (state, action) => {
-    //   state.logging.status = ELoadingState.SUCCEEDED;
-    //   state.userData = action.payload;
-    // })
-    // .addCase(userLogin.rejected, (state, action) => {
-    //   state.logging.status = ELoadingState.FAILED;
-    //   state.logging.errorMessage = action.error.message;
-    // })
-
-    // .addCase(userByToken.pending, state => {
-    //   state.logging.status = ELoadingState.PENDING;
-    // })
-    // .addCase(userByToken.fulfilled, (state, action) => {
-    //   state.logging.status = ELoadingState.SUCCEEDED;
-
-    //   state.userData = action.payload;
-    // })
-    // .addCase(userByToken.rejected, state => {
-    //   state.logging.status = ELoadingState.FAILED;
-    // })
-
-    // .addCase(userRegistration.pending, state => {
-    //   state.creating.status = ELoadingState.PENDING;
-    // })
-    // .addCase(userRegistration.fulfilled, (state, action) => {
-    //   state.creating.status = ELoadingState.SUCCEEDED;
-
-    //   state.userData = action.payload;
-    // })
-    // .addCase(userRegistration.rejected, (state, action) => {
-    //   state.creating.status = ELoadingState.FAILED;
-    //   state.creating.errorMessage = action.error.message as string;
-    // })
-
-    // .addCase(editUser.pending, (state, payload) => {
-    //   state.editing.status = ELoadingState.PENDING;
-    // })
-    // .addCase(editUser.fulfilled, (state, action) => {
-    //   state.editing.status = ELoadingState.SUCCEEDED;
-    //   // Обновляем локальные пользовательские данные новыми значениями (shallow merge)
-    //   if (action.payload) {
-    //     state.userData = { ...state.userData, ...(action.payload as any) };
-    //   }
-    //   state.editing.errorMessage = null;
-    // })
-    // .addCase(editUser.rejected, (state, action) => {
-    //   state.editing.status = ELoadingState.FAILED;
-    //   state.editing.errorMessage = action.error?.message || null;
-    // });
   },
 });

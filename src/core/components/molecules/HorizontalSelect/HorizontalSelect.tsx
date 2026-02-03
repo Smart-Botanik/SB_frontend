@@ -25,9 +25,11 @@ HorizontalSelect.Button = function HorizontalSelectButton({
   children,
   active,
   onClick,
-}: HorizontalSelectButton) {
+  id,
+}: HorizontalSelectButton & { id?: string }) {
   return (
     <Button
+      id={id}
       disabled={disabled}
       color="green"
       className={styles.roomTypeBtn}

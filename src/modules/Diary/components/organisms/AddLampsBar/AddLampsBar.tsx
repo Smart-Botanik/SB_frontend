@@ -41,6 +41,13 @@ export const AddLampsBar: React.FC<IAddLampsBarProps> = ({ fieldName, disabled }
       <ProductsBar.Item key={lamp.id} item={lamp} onRemove={() => handleRemove(lamp)} />
     )) || [];
 
+  const addButtonId =
+    fieldName === "vegetationLamps"
+      ? "add-vegetation-lamp-btn"
+      : fieldName === "bloomLamps"
+        ? "add-bloom-lamp-btn"
+        : undefined;
+
   return (
     <ProductsBar
       disabled={disabled}
@@ -50,6 +57,7 @@ export const AddLampsBar: React.FC<IAddLampsBarProps> = ({ fieldName, disabled }
       onSelect={handleSelect}
       productCategory={EProductCategory.LAMP}
       brandCategory={EBrandCategory.LAMP}
+      addButtonId={addButtonId}
     />
   );
 };

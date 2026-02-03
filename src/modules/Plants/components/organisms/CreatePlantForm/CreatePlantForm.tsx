@@ -5,10 +5,11 @@ import { useParams } from "react-router-dom";
 import { PlantForm } from "../PlantForm";
 
 import { useAppRouter } from "@/core/hooks";
-import { useCreatingPlant } from "@/modules/Diary/hooks";
+import { useCreatePlant } from "@/modules/Plants/hooks";
+import type { ICreatePlantForm } from "@/interfaces";
 
 export const CreatePlantForm: React.FC = () => {
-  const { isCreating, isCreatingFailed, createPlant } = useCreatingPlant();
+  const { isCreating, isCreatingFailed, createPlant } = useCreatePlant();
   const { goToDiaryPage } = useAppRouter();
   const { diaryId } = useParams();
 
@@ -18,11 +19,19 @@ export const CreatePlantForm: React.FC = () => {
     }
   };
 
+  const handleSubmit = (values: ICreatePlantForm) => {
+    createPlant(values).then(() => {
+      if (diaryId) {
+        goToDiaryPage(diaryId);
+      }
+    });
+  };
+
   return (
     <PlantForm
       isFailed={isCreatingFailed}
       isLoading={isCreating}
-      onSubmit={createPlant}
+      onSubmit={handleSubmit}
       onCancel={handleCancel}
     />
   );

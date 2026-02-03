@@ -11,7 +11,7 @@ export interface IPlant {
   potSize?: number;
   period?: EPeriod;
   periodDays?: number;
-  product: IProduct;
+  product?: IProduct;
 }
 
 export interface ITemporaryPlant extends Pick<IPlant, "product"> {
@@ -60,6 +60,8 @@ export interface IUpdatePlantRequestDto extends ICreatePlantDto {
 export type TUpdatePlantResponseDto = IGraphQLResponse<IPlantDto, "updatePlant">;
 
 export interface IDeletePlantRequestDto {
+  // diaryId - для инвалидации списка растений в diary
+  diaryId: string;
   plantId: string;
 }
 

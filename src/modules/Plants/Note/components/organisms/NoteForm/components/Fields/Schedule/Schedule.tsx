@@ -11,6 +11,7 @@ export const Schedule: React.FC<IScheduleProps> = ({ fieldName, disabled }) => {
   return (
     <NoteField
       fieldName={fieldName}
+      inputId="lightSchedule"
       placeholder="Дневное расписание"
       icon={<ScheduleIcon />}
       inputProps={{

@@ -11,6 +11,7 @@ interface INoteFieldProps {
   placeholder: string;
   icon: React.ReactElement;
   fieldName: string;
+  inputId?: string;
 
   radioGroup?: {
     defaultOption?: ETdsUnit | ELengthUnit | ETemperatureUnit | ESmellLevel | string;
@@ -25,6 +26,7 @@ export const NoteField: React.FC<INoteFieldProps> = ({
   fieldName,
   placeholder,
   icon,
+  inputId,
   radioGroup,
   withInput = true,
   inputProps = {},
@@ -51,6 +53,7 @@ export const NoteField: React.FC<INoteFieldProps> = ({
       >
         {withInput && (
           <Input
+            id={inputId}
             placeholder={placeholder}
             value={value}
             onChange={e => setFieldValue(fieldName, e.target.value)}

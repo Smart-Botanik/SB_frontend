@@ -23,6 +23,7 @@ import type { INoteForm } from "@/interfaces";
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { mapNoteToFormValues } from "@/core/utils";
 import { TagsRadio } from "@/modules/Tags/components";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 
 interface NoteFormProps {
   autofillEnabled?: boolean;
@@ -45,7 +46,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({
 
   return (
     <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
-      {({ handleSubmit }) => {
+      {({ handleSubmit, setFieldValue, values }) => {
         return (
           <Form
             onSubmit={e => {
@@ -53,6 +54,14 @@ export const NoteForm: React.FC<NoteFormProps> = ({
               handleSubmit();
             }}
           >
+            <div className={styles.formFieldWrapper}>
+              <Typography.Title
+                level={4}
+                style={{ margin: 0, marginBottom: 31, textAlign: "left" }}
+              >
+                Добавить запись
+              </Typography.Title>
+            </div>
             <div className={styles.formFieldWrapper}>
               <AntdForm.Item
                 label={
@@ -75,7 +84,11 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                 layout="vertical"
                 style={{ marginBottom: "10px" }}
               >
-                {/* TODO: restore photos upload field */}
+                <PhotoController
+                  photos={values.photos}
+                  disabled={isLoading}
+                  onChange={photos => setFieldValue("photos", photos)}
+                />
               </AntdForm.Item>
               <Divider className={styles.divider} />
             </div>
@@ -197,7 +210,13 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                     </Typography.Text>
                   )}
 
-                  <Button disabled={isLoading} htmlType="submit" loading={isLoading} type="primary">
+                  <Button
+                    id="note-submit-btn"
+                    disabled={isLoading}
+                    htmlType="submit"
+                    loading={isLoading}
+                    type="primary"
+                  >
                     Сохранить
                   </Button>
 

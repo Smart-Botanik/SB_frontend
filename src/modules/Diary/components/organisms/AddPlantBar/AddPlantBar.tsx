@@ -14,11 +14,12 @@ import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { generateTempId } from "@/core/utils";
 
 interface IAddPlantBarProps {
+  limit: number;
   fieldName: string;
   disabled?: boolean;
 }
 
-export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }) => {
+export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, disabled }) => {
   const formik = useFormikContext<ICreateDiaryForm>();
   const field = fieldName as keyof ICreateDiaryForm;
   const plants = formik.values[field] as (IPlant | ITemporaryPlant)[] | undefined;
@@ -114,13 +115,29 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }
           onRemove={() => handleRemove(plant)}
           statusIcon={statusIcon}
           statusIconTooltip={statusIconTooltip}
+          removeButtonId={`remove-plant-btn-${key}`}
         />
       );
     }) || [];
 
+  // Функция для генерации id элементов растений в форме
+  const getPlantItemId = useCallback(
+    (index: number, item: React.ReactElement): string | undefined => {
+      const plantsArray = plants as (IPlant | ITemporaryPlant)[] | undefined;
+      if (!plantsArray || index >= plantsArray.length) {
+        return undefined;
+      }
+      const plant = plantsArray[index];
+      const key = "_tempId" in plant ? plant._tempId : plant.id;
+      return `plant-item-${key}`;
+    },
+    [plants]
+  );
+
   return (
     <>
       <ProductsBar
+        limit={limit}
         onSelect={handleSelect}
         disabled={disabled}
         icon={<PlantIcon />}
@@ -128,6 +145,7 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ fieldName, disabled }
         items={items}
         productCategory={EProductCategory.SEED}
         brandCategory={EBrandCategory.BREADER}
+        getItemId={getPlantItemId}
       />
       <DeletePlantModal
         open={deleteModalOpen}

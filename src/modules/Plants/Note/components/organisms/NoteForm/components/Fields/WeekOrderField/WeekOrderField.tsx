@@ -20,6 +20,7 @@ export const WeekOrderField: React.FC<IWeekOrderFieldProps> = ({ name, disabled 
       element={
         <Select
           disabled={isSubmitting || disabled}
+          id="weekOrder"
           defaultValue="1"
           value={field.value}
           size="middle"
@@ -28,6 +29,7 @@ export const WeekOrderField: React.FC<IWeekOrderFieldProps> = ({ name, disabled 
             setFieldValue(field.name, value);
           }}
           options={Array.from({ length: 30 }).map((_, i) => ({
+            id: i,
             value: i + 1 + "",
             label: `Неделя: ${i + 1}`,
           }))}

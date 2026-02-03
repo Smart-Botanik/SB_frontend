@@ -115,6 +115,46 @@ export async function setupApiMocks(page: Page) {
       return;
     }
 
+    // Мок для создания растения
+    if (query.includes("createPlant")) {
+      const plantId = "test-plant-id";
+      const productId = postData.variables?.data?.product || "test-product-id";
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          data: {
+            createPlant: {
+              documentId: plantId,
+              title: postData.variables.data.title || "Тестовое растение",
+              startedAt: postData.variables.data.startedAt || null,
+              potType: postData.variables.data.potType || null,
+              potSize: postData.variables.data.potSize || null,
+              period: postData.variables.data.period || null,
+              periodDays: postData.variables.data.periodDays || null,
+              product: {
+                documentId: productId,
+                name: "Тестовый продукт",
+                category: "seed",
+                avatar: {
+                  url: "https://example.com/product.png",
+                },
+                brand: {
+                  documentId: "test-brand-id",
+                  name: "Тестовый бренд",
+                  avatar: {
+                    url: "https://example.com/brand.png",
+                  },
+                  category: "breader",
+                },
+              },
+            },
+          },
+        }),
+      });
+      return;
+    }
+
     // Мок для получения заметок
     if (query.includes("notes_connection") || query.includes("notes")) {
       await route.fulfill({

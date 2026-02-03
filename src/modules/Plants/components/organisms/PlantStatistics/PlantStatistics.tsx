@@ -2,8 +2,8 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 
-import { PlusOutlined } from "@ant-design/icons";
-import { Flex, Typography } from "antd";
+import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { Button, Flex, Typography } from "antd";
 import dayjs from "dayjs";
 
 import styles from "./PlantStatistics.module.scss";
@@ -14,8 +14,9 @@ import { PeriodTag } from "@/core/components/atoms";
 import { DashedButton } from "@/core/components/molecules";
 import { periodTranslations } from "@/core/constants";
 import { EPeriod, EPotType } from "@/core/enums";
-import { useAppRouter } from "@/core/hooks";
-import { ProductLabel } from "@/core/components/molecules";
+import { useAppRouter, useDispatch } from "@/core/hooks";
+import { plantsSlice } from "@/core/store";
+import { PlantItem } from "@/modules/Diary/components";
 
 interface IPlantStatisticsProps {
   plant: IPlant;
@@ -37,11 +38,18 @@ const getPeriodLabel = (period: string): string => {
 
 export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
   const { diaryId, plantId } = useParams();
-  const { goToEditPlantPage } = useAppRouter();
+  const { goToEditPlantPage, goToEditPlantPageViaParams } = useAppRouter();
+  const dispatch = useDispatch();
 
   const handleAddStatistics = () => {
     if (diaryId && plantId) {
       goToEditPlantPage(diaryId, plantId);
+    }
+  };
+
+  const handleDeletePlant = () => {
+    if (plantId) {
+      dispatch(plantsSlice.actions.setDeletePlantId(plantId));
     }
   };
 
@@ -53,14 +61,33 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
 
   return (
     <Flex vertical gap={16}>
-      {plant.title && (
-        <Typography.Title level={5} style={{ fontSize: 16, textAlign: "left" }}>
-          {plant.title}
-        </Typography.Title>
-      )}
+      <Flex justify="space-between" align="center">
+        {plant.title ? (
+          <Typography.Title level={5} style={{ fontSize: 16, margin: 0, textAlign: "left" }}>
+            {plant.title}
+          </Typography.Title>
+        ) : (
+          <Flex align="center" gap={8}>
+            <Typography.Title
+              type="secondary"
+              level={5}
+              style={{ fontSize: 16, margin: 0, textAlign: "left" }}
+            >
+              Нет заголовка
+            </Typography.Title>
+            <DashedButton icon={<EditOutlined />} onClick={handleAddStatistics} />
+          </Flex>
+        )}
+        <Button
+          id="delete-plant-button"
+          icon={<DeleteOutlined color="red" />}
+          danger
+          onClick={handleDeletePlant}
+        />
+      </Flex>
 
       <Flex justify="space-between">
-        {plant.product && <ProductLabel product={plant.product} />}
+        <PlantItem product={plant.product} onClick={goToEditPlantPageViaParams} />
       </Flex>
 
       {hasStatistics ? (
@@ -68,7 +95,7 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
           {plant.startedAt && (
             <div className={styles.statisticsItem}>
               <Typography.Text className={styles.label}>Старт:</Typography.Text>
-              <Typography.Text className={styles.value}>
+              <Typography.Text id="plant-started-at-value" className={styles.value}>
                 {dayjs(plant.startedAt).format("DD MMMM YYYY")}
               </Typography.Text>
             </div>
@@ -113,7 +140,11 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
         </div>
       )}
 
-      <DashedButton icon={<PlusOutlined />} onClick={handleAddStatistics}>
+      <DashedButton
+        id="add-statistics-button"
+        icon={<PlusOutlined />}
+        onClick={handleAddStatistics}
+      >
         Добавить статистику
       </DashedButton>
     </Flex>

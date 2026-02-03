@@ -1,22 +1,8 @@
 {
   "recommendations": [
     "vitest.explorer",
-    "dbaeumer.vscode-eslint"
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-playwright.playwright"
   ]
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

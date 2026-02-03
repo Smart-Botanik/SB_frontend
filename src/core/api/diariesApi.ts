@@ -59,6 +59,13 @@ export const diariesApi = api.injectEndpoints({
           pagination,
         };
       },
+      providesTags: result =>
+        result
+          ? [
+              { type: "DiaryPreview" as const, id: "LIST" },
+              ...result.diaries.map(diary => ({ type: "DiaryPreview" as const, id: diary.id })),
+            ]
+          : [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
     readDiary: build.query<IDiary, IReadDiaryRequestDto>({
       query: ({ diaryId }) => ({
@@ -73,7 +80,16 @@ export const diariesApi = api.injectEndpoints({
       }),
       transformResponse: (response: TReadDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.diary),
-      providesTags: result => (result ? [{ type: "Diary", id: result.id }] : []),
+      providesTags: result => {
+        if (!result) {
+          return [{ type: "Plant", id: "LIST" }];
+        }
+
+        const plantTags =
+          result.plants?.map(plant => ({ type: "Plant" as const, id: plant.id })) ?? [];
+
+        return [{ type: "Diary", id: result.id }, { type: "Plant", id: "LIST" }, ...plantTags];
+      },
     }),
     createDiary: build.mutation<TId, ICreateDiaryRequestDto>({
       query: ({ diaryForm }) => {
@@ -91,6 +107,7 @@ export const diariesApi = api.injectEndpoints({
       transformResponse: (response: TCreateDiaryResponseDto): TId => ({
         id: response.data.createDiary.documentId,
       }),
+      invalidatesTags: [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
@@ -129,6 +146,7 @@ export const diariesApi = api.injectEndpoints({
         mapDiaryDtoToDiary(response.data.updateDiary),
       invalidatesTags: (_result, _error, { documentId }) => [
         { type: "Diary", id: documentId },
+        { type: "DiaryPreview" as const, id: "LIST" },
         { type: "Diary", id: "LIST" },
       ],
     }),
@@ -143,6 +161,7 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
+      invalidatesTags: [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
   }),
 });

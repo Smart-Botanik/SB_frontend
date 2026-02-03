@@ -2,30 +2,40 @@ import React from "react";
 
 import styles from "./PlantItem.module.scss";
 
-import type { IPlant } from "@/interfaces";
+import type { IProduct } from "@/interfaces";
 
 import { InfoItem } from "@/core/components/molecules";
-import { useAppRouter } from "@/core/hooks";
+import { plantProductPlaceholder } from "@/modules/Diary/components/templates/DiaryPageLayout/plantProductPlaceholder";
 
 interface IPlantItemProps {
-  plant: IPlant;
-  diaryId: string;
+  product?: IProduct;
+  plantId?: string;
+  onClick?: () => void;
 }
 
-export const PlantItem: React.FC<IPlantItemProps> = ({ plant, diaryId }) => {
-  const { goToPlantPage } = useAppRouter();
+export const PlantItem: React.FC<IPlantItemProps> = ({ product, plantId, onClick }) => {
+  const PlaceholderIcon = plantProductPlaceholder.Icon;
+  const title = product?.name || plantProductPlaceholder.title;
+  const subTitle = product?.brand?.name || plantProductPlaceholder.subTitle;
+  const iconUrl = product?.avatar?.url;
 
-  const handleClick = () => {
-    goToPlantPage(diaryId, plant.id);
-  };
+  const isPlaceholder = !product;
+  const itemId = plantId ? `plant-item-${plantId}` : isPlaceholder ? "plant-item-placeholder" : undefined;
 
   return (
-    <div className={styles.plantItem}>
+    <div
+      className={styles.plantItem}
+      id={itemId}
+      data-testid={itemId}
+    >
       <InfoItem
-        icon={plant.product?.avatar?.url}
-        title={plant.title || plant.product?.name || "Растение"}
-        subTitle={plant.product?.brand?.name || ""}
-        onClick={handleClick}
+        icon={iconUrl}
+        iconSlot={
+          iconUrl ? undefined : <PlaceholderIcon className={styles.placeholderIcon} aria-hidden />
+        }
+        title={title}
+        subTitle={subTitle}
+        onClick={onClick}
         style={{ cursor: "pointer" }}
       />
     </div>

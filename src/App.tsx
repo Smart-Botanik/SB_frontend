@@ -25,13 +25,12 @@ import {
   DiaryPage,
   DiaryPageLayout,
   CreateDiaryForm,
-  CreatePlantForm,
   EditDiaryForm,
-  EditPlantForm,
   DiariesPage,
-  PlantPage,
 } from "@/modules/Diary";
-import { CreateNoteForm, EditNoteForm } from "@/modules/Plants/Note";
+import { CreatePlantPage, EditPlantPage, PlantPage } from "@/modules/Plants/components/pages";
+import { PlantPageLayout } from "@/modules/Plants/components/templates";
+import { CreateNotePage, EditNotePage } from "@/modules/Plants/Note";
 import { SearchPage } from "@/modules/Searching";
 import { LoginPageContainer } from "@/modules/User/Auth";
 import { ProfilePage } from "@/modules/User/Profile";
@@ -61,11 +60,13 @@ function App() {
                       <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
                       <Route element={<DiaryPageLayout />}>
                         <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
-                        <Route path={PLANT_URL + "/*"} element={<PlantPage />} />
-                        <Route path={CREATE_PLANT_URL} element={<CreatePlantForm />} />
-                        <Route path={EDIT_PLANT_URL} element={<EditPlantForm />} />
-                        <Route path={CREATE_NOTE_URL} element={<CreateNoteForm />} />
-                        <Route path={EDIT_NOTE_URL} element={<EditNoteForm />} />
+                        <Route path={CREATE_PLANT_URL} element={<CreatePlantPage />} />
+                        <Route path={EDIT_PLANT_URL} element={<EditPlantPage />} />
+                        <Route element={<PlantPageLayout />}>
+                          <Route path={PLANT_URL} element={<PlantPage />} />
+                          <Route path={CREATE_NOTE_URL} element={<CreateNotePage />} />
+                          <Route path={EDIT_NOTE_URL} element={<EditNotePage />} />
+                        </Route>
                       </Route>
                     </Route>
                   </Route>

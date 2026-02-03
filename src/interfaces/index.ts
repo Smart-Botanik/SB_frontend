@@ -4,6 +4,7 @@ export type * from "./IAxiosError";
 export type * from "./IApi";
 export type * from "./IBrand";
 export type * from "./ICommonStore";
+export type * from "./IPlantsStore";
 export type * from "./IDiary";
 export type * from "./ILamp";
 export type * from "./ILoading";

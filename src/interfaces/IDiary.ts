@@ -21,7 +21,6 @@ export interface IDiary {
   // substrates: IProduct[];
   roomType: ERoomType;
 
-  // notes: INote[];
   // photos: IPhoto[];
 }
 

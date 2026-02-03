@@ -7,6 +7,7 @@ interface IAddButtonBarProps extends PropsWithChildren {
   className?: string;
   block?: boolean;
   disabled?: boolean;
+  id?: string;
 
   onClick: () => void;
 }
@@ -17,11 +18,13 @@ export const AddButtonBar: React.FC<IAddButtonBarProps> = ({
   className,
   children,
   block,
+  id,
 
   onClick,
 }) => {
   return (
     <Button
+      id={id}
       disabled={disabled}
       color="green"
       size="middle"

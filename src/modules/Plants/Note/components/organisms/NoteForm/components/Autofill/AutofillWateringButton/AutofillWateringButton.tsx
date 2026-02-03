@@ -22,6 +22,7 @@ export const AutofillWateringButton: React.FC<IAutofillWateringButtonProps> = ({
   return (
     <Tooltip title="Использовать данные прошлой записи">
       <DashedButton
+        id="autofill-watering-button"
         size="small"
         icon={<HistoryOutlined />}
         onClick={handleFillWatering}

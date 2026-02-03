@@ -62,6 +62,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
               fieldName={`${name}[${i}].nutrients`}
               headerExtra={
                 <Button
+                  id={`delete-watering-button-${i}`}
                   type="text"
                   danger
                   icon={<DeleteOutlined />}
@@ -139,6 +140,10 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
               >
                 <Flex vertical>
                   <TimePicker
+                    id={`watering-time-${i}`}
+                    classNames={{
+                      popup: `watering-time-popup-${i}`,
+                    }}
                     size="middle"
                     placeholder="Выберите время"
                     style={{
@@ -164,6 +169,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
 
         <Flex vertical gap={4}>
           <DashedButton
+            id="add-watering-button"
             block
             disabled={disabled}
             size="small"

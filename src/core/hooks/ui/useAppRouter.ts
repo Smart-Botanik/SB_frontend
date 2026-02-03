@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import type { EAuthForm } from "@/core/enums";
 
@@ -34,6 +34,7 @@ export const useAppRouter = () => {
   const goToAuthorizationPage = useCallback(() => {
     navigate(AUTHRORIZATION_URL);
   }, [navigate]);
+  const { diaryId, plantId } = useParams();
 
   const goToEditNotePage = useCallback(
     (diaryId = "", plantId = "", noteId = "") => {
@@ -99,12 +100,19 @@ export const useAppRouter = () => {
     [navigate]
   );
 
+  const goToPlantPageViaParams = useCallback(() => {
+    navigate(buildUpPlantPageUrl(diaryId || "", plantId || ""));
+  }, [navigate, diaryId, plantId]);
+
   const goToEditPlantPage = useCallback(
     (diaryId: string, plantId: string) => {
       navigate(buildUpEditPlantPage(diaryId, plantId));
     },
     [navigate]
   );
+  const goToEditPlantPageViaParams = useCallback(() => {
+    navigate(buildUpEditPlantPage(diaryId || "", plantId || ""));
+  }, [navigate, diaryId, plantId]);
 
   const goToCreatePlantPage = useCallback(
     (diaryId: string) => {
@@ -139,6 +147,8 @@ export const useAppRouter = () => {
     return {
       isEditReportDiaryPage,
 
+      goToEditPlantPageViaParams,
+      goToPlantPageViaParams,
       goToAuth,
       goToAuthorizationPage,
       goToCreateDiaryPage,
@@ -161,6 +171,7 @@ export const useAppRouter = () => {
     };
   }, [
     isEditReportDiaryPage,
+    goToEditPlantPageViaParams,
     goToAuth,
     goToAuthorizationPage,
     goToCreateDiaryPage,
@@ -180,5 +191,7 @@ export const useAppRouter = () => {
     goToDiaryPage,
     goToViewNotePage,
     setAuthPage,
+
+    goToPlantPageViaParams,
   ]);
 };

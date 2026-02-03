@@ -19,6 +19,7 @@ export const AutofillTitleAndDescriptionButton: React.FC<
   return (
     <Tooltip title="Использовать данные прошлой записи">
       <DashedButton
+        id="autofill-title-and-description-button"
         size="small"
         icon={<HistoryOutlined />}
         onClick={handleFillTitleAndDescription}

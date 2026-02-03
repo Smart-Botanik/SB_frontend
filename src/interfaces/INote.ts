@@ -40,6 +40,7 @@ export interface INote {
   createdAt: string;
   description: string;
   poster?: IFileDto;
+  photos?: IPhoto[];
   dayOrder: number;
   period: EPeriod;
   weekOrder: number;
@@ -74,20 +75,19 @@ export interface INotePreviewDto extends Omit<TNotePreview, "id"> {
   };
 }
 
-export interface INoteForm
-  extends Partial<
-    Omit<
-      INote,
-      | "id"
-      | "photos"
-      | "dayOrder"
-      | "weekOrder"
-      | "height"
-      | "humidity"
-      | "lightSchedule"
-      | "temperature"
-    >
-  > {
+export interface INoteForm extends Partial<
+  Omit<
+    INote,
+    | "id"
+    | "photos"
+    | "dayOrder"
+    | "weekOrder"
+    | "height"
+    | "humidity"
+    | "lightSchedule"
+    | "temperature"
+  >
+> {
   createdAt?: string;
   dayOrder?: string;
   weekOrder?: string;
@@ -116,7 +116,7 @@ export interface ICreateNoteRequestDto {
   noteForm: INoteForm;
 }
 
-export type TCreateNoteResponseDto = IGraphQLResponse<INoteDto, "createNote">;
+export type TCreateNoteResponseDto = IGraphQLResponse<{ documentId: string }, "createNote">;
 
 export interface IUpdateNoteRequestDto {
   plantId: string;

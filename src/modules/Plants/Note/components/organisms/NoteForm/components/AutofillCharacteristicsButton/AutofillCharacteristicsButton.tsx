@@ -17,6 +17,7 @@ export const AutofillCharacteristicsButton: React.FC<IAutofillCharacteristicsBut
   return (
     <Tooltip title="Использовать данные прошлой записи">
       <Button
+        id="autofill-characteristics-button"
         type="text"
         size="small"
         icon={<HistoryOutlined />}

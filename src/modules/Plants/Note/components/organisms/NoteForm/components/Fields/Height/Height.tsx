@@ -14,6 +14,7 @@ export const Height: React.FC<IHeightProps> = ({ fieldName, disabled }) => {
       placeholder="Рост растения"
       icon={<HeightIcon />}
       fieldName={fieldName}
+      inputId="height"
       disabled={disabled}
     />
   );

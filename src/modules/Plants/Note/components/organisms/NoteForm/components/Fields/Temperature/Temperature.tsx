@@ -13,6 +13,7 @@ export const Temperature: React.FC<ITemperatureProps> = ({ fieldName, disabled }
       fieldName={fieldName}
       placeholder="Дневная температура в °C"
       icon={<TemperatureIcon />}
+      inputId="temperature"
       disabled={disabled}
     />
   );

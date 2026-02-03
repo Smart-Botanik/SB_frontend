@@ -67,7 +67,11 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
         render: (_: unknown, { addButton, icon }: INutrientsFieldItem) => (
           <div>
             {addButton ? (
-              <Button icon={<PlusCircleFilled />} onClick={() => setAddNutrient(true)} />
+              <Button
+                icon={<PlusCircleFilled />}
+                id="add-nutrient-button"
+                onClick={() => setAddNutrient(true)}
+              />
             ) : (
               <Image src={icon} width={25} />
             )}
@@ -97,6 +101,7 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
                 return (
                   <Input
                     value={field.value}
+                    name={`${fieldName}[${key}].amount.value`}
                     onChange={e => setFieldValue(field.name, e.target.value)}
                     variant="underlined"
                     style={{

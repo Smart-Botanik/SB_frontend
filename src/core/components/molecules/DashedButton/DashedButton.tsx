@@ -5,7 +5,7 @@ import { Button, type ButtonProps } from "antd";
 import styles from "./DashedButton.module.scss";
 
 interface IDashedButtonProps extends Omit<ButtonProps, "type"> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export const DashedButton: React.FC<IDashedButtonProps> = ({

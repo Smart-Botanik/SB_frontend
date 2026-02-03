@@ -37,11 +37,11 @@ const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
 });
 
 export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => {
-  return {
+  return cleanUpObject({
     ...omit(plantDto, ["documentId", "product"]),
     id: plantDto.documentId,
-    product: mapProductDtoToProduct(plantDto.product),
-  };
+    product: plantDto.product ? mapProductDtoToProduct(plantDto.product) : undefined,
+  }) as IPlant;
 };
 
 const mapPlantFormToDto = (plantForm: ICreatePlantRequestDto["plantForm"], diaryId?: string) => {
@@ -108,7 +108,7 @@ export const plantsApi = api.injectEndpoints({
               documentId,
               data: cleanUpObject({
                 title: data.title,
-                product: data.product,
+                product: data.product || null,
                 startedAt: data.startedAt,
                 potType: data.potType,
                 potSize: data.potSize,
@@ -121,15 +121,11 @@ export const plantsApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdatePlantResponseDto): IPlant =>
         mapPlantDtoToPlant(response.data.updatePlant),
-      invalidatesTags: (_result, _error, { documentId, diary }) => {
+      invalidatesTags: (_result, _error, { documentId }) => {
         const tags: Array<{ type: "Plant" | "Diary"; id: string }> = [
           { type: "Plant", id: documentId },
-          { type: "Plant", id: "LIST" },
-          { type: "Diary", id: "LIST" },
         ];
-        if (diary) {
-          tags.push({ type: "Diary", id: diary });
-        }
+
         return tags;
       },
     }),
@@ -147,12 +143,8 @@ export const plantsApi = api.injectEndpoints({
       transformResponse: (response: TDeletePlantResponseDto): TId => ({
         id: response.data.deletePlant.documentId,
       }),
-      invalidatesTags: (_result, _error, { plantId }) => {
-        return [
-          { type: "Plant", id: plantId },
-          { type: "Plant", id: "LIST" },
-          { type: "Diary", id: "LIST" },
-        ];
+      invalidatesTags: (_result, _error, { diaryId }) => {
+        return [{ type: "Diary", id: diaryId }];
       },
     }),
   }),

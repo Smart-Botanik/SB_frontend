@@ -7,14 +7,26 @@ import type { IRegistrationForm } from "@/interfaces";
 
 import { useRegisterMutation } from "@/core/api/userApi";
 import { ELoadingState } from "@/core/enums";
+import { authTransport } from "@/core/api/authTransport";
+import { userSlice } from "@/core/store/userSlice";
 
 export const useRegistration = () => {
   const dispatch = useDispatch();
+  const [userRegister, { isLoading }] = useRegisterMutation();
   const registrationErrorMessage = useAppSelector(state => state.user.creating.errorMessage);
   const isCreating = useAppSelector(state => state.user.creating.status === ELoadingState.PENDING);
   const registration = useCallback(
     (payload: IRegistrationForm) => {
-      // return dispatch(userRegistration(payload));
+      userRegister({
+        username: payload.username,
+        email: payload.email,
+        password: payload.password,
+      }).then(({ data }) => {
+        if (data) {
+          authTransport.setTokens({ accessToken: data?.jwt || "", refreshToken: "" });
+          dispatch(userSlice.actions.setUser(data.user));
+        }
+      });
     },
     [dispatch]
   );

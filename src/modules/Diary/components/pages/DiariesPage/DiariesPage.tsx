@@ -100,6 +100,7 @@ export const DiariesPage = () => {
             current={pagination.page}
             total={pagination.total}
             size="small"
+            showSizeChanger={false}
             onChange={setPage}
           />
         </Flex>

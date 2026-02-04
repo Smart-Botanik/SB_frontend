@@ -1,10 +1,10 @@
-import { FILES_UPLOAD_URL, GRAPHQL_URL } from "@/core/urls";
+import { backendUrls } from "@/core/routing/routes";
 
 import { authTransport } from "./authTransport";
 
 import type { RcFile } from "antd/es/upload";
 
-export interface IUploadedFile {
+interface IUploadedFile {
   id: number;
   documentId?: string;
   name: string;
@@ -12,12 +12,6 @@ export interface IUploadedFile {
   mime: string;
   size: number;
   [key: string]: unknown;
-}
-
-export interface IUploadFileResponse {
-  data: {
-    upload: IUploadedFile;
-  };
 }
 
 /**
@@ -29,7 +23,7 @@ export const uploadFileViaRest = async (file: RcFile | File): Promise<IUploadedF
   formData.append("files", file);
 
   authTransport
-    .post(FILES_UPLOAD_URL, formData)
+    .post(backendUrls.upload, formData)
     .then(response => {
       return response.data;
     })
@@ -37,7 +31,7 @@ export const uploadFileViaRest = async (file: RcFile | File): Promise<IUploadedF
       throw new Error(error.message || "Ошибка загрузки файла");
     });
 
-  const response = await authTransport.post(FILES_UPLOAD_URL, formData);
+  const response = await authTransport.post(backendUrls.upload, formData);
 
   if (response.status !== 200) {
     throw new Error("Ошибка загрузки файла");
@@ -55,15 +49,4 @@ export const uploadFileViaRest = async (file: RcFile | File): Promise<IUploadedF
   }
 
   throw new Error("Неожиданный формат ответа от сервера");
-};
-
-/**
- * Загружает несколько файлов последовательно
- *
- * @param files - Массив файлов для загрузки
- * @returns Promise с массивом загруженных файлов
- */
-export const uploadMultipleFiles = async (files: (RcFile | File)[]): Promise<IUploadedFile[]> => {
-  const uploadPromises = files.map(file => uploadFileToStrapi(file));
-  return Promise.all(uploadPromises);
 };

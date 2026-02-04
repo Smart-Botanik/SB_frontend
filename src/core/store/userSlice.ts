@@ -1,16 +1,7 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { omit } from "../utils";
+import { createSlice } from "@reduxjs/toolkit";
 
-import type {
-  TIAxiosError,
-  IUserStoreState,
-  IUserUpdateRequestDto,
-  ILoginForm,
-  IRegistrationForm,
-} from "@/interfaces";
+import type { IUserStoreState } from "@/interfaces";
 
-import { authTransport } from "@/core/api";
-// import { userService } from "@/core/api";
 import { ELoadingState } from "@/core/enums";
 
 const initialState: IUserStoreState = {
@@ -30,69 +21,6 @@ const initialState: IUserStoreState = {
   },
 };
 
-// export const userLogin = createAsyncThunk("user/login", async (loginPayload: ILoginForm) => {
-//   try {
-//     const { jwt, user } = await userService.login(loginPayload);
-
-//     authTransport.setTokens({
-//       accessToken: jwt,
-//       refreshToken: "",
-//     });
-
-//     return user;
-//   } catch (e) {
-//     const error = e as TIAxiosError;
-//     const message = error.response?.data.message || "";
-
-//     if (error.response?.data.statusCode !== 500) {
-//       throw message;
-//     }
-//   }
-// });
-
-// export const { clearUser, setUser, setEditing } = userSlice.actions;
-
-// export default userSlice.reducer;
-
-// export const userByToken = createAsyncThunk("user/userByToken", async () => {
-//   const user = authTransport.userByToken();
-
-//   return user;
-// });
-
-// export const userRegistration = createAsyncThunk(
-//   "user/registration",
-//   async ({ repeatedPassword, ...createUserPayload }: IRegistrationForm) => {
-//     try {
-//       const { user, jwt } = await userService.createUser(createUserPayload);
-
-//       authTransport.setTokens({
-//         accessToken: jwt,
-//         refreshToken: "",
-//       });
-
-//       return user;
-//     } catch (e) {
-//       const error = e as TIAxiosError;
-//       const message = error.response?.data.message || "";
-
-//       throw message;
-//     }
-//   }
-// );
-
-// export const editUser = createAsyncThunk(
-//   "user/edit",
-//   async (updateUserDto: IUserUpdateRequestDto) => {
-//     await userService.updateUser(updateUserDto);
-//     const userData = omit(updateUserDto, ["oldPassword", "newPassword"]);
-
-//     // initialState.user = userData;
-
-//     return userData;
-//   }
-// );
-
 export const userSlice = createSlice({
   name: "user",
   initialState,
@@ -100,13 +28,9 @@ export const userSlice = createSlice({
     clearUser: state => {
       state.userData = null;
     },
-
-    // Set user data directly
     setUser: (state, action) => {
       state.userData = action.payload;
     },
-
-    // Set editing state (status + optional errorMessage)
     setEditing: (state, action) => {
       state.editing = { ...state.editing, ...action.payload };
     },

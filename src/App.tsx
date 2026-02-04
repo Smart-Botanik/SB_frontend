@@ -6,27 +6,14 @@ import { PersistGate } from "redux-persist/integration/react";
 
 import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/core/components";
 import { persistor, store } from "@/core/store";
+import { routePatterns } from "@/core/routing/routes";
+
 import {
-  ACCOUNT_URL,
-  AUTH_PAGE_URL,
-  CREATE_NOTE_URL,
-  CREATE_DIARY_URL,
-  CREATE_PLANT_URL,
-  EDIT_NOTE_URL,
-  EDIT_DIARY_URL,
-  EDIT_PLANT_URL,
-  INDEX_PAGE,
-  DIARY_URL,
-  DIARIES_URL,
-  PLANT_URL,
-  SEARCH_PAGE_URL,
-} from "@/core/urls";
-import {
+  CreateDiaryForm,
   DiaryPage,
   DiaryPageLayout,
-  CreateDiaryForm,
-  EditDiaryForm,
   DiariesPage,
+  EditDiaryForm,
 } from "@/modules/Diary";
 import { CreatePlantPage, EditPlantPage, PlantPage } from "@/modules/Plants/components/pages";
 import { PlantPageLayout } from "@/modules/Plants/components/templates";
@@ -48,24 +35,24 @@ function App() {
             <UserProvider>
               <Router>
                 <Routes>
-                  <Route path={INDEX_PAGE} element={<NavigateToDiariesPage />} />
-                  <Route path={AUTH_PAGE_URL} element={<LoginPageContainer />} />
+                  <Route path={routePatterns.index} element={<NavigateToDiariesPage />} />
+                  <Route path={routePatterns.auth} element={<LoginPageContainer />} />
 
                   <Route element={<PrivateRoute />}>
                     <Route element={<AppLayout />}>
-                      <Route path={ACCOUNT_URL + "/*"} element={<ProfilePage />} />
-                      <Route path={SEARCH_PAGE_URL} element={<SearchPage />} />
-                      <Route path={DIARIES_URL} element={<DiariesPage />} />
-                      <Route path={CREATE_DIARY_URL} element={<CreateDiaryForm />} />
-                      <Route path={EDIT_DIARY_URL} element={<EditDiaryForm />} />
+                      <Route path={routePatterns.account + "/*"} element={<ProfilePage />} />
+                      <Route path={routePatterns.search} element={<SearchPage />} />
+                      <Route path={routePatterns.diaries} element={<DiariesPage />} />
+                      <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
+                      <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
                       <Route element={<DiaryPageLayout />}>
-                        <Route path={DIARY_URL + "/*"} element={<DiaryPage />} />
-                        <Route path={CREATE_PLANT_URL} element={<CreatePlantPage />} />
-                        <Route path={EDIT_PLANT_URL} element={<EditPlantPage />} />
+                        <Route path={routePatterns.diary + "/*"} element={<DiaryPage />} />
+                        <Route path={routePatterns.plantCreate} element={<CreatePlantPage />} />
+                        <Route path={routePatterns.plantEdit} element={<EditPlantPage />} />
                         <Route element={<PlantPageLayout />}>
-                          <Route path={PLANT_URL} element={<PlantPage />} />
-                          <Route path={CREATE_NOTE_URL} element={<CreateNotePage />} />
-                          <Route path={EDIT_NOTE_URL} element={<EditNotePage />} />
+                          <Route path={routePatterns.plant} element={<PlantPage />} />
+                          <Route path={routePatterns.noteCreate} element={<CreateNotePage />} />
+                          <Route path={routePatterns.noteEdit} element={<EditNotePage />} />
                         </Route>
                       </Route>
                     </Route>

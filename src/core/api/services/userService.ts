@@ -1,8 +1,15 @@
 import { authTransport } from "../authTransport";
 
-import type { IUserResponseDto, IUserUpdateRequestDto, TUserCreateRequestDto, ILoginForm } from "@/interfaces";
+import type {
+  IUserResponseDto,
+  IUserUpdateRequestDto,
+  TUserCreateRequestDto,
+  ILoginForm,
+} from "@/interfaces";
 
-import { REGISTRATION_URL, EDIT_USER_URL, LOGIN_URL } from "@/core/urls";
+const REGISTRATION_URL = "/api/auth/local/register";
+const LOGIN_URL = "/api/auth/local";
+const EDIT_USER_URL = "/api/users/me";
 
 export const userService = {
   createUser: (payload: TUserCreateRequestDto) => {

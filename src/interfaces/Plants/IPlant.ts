@@ -1,6 +1,5 @@
-import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "./IApi";
-import type { TPaginationParams } from "./IApi";
-import type { IProduct, IProductDto } from "./IProduct";
+import type { IGraphQLResponse, IPagination } from "../IApi";
+import type { IProduct, IProductDto } from "../IProduct";
 import type { EPeriod, EPotType } from "@/core/enums";
 
 export interface IPlant {
@@ -13,18 +12,10 @@ export interface IPlant {
   periodDays?: number;
   product?: IProduct;
 }
-
 export interface ITemporaryPlant extends Pick<IPlant, "product"> {
   _tempId: string;
 }
-
-// DTOs
-export interface IPlantDto extends Omit<IPlant, "id" | "product"> {
-  documentId: string;
-  product: IProductDto;
-}
-
-// Request/Response DTOs
+export interface IPlantPreview extends Pick<IPlant, "id" | "title" | "product"> {}
 export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   title?: string;
   startedAt?: string;
@@ -35,11 +26,18 @@ export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   product?: IProduct;
 }
 
-export interface ICreatePlantDto extends Omit<ICreatePlantForm, "product"> {
-  diary?: string;
-  product?: string;
+// DTOs
+export interface IPlantPreviewDto extends Omit<IPlantPreview, "id"> {
+  documentId: string;
+}
+export interface IPlantDto extends Omit<IPlant, "id" | "product"> {
+  documentId: string;
+  product: IProductDto;
 }
 
+// Request/Response DTOs
+
+// Plant / Create
 export interface ICreatePlantRequestDto {
   plantForm: ICreatePlantForm;
   diaryId?: string;
@@ -47,44 +45,23 @@ export interface ICreatePlantRequestDto {
 
 export type TCreatePlantResponseDto = IGraphQLResponse<IPlantDto, "createPlant">;
 
+// Plant - Read (findOne)
 export interface IReadPlantRequestDto {
   plantId?: string;
 }
-
 export type TReadPlantResponseDto = IGraphQLResponse<IPlantDto, "plant">;
 
-export interface IUpdatePlantRequestDto extends ICreatePlantDto {
+// Plant - Update
+export interface IUpdatePlantRequestDto extends Omit<ICreatePlantForm, "product"> {
+  diary?: string;
+  product?: string;
   documentId: string;
 }
-
 export type TUpdatePlantResponseDto = IGraphQLResponse<IPlantDto, "updatePlant">;
 
+// Plant - Delete
 export interface IDeletePlantRequestDto {
-  // diaryId - для инвалидации списка растений в diary
   diaryId: string;
   plantId: string;
 }
-
 export type TDeletePlantResponseDto = IGraphQLResponse<{ documentId: string }, "deletePlant">;
-
-export interface IGetPlantsRequestDto {
-  diaryId: string;
-  pagination: TPaginationParams;
-}
-
-export type TGetPlantsResponseDto = TGraphQLCollectionResponse<IPlantDto, "plants">;
-
-export interface IGetPlantsResponse {
-  plants: IPlant[];
-  pagination: IPagination;
-}
-
-// Deprecated - старый интерфейс
-export interface IPlantPreview {
-  id: string;
-  name: string;
-  breader: {
-    title: string;
-    avatar: string;
-  };
-}

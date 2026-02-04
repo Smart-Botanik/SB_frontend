@@ -24,8 +24,6 @@ export interface IPhoto {
   formats?: IPhotoFormats | null;
 }
 
-export interface IPhotoData extends Omit<IPhoto, "uid"> {}
-
 /** Минимальные поля фото из GraphQL-ответа (notes.photos) */
 export interface IPhotoDto {
   documentId: string;
@@ -38,11 +36,7 @@ export interface IPhotoDto {
   } | null;
 }
 
-export interface IGetPhotoResponseDto {
-  url: string;
-}
-
-export interface IPhotoFormat {
+interface IPhotoFormat {
   name?: string;
   hash?: string;
   ext?: string;

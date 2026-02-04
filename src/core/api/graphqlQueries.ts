@@ -32,16 +32,14 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
       nodes {
         title
         description
-        documentId
         createdAt
+        documentId
+        poster {
+          url
+        }
         plants {
           documentId
           title
-          startedAt
-          potType
-          potSize
-          period
-          periodDays
           product {
             documentId
             name
@@ -91,6 +89,7 @@ export const READ_DIARY_QUERY = gql`
       plants {
         documentId
         startedAt
+        title
         potType
         potSize
         period

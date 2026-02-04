@@ -12,7 +12,7 @@ import type {
   IPlant,
   IPlantDto,
 } from "@/interfaces";
-import { mapPlantDtoToPlant } from "@/core/api/plantsApi";
+import { mapPlantDtoToPlant } from "@/core/utils/plantMappingUtils";
 import { ERoomType } from "@/core/enums";
 
 /**

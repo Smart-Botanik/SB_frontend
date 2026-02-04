@@ -7,11 +7,11 @@ import ImgCrop from "antd-img-crop";
 
 import type { IPhoto } from "@/interfaces";
 import { authTransport } from "@/core/api/authTransport";
-import { FILES_UPLOAD_URL } from "@/core/urls";
+import { backendUrls } from "@/core/routing/routes";
 import type { RcFile } from "antd/es/upload";
 import type { UploadFile } from "antd/es/upload/interface";
 import type { UploadChangeParam } from "antd/lib/upload";
-import { getBase64, getReadyFile, mapPhotosToUploadFiles, normalizeUploadResponse } from "./utils";
+import { getBase64, getReadyFile, normalizeUploadResponse } from "./utils";
 
 interface IPhotoControllerProps {
   photos?: IPhoto[];
@@ -20,56 +20,6 @@ interface IPhotoControllerProps {
 
   onChange?: (photos: IPhoto[]) => void;
 }
-
-// Когда картинка загрузилась, необходимо произвести onChange
-// с тем массивом что уже есть + новая загруженная картинка
-// в formik хранятся загруженные фото (интерфейс IPhoto)
-
-// Проблема:
-// когда загружается картинка, пользователю необходимо показать
-// состояние загрузки, для это необходимо каким-то образом "подмиксовать"
-// айтем с загрузкой в айтемы photos (общий пул фотографий, которые уже загружены).
-
-// Проблема 2:
-// На случай ошибки, нужно так-же "подмиксовать" айтем с ошибкой в массив айтемов photos
-
-// Решение было найдено:
-// айтемы подмиксовываются используя getReadyFile
-
-// Выяснить:
-// Что происходит после вызова onSuccess в колбеке загрузки
-// появляться ли загруженный айтем где ещё кроме колбека handleUpload
-// для обработки загрузки нам хватило handleChange, оказывается что он вызывается дважды
-// для состояния загрузки и для состояния загружен
-
-// Выяснили:
-// handleChange вызывается дважды во время операции загрузки, первый раз для сигнализации isLoading
-// второй раз когда картинка была загружена.
-
-// Решено:
-// Использовать "совместное" api PhotoController и Formik, для предотвращения хранения лишних состояний
-// локальный массив items для PhotoController
-
-// Проблема:
-// Оказалось что в поле формика photos попадает все что попало
-// слишком примиксованное поле, там есть response, originalFileObj, xhr
-// вероятно из этого затем нужно привести к правильному типу и использовать по месту
-// во время сабмита, преобразовать этот примикосованный супертип к типу пригодный для загрузки
-
-// Рассмотреть:
-// Случай редактирования Note
-// ищем как преобразовать тип photos к типу PhotoContoller.
-
-// Изменения
-// Пересмотреть тип PhotoContoller photos: IPhoto[]
-
-// Выяснилось:
-// Примиксованный файл оказался ничем иным как сквозным объектом без мапинга
-// Необходимо:
-// разрешить проблему мапинга, проблема перегонки одних данных в другие
-// функция getReadyFile
-
-// при сабмите отправляем скалярные Id для фото
 
 export const PhotoController: React.FC<IPhotoControllerProps> = ({
   photos = [],
@@ -107,7 +57,7 @@ export const PhotoController: React.FC<IPhotoControllerProps> = ({
       const formData = new FormData();
       formData.append("files", file as RcFile);
 
-      const uploadResponse = await authTransport.post(FILES_UPLOAD_URL, formData);
+      const uploadResponse = await authTransport.post(backendUrls.upload, formData);
       const uploaded = normalizeUploadResponse(uploadResponse);
 
       onSuccess?.(uploaded, file as RcFile);

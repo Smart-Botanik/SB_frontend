@@ -1,47 +1,40 @@
 import React from "react";
 
+import { Tooltip } from "antd";
+
 import { InfoItem } from "@/core/components/molecules";
 
-import indoorIcon from "@/assets/indoor.svg";
-import { EGrowingType } from "@/core/enums";
+import GreenHouseIcon from "@/assets/greenhouse.svg?react";
+import IndoorIcon from "@/assets/indoor.svg?react";
+import OutdoorIcon from "@/assets/outdoor.svg?react";
+import { ERoomType } from "@/core/enums";
 
-
-const getGrowingTypeIcon = (growingType: EGrowingType) => {
-  if (growingType === EGrowingType.INDOOR) {
-    return indoorIcon;
-  }
-
-  return indoorIcon;
+const roomTypeIcons = {
+  [ERoomType.INDOOR]: <IndoorIcon />,
+  [ERoomType.OUTDOOR]: <OutdoorIcon />,
+  [ERoomType.GREENHOUSE]: <GreenHouseIcon />,
 };
 
-const getGrowingTypeTranslation = (growingType: EGrowingType) => {
-  if (growingType === EGrowingType.INDOOR) {
-    return "В помещении";
-  }
-
-  if (growingType === EGrowingType.OUTDOOR) {
-    return "На улице";
-  }
-
-  if (growingType === EGrowingType.GREENHOUSE) {
-    return "Greenhouse";
-  }
-
-  return "В помещении";
+const roomTypeTranslations = {
+  [ERoomType.INDOOR]: "В помещении",
+  [ERoomType.OUTDOOR]: "Под солнцем",
+  [ERoomType.GREENHOUSE]: "Теплица",
 };
 
-interface GrowingTypeItemProps {
-  growingType: EGrowingType;
+interface RoomTypeItemProps {
+  roomType: ERoomType;
 }
 
-export const GrowingTypeItem: React.FC<GrowingTypeItemProps> = ({
-  growingType,
-}) => {
+export const RoomTypeInfoItem: React.FC<RoomTypeItemProps> = ({ roomType }) => {
   return (
-    <InfoItem
-      icon={getGrowingTypeIcon(growingType)}
-      title="Тип помещения"
-      subTitle={getGrowingTypeTranslation(growingType)}
-    />
+    <Tooltip title="Тип помещения">
+      <div>
+        <InfoItem
+          iconSlot={roomTypeIcons[roomType]}
+          title={roomTypeTranslations[roomType]}
+          subTitle="Тип помещения"
+        />
+      </div>
+    </Tooltip>
   );
 };

@@ -1,12 +1,12 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
-import { GRAPHQL_URL } from "../../urls";
+import { backendUrls } from "@/core/routing/routes";
 import { authTransport } from "../authTransport";
 
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: GRAPHQL_URL,
+  baseUrl: backendUrls.graphql,
   prepareHeaders: headers => {
     const token = authTransport.getToken();
 

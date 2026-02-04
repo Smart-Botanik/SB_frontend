@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export interface IPlantContextValue {
+interface IPlantContextValue {
   /**
    * Дата начала растения для расчета дней и недель
    */

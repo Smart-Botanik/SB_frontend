@@ -3,7 +3,7 @@ import XHRAdapter from "@pollyjs/adapter-xhr";
 import { Polly } from "@pollyjs/core";
 import LocalStoragePersister from "@pollyjs/persister-local-storage";
 
-import { SIGN_IN_WITH_EMAIL_URL, SIGN_IN_WITH_LOGIN } from "@/core/urls";
+import { backendUrls } from "@/core/routing/routes";
 
 import { tokensMock } from "@/core/api/dev/mocks";
 
@@ -19,11 +19,11 @@ export const setupDevServer = () => {
   });
 
   // work with user
-  server.post(SIGN_IN_WITH_EMAIL_URL).intercept((req, res) => {
+  server.post(backendUrls.auth.signInByEmail).intercept((req, res) => {
     res.status(200).json(tokensMock);
   });
 
-  server.post(SIGN_IN_WITH_LOGIN).intercept((req, res) => {
+  server.post(backendUrls.auth.signInByLogin).intercept((req, res) => {
     res.status(200).json(tokensMock);
   });
 };

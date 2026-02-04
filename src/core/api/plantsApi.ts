@@ -8,15 +8,11 @@ import {
   UPDATE_PLANT_MUTATION,
 } from "./graphqlQueries";
 
-import type { IBrandDto } from "@/interfaces/IBrand";
-import type { IProduct, IProductDto } from "@/interfaces/IProduct";
-
 import type { TId } from "@/interfaces";
 import type {
   ICreatePlantRequestDto,
   IDeletePlantRequestDto,
   IPlant,
-  IPlantDto,
   IReadPlantRequestDto,
   IUpdatePlantRequestDto,
   TCreatePlantResponseDto,
@@ -24,38 +20,7 @@ import type {
   TReadPlantResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
-
-const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
-  ...omit(brandDto, "documentId"),
-  id: brandDto.documentId,
-});
-
-const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
-  ...omit(productDto, "documentId"),
-  id: productDto.documentId,
-  brand: mapBrandDtoToBrand(productDto.brand),
-});
-
-export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => {
-  return cleanUpObject({
-    ...omit(plantDto, ["documentId", "product"]),
-    id: plantDto.documentId,
-    product: plantDto.product ? mapProductDtoToProduct(plantDto.product) : undefined,
-  }) as IPlant;
-};
-
-const mapPlantFormToDto = (plantForm: ICreatePlantRequestDto["plantForm"], diaryId?: string) => {
-  return cleanUpObject({
-    diary: diaryId,
-    title: plantForm.title,
-    product: plantForm.product?.id,
-    startedAt: plantForm.startedAt,
-    potType: plantForm.potType,
-    potSize: plantForm.potSize,
-    period: plantForm.period,
-    periodDays: plantForm.periodDays,
-  });
-};
+import { mapPlantDtoToPlant, mapPlantFormToDto } from "../utils/plantMappingUtils";
 
 export const plantsApi = api.injectEndpoints({
   endpoints: build => ({

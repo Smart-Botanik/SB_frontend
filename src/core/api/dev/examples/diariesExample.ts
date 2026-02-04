@@ -1,5 +1,6 @@
 import { generateNotes } from "./notesExamples";
 import { generateProduct } from "./productsExample";
+import { generatePlantPreview } from "./plantsExamples";
 
 import type { IDiary, IDiaryPreview } from "@/interfaces";
 
@@ -14,18 +15,18 @@ export const generateDiaryData = (diaryData: Partial<IDiary>) => ({
 export const generateDiaryPreview = (diary: Partial<IDiaryPreview> = {}) =>
   generateDiaryData({
     id: "diary-id-1",
+    plants: [],
     ...diary,
   });
 
 export const generateDiary = (diary: Partial<IDiary> = {}) =>
   generateDiaryData({
-    plants: [generateProduct({})],
+    plants: [generatePlantPreview({})],
     // vegetationLamps: [generateProduct({})],
     // bloomLamps: [generateProduct({})],
     // ventilationFans: [generateProduct({})],
     // airConditioners: [generateProduct({})],
     // airFilters: [generateProduct({})],
-    substrates: [generateProduct({})],
 
     ...diary,
   });

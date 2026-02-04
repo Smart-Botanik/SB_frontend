@@ -28,14 +28,12 @@ import type {
   IPhotoDto,
   IProduct,
   IProductDto,
-  ISolution,
   IUpdateNoteRequestDto,
-  IWateringItem,
-  IWateringItemDto,
   TCreateNoteResponseDto,
   TGetLastNoteResponseDto,
   TGetNotesResponseDto,
 } from "@/interfaces";
+import type { ISolution, IWateringItem, IWateringItemDto } from "@/interfaces/Notes/IWatering";
 
 const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
   ...omit(brandDto, "documentId"),

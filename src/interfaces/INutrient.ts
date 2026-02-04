@@ -8,14 +8,6 @@ export interface INutrientItem {
   product: IProduct | null;
 }
 
-export interface INutrientItemRequestDto {
-  id: string;
-  nutrient_amount: IRecord<ENutrientUnit>;
-  watering_amount: IRecord<EVolumeUnit>;
-  // represent ID
-  product: string;
-}
-
 export interface INutrientItemDto {
   id: string;
   nutrient_amount: IRecord<ENutrientUnit>;

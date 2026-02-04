@@ -11,7 +11,7 @@ import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
 import { useAppRouter } from "@/core/hooks";
-import { buildUpDiaryPageUrl } from "@/core/utils";
+import { routes } from "@/core/routing/routes";
 import { useDiaries } from "@/modules/Diary/hooks";
 
 const DiariesLoading: React.FC = () => {
@@ -56,7 +56,7 @@ export const DiariesPage = () => {
           diaries?.map(diary => {
             return (
               <div className={styles.diaryItem} key={diary.id}>
-                <NavLink to={buildUpDiaryPageUrl(diary.id)}>
+                <NavLink to={routes.diary(diary.id)}>
                   <Card title={diary.title} variant="borderless" hoverable>
                     <div>
                       <Flex vertical>

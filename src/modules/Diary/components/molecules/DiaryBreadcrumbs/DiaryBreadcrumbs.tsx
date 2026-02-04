@@ -7,7 +7,7 @@ import { Breadcrumb, Skeleton } from "antd";
 import styles from "./DiaryBreadcrumbs.module.scss";
 
 import { useAppRouter, useEditNote, usePlant } from "@/core/hooks";
-import { matchNoteCreate, matchNoteEdit } from "@/core/utils";
+import { matchNoteCreate, matchNoteEdit } from "@/core/routing/urlUtils";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
 export const DiaryBreadcrumbs: React.FC = () => {
@@ -97,8 +97,8 @@ export const DiaryBreadcrumbs: React.FC = () => {
       const noteTitle = isCreatingNote
         ? "Создание заметки"
         : isEditingNote
-        ? "Редактирование заметки"
-        : note?.title || "Заметка";
+          ? "Редактирование заметки"
+          : note?.title || "Заметка";
 
       items.push({
         title: (

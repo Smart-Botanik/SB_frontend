@@ -1,5 +1,5 @@
 import type { IPagination, TGraphQLCollectionResponse } from "./IApi";
-import type { IMediaSrc } from "./IStrapiApi";
+import type { IMediaSrc } from "./IApi";
 import type { EBrandCategory } from "@/core/enums";
 
 export interface IBrand {
@@ -16,10 +16,6 @@ export interface IBrandDto extends Omit<IBrand, "id"> {
 export interface IReadBrandsDto {
   query: string;
   category?: EBrandCategory;
-}
-
-export interface IBrands {
-  brands: IBrand[];
 }
 
 export type TReadBrandsResponseDto = TGraphQLCollectionResponse<IBrandDto, "brands">;

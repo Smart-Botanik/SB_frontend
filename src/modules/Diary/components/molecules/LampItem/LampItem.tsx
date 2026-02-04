@@ -1,9 +1,8 @@
 import React from "react";
 
+import { Tooltip } from "antd";
+
 import { InfoItem } from "@/core/components/molecules";
-
-// import { useProductPreview } from "../../../hooks";
-
 import type { IProduct } from "@/interfaces";
 
 import dnatSvg from "@/assets/dnat_lamp.svg";
@@ -38,6 +37,14 @@ const getPeriodColor = (period: EPeriod) => {
   }
 };
 
+const getPeriodTooltipText = (period: EPeriod) => {
+  if (period === EPeriod.VEGA) {
+    return "Лампы для вегетации";
+  }
+
+  return "Лампы для цветения";
+};
+
 export const LampItem: React.FC<ILampItemProps> = ({ product, period }) => {
   const lampPreview = {
     ...product,
@@ -49,14 +56,19 @@ export const LampItem: React.FC<ILampItemProps> = ({ product, period }) => {
   const lampType = lampPreview.props?.type;
   const lampPower = lampPreview.props?.power;
   const periodColor = getPeriodColor(period);
+  const periodTooltipText = getPeriodTooltipText(period);
 
   return (
-    <InfoItem
-      icon={getIconSrc(lampType)}
-      title={`${lampPreview.name} ${lampType}/${lampPower}`}
-      subTitle={product?.brand?.name || ""}
-      labelText={period === EPeriod.VEGA ? "Вега" : "Цвет"}
-      labelColor={periodColor}
-    />
+    <Tooltip title={periodTooltipText}>
+      <div>
+        <InfoItem
+          icon={getIconSrc(lampType)}
+          title={`${lampPreview.name} ${lampType}/${lampPower}`}
+          subTitle={product?.brand?.name || ""}
+          labelText={period === EPeriod.VEGA ? "Вега" : "Цвет"}
+          labelColor={periodColor}
+        />
+      </div>
+    </Tooltip>
   );
 };

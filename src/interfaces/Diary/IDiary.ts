@@ -1,7 +1,13 @@
-import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "./IApi";
-import type { IPlant, IPlantDto, ITemporaryPlant } from "./IPlant";
-import type { IProduct, IProductDto } from "./IProduct";
-import type { IMediaSrc } from "./IStrapiApi";
+import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
+import type {
+  IPlant,
+  IPlantDto,
+  IPlantPreviewDto,
+  IPlantPreview,
+  ITemporaryPlant,
+} from "../Plants/IPlant";
+import type { IProduct, IProductDto } from "../IProduct";
+import type { IMediaSrc } from "../IApi";
 import type { ERoomType, EWateringType } from "@/core/enums";
 
 export interface IDiary {
@@ -20,21 +26,18 @@ export interface IDiary {
   wateringType: EWateringType;
   // substrates: IProduct[];
   roomType: ERoomType;
-
-  // photos: IPhoto[];
 }
 
-export interface IDiaryPreview
-  extends Pick<IDiary, "id" | "title" | "createdAt" | "description" | "poster"> {
-  plants: IPlant[];
+export interface IDiaryPreview extends Pick<
+  IDiary,
+  "id" | "title" | "description" | "createdAt" | "poster"
+> {
+  plants: IPlantPreview[];
 }
 
-export interface IDiaryPage extends IDiary {
-  nutrients: IProduct[];
-}
-
-export interface ICreateDiaryForm
-  extends Partial<Omit<IDiary, "id" | "createdAt" | "poster" | "plants">> {
+export interface ICreateDiaryForm extends Partial<
+  Omit<IDiary, "id" | "createdAt" | "poster" | "plants">
+> {
   title?: string;
   description?: string;
   roomType?: ERoomType;
@@ -45,17 +48,11 @@ export interface ICreateDiaryForm
   wateringType?: EWateringType;
 }
 
-export interface ICreateDiaryFormDto
-  extends Omit<ICreateDiaryForm, "bloomLamps" | "vegetationLamps" | "plants"> {
-  bloomLamps: string[];
-  vegetationLamps: string[];
-  plants: string[];
-}
-
-// DTOs
-
-export interface IDiaryDto
-  extends Omit<IDiary, "id" | "bloomLamps" | "vegetationLamps" | "plants"> {
+// Diary - DTOs and requests
+export interface IDiaryDto extends Omit<
+  IDiary,
+  "id" | "bloomLamps" | "vegetationLamps" | "plants"
+> {
   documentId: string;
   bloomLamps: IProductDto[];
   vegetationLamps: IProductDto[];
@@ -64,42 +61,48 @@ export interface IDiaryDto
 }
 
 export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id" | "plants"> {
-  plants: IPlantDto[];
+  plants: IPlantPreviewDto[];
   documentId: string;
 }
 
-export type TGetDiariesPreviewsResponseDto = TGraphQLCollectionResponse<
-  IDiaryPreviewDto,
-  "diaries"
->;
-
-export interface IGetDiariesPreviewsResponse {
-  diaries: IDiaryPreview[];
-  pagination: IPagination;
-}
-
-export interface ICreateDiaryDto
-  extends Omit<ICreateDiaryForm, "bloomLamps" | "vegetationLamps" | "plants"> {
+// Diary - Create
+export interface ICreateDiaryDto extends Omit<
+  ICreateDiaryForm,
+  "bloomLamps" | "vegetationLamps" | "plants"
+> {
   bloomLamps: string[];
   vegetationLamps: string[];
   // substrates: string[];
   plants: string[];
 }
-
 export interface ICreateDiaryRequestDto {
   diaryForm: ICreateDiaryForm;
 }
-
 export type TCreateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "createDiary">;
+
+// Diary - Read
+export type TGetDiariesPreviewsResponseDto = TGraphQLCollectionResponse<
+  IDiaryPreviewDto,
+  "diaries"
+>;
+export interface IGetDiariesPreviewsResponse {
+  diaries: IDiaryPreview[];
+  pagination: IPagination;
+}
 
 export interface IReadDiaryRequestDto {
   diaryId?: string;
 }
 export type TReadDiaryResponseDto = IGraphQLResponse<IDiaryDto, "diary">;
+
+// Diary - Update
 export interface IUpdateDiaryRequestDto extends ICreateDiaryDto {
   documentId: string;
 }
 export type TUpdateDiaryResponseDto = IGraphQLResponse<IDiaryDto, "updateDiary">;
+
+// Diary - Delete
 export interface IDeleteDiaryRequestDto {
   diaryId: string;
 }
+export type TDeleteDiaryResponseDto = IGraphQLResponse<IDiaryDto, "deleteDiary">;

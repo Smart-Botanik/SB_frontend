@@ -13,8 +13,8 @@ import type { MenuProps } from "antd";
 import { api, authTransport } from "@/core/api";
 import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
 import { userSlice } from "@/core/store";
-import { INDEX_PAGE } from "@/core/urls";
 
 const CONTAINER_WIDTH = 640;
 
@@ -88,7 +88,7 @@ export const AppLayout: React.FC = () => {
     >
       <Layout.Header color="green" className={styles.header}>
         <Flex justify="space-between" align="center">
-          <Link to={INDEX_PAGE}>
+          <Link to={routes.index()}>
             <Typography.Text className={styles.title}>Growing-APP</Typography.Text>
           </Link>
           <Flex gap={8}>

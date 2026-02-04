@@ -2,11 +2,7 @@ import type { IProduct } from "@/interfaces";
 
 import { EBrandCategory, EProductCategory } from "@/core/enums";
 
-// import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
-
-export const generateProduct = (
-  sectionItem: Partial<IProduct> = {}
-): IProduct => ({
+export const generateProduct = (sectionItem: Partial<IProduct> = {}): IProduct => ({
   id: "product-section-id-1",
   name: "AK Auto",
   avatar: { url: "https://example.com/avatar.png" },
@@ -20,9 +16,7 @@ export const generateProduct = (
   ...sectionItem,
 });
 
-export const generateProductPreview = (
-  fields: Partial<IProduct> = {}
-) => {
+export const generateProductPreview = (fields: Partial<IProduct> = {}) => {
   return generateProduct(fields);
 };
 

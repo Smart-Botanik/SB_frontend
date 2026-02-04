@@ -3,33 +3,13 @@ import type {
   TGraphQLCollectionResponse,
   IPagination,
   IGraphQLResponse,
-} from "./IApi";
-import type { IFileDto } from "./IFileDto";
-import type { INutrientItem, INutrientItemDto } from "./INutrient";
-import type { IPhoto, IPhotoData } from "./IPhoto";
-import type { ITag } from "./ITag";
-import type { TTdsRecord, ITemperatureRecord, IVolumeRecord, TPhRecord } from "./Records";
+} from "../IApi";
+import type { IFileDto } from "../IFileDto";
+import type { IPhoto } from "../IPhoto";
+import type { ITag } from "../ITag";
+import type { ITemperatureRecord } from "../Records";
 import type { EPeriod, ETemperatureUnit, ETrainingType } from "@/core/enums";
-
-export interface ISolution {
-  ph?: TPhRecord;
-  tds?: TTdsRecord;
-  volume?: IVolumeRecord;
-}
-
-export interface IWateringItem {
-  id: string;
-  createdAt: string;
-  // ex: 00:00 AM
-  createdTime: string;
-  nutrients: INutrientItem[];
-  solution: ISolution;
-  drainage: ISolution;
-}
-
-export interface IWateringItemDto extends Omit<IWateringItem, "nutrients"> {
-  nutrients: INutrientItemDto[];
-}
+import type { IWateringItem, IWateringItemDto } from "./IWatering";
 
 export interface INote {
   id: string;
@@ -61,18 +41,6 @@ export interface INoteDto extends Omit<INote, "id" | "photos" | "plant" | "water
   };
   documentId: string;
   watering: IWateringItemDto[];
-}
-
-export type TNotePreview = Pick<
-  INote,
-  "id" | "dayOrder" | "period" | "weekOrder" | "title" | "humidity"
->;
-
-export interface INotePreviewDto extends Omit<TNotePreview, "id"> {
-  documentId: string;
-  plant: {
-    documentId: string;
-  };
 }
 
 export interface INoteForm extends Partial<
@@ -107,29 +75,15 @@ export interface INoteForm extends Partial<
 
   photos?: IPhoto[];
 }
-export interface INoteFormWithReadyPhotos extends Omit<INoteForm, "photos"> {
-  photos?: IPhotoData[];
-}
 
+// Note - Create
 export interface ICreateNoteRequestDto {
   plantId: string;
   noteForm: INoteForm;
 }
-
 export type TCreateNoteResponseDto = IGraphQLResponse<{ documentId: string }, "createNote">;
 
-export interface IUpdateNoteRequestDto {
-  plantId: string;
-  noteId: string;
-  noteForm: INoteForm;
-}
-
-export type TUpdateNoteResponseDto = IGraphQLResponse<INoteDto, "updateNote">;
-
-export interface IDeleteNoteDto {
-  noteId: string;
-}
-
+// Note - Read
 export interface IGetNotesRequestDto {
   plantId: string;
   pagination: TPaginationParams;
@@ -149,4 +103,16 @@ export interface IGetLastNoteRequestDto {
 export type TGetLastNoteResponseDto = TGraphQLCollectionResponse<INoteDto, "notes">;
 export interface IGetLastNoteResponse {
   lastNote: INote | undefined;
+}
+
+// Note - Update
+export interface IUpdateNoteRequestDto {
+  plantId: string;
+  noteId: string;
+  noteForm: INoteForm;
+}
+
+// Note - Delete
+export interface IDeleteNoteDto {
+  noteId: string;
 }

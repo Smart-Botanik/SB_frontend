@@ -1,5 +1,5 @@
 import type { ICommonStore } from "./ICommonStore";
-import type { IDiary } from "./IDiary";
+import type { IDiary } from "./Diary/IDiary";
 import type { ILoadingStatus } from "./ILoading";
 import type { IPlantsStoreState } from "./IPlantsStore";
 import type { ITag } from "./ITag";

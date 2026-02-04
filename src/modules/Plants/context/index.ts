@@ -1,1 +1,1 @@
-export { PlantContext, usePlantContext, type IPlantContextValue } from "./PlantContext";
+export { PlantContext, usePlantContext } from "./PlantContext";

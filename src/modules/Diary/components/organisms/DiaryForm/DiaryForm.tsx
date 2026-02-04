@@ -1,15 +1,14 @@
-import React, { useEffect } from "react";
+import React from "react";
 
 import { Button, Divider, Input as AntdInput, Alert, Form as AntdForm } from "antd";
 import classNames from "classnames";
-import { Form, Formik, Field, type FieldProps, useFormikContext } from "formik";
+import { Form, Formik, Field, type FieldProps } from "formik";
 
 import { WateringTypeSelect } from "../../molecules";
 import { AddAirFilter } from "../AddAirFilter";
 import { AddGrowTentBar } from "../AddGrowTentBar";
 import { AddLampsBar } from "../AddLampsBar";
 import { AddPlantBar } from "../AddPlantBar";
-// import { AddSubstrateBar } from "../AddSubstrateBar";
 import { AddVentilationBar } from "../AddVentilationBar";
 
 import styles from "./DiaryForm.module.scss";

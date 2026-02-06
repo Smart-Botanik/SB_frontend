@@ -40,6 +40,10 @@ const getDefaultIcon = (productCategory: EProductCategory) => {
 };
 
 export const ProductLabel: React.FC<IProductLabelProps> = ({ product }) => {
+  if (!product) {
+    return null;
+  }
+
   return (
     <InfoItem
       icon={product?.brand?.avatar?.url || getDefaultIcon(product.category)}

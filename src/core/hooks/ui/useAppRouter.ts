@@ -72,19 +72,12 @@ export const useAppRouter = () => {
     [navigate]
   );
 
-  const goToPlantPageViaParams = useCallback(() => {
-    navigate(routes.plant(diaryId || "", plantId || ""));
-  }, [navigate, diaryId, plantId]);
-
   const goToEditPlantPage = useCallback(
     (diaryId: string, plantId: string) => {
       navigate(routes.plantEdit(diaryId, plantId));
     },
     [navigate]
   );
-  const goToEditPlantPageViaParams = useCallback(() => {
-    navigate(routes.plantEdit(diaryId || "", plantId || ""));
-  }, [navigate, diaryId, plantId]);
 
   const goToCreatePlantPage = useCallback(
     (diaryId: string) => {
@@ -92,6 +85,14 @@ export const useAppRouter = () => {
     },
     [navigate]
   );
+
+  const goToEditPlantPageViaParams = useCallback(() => {
+    navigate(routes.plantEdit(diaryId || "", plantId || ""));
+  }, [navigate, diaryId, plantId]);
+
+  const goToPlantPageViaParams = useCallback(() => {
+    navigate(routes.plant(diaryId || "", plantId || ""));
+  }, [navigate, diaryId, plantId]);
 
   // user
   const goToAuth = useCallback(() => {

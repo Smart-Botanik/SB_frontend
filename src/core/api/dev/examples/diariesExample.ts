@@ -1,5 +1,3 @@
-import { generateNotes } from "./notesExamples";
-import { generateProduct } from "./productsExample";
 import { generatePlantPreview } from "./plantsExamples";
 
 import type { IDiary, IDiaryPreview } from "@/interfaces";

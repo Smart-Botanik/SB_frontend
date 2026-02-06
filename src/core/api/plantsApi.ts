@@ -56,10 +56,7 @@ export const plantsApi = api.injectEndpoints({
         id: response.data.createPlant.documentId,
       }),
       invalidatesTags: (_result, _error, { diaryId }) => {
-        return [
-          { type: "Plant", id: "LIST" },
-          { type: "Diary", id: diaryId },
-        ];
+        return [{ type: "Diary", id: diaryId }];
       },
     }),
     updatePlant: build.mutation<IPlant, IUpdatePlantRequestDto>({
@@ -86,12 +83,11 @@ export const plantsApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdatePlantResponseDto): IPlant =>
         mapPlantDtoToPlant(response.data.updatePlant),
-      invalidatesTags: (_result, _error, { documentId }) => {
-        const tags: Array<{ type: "Plant" | "Diary"; id: string }> = [
+      invalidatesTags: (_result, _error, { documentId, diary }) => {
+        return [
+          { type: "Diary", id: diary },
           { type: "Plant", id: documentId },
         ];
-
-        return tags;
       },
     }),
     deletePlant: build.mutation<TId, IDeletePlantRequestDto>({

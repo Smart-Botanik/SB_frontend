@@ -414,7 +414,7 @@ export async function setupNotesListMocks(
                 createdAt: new Date().toISOString(),
                 dayOrder: note.dayOrder,
                 weekOrder: note.weekOrder,
-                period: "vega",
+                period: "vegetation",
                 diary: { documentId: diaryId },
                 watering: [],
                 tags: [],
@@ -433,28 +433,3 @@ export async function setupNotesListMocks(
     await route.continue();
   });
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

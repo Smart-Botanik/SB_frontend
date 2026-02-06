@@ -9,6 +9,7 @@ import type { INote } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { PeriodTag } from "@/core/components/atoms";
+import { periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
 
@@ -52,7 +53,9 @@ export const NoteHeader: React.FC<INoteHeaderProps> = ({ note, onDelete }) => {
               {note.weekOrder && <Typography.Text>{note.weekOrder} Неделя.</Typography.Text>}
             </Flex>
           </Typography.Title>
-          <PeriodTag color={note.period as EPeriod}>{note.period}</PeriodTag>
+          <PeriodTag color={note.period as EPeriod}>
+            {periodTranslations[note.period as EPeriod] || note.period}
+          </PeriodTag>
         </Flex>
       </Flex>
       <Dropdown

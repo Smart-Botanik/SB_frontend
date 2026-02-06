@@ -10,5 +10,4 @@ export * from "./renameProp";
 
 export * from "./date";
 export * from "./units";
-export * from "./urls";
 export * from "./form";

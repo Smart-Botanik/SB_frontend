@@ -25,6 +25,23 @@ export default tseslint.config([
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/core/api/dev/examples", "@/core/api/dev/examples/*"],
+              message:
+                "`@/core/api/dev/examples` must be used only in dev scope (inside `src/core/api/dev/**`).",
+            },
+            {
+              group: ["@/core/api/dev", "@/core/api/dev/*"],
+              message:
+                "`@/core/api/dev` is dev-only and must not be imported from production code.",
+            },
+          ],
+        },
+      ],
       "import/order": [
         "error",
         {
@@ -124,6 +141,29 @@ export default tseslint.config([
         },
       ],
       "sort-imports": "off",
+    },
+  },
+  {
+    files: ["src/core/api/dev/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": "off",
+    },
+  },
+  {
+    files: ["src/core/api/index.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["./dev", "./dev/*"],
+              message:
+                "Dev-only module `./dev` must not be re-exported from `src/core/api/index.ts`.",
+            },
+          ],
+        },
+      ],
     },
   },
   ...tseslint.configs.recommended,

@@ -537,28 +537,6 @@ export const CREATE_PLANT_MUTATION = gql`
   mutation CreatePlantMutation($data: PlantInput!) {
     createPlant(data: $data) {
       documentId
-      title
-      startedAt
-      potType
-      potSize
-      period
-      periodDays
-      product {
-        documentId
-        name
-        category
-        avatar {
-          url
-        }
-        brand {
-          documentId
-          name
-          avatar {
-            url
-          }
-          category
-        }
-      }
     }
   }
 `;
@@ -567,28 +545,6 @@ export const UPDATE_PLANT_MUTATION = gql`
   mutation UpdatePlantMutation($documentId: ID!, $data: PlantInput!) {
     updatePlant(documentId: $documentId, data: $data) {
       documentId
-      title
-      startedAt
-      potType
-      potSize
-      period
-      periodDays
-      product {
-        documentId
-        name
-        category
-        avatar {
-          url
-        }
-        brand {
-          documentId
-          name
-          avatar {
-            url
-          }
-          category
-        }
-      }
     }
   }
 `;

@@ -2,9 +2,7 @@ import dayjs from "dayjs";
 
 import { generateProduct } from "./productsExample";
 import { tagsExample } from "./tagsExample";
-import {
-  generateTemperatureRecord,
-} from "./unitExamples";
+import { generateTemperatureRecord } from "./unitExamples";
 
 import type { INote, INoteForm } from "@/interfaces";
 
@@ -17,11 +15,10 @@ import {
   EVolumeUnit,
 } from "@/core/enums";
 
-
 export const generateNote = (fields: Partial<INote> = {}): INote => ({
   id: "note-id-1",
-  diary: {
-    id: "diary-id-1"
+  plant: {
+    id: "plant-id-1",
   },
   title: "Note Title 1",
   createdAt: "2023-12-01T15:10:03+03:00",
@@ -50,8 +47,8 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
               id: "brand-simplex",
               name: "Simplex",
               category: EBrandCategory.NUTRIENT,
-              avatar: { url: "" }
-            }
+              avatar: { url: "" },
+            },
           }),
           amount: { value: 2, unit: ENutrientUnit.MLL },
         },
@@ -63,8 +60,8 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
               id: "brand-simplex",
               name: "Simplex",
               category: EBrandCategory.NUTRIENT,
-              avatar: { url: "" }
-            }
+              avatar: { url: "" },
+            },
           }),
           amount: { value: 2, unit: ENutrientUnit.MLL },
         },

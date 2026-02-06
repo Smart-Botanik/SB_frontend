@@ -4,7 +4,7 @@ import { useReadPlantQuery } from "@/core/api";
 
 export const usePlant = () => {
   const { plantId } = useParams();
-  const { data: plant, isLoading } = useReadPlantQuery({ plantId: plantId ?? "" }, { skip: !plantId });
+  const { data: plant, isLoading } = useReadPlantQuery({ plantId: plantId ?? "" });
 
   return {
     plantId,

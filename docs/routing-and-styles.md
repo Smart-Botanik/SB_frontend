@@ -1,6 +1,6 @@
 # Routing and Layout Rules
 
-- Outlet используется только в компонентах *Layout*.
+- Outlet используется только в компонентах _Layout_.
 - Для вложенных маршрутов используйте Layout-компоненты с `<Outlet />`.
 
 # Debug Styles
@@ -29,7 +29,7 @@ const handleConfirmDeleteDiary = useCallback(() => {
 }, [deleteDiary, diaryId, resetDeleteDiaryId, goToDiariesPage]);
 ```
 
-# Query Hooks: UseCreate*
+# Query Hooks: UseCreate\*
 
 - В хуках вида `useCreateDiary`, `useCreatePlant`, `useCreateNote` и похожих
   размещаем только логику, связанную с самим запросом и подготовкой данных
@@ -40,3 +40,10 @@ const handleConfirmDeleteDiary = useCallback(() => {
   `handler` на уровне компонента: он вызывает хук и затем выполняет редирект.
 - Цель: хук остается чистым и переиспользуемым, а побочные эффекты явно
   видны в месте, где они реально используются.
+
+# Dev-only API examples
+
+- `frontend/src/core/api/dev/examples/**` — это dev-утилиты/фабрики данных для локальной разработки.
+- Импорты из `@/core/api/dev/examples/**` разрешены только внутри dev-области: `frontend/src/core/api/dev/**`.
+- Модуль `@/core/api/dev/**` не должен использоваться из production-кода.
+- Dev-модули не должны реэкспортироваться из публичных barrel-файлов (например, `frontend/src/core/api/index.ts`).

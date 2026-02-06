@@ -1,5 +1,7 @@
 import React, { useCallback } from "react";
 
+import { useParams } from "react-router-dom";
+
 import { Modal } from "antd";
 
 import type { IPlant } from "@/interfaces";
@@ -22,18 +24,19 @@ export const DeletePlantModal: React.FC<IDeletePlantModalProps> = ({
   onConfirm,
   onClose,
 }) => {
+  const { diaryId } = useParams();
   const [deletePlant, { isLoading, isError }] = useDeletePlantMutation();
   const plantName = plant?.title ? ` "${plant?.title}"` : `"${plant?.product?.name}"`;
 
   const handleConfirmDelete = useCallback(() => {
-    if (plant) {
-      deletePlant({ plantId: plant.id })
+    if (plant && diaryId) {
+      deletePlant({ diaryId, plantId: plant.id })
         .unwrap()
         .then(() => {
           onConfirm();
         });
     }
-  }, [deletePlant, onConfirm, plant]);
+  }, [deletePlant, diaryId, onConfirm, plant]);
 
   return (
     <Modal

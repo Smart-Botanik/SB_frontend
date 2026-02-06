@@ -91,34 +91,45 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, dis
     }
   }, [plantToDelete, handleRemoveFromForm, closeDeleteModal]);
 
-  const items =
-    plants?.map((plant: IPlant | ITemporaryPlant) => {
-      // Используем временный ID для key, если это ITemporaryPlant, иначе обычный ID из IPlant
-      const key = "_tempId" in plant ? plant._tempId : plant.id;
-      // Определяем статус: сохраненное растение или новое
-      const isSaved = !("_tempId" in plant);
-      // Иконка статуса: CheckCircleOutlined для сохраненного, PlusCircleOutlined для нового
-      const statusIcon = isSaved ? (
-        <CheckCircleOutlined style={{ color: "#52c41a" }} />
-      ) : (
-        <PlusCircleOutlined style={{ color: "#1890ff" }} />
-      );
-      // Текст для tooltip в зависимости от статуса
-      const statusIconTooltip = isSaved
-        ? "Растение сохранено в базе данных. При удалении будет выполнено удаление из базы данных."
-        : "Новое растение. Будет создано при сохранении дневника. Можно удалить без подтверждения.";
+  const isReactElement = (value: unknown): value is React.ReactElement => {
+    return React.isValidElement(value);
+  };
 
-      return (
-        <ProductsBar.Item
-          key={key}
-          item={plant.product}
-          onRemove={() => handleRemove(plant)}
-          statusIcon={statusIcon}
-          statusIconTooltip={statusIconTooltip}
-          removeButtonId={`remove-plant-btn-${key}`}
-        />
-      );
-    }) || [];
+  const items =
+    plants
+      ?.map((plant: IPlant | ITemporaryPlant) => {
+        // Используем временный ID для key, если это ITemporaryPlant, иначе обычный ID из IPlant
+        const key = "_tempId" in plant ? plant._tempId : plant.id;
+
+        if (!plant.product) {
+          return null;
+        }
+
+        // Определяем статус: сохраненное растение или новое
+        const isSaved = !("_tempId" in plant);
+        // Иконка статуса: CheckCircleOutlined для сохраненного, PlusCircleOutlined для нового
+        const statusIcon = isSaved ? (
+          <CheckCircleOutlined style={{ color: "#52c41a" }} />
+        ) : (
+          <PlusCircleOutlined style={{ color: "#1890ff" }} />
+        );
+        // Текст для tooltip в зависимости от статуса
+        const statusIconTooltip = isSaved
+          ? "Растение сохранено в базе данных. При удалении будет выполнено удаление из базы данных."
+          : "Новое растение. Будет создано при сохранении дневника. Можно удалить без подтверждения.";
+
+        return (
+          <ProductsBar.Item
+            key={key}
+            item={plant.product}
+            onRemove={() => handleRemove(plant)}
+            statusIcon={statusIcon}
+            statusIconTooltip={statusIconTooltip}
+            removeButtonId={`remove-plant-btn-${key}`}
+          />
+        );
+      })
+      .filter(isReactElement) || [];
 
   // Функция для генерации id элементов растений в форме
   const getPlantItemId = useCallback(

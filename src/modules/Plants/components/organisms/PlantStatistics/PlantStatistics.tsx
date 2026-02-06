@@ -38,7 +38,7 @@ const getPeriodLabel = (period: string): string => {
 
 export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
   const { diaryId, plantId } = useParams();
-  const { goToEditPlantPage, goToEditPlantPageViaParams } = useAppRouter();
+  const { goToEditPlantPage, goToPlantPageViaParams } = useAppRouter();
   const dispatch = useDispatch();
 
   const handleAddStatistics = () => {
@@ -87,7 +87,7 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
       </Flex>
 
       <Flex justify="space-between">
-        <PlantItem product={plant.product} onClick={goToEditPlantPageViaParams} />
+        <PlantItem product={plant.product} onClick={goToPlantPageViaParams} />
       </Flex>
 
       {hasStatistics ? (

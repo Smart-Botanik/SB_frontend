@@ -1,9 +1,10 @@
 import dayjs from "dayjs";
 
 import { ENutrientUnit } from "../enums";
-import { cleanUpObject, omit } from "../utils";
+import { cleanUpObject } from "../utils";
 
 import { api } from "./api";
+import { mapNoteDtoToNote } from "./utils/notesMappers";
 import {
   CREATE_NOTE_MUTATION,
   DELETE_NOTE_MUTATION,
@@ -13,7 +14,6 @@ import {
 } from "./graphqlQueries";
 
 import type {
-  IBrandDto,
   ICreateNoteRequestDto,
   IDeleteNoteDto,
   IGetLastNoteRequestDto,
@@ -21,68 +21,13 @@ import type {
   IGetNotesRequestDto,
   IGetNotesResponse,
   INote,
-  INoteDto,
   INoteForm,
-  INutrientItem,
-  INutrientItemDto,
-  IPhotoDto,
-  IProduct,
-  IProductDto,
   IUpdateNoteRequestDto,
   TCreateNoteResponseDto,
   TGetLastNoteResponseDto,
   TGetNotesResponseDto,
 } from "@/interfaces";
-import type { ISolution, IWateringItem, IWateringItemDto } from "@/interfaces/Notes/IWatering";
-
-const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
-  ...omit(brandDto, "documentId"),
-  id: brandDto.documentId,
-});
-
-const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
-  ...omit(productDto, "documentId"),
-  id: productDto.documentId,
-  brand: mapBrandDtoToBrand(productDto.brand),
-});
-
-const mapNutrientDtoToNutrient = ({ product, ...nutrientDto }: INutrientItemDto): INutrientItem => {
-  return {
-    ...omit(nutrientDto, ["nutrient_amount"]),
-    amount: nutrientDto.nutrient_amount,
-    product: product ? mapProductDtoToProduct(product) : null,
-  };
-};
-
-const mapWateringDtoToWatering = (wateringDto: IWateringItemDto): IWateringItem => {
-  return {
-    ...omit(wateringDto, "nutrients"),
-    nutrients: wateringDto.nutrients.map(mapNutrientDtoToNutrient),
-  };
-};
-
-const mapPhotoDtoToPhoto = (dto: IPhotoDto) => {
-  return {
-    uid: dto.documentId,
-    name: dto.name,
-    url: dto.url,
-    documentId: dto.documentId,
-    width: dto.width,
-    height: dto.height,
-    previewUrl: dto.formats?.thumbnail?.url ?? dto.url,
-  };
-};
-
-const mapNoteDtoToNote = (noteDto: INoteDto): INote => ({
-  ...omit(noteDto, ["documentId", "plant", "watering", "photos"]),
-  id: noteDto.documentId,
-  plant: {
-    ...omit(noteDto.plant, "documentId"),
-    id: noteDto.plant.documentId,
-  },
-  watering: noteDto.watering.map(mapWateringDtoToWatering),
-  photos: noteDto.photos?.map(mapPhotoDtoToPhoto) ?? [],
-});
+import type { ISolution } from "@/interfaces/Notes/IWatering";
 
 const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
   const { ph, tds, volume } = solution;
@@ -105,7 +50,6 @@ const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
  * - При обновлении: documentId передается отдельно в variables.documentId
  */
 const mapFormToDto = (plantId: string, noteForm: INoteForm) => {
-  console.log("noteForm", noteForm);
   return cleanUpObject({
     // Базовые поля
     title: noteForm.title,
@@ -178,8 +122,11 @@ export const notesApi = api.injectEndpoints({
           },
         };
       },
-      invalidatesTags(result, error, { plantId }, meta) {
-        return [{ type: "Note" as const, id: `LIST_${plantId}` }];
+      invalidatesTags(result, error, { plantId }) {
+        return [
+          { type: "Note" as const, id: `LIST_${plantId}` },
+          { type: "LastNote" as const, id: "ITEM" },
+        ];
       },
       transformResponse: (response: TCreateNoteResponseDto): { noteId: string } => {
         return {
@@ -291,13 +238,7 @@ export const notesApi = api.injectEndpoints({
           lastNote: lastNoteDto ? mapNoteDtoToNote(lastNoteDto) : undefined,
         };
       },
-      providesTags: result =>
-        result?.lastNote
-          ? [
-              { type: "Note" as const, id: result.lastNote.id },
-              { type: "Note" as const, id: "LIST" },
-            ]
-          : [{ type: "Note" as const, id: "LIST" }],
+      providesTags: result => [{ type: "LastNote" as const, id: "ITEM" }],
     }),
   }),
 });

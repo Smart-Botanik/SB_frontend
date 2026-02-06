@@ -1,9 +1,8 @@
 import { NoteField } from "../NoteField";
 
 import PhIcon from "@/assets/diarySetup/ph.svg?react";
-import { EPhUnit } from "@/core/enums";
-import { useField, useFormikContext } from "formik";
-import React, { useEffect } from "react";
+import { useFormikContext } from "formik";
+import React from "react";
 
 interface IPhProps {
   fieldName: string;
@@ -11,14 +10,6 @@ interface IPhProps {
 
 export const Ph: React.FC<IPhProps> = ({ fieldName }) => {
   const { setFieldValue } = useFormikContext();
-  const unitFieldName = fieldName.replace(/\.value$/, ".unit");
-  const [unitField] = useField(unitFieldName);
-
-  useEffect(() => {
-    if (!unitField.value) {
-      setFieldValue(unitFieldName, EPhUnit.PH);
-    }
-  }, [setFieldValue, unitField.value, unitFieldName]);
 
   return (
     <NoteField
@@ -26,7 +17,6 @@ export const Ph: React.FC<IPhProps> = ({ fieldName }) => {
       placeholder="pH"
       icon={<PhIcon />}
       inputProps={{
-        size: "small",
         type: "text",
         inputMode: "decimal",
         onChange: e => {

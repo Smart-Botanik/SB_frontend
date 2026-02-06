@@ -116,7 +116,6 @@ export const DiaryPageLayout: React.FC = () => {
           <Flex vertical gap={26}>
             <Flex gap={16} align="center" wrap>
               {diaryPage?.plants?.map(plant => {
-                console.log("plant", plant);
                 return (
                   <PlantItem
                     key={plant.id}

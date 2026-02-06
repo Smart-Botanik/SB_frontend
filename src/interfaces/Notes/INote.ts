@@ -5,7 +5,7 @@ import type {
   IGraphQLResponse,
 } from "../IApi";
 import type { IFileDto } from "../IFileDto";
-import type { IPhoto } from "../IPhoto";
+import type { IPhoto, IPhotoDto } from "../IPhoto";
 import type { ITag } from "../ITag";
 import type { ITemperatureRecord } from "../Records";
 import type { EPeriod, ETemperatureUnit, ETrainingType } from "@/core/enums";
@@ -41,6 +41,7 @@ export interface INoteDto extends Omit<INote, "id" | "photos" | "plant" | "water
   };
   documentId: string;
   watering: IWateringItemDto[];
+  photos?: IPhotoDto[];
 }
 
 export interface INoteForm extends Partial<

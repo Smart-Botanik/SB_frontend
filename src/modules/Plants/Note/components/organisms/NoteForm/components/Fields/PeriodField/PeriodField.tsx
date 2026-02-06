@@ -37,7 +37,7 @@ export const PeriodField: React.FC<IPeriodFieldProps> = ({ name, disabled }) => 
           }}
           options={Object.values(EPeriod).map(period => ({
             value: period,
-            label: periodTranslations[period],
+            label: periodTranslations[period as EPeriod],
           }))}
         />
       }

@@ -16,6 +16,7 @@ import type {
   IRegistrationForm,
   IUserResponseDto,
   ILoggedUser,
+  TUserCreateRequestDto,
 } from "@/interfaces";
 
 export const userApi = api.injectEndpoints({
@@ -37,12 +38,15 @@ export const userApi = api.injectEndpoints({
         return response.data.login;
       },
     }),
-    register: builder.mutation<TUserRegisterResponseDto, IRegistrationForm>({
+    register: builder.mutation<IUserResponseDto, TUserCreateRequestDto>({
       query: input => ({
         url: "",
         method: "POST",
         body: { query: REGISTER_MUTATION, variables: { input } },
       }),
+      transformResponse: (response: TUserRegisterResponseDto) => {
+        return response.data.register;
+      },
     }),
     getCurrentUser: builder.query<ILoggedUser, void>({
       query: () => ({

@@ -1,0 +1,21 @@
+// Стили для галереи (для будущего использования)
+.galleryWrapper {
+  padding: 18px 0;
+}
+
+.galleryContainer {
+  width: 100%;
+}
+
+.galleryItem {
+  font-size: 0;
+  border-radius: 12px;
+
+  :global(.ant-image-img) {
+    width: 100%;
+    border-radius: 6px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+}

@@ -1,5 +1,5 @@
 import type { IGraphQLResponse } from "./IApi";
-import type { IMediaSrc } from "./IStrapiApi";
+import type { IMediaSrc } from "./IApi";
 
 export interface ITag {
   id: string;

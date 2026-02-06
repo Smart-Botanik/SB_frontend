@@ -3,6 +3,8 @@ import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 import { commonSlice } from "./commonSlice";
+import { diariesSlice } from "./diariesSlice";
+import { plantsSlice } from "./plantsSlice";
 import { userSlice } from "./userSlice";
 
 import { api } from "@/core/api";
@@ -20,6 +22,8 @@ export const store = configureStore({
   reducer: {
     [commonSlice.reducerPath]: commonSlice.reducer,
     [userSlice.reducerPath]: persistedUserReducer,
+    [diariesSlice.reducerPath]: diariesSlice.reducer,
+    [plantsSlice.reducerPath]: plantsSlice.reducer,
     [api.reducerPath]: api.reducer,
   },
   middleware: getDefaultMiddleware =>

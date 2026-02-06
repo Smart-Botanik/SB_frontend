@@ -6,10 +6,9 @@ import { Breadcrumb, Skeleton } from "antd";
 
 import styles from "./DiaryBreadcrumbs.module.scss";
 
-import { useAppRouter } from "@/core/hooks";
-import { matchNoteCreate, matchNoteEdit } from "@/core/utils";
-import { useGetDiaryPage, usePlant } from "@/modules/Diary/hooks";
-import { useEditNote } from "@/modules/Diary/Note/hooks";
+import { useAppRouter, useEditNote, usePlant } from "@/core/hooks";
+import { matchNoteCreate, matchNoteEdit } from "@/core/routing/urlUtils";
+import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
 export const DiaryBreadcrumbs: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
@@ -17,16 +16,17 @@ export const DiaryBreadcrumbs: React.FC = () => {
   const location = useLocation();
   const { goToDiaryPage, goToDiariesPage, goToPlantPage, goToViewNotePage } = useAppRouter();
   const { plant, isLoading: isPlantLoading } = usePlant();
+  const normalizedDiaryId = diaryPage?.id || diaryId || "";
   const isCreatingNote = matchNoteCreate(location.pathname);
   const isEditingNote = matchNoteEdit(location.pathname);
   const isCreatingPlant = location.pathname.includes("/plant/create");
   const isEditingPlant =
     plantId && location.pathname.includes("/plant") && location.pathname.includes("/edit");
   const { note, isLoading: isNoteLoading } = useEditNote(
+    normalizedDiaryId,
     plantId && !isCreatingNote ? plantId : "",
     noteId && !isCreatingNote ? noteId : ""
   );
-  const normalizedDiaryId = diaryPage?.id || diaryId || "";
 
   const breadcrumbItems = useMemo(() => {
     const items: Array<{
@@ -97,8 +97,8 @@ export const DiaryBreadcrumbs: React.FC = () => {
       const noteTitle = isCreatingNote
         ? "Создание заметки"
         : isEditingNote
-        ? "Редактирование заметки"
-        : note?.title || "Заметка";
+          ? "Редактирование заметки"
+          : note?.title || "Заметка";
 
       items.push({
         title: (

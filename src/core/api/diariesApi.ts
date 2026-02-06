@@ -1,5 +1,6 @@
 import { omit } from "../utils";
 import { mapDiaryDtoToDiary, mapDiaryFormToDto } from "../utils/form/diaryFormUtils";
+import { mapPlantPreviewDtoToPlantPreview, mapPlantDtoToPlant } from "../utils/plantMappingUtils";
 
 import { api } from "./api";
 import {
@@ -9,9 +10,8 @@ import {
   UPDATE_DIARY_MUTATION,
   DELETE_DIARY_MUTATION,
 } from "./graphqlQueries";
-import { mapPlantDtoToPlant } from "./plantsApi";
 
-import type { TId } from "@/interfaces";
+import type { TDeleteDiaryResponseDto, TId } from "@/interfaces";
 import type {
   ICreateDiaryRequestDto,
   IDiary,
@@ -51,7 +51,7 @@ export const diariesApi = api.injectEndpoints({
         const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
           ...omit(diary, ["documentId", "plants"]),
           id: diary.documentId,
-          plants: diary.plants?.map(mapPlantDtoToPlant) ?? [],
+          plants: diary.plants?.map(mapPlantPreviewDtoToPlantPreview) ?? [],
         }));
 
         return {
@@ -59,6 +59,13 @@ export const diariesApi = api.injectEndpoints({
           pagination,
         };
       },
+      providesTags: result =>
+        result
+          ? [
+              { type: "DiaryPreview" as const, id: "LIST" },
+              ...result.diaries.map(diary => ({ type: "DiaryPreview" as const, id: diary.id })),
+            ]
+          : [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
     readDiary: build.query<IDiary, IReadDiaryRequestDto>({
       query: ({ diaryId }) => ({
@@ -73,7 +80,20 @@ export const diariesApi = api.injectEndpoints({
       }),
       transformResponse: (response: TReadDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.diary),
-      providesTags: result => (result ? [{ type: "Diary", id: result.id }] : []),
+      providesTags: (result, _error, { diaryId }) => {
+        if (!result) {
+          return [{ type: "Plant", id: "LIST" }];
+        }
+
+        const plantTags =
+          result.plants?.map(plant => ({ type: "Plant" as const, id: plant.id })) ?? [];
+
+        return [
+          { type: "Diary", id: result.id },
+          { type: "Plant", id: `LIST_${diaryId}` },
+          ...plantTags,
+        ];
+      },
     }),
     createDiary: build.mutation<TId, ICreateDiaryRequestDto>({
       query: ({ diaryForm }) => {
@@ -91,6 +111,7 @@ export const diariesApi = api.injectEndpoints({
       transformResponse: (response: TCreateDiaryResponseDto): TId => ({
         id: response.data.createDiary.documentId,
       }),
+      invalidatesTags: [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
       query: ({
@@ -127,9 +148,13 @@ export const diariesApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdateDiaryResponseDto): IDiary =>
         mapDiaryDtoToDiary(response.data.updateDiary),
-      invalidatesTags: (_result, _error, { documentId }) => [{ type: "Diary", id: documentId }],
+      invalidatesTags: (_result, _error, { documentId }) => [
+        { type: "Diary", id: documentId },
+        { type: "DiaryPreview" as const, id: "LIST" },
+        { type: "Plant", id: `LIST_${documentId}` },
+      ],
     }),
-    deleteDiary: build.mutation<IDiary, IDeleteDiaryRequestDto>({
+    deleteDiary: build.mutation<TDeleteDiaryResponseDto, IDeleteDiaryRequestDto>({
       query: ({ diaryId }) => ({
         url: "",
         method: "POST",
@@ -140,6 +165,7 @@ export const diariesApi = api.injectEndpoints({
           },
         },
       }),
+      invalidatesTags: [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
   }),
 });

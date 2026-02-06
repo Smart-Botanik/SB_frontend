@@ -11,7 +11,7 @@ import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
 import { useAppRouter } from "@/core/hooks";
-import { buildUpDiaryPageUrl } from "@/core/utils";
+import { routes } from "@/core/routing/routes";
 import { useDiaries } from "@/modules/Diary/hooks";
 
 const DiariesLoading: React.FC = () => {
@@ -37,14 +37,13 @@ export const DiariesPage = () => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
-  console.log("diaries", diaries);
-
   return (
     <div>
       <div className={styles.addBtnWrapper}>
         <Button
           color="green"
           variant="solid"
+          id="add-diary-btn"
           icon={<FileAddFilled />}
           onClick={goToCreateDiaryPage}
         >
@@ -57,7 +56,7 @@ export const DiariesPage = () => {
           diaries?.map(diary => {
             return (
               <div className={styles.diaryItem} key={diary.id}>
-                <NavLink to={buildUpDiaryPageUrl(diary.id)}>
+                <NavLink to={routes.diary(diary.id)}>
                   <Card title={diary.title} variant="borderless" hoverable>
                     <div>
                       <Flex vertical>
@@ -79,11 +78,11 @@ export const DiariesPage = () => {
                           <Flex align="center" justify="center" gap={4} key={plant.id}>
                             <img
                               className={styles.breaderLogo}
-                              src={plant.product.avatar.url}
+                              src={plant.product?.avatar.url}
                               alt={"diary poster - #" + index}
                             />
                             <span>
-                              {plant.product.name} {index < array.length - 1 ? "," : ""}
+                              {plant.product?.name} {index < array.length - 1 ? "," : ""}
                             </span>
                           </Flex>
                         ))}
@@ -101,6 +100,7 @@ export const DiariesPage = () => {
             current={pagination.page}
             total={pagination.total}
             size="small"
+            showSizeChanger={false}
             onChange={setPage}
           />
         </Flex>

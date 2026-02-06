@@ -1,10 +1,10 @@
 import { Navigate } from "react-router-dom";
 
 import { useLogin } from "@/core/hooks";
-import { ACCOUNT_URL } from "@/core/urls";
+import { routes } from "@/core/routing/routes";
 
 export const NavigateToUserAccount = () => {
   const { isLoggedIn } = useLogin();
 
-  return isLoggedIn ? <Navigate to={ACCOUNT_URL} /> : null;
+  return isLoggedIn ? <Navigate to={routes.account()} /> : null;
 };

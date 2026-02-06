@@ -20,6 +20,7 @@ export const RoomTypeSelect: React.FC<IRoomTypeSelectProps> = ({ fieldName, disa
       {({ field, form }: FieldProps) => (
         <HorizontalSelect>
           <HorizontalSelect.Button
+            id="room-type-indoor-btn"
             disabled={disabled}
             icon={<IndoorIcon />}
             active={field.value === ERoomType.INDOOR}
@@ -29,6 +30,7 @@ export const RoomTypeSelect: React.FC<IRoomTypeSelectProps> = ({ fieldName, disa
           </HorizontalSelect.Button>
 
           <HorizontalSelect.Button
+            id="room-type-outdoor-btn"
             disabled={disabled}
             icon={<OutdoorIcon />}
             active={field.value === ERoomType.OUTDOOR}
@@ -38,6 +40,7 @@ export const RoomTypeSelect: React.FC<IRoomTypeSelectProps> = ({ fieldName, disa
           </HorizontalSelect.Button>
 
           <HorizontalSelect.Button
+            id="room-type-greenhouse-btn"
             disabled={disabled}
             icon={<GreenHouseIcon />}
             active={field.value === ERoomType.GREENHOUSE}

@@ -23,6 +23,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
       {({ field, form }: FieldProps) => (
         <HorizontalSelect>
           <HorizontalSelect.Button
+            id="watering-type-manual-btn"
             disabled={disabled}
             icon={<WateringManualIcon />}
             active={field.value === EWateringType.MANUAL}
@@ -32,6 +33,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
           </HorizontalSelect.Button>
 
           <HorizontalSelect.Button
+            id="watering-type-drip-btn"
             disabled={disabled}
             icon={<WateringDripIcon />}
             active={field.value === EWateringType.DRIP}
@@ -41,6 +43,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
           </HorizontalSelect.Button>
 
           <HorizontalSelect.Button
+            id="watering-type-hydroponics-btn"
             disabled={disabled}
             icon={<WateringHydroIcon />}
             active={field.value === EWateringType.HYDROPONICS}
@@ -50,6 +53,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
           </HorizontalSelect.Button>
 
           <HorizontalSelect.Button
+            id="watering-type-aeroponics-btn"
             disabled={disabled}
             icon={<WateringAeroIcon />}
             active={field.value === EWateringType.AEROPONICS}

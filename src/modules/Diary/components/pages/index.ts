@@ -1,4 +1,3 @@
 export * from "./DiariesPage";
 export * from "./DiaryPage";
-export * from "./PlantPage";
-
+export * from "@/modules/Plants/components/pages/PlantPage";

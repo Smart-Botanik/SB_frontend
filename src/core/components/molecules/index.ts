@@ -7,6 +7,7 @@ export * from "./Input";
 export * from "./Navigates";
 export * from "./PhotoController";
 export * from "./PrivateRoute";
+export * from "./ProductLabel";
 export * from "./RoomTypeSelect";
 export * from "./SetupItem";
 export * from "./ToolPanel";

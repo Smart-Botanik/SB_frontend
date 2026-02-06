@@ -33,7 +33,6 @@ export const AddSubstrateBar: React.FC<IAddSubstrateBarProps> = ({ fieldName, di
       <ProductsBar.Item
         key={substrate.id}
         item={substrate}
-        fieldName={fieldName}
         onRemove={() => handleRemove(substrate)}
       />
     )) || [];
@@ -42,11 +41,13 @@ export const AddSubstrateBar: React.FC<IAddSubstrateBarProps> = ({ fieldName, di
     <ProductsBar
       disabled={disabled}
       icon={<SubstrateIcon />}
-      fieldName={fieldName}
       addText="Добавить субстрат"
       items={items}
       productCategory={EProductCategory.SUBSTRATE}
       brandCategory={EBrandCategory.SUBSTRATE}
+      onSelect={() => {
+        return;
+      }}
     />
   );
 };

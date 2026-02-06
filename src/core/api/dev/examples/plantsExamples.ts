@@ -1,15 +1,17 @@
-import type { IPlantPreview } from "@/interfaces";
+import type { IPlant } from "@/interfaces";
 
-import seedBankMock from "@/assets/seedBankAvatars/00seeds.png";
+import { EPeriod, EPotType } from "@/core/enums";
 
+import { generateProduct } from "./productsExample";
 
-
-export const generatePlantPreview = (plant: Partial<IPlantPreview> = {}) => ({
-  id: "brand-id-1",
-  name: "AK Auto",
-  brand: {
-    title: "420 Seeds",
-    avatar: seedBankMock,
-  },
+export const generatePlantPreview = (plant: Partial<IPlant> = {}): IPlant => ({
+  id: "plant-id-1",
+  title: "AK Auto",
+  startedAt: "2026-01-01",
+  potType: EPotType.STANDART,
+  potSize: 10,
+  period: EPeriod.VEGA,
+  periodDays: 14,
+  product: generateProduct(),
   ...plant,
 });

@@ -1,15 +1,14 @@
-import React, { useEffect } from "react";
+import React from "react";
 
 import { Button, Divider, Input as AntdInput, Alert, Form as AntdForm } from "antd";
 import classNames from "classnames";
-import { Form, Formik, Field, type FieldProps, useFormikContext } from "formik";
+import { Form, Formik, Field, type FieldProps } from "formik";
 
 import { WateringTypeSelect } from "../../molecules";
 import { AddAirFilter } from "../AddAirFilter";
 import { AddGrowTentBar } from "../AddGrowTentBar";
 import { AddLampsBar } from "../AddLampsBar";
 import { AddPlantBar } from "../AddPlantBar";
-// import { AddSubstrateBar } from "../AddSubstrateBar";
 import { AddVentilationBar } from "../AddVentilationBar";
 
 import styles from "./DiaryForm.module.scss";
@@ -19,6 +18,7 @@ import type { ICreateDiaryForm, IDiary } from "@/interfaces";
 import { Input, RoomTypeSelect } from "@/core/components";
 import { ERoomType } from "@/core/enums";
 import { useFeatureFlag } from "@/core/hooks";
+import { mapDiaryToFormValues } from "@/core/utils";
 
 interface DiaryFormProps {
   diary?: IDiary;
@@ -38,60 +38,23 @@ const getDefaultValues = (): ICreateDiaryForm => ({
   wateringType: undefined,
 });
 
-const mapDiaryToFormValues = ({
-  bloomLamps,
-  vegetationLamps,
-  // plants, // Не маппим plants, т.к. в IDiary это IPlant[], а в ICreateDiaryForm это IProduct[]
-  // substrates,
-  title,
-  description,
-  wateringType,
-  roomType,
-}: Partial<IDiary>): ICreateDiaryForm => ({
-  bloomLamps,
-  vegetationLamps,
-  plants: [], // При редактировании plants уже созданы, поэтому не передаем их в форму
-  // substrates,
-  title,
-  description,
-  wateringType,
-  roomType,
-});
-
-const RoomTypeWatcher: React.FC = () => {
-  const { values, setFieldValue } = useFormikContext<ICreateDiaryForm>();
-
-  useEffect(() => {
-    // Если roomType изменился на OUTDOOR, очищаем лампы
-    if (values.roomType === ERoomType.OUTDOOR) {
-      if (values.vegetationLamps && values.vegetationLamps.length > 0) {
-        setFieldValue("vegetationLamps", []);
-      }
-      if (values.bloomLamps && values.bloomLamps.length > 0) {
-        setFieldValue("bloomLamps", []);
-      }
-    }
-  }, [values.roomType, setFieldValue, values.vegetationLamps, values.bloomLamps]);
-
-  return null;
-};
-
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
   const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
 
   return (
     <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
-      {({ setFieldValue, handleSubmit }) => {
+      {({ setFieldValue, handleSubmit, values }) => {
         return (
           <Form onSubmit={handleSubmit}>
-            <RoomTypeWatcher />
+            {/* <RoomTypeWatcher /> */}
             <div className={styles.form}>
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Заголовок: " layout="vertical">
                   <Field name="title">
                     {({ field }: FieldProps) => (
                       <Input
+                        id="diary-title-input"
                         color="green"
                         placeholder="Введите заголовок"
                         size="middle"
@@ -106,7 +69,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
               </div>
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Растения: " layout="vertical" rules={[{ required: true }]}>
-                  <AddPlantBar fieldName="plants" disabled={isLoading} />
+                  <AddPlantBar fieldName="plants" limit={10} disabled={isLoading} />
                 </AntdForm.Item>
               </div>
               <div className={styles.formFieldWrapper}>
@@ -114,16 +77,21 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   <RoomTypeSelect fieldName="roomType" disabled={isLoading} />
                 </AntdForm.Item>
               </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Лампы для веги: " layout="vertical">
-                  <AddLampsBar fieldName="vegetationLamps" disabled={isLoading} />
-                </AntdForm.Item>
-              </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Лампы для цвета: " layout="vertical">
-                  <AddLampsBar fieldName="bloomLamps" disabled={isLoading} />
-                </AntdForm.Item>
-              </div>
+              {(values.roomType === ERoomType.GREENHOUSE ||
+                values.roomType === ERoomType.INDOOR) && (
+                <>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Лампы для веги: " layout="vertical">
+                      <AddLampsBar fieldName="vegetationLamps" disabled={isLoading} />
+                    </AntdForm.Item>
+                  </div>
+                  <div className={styles.formFieldWrapper}>
+                    <AntdForm.Item label="Лампы для цвета: " layout="vertical">
+                      <AddLampsBar fieldName="bloomLamps" disabled={isLoading} />
+                    </AntdForm.Item>
+                  </div>
+                </>
+              )}
               {extended && (
                 <>
                   <div className={styles.formFieldWrapper}>
@@ -165,6 +133,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   <Field name="description">
                     {({ field }: FieldProps) => (
                       <AntdInput.TextArea
+                        id="diary-description-textarea"
                         rows={5}
                         disabled={isLoading}
                         placeholder="Введите описание"
@@ -193,7 +162,13 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                 }}
               />
               <div className={classNames(styles.formFieldWrapper, styles.actionWrappers)}>
-                <Button disabled={isLoading} size="middle" type="primary" htmlType="submit">
+                <Button
+                  id="diary-submit-btn"
+                  disabled={isLoading}
+                  size="middle"
+                  type="primary"
+                  htmlType="submit"
+                >
                   {/* {editMode ? 'Редактивовать' : 'Создать'} */}
                   Сохранить
                 </Button>

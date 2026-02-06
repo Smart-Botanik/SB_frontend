@@ -1,0 +1,14 @@
+.upload {
+  --ant-upload-picture-card-size: 120px;
+
+  :global(.ant-upload-list) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  :global(.ant-upload-select) {
+    margin-inline-start: 0;
+  }
+}

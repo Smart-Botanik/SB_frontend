@@ -7,13 +7,8 @@ import type {
 import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
 import type { InternalAxiosRequestConfig } from "axios";
 
-import { HttpStatus } from "@/core/enums";
-import {
-  SIGN_IN_WITH_LOGIN,
-  REFRESH_TOKEN_URL,
-  REFRESH_TOKEN_LOCAL_STORAGE_KEY,
-  GET_USER_BY_TOKEN_URL,
-} from "@/core/urls";
+import { backendUrls } from "@/core/routing/routes";
+import { REFRESH_TOKEN_LOCAL_STORAGE_KEY } from "@/core/constants";
 
 interface IAuthTransportOptions {
   httpTransport: IHttpTransport;
@@ -54,17 +49,20 @@ export class AuthTransport implements IAuthTransport {
   }
 
   userByToken() {
-    return this.get<ILoggedUser>(GET_USER_BY_TOKEN_URL);
+    return this.get<ILoggedUser>(backendUrls.auth.userByToken);
   }
 
   updateToken(refreshToken: string): Promise<ITokensResponse> {
-    return this.client.post<ITokensResponse, { refreshToken: string }>(REFRESH_TOKEN_URL, {
-      refreshToken,
-    });
+    return this.client.post<ITokensResponse, { refreshToken: string }>(
+      backendUrls.auth.refreshToken,
+      {
+        refreshToken,
+      }
+    );
   }
 
   async login({ identifier, password }: ILoginForm): Promise<ITokensResponse> {
-    const response = await this.client.post<ITokensResponse>(SIGN_IN_WITH_LOGIN, {
+    const response = await this.client.post<ITokensResponse>(backendUrls.auth.signInByLogin, {
       identifier,
       password,
     });
@@ -154,11 +152,7 @@ export class AuthTransport implements IAuthTransport {
     this.client.responseMiddleware(
       r => r,
       async error => {
-        if (
-          !this.refreshToken ||
-          error.response.status !== HttpStatus.UNAUTHORIZED ||
-          error.config.retry
-        ) {
+        if (!this.refreshToken || error.response.status !== 401 || error.config.retry) {
           throw error;
         }
 

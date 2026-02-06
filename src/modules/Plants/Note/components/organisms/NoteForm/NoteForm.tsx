@@ -1,0 +1,236 @@
+import React, { useMemo } from "react";
+
+import { Button, Divider, Flex, Typography, Form as AntdForm } from "antd";
+import { Form, Formik } from "formik";
+
+import {
+  AutofillTitleAndDescriptionButton,
+  AutofillCharacteristicsButton,
+} from "./components/Autofill";
+import { Height, Humidity, Schedule, TechniquesRadio, Temperature } from "./components/Fields";
+import { DateField } from "./components/Fields/DateField";
+import { DayOrderField } from "./components/Fields/DayOrderField";
+import { DescriptionField } from "./components/Fields/DescriptionField";
+import orderFieldStyles from "./components/Fields/OrderField/OrderField.module.scss";
+import { PeriodField } from "./components/Fields/PeriodField";
+import { TitleField } from "./components/Fields/TitleField";
+import { WeekOrderField } from "./components/Fields/WeekOrderField";
+import { WateringField } from "./components/WateringField";
+import styles from "./NoteForm.module.scss";
+
+import type { INoteForm } from "@/interfaces";
+
+import CalendarIcon from "@/assets/calendar.svg?react";
+import { mapNoteToFormValues } from "@/core/utils";
+import { TagsRadio } from "@/modules/Tags/components";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+
+interface NoteFormProps {
+  autofillEnabled?: boolean;
+  note?: INoteForm;
+  isFailed?: boolean;
+  isLoading?: boolean;
+  onCancel?: () => void;
+  onSubmit: (values: INoteForm) => void | Promise<void>;
+}
+
+export const NoteForm: React.FC<NoteFormProps> = ({
+  note,
+  autofillEnabled,
+  isFailed,
+  isLoading,
+  onCancel,
+  onSubmit,
+}) => {
+  const initialValues = useMemo(() => mapNoteToFormValues(note), [note]);
+
+  return (
+    <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
+      {({ handleSubmit, setFieldValue, values }) => {
+        return (
+          <Form
+            onSubmit={e => {
+              e.preventDefault();
+              handleSubmit();
+            }}
+          >
+            <div className={styles.formFieldWrapper}>
+              <Typography.Title
+                level={4}
+                style={{ margin: 0, marginBottom: 31, textAlign: "left" }}
+              >
+                Добавить запись
+              </Typography.Title>
+            </div>
+            <div className={styles.formFieldWrapper}>
+              <AntdForm.Item
+                label={
+                  <Flex align="center" gap={8}>
+                    <Typography.Text strong>Заголовок: </Typography.Text>
+                    {autofillEnabled && <AutofillTitleAndDescriptionButton disabled={isLoading} />}
+                  </Flex>
+                }
+                layout="vertical"
+                style={{ marginBottom: "10px" }}
+              >
+                <TitleField name="title" disabled={isLoading} />
+              </AntdForm.Item>
+              <Divider className={styles.divider} />
+            </div>
+
+            <div className={styles.formFieldWrapper}>
+              <AntdForm.Item
+                label={<Typography.Text strong>Фото:</Typography.Text>}
+                layout="vertical"
+                style={{ marginBottom: "10px" }}
+              >
+                <PhotoController
+                  photos={values.photos}
+                  disabled={isLoading}
+                  onChange={photos => setFieldValue("photos", photos)}
+                />
+              </AntdForm.Item>
+              <Divider className={styles.divider} />
+            </div>
+
+            <div className={styles.formFieldWrapper}>
+              <AntdForm.Item
+                label={<Typography.Text strong>Описание: </Typography.Text>}
+                layout="vertical"
+                style={{ marginBottom: "10px" }}
+              >
+                <DescriptionField name="description" disabled={isLoading} />
+              </AntdForm.Item>
+              <Divider className={styles.divider} />
+            </div>
+
+            <div>
+              <Flex align="start" gap={16} vertical>
+                <Flex vertical gap={2} style={{ width: "100%" }}>
+                  <AntdForm.Item
+                    label={
+                      <Flex align="center" gap={8}>
+                        <Typography.Text strong>Выберите день: </Typography.Text>
+                      </Flex>
+                    }
+                    layout="vertical"
+                    style={{ marginBottom: "10px" }}
+                  >
+                    <Flex align="start" gap={12}>
+                      <div
+                        style={{
+                          width: "35px",
+                          height: "35px",
+                        }}
+                      >
+                        <CalendarIcon />
+                      </div>
+                      <Flex vertical gap={8}>
+                        <Flex vertical={false} align="start" gap={12}>
+                          <Typography.Paragraph className={orderFieldStyles.orderField}>
+                            Дата:
+                          </Typography.Paragraph>
+                          <Flex gap={4} vertical style={{ flex: 1 }}>
+                            <div style={{ width: 180 }}>
+                              <DateField name="dayDate" disabled={isLoading} />
+                            </div>
+                          </Flex>
+                        </Flex>
+                        <DayOrderField name="dayOrder" disabled={isLoading} />
+                        <WeekOrderField name="weekOrder" disabled={isLoading} />
+                        <PeriodField name="period" disabled={isLoading} />
+                      </Flex>
+                    </Flex>
+                  </AntdForm.Item>
+
+                  <Divider className={styles.divider} />
+
+                  <Flex vertical gap={12}>
+                    <Flex vertical gap={8}>
+                      <WateringField
+                        autofillEnabled={autofillEnabled}
+                        name="watering"
+                        disabled={isLoading}
+                      />
+                    </Flex>
+
+                    <Divider className={styles.divider} />
+
+                    <AntdForm.Item
+                      label={
+                        <Flex align="center" gap={8}>
+                          <Typography.Text strong>Характеристики: </Typography.Text>
+                          {autofillEnabled && (
+                            <AutofillCharacteristicsButton disabled={isLoading} />
+                          )}
+                        </Flex>
+                      }
+                      layout="vertical"
+                      style={{ marginBottom: "10px" }}
+                    >
+                      <Flex vertical gap={8}>
+                        <Height fieldName="height" disabled={isLoading} />
+                        <Temperature fieldName="temperature.value" disabled={isLoading} />
+                        <Humidity fieldName="humidity" disabled={isLoading} />
+                        <Schedule fieldName="lightSchedule" disabled={isLoading} />
+                      </Flex>
+                    </AntdForm.Item>
+
+                    <Divider className={styles.divider} />
+
+                    <AntdForm.Item
+                      label={<Typography.Text strong>Техники: </Typography.Text>}
+                      layout="vertical"
+                      style={{ marginBottom: "10px" }}
+                    >
+                      <TechniquesRadio fieldName="techniques" disabled={isLoading} />
+                    </AntdForm.Item>
+
+                    <Divider className={styles.divider} />
+
+                    <AntdForm.Item
+                      label={<Typography.Text strong>Теги: </Typography.Text>}
+                      layout="vertical"
+                      style={{ marginBottom: "10px" }}
+                    >
+                      <TagsRadio fieldName="tags" />
+                    </AntdForm.Item>
+                  </Flex>
+                </Flex>
+                <Divider className={styles.divider} />
+                <Flex
+                  gap={8}
+                  style={{
+                    alignSelf: "end",
+                  }}
+                >
+                  {isFailed && (
+                    <Typography.Text type="danger" style={{ marginRight: "auto" }}>
+                      Ошибка при сохранении. Попробуйте еще раз.
+                    </Typography.Text>
+                  )}
+
+                  <Button
+                    id="note-submit-btn"
+                    disabled={isLoading}
+                    htmlType="submit"
+                    loading={isLoading}
+                    type="primary"
+                  >
+                    Сохранить
+                  </Button>
+
+                  {onCancel && (
+                    <Button disabled={isLoading} onClick={onCancel}>
+                      Отменить
+                    </Button>
+                  )}
+                </Flex>
+              </Flex>
+            </div>
+          </Form>
+        );
+      }}
+    </Formik>
+  );
+};

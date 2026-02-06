@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 
 import { useAppSelector } from "@/core/hooks";
-import { AUTH_PAGE, DIARIES_URL } from "@/core/urls";
+import { routes } from "@/core/routing/routes";
 
 export const NavigateToDiariesPage = () => {
   // Имеется доступ к diaries page, только когда есть user id
@@ -14,5 +14,5 @@ export const NavigateToDiariesPage = () => {
   // Затем производиться логин по токенам, если они валидны
   // -> логиниться;
   // Редиректиться обратно на страницу diaries page
-  return userId ? <Navigate to={DIARIES_URL} /> : <Navigate to={AUTH_PAGE} />;
+  return userId ? <Navigate to={routes.diaries()} /> : <Navigate to={routes.authRoot()} />;
 };

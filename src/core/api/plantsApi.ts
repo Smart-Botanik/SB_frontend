@@ -1,52 +1,26 @@
 import { cleanUpObject, omit } from "../utils";
 
 import { api } from "./api";
-import { CREATE_PLANT_MUTATION, READ_PLANT_QUERY, UPDATE_PLANT_MUTATION } from "./graphqlQueries";
-
-import type { IBrandDto } from "@/interfaces/IBrand";
-import type { IProduct, IProductDto } from "@/interfaces/IProduct";
+import {
+  CREATE_PLANT_MUTATION,
+  DELETE_PLANT_MUTATION,
+  READ_PLANT_QUERY,
+  UPDATE_PLANT_MUTATION,
+} from "./graphqlQueries";
 
 import type { TId } from "@/interfaces";
 import type {
   ICreatePlantRequestDto,
+  IDeletePlantRequestDto,
   IPlant,
-  IPlantDto,
   IReadPlantRequestDto,
   IUpdatePlantRequestDto,
   TCreatePlantResponseDto,
+  TDeletePlantResponseDto,
   TReadPlantResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
-
-const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
-  ...omit(brandDto, "documentId"),
-  id: brandDto.documentId,
-});
-
-const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
-  ...omit(productDto, "documentId"),
-  id: productDto.documentId,
-  brand: mapBrandDtoToBrand(productDto.brand),
-});
-
-export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => ({
-  ...omit(plantDto, ["documentId", "product"]),
-  id: plantDto.documentId,
-  product: mapProductDtoToProduct(plantDto.product),
-});
-
-const mapPlantFormToDto = (plantForm: ICreatePlantRequestDto["plantForm"], diaryId?: string) => {
-  return cleanUpObject({
-    diary: diaryId,
-    title: plantForm.title,
-    product: plantForm.product?.id,
-    startedAt: plantForm.startedAt,
-    potType: plantForm.potType,
-    potSize: plantForm.potSize,
-    period: plantForm.period,
-    periodDays: plantForm.periodDays,
-  });
-};
+import { mapPlantDtoToPlant, mapPlantFormToDto } from "../utils/plantMappingUtils";
 
 export const plantsApi = api.injectEndpoints({
   endpoints: build => ({
@@ -82,10 +56,7 @@ export const plantsApi = api.injectEndpoints({
         id: response.data.createPlant.documentId,
       }),
       invalidatesTags: (_result, _error, { diaryId }) => {
-        return [
-          { type: "Plant", id: "LIST" },
-          { type: "Diary", id: diaryId },
-        ];
+        return [{ type: "Diary", id: diaryId }];
       },
     }),
     updatePlant: build.mutation<IPlant, IUpdatePlantRequestDto>({
@@ -99,7 +70,7 @@ export const plantsApi = api.injectEndpoints({
               documentId,
               data: cleanUpObject({
                 title: data.title,
-                product: data.product,
+                product: data.product || null,
                 startedAt: data.startedAt,
                 potType: data.potType,
                 potSize: data.potSize,
@@ -113,18 +84,36 @@ export const plantsApi = api.injectEndpoints({
       transformResponse: (response: TUpdatePlantResponseDto): IPlant =>
         mapPlantDtoToPlant(response.data.updatePlant),
       invalidatesTags: (_result, _error, { documentId, diary }) => {
-        const tags: Array<{ type: "Plant" | "Diary"; id: string }> = [
+        return [
+          { type: "Diary", id: diary },
           { type: "Plant", id: documentId },
-          { type: "Plant", id: "LIST" },
-          { type: "Diary", id: "LIST" },
         ];
-        if (diary) {
-          tags.push({ type: "Diary", id: diary });
-        }
-        return tags;
+      },
+    }),
+    deletePlant: build.mutation<TId, IDeletePlantRequestDto>({
+      query: ({ plantId }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: DELETE_PLANT_MUTATION,
+          variables: {
+            documentId: plantId,
+          },
+        },
+      }),
+      transformResponse: (response: TDeletePlantResponseDto): TId => ({
+        id: response.data.deletePlant.documentId,
+      }),
+      invalidatesTags: (_result, _error, { diaryId }) => {
+        return [{ type: "Diary", id: diaryId }];
       },
     }),
   }),
 });
 
-export const { useCreatePlantMutation, useReadPlantQuery, useUpdatePlantMutation } = plantsApi;
+export const {
+  useCreatePlantMutation,
+  useDeletePlantMutation,
+  useReadPlantQuery,
+  useUpdatePlantMutation,
+} = plantsApi;

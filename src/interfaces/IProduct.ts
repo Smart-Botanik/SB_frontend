@@ -1,16 +1,7 @@
 import type { IPagination, IGraphQLResponse, TGraphQLCollectionResponse } from "./IApi";
 import type { IBrand, IBrandDto } from "./IBrand";
-import type { IMediaSrc } from "./IStrapiApi";
-import type { ELampType, EProductCategory, ESoilType } from "@/core/enums";
-
-export interface ILampProperties {
-  power: number;
-  type: ELampType;
-}
-
-export interface ISubstrateProperties {
-  type: ESoilType;
-}
+import type { IMediaSrc } from "./IApi";
+import type { EProductCategory } from "@/core/enums";
 
 export interface IProduct {
   id: string;

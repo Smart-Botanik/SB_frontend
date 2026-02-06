@@ -1,16 +1,13 @@
-export type * from "./Services";
-
-export type * from "./IAxiosError";
 export type * from "./IApi";
 export type * from "./IBrand";
 export type * from "./ICommonStore";
-export type * from "./IDiary";
-export type * from "./ILamp";
+export type * from "./IPlantsStore";
+export type * from "./Diary/IDiary";
 export type * from "./ILoading";
-export type * from "./INote";
-export type * from "./IApi";
+export type * from "./Notes/INote";
+export type * from "./Notes/IWatering";
 export type * from "./IPhoto";
-export type * from "./IPlant";
+export type * from "./Plants/IPlant";
 export type * from "./IProduct";
 export type * from "./IStore";
 export type * from "./ITag";

@@ -15,10 +15,10 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "test:e2e:headed": "playwright test --headed",
-    "test:e2e:debug": "playwright test --debug"
+    "test:e2e": "playwright test --config ../playwright.config.ts",
+    "test:e2e:ui": "playwright test --config ../playwright.config.ts --ui",
+    "test:e2e:headed": "playwright test --config ../playwright.config.ts --headed",
+    "test:e2e:debug": "playwright test --config ../playwright.config.ts --debug"
   },
   "dependencies": {
     "@ant-design/icons": "^6.0.0",
@@ -29,6 +29,7 @@
     "antd-img-crop": "^4.25.0",
     "axios": "^1.11.0",
     "classnames": "^2.5.1",
+    "dayjs": "^1.11.19",
     "formik": "^2.4.6",
     "graphql-request": "^7.2.0",
     "react": "^19.1.0",
@@ -59,6 +60,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "jsdom": "^27.0.1",
+    "prettier": "^3.8.0",
     "sass-embedded": "^1.90.0",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.35.1",

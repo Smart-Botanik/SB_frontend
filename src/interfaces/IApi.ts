@@ -12,6 +12,10 @@ export interface IGraphQLCollectionPaginated<T> {
   pageInfo: IPagination;
 }
 
+export interface IMediaSrc {
+  url: string;
+}
+
 // Универсальный интерфейс для GraphQL ответов
 // Пример использования: IGraphQLResponse<IDiary, 'diary'>
 // Результат: { data: { diary: IDiary } }

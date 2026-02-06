@@ -72,6 +72,23 @@
   color: #666;
 }
 
+.statusIcon {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusIconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+
 .addButton {
   // margin-top: 10px;
 }

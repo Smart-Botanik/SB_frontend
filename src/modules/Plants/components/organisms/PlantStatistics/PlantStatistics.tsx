@@ -54,6 +54,7 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
   };
 
   const hasStatistics =
+    plant.startedAt ||
     plant.period ||
     (plant.periodDays !== undefined && plant.periodDays !== null) ||
     plant.potType ||

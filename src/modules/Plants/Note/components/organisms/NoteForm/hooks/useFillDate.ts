@@ -22,8 +22,6 @@ export const useFillDate = () => {
       const today = dayjs(new Date()).format(ISO_DATE_FORMAT);
       const { dayOrder, weekOrder } = calculateNoteDayAndWeek(today, plantStartedAt);
 
-      // console.log()
-
       setFieldValue("dayDate", today);
       setFieldValue("dayOrder", dayOrder.toString());
       setFieldValue("weekOrder", weekOrder.toString());

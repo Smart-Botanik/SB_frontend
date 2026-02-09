@@ -70,6 +70,7 @@ export const plantsApi = api.injectEndpoints({
               documentId,
               data: cleanUpObject({
                 title: data.title,
+                description: data.description,
                 product: data.product || null,
                 startedAt: data.startedAt,
                 potType: data.potType,

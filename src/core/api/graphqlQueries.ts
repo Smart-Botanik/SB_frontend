@@ -323,6 +323,7 @@ export const READ_NOTES_QUERY = gql`
           documentId
         }
         dayOrder
+        dayDate
         period
         weekOrder
         height
@@ -508,6 +509,7 @@ export const READ_PLANT_QUERY = gql`
     plant(documentId: $documentId) {
       documentId
       title
+      description
       startedAt
       potType
       potSize

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { useParams } from "react-router-dom";
 
@@ -17,6 +17,7 @@ import { EPeriod, EPotType } from "@/core/enums";
 import { useAppRouter, useDispatch } from "@/core/hooks";
 import { plantsSlice } from "@/core/store";
 import { PlantItem } from "@/modules/Diary/components";
+import { routes } from "@/core/routing/routes";
 
 interface IPlantStatisticsProps {
   plant: IPlant;
@@ -38,31 +39,42 @@ const getPeriodLabel = (period: string): string => {
 
 export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
   const { diaryId, plantId } = useParams();
+  const normalizedDiaryId = diaryId || "";
+  const normalizedPlantId = plantId || "";
   const { goToEditPlantPage, goToPlantPageViaParams } = useAppRouter();
   const dispatch = useDispatch();
+  const [isStatisticsVisible, setIsStatisticsVisible] = useState(false);
 
   const handleAddStatistics = () => {
-    if (diaryId && plantId) {
-      goToEditPlantPage(diaryId, plantId);
+    if (normalizedDiaryId && normalizedPlantId) {
+      goToEditPlantPage(normalizedDiaryId, normalizedPlantId);
     }
   };
 
   const handleDeletePlant = () => {
-    if (plantId) {
-      dispatch(plantsSlice.actions.setDeletePlantId(plantId));
+    if (normalizedPlantId) {
+      dispatch(plantsSlice.actions.setDeletePlantId(normalizedPlantId));
     }
   };
 
   const hasStatistics =
+    plant.description ||
     plant.startedAt ||
     plant.period ||
     (plant.periodDays !== undefined && plant.periodDays !== null) ||
     plant.potType ||
     plant.potSize;
 
+  const hasDetailsStatistics =
+    plant.description ||
+    plant.startedAt ||
+    (plant.periodDays !== undefined && plant.periodDays !== null) ||
+    plant.potType ||
+    plant.potSize;
+
   return (
     <Flex vertical gap={16}>
-      <Flex justify="space-between" align="center">
+      <Flex justify="space-between" align="center" className={styles.header}>
         {plant.title ? (
           <Typography.Title level={5} style={{ fontSize: 16, margin: 0, textAlign: "left" }}>
             {plant.title}
@@ -79,75 +91,114 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
             <DashedButton icon={<EditOutlined />} onClick={handleAddStatistics} />
           </Flex>
         )}
-        <Button
-          id="delete-plant-button"
-          icon={<DeleteOutlined color="red" />}
-          danger
-          onClick={handleDeletePlant}
-        />
+        <Flex align="center" gap={8} className={styles.headerActions}>
+          <Button
+            id="edit-plant-button"
+            icon={<EditOutlined />}
+            type="dashed"
+            onClick={handleAddStatistics}
+          />
+          <Button
+            id="delete-plant-button"
+            icon={<DeleteOutlined color="red" />}
+            danger
+            onClick={handleDeletePlant}
+          />
+        </Flex>
       </Flex>
 
       <Flex justify="space-between">
-        <PlantItem product={plant.product} onClick={goToPlantPageViaParams} />
+        <PlantItem
+          product={plant.product}
+          href={routes.plant(normalizedDiaryId, normalizedPlantId)}
+          onClick={goToPlantPageViaParams}
+        />
       </Flex>
 
-      {hasStatistics ? (
+      {plant.period ? (
         <div className={styles.statistics}>
-          {plant.startedAt && (
-            <div className={styles.statisticsItem}>
-              <Typography.Text className={styles.label}>Старт:</Typography.Text>
-              <Typography.Text id="plant-started-at-value" className={styles.value}>
-                {dayjs(plant.startedAt).format("DD MMMM YYYY")}
-              </Typography.Text>
+          <div className={styles.statisticsItem}>
+            <Typography.Text className={styles.label}>Период:</Typography.Text>
+            <div className={styles.value}>
+              <PeriodTag color={plant.period as EPeriod}>{getPeriodLabel(plant.period)}</PeriodTag>
             </div>
-          )}
-          {plant.period && (
-            <div className={styles.statisticsItem}>
-              <Typography.Text className={styles.label}>Период:</Typography.Text>
-              <div className={styles.value}>
-                <PeriodTag color={plant.period as EPeriod}>
-                  {getPeriodLabel(plant.period)}
-                </PeriodTag>
-              </div>
-            </div>
-          )}
-
-          {plant.periodDays !== undefined && plant.periodDays !== null && (
-            <div className={styles.statisticsItem}>
-              <Typography.Text className={styles.label}>Дней в периоде:</Typography.Text>
-              <Typography.Text className={styles.value}>{plant.periodDays} дней</Typography.Text>
-            </div>
-          )}
-
-          {plant.potType && (
-            <div className={styles.statisticsItem}>
-              <Typography.Text className={styles.label}>Тип горшка:</Typography.Text>
-              <Typography.Text className={styles.value}>
-                {getPotTypeLabel(plant.potType)}
-              </Typography.Text>
-            </div>
-          )}
-
-          {plant.potSize && (
-            <div className={styles.statisticsItem}>
-              <Typography.Text className={styles.label}>Размер горшка:</Typography.Text>
-              <Typography.Text className={styles.value}>{plant.potSize} л</Typography.Text>
-            </div>
-          )}
+          </div>
         </div>
-      ) : (
-        <div className={styles.emptyState}>
-          <Typography.Text type="secondary">Статистика не заполнена</Typography.Text>
-        </div>
-      )}
+      ) : null}
 
-      <DashedButton
-        id="add-statistics-button"
-        icon={<PlusOutlined />}
-        onClick={handleAddStatistics}
-      >
-        Добавить статистику
-      </DashedButton>
+      {isStatisticsVisible ? (
+        <>
+          {hasDetailsStatistics ? (
+            <div className={styles.statistics}>
+              {plant.startedAt && (
+                <div className={styles.statisticsItem}>
+                  <Typography.Text className={styles.label}>Старт:</Typography.Text>
+                  <Typography.Text id="plant-started-at-value" className={styles.value}>
+                    {dayjs(plant.startedAt).format("DD MMMM YYYY")}
+                  </Typography.Text>
+                </div>
+              )}
+              {plant.periodDays !== undefined && plant.periodDays !== null && (
+                <div className={styles.statisticsItem}>
+                  <Typography.Text className={styles.label}>Дней в периоде:</Typography.Text>
+                  <Typography.Text className={styles.value}>
+                    {plant.periodDays} дней
+                  </Typography.Text>
+                </div>
+              )}
+
+              {plant.potType && (
+                <div className={styles.statisticsItem}>
+                  <Typography.Text className={styles.label}>Тип горшка:</Typography.Text>
+                  <Typography.Text className={styles.value}>
+                    {getPotTypeLabel(plant.potType)}
+                  </Typography.Text>
+                </div>
+              )}
+
+              {plant.potSize && (
+                <div className={styles.statisticsItem}>
+                  <Typography.Text className={styles.label}>Размер горшка:</Typography.Text>
+                  <Typography.Text className={styles.value}>{plant.potSize} л</Typography.Text>
+                </div>
+              )}
+
+              {plant.description && (
+                <div className={styles.statisticsItem}>
+                  <Typography.Text className={styles.label}>Описание:</Typography.Text>
+                  <Typography.Paragraph className={styles.value} style={{ marginBottom: 0 }}>
+                    {plant.description}
+                  </Typography.Paragraph>
+                </div>
+              )}
+            </div>
+          ) : null}
+
+          {!hasStatistics ? (
+            <div className={styles.emptyState}>
+              <Typography.Text type="secondary">Статистика не заполнена</Typography.Text>
+            </div>
+          ) : null}
+          {isStatisticsVisible && !hasStatistics ? (
+            <DashedButton
+              id="add-statistics-button"
+              icon={<PlusOutlined />}
+              onClick={handleAddStatistics}
+            >
+              Добавить статистику
+            </DashedButton>
+          ) : null}
+        </>
+      ) : null}
+      {hasDetailsStatistics ? (
+        <Button
+          size="small"
+          type="text"
+          onClick={() => setIsStatisticsVisible(current => !current)}
+        >
+          {isStatisticsVisible ? "Скрыть статистику" : "Показать статистику"}
+        </Button>
+      ) : null}
     </Flex>
   );
 };

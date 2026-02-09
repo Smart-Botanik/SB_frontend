@@ -26,6 +26,7 @@ export const PeriodField: React.FC<IPeriodFieldProps> = ({ name, disabled }) => 
           id="period"
           size="middle"
           style={{ width: 180 }}
+          value={field.value}
           onChange={value => {
             setFieldValue(field.name, value);
           }}

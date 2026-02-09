@@ -18,7 +18,7 @@ const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
 
   return (
-    <div>
+    <div className={styles.page}>
       {items.map((item, index) => (
         <Skeleton.Node
           key={index}

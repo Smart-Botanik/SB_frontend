@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 
 import { Button, Divider, Flex, Typography, Form as AntdForm } from "antd";
 import { Form, Formik } from "formik";
+import classNames from "classnames";
 
 import {
   AutofillTitleAndDescriptionButton,
@@ -12,7 +13,8 @@ import { DateField } from "./components/Fields/DateField";
 import { DayOrderField } from "./components/Fields/DayOrderField";
 import { DescriptionField } from "./components/Fields/DescriptionField";
 import orderFieldStyles from "./components/Fields/OrderField/OrderField.module.scss";
-import { PeriodField } from "./components/Fields/PeriodField";
+import { PeriodField } from "@/core/components";
+import { OrderField } from "./components/Fields/OrderField";
 import { TitleField } from "./components/Fields/TitleField";
 import { WeekOrderField } from "./components/Fields/WeekOrderField";
 import { WateringField } from "./components/WateringField";
@@ -53,11 +55,12 @@ export const NoteForm: React.FC<NoteFormProps> = ({
               e.preventDefault();
               handleSubmit();
             }}
+            className={styles.form}
           >
-            <div className={styles.formFieldWrapper}>
+            <div className={classNames(styles.formFieldWrapper, styles.headerWrapper)}>
               <Typography.Title
                 level={4}
-                style={{ margin: 0, marginBottom: 31, textAlign: "left" }}
+                className={styles.headerTitle}
               >
                 Добавить запись
               </Typography.Title>
@@ -116,13 +119,8 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                     layout="vertical"
                     style={{ marginBottom: "10px" }}
                   >
-                    <Flex align="start" gap={12}>
-                      <div
-                        style={{
-                          width: "35px",
-                          height: "35px",
-                        }}
-                      >
+                    <Flex align="start" gap={12} className={styles.dayRow}>
+                      <div className={styles.calendarIcon}>
                         <CalendarIcon />
                       </div>
                       <Flex vertical gap={8}>
@@ -130,15 +128,18 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                           <Typography.Paragraph className={orderFieldStyles.orderField}>
                             Дата:
                           </Typography.Paragraph>
-                          <Flex gap={4} vertical style={{ flex: 1 }}>
-                            <div style={{ width: 180 }}>
+                          <Flex gap={4} vertical className={styles.dateFieldWrapper}>
+                            <div className={styles.dateField}>
                               <DateField name="dayDate" disabled={isLoading} />
                             </div>
                           </Flex>
                         </Flex>
                         <DayOrderField name="dayOrder" disabled={isLoading} />
                         <WeekOrderField name="weekOrder" disabled={isLoading} />
-                        <PeriodField name="period" disabled={isLoading} />
+                        <OrderField
+                          title="Период:"
+                          element={<PeriodField name="period" disabled={isLoading} />}
+                        />
                       </Flex>
                     </Flex>
                   </AntdForm.Item>
@@ -198,12 +199,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                   </Flex>
                 </Flex>
                 <Divider className={styles.divider} />
-                <Flex
-                  gap={8}
-                  style={{
-                    alignSelf: "end",
-                  }}
-                >
+                <Flex gap={8} className={styles.actions}>
                   {isFailed && (
                     <Typography.Text type="danger" style={{ marginRight: "auto" }}>
                       Ошибка при сохранении. Попробуйте еще раз.

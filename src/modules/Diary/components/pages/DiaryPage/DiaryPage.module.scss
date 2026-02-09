@@ -1,3 +1,11 @@
+.page {
+  width: 100%;
+}
+
+.description {
+  text-align: left;
+}
+
 .list {
   max-height: calc(100vh - 120px);
   overflow-y: scroll;

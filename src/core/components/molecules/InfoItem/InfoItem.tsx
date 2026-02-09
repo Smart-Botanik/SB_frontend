@@ -70,19 +70,21 @@ export const InfoItem: React.FC<IInfoItemProps> = ({
           {titleSlot && titleSlot}
         </div>
 
-        <div className={styles.titleTextContainer}></div>
-        {subTitleSlot && subTitleLink && (
-          <Link to={subTitleLink}>
+        <div className={styles.titleTextContainer}>
+          {subTitleSlot && subTitleLink && (
+            <Link to={subTitleLink}>
+              <Typography.Text className={classNames(styles.text, styles.subTitleText)} ellipsis>
+                {subTitle}
+              </Typography.Text>
+            </Link>
+          )}
+          {!subTitleSlot && !subTitleLink && (
             <Typography.Text className={classNames(styles.text, styles.subTitleText)} ellipsis>
               {subTitle}
             </Typography.Text>
-          </Link>
-        )}
-        {!subTitleSlot && !subTitleLink && (
-          <Typography.Text className={classNames(styles.text, styles.subTitleText)} ellipsis>
-            {subTitle}
-          </Typography.Text>
-        )}
+          )}
+        </div>
+
         {subTitleSlot && subTitleSlot}
       </div>
       {labelColor && (

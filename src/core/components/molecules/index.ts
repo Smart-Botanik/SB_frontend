@@ -5,6 +5,7 @@ export * from "./HorizontalSelect";
 export * from "./InfoItem";
 export * from "./Input";
 export * from "./Navigates";
+export * from "./PeriodField";
 export * from "./PhotoController";
 export * from "./PrivateRoute";
 export * from "./ProductLabel";

@@ -1,7 +1,17 @@
+@use "../../../../../styles/breakpoints" as *;
+
 .statistics {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.header {
+  gap: 12px;
+}
+
+.headerActions {
+  flex-shrink: 0;
 }
 
 .statisticsItem {
@@ -53,4 +63,25 @@
   color: rgba(0, 0, 0, 0.45);
   border: 1px dashed #d9d9d9;
   border-radius: 6px;
+}
+
+@media (max-width: $layout-breakpoint) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .statisticsItem {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .label {
+    min-width: auto;
+  }
 }

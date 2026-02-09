@@ -13,7 +13,7 @@ interface HorizontalSelectButton extends PropsWithChildren {
 
 export const HorizontalSelect = ({ children }: PropsWithChildren) => {
   return (
-    <Flex gap={8} wrap="nowrap">
+    <Flex gap={8} wrap="nowrap" className={styles.list}>
       {children}
     </Flex>
   );
@@ -32,7 +32,7 @@ HorizontalSelect.Button = function HorizontalSelectButton({
       id={id}
       disabled={disabled}
       color="green"
-      className={styles.roomTypeBtn}
+      className={styles.button}
       iconPosition="start"
       size="middle"
       block

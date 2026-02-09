@@ -45,6 +45,7 @@ export const mapPlantFormToDto = (
   return cleanUpObject({
     diary: diaryId,
     title: plantForm.title,
+    description: plantForm.description,
     product: plantForm.product?.id,
     startedAt: plantForm.startedAt,
     potType: plantForm.potType,

@@ -21,7 +21,7 @@ export const DiaryPage: React.FC = () => {
   }, [diaryId, goToDiariesPage]);
 
   return (
-    <>
+    <div className={styles.page}>
       <Flex vertical>
         {diaryPage?.description && (
           <Typography.Paragraph className={styles.description}>
@@ -29,6 +29,6 @@ export const DiaryPage: React.FC = () => {
           </Typography.Paragraph>
         )}
       </Flex>
-    </>
+    </div>
   );
 };

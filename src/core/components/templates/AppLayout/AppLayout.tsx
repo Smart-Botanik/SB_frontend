@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect, useMemo } from "react";
 
 import { useDispatch } from "react-redux";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, matchPath, useLocation } from "react-router-dom";
 
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
 import { Layout, Typography, Tooltip, Dropdown, Avatar, Flex, Button } from "antd";
@@ -13,7 +13,7 @@ import type { MenuProps } from "antd";
 import { api, authTransport } from "@/core/api";
 import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
-import { routes } from "@/core/routing/routes";
+import { routePatterns, routes } from "@/core/routing/routes";
 import { userSlice } from "@/core/store";
 
 const CONTAINER_WIDTH = 640;
@@ -23,6 +23,38 @@ export const AppLayout: React.FC = () => {
     useAppRouter();
   const { userData, isLoggedIn } = useUser();
   const dispatch = useDispatch();
+  const location = useLocation();
+
+  const shouldBlockUnload = useMemo(() => {
+    const path = location.pathname;
+    const editRoutes = [
+      routePatterns.diaryCreate,
+      routePatterns.diaryEdit,
+      routePatterns.plantCreate,
+      routePatterns.plantEdit,
+      routePatterns.noteCreate,
+      routePatterns.noteEdit,
+    ];
+
+    return editRoutes.some(pattern => !!matchPath({ path: pattern, end: true }, path));
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!shouldBlockUnload) {
+      return;
+    }
+
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [shouldBlockUnload]);
 
   const menuItems: MenuProps["items"] = [
     {
@@ -80,12 +112,13 @@ export const AppLayout: React.FC = () => {
   };
 
   return (
-    <Layout
-      className={styles.layout}
-      style={{
-        width: CONTAINER_WIDTH + "px",
-      }}
-    >
+      <Layout
+        className={styles.layout}
+        style={{
+          width: "100%",
+          maxWidth: CONTAINER_WIDTH + "px",
+        }}
+      >
       <Layout.Header color="green" className={styles.header}>
         <Flex justify="space-between" align="center">
           <Link to={routes.index()}>

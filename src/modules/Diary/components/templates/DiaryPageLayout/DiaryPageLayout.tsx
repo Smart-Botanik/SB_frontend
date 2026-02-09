@@ -11,6 +11,7 @@ import styles from "./DiaryPageLayout.module.scss";
 import { DashedButton, InfoItem } from "@/core/components/molecules";
 import { EPeriod, ERoomType, EWateringType } from "@/core/enums";
 import { useAppRouter, useDispatch } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
 import { diariesSlice } from "@/core/store";
 import {
   DiaryBreadcrumbs,
@@ -35,7 +36,7 @@ export const DiaryPageLayout: React.FC = () => {
   const normalizedDiaryId = diaryPage?.id || diaryId || "";
 
   return (
-    <>
+    <div className={styles.layout}>
       <DiaryBreadcrumbs />
 
       <>
@@ -114,7 +115,7 @@ export const DiaryPageLayout: React.FC = () => {
               />
             ))}
           <Flex vertical gap={26}>
-            <Flex gap={16} align="center" wrap>
+            <Flex gap={6} align="center" wrap>
               {diaryPage?.plants?.map(plant => {
                 return (
                   <PlantItem
@@ -122,6 +123,7 @@ export const DiaryPageLayout: React.FC = () => {
                     title={plant.title}
                     plantId={plant.id}
                     product={plant.product}
+                    href={routes.plant(normalizedDiaryId, plant.id)}
                     onClick={() => goToPlantPage(normalizedDiaryId, plant.id)}
                   />
                 );
@@ -201,6 +203,6 @@ export const DiaryPageLayout: React.FC = () => {
       </>
 
       <Outlet />
-    </>
+    </div>
   );
 };

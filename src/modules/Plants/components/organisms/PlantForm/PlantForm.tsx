@@ -7,6 +7,7 @@ import {
   Form as AntdForm,
   DatePicker,
   InputNumber,
+  Input as AntdInput,
   Select,
   Modal,
 } from "antd";
@@ -19,9 +20,9 @@ import styles from "./PlantForm.module.scss";
 import type { ICreatePlantForm, IPlant } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
-import { Input } from "@/core/components";
+import { Input, PeriodField } from "@/core/components";
 import { DATE_FORMAT, ISO_DATE_FORMAT } from "@/core/constants";
-import { EBrandCategory, EProductCategory, EPotType, EPeriod } from "@/core/enums";
+import { EBrandCategory, EProductCategory, EPotType } from "@/core/enums";
 import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 
 interface PlantFormProps {
@@ -34,6 +35,7 @@ interface PlantFormProps {
 
 const getDefaultValues = (): ICreatePlantForm => ({
   title: "",
+  description: "",
   product: undefined,
   startedAt: undefined,
   potType: undefined,
@@ -44,6 +46,7 @@ const getDefaultValues = (): ICreatePlantForm => ({
 
 const mapPlantToFormValues = ({
   title,
+  description,
   product,
   startedAt,
   potType,
@@ -52,6 +55,7 @@ const mapPlantToFormValues = ({
   periodDays,
 }: Partial<IPlant>): ICreatePlantForm => ({
   title,
+  description,
   product,
   startedAt,
   potType,
@@ -65,13 +69,6 @@ const potTypeOptions = [
   { label: "Air Pot", value: EPotType.AIR_POT },
   { label: "Стандартный", value: EPotType.STANDART },
   { label: "Пластиковый", value: EPotType.PLASTIC },
-];
-
-const periodOptions = [
-  { label: "Проращивание", value: EPeriod.GERM },
-  { label: "Вега", value: EPeriod.VEGA },
-  { label: "Цветение", value: EPeriod.BLOOM },
-  { label: "Урожай", value: EPeriod.HARVEST },
 ];
 
 export const PlantForm: React.FC<PlantFormProps> = ({
@@ -212,19 +209,12 @@ export const PlantForm: React.FC<PlantFormProps> = ({
 
             <div className={styles.formFieldWrapper}>
               <AntdForm.Item label="Период: " layout="vertical">
-                <Field name="period">
-                  {({ field }: FieldProps) => (
-                    <Select
-                      id="plant-period-select"
-                      placeholder="Выберите период"
-                      value={field.value}
-                      onChange={value => setFieldValue("period", value)}
-                      options={periodOptions}
-                      disabled={isLoading}
-                      style={{ width: "100%" }}
-                    />
-                  )}
-                </Field>
+                <PeriodField
+                  name="period"
+                  id="plant-period-select"
+                  disabled={isLoading}
+                  style={{ width: "100%" }}
+                />
               </AntdForm.Item>
             </div>
 
@@ -246,6 +236,23 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               </AntdForm.Item>
             </div>
 
+            <div className={styles.formFieldWrapper}>
+              <AntdForm.Item label="Описание: " layout="vertical">
+                <Field name="description">
+                  {({ field }: FieldProps) => (
+                    <AntdInput.TextArea
+                      id="plant-description-input"
+                      placeholder="Добавьте описание"
+                      disabled={isLoading}
+                      value={field.value ?? ""}
+                      onChange={({ target: { value } }) => setFieldValue("description", value)}
+                      autoSize={{ minRows: 3, maxRows: 6 }}
+                    />
+                  )}
+                </Field>
+              </AntdForm.Item>
+            </div>
+
             <Divider
               style={{
                 margin: "12px 0",
@@ -258,6 +265,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                 size="middle"
                 type="primary"
                 htmlType="submit"
+                className={styles.actionButton}
               >
                 Сохранить
               </Button>
@@ -266,9 +274,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                   disabled={isLoading}
                   size="middle"
                   onClick={onCancel}
-                  style={{
-                    marginLeft: "8px",
-                  }}
+                  className={classNames(styles.actionButton, styles.cancelButton)}
                 >
                   Отменить
                 </Button>

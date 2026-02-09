@@ -46,7 +46,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
     <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
       {({ setFieldValue, handleSubmit, values }) => {
         return (
-          <Form onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit}>
             {/* <RoomTypeWatcher /> */}
             <div className={styles.form}>
               <div className={styles.formFieldWrapper}>
@@ -139,6 +139,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                         placeholder="Введите описание"
                         value={field.value}
                         onChange={({ target: { value } }) => setFieldValue("description", value)}
+                        className={styles.descriptionInput}
                       />
                     )}
                   </Field>
@@ -168,6 +169,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   size="middle"
                   type="primary"
                   htmlType="submit"
+                  className={styles.actionButton}
                 >
                   {/* {editMode ? 'Редактивовать' : 'Создать'} */}
                   Сохранить

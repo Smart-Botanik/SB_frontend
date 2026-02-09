@@ -1,5 +1,21 @@
+@use "../../../../../../styles/breakpoints" as *;
+
 .formFieldWrapper {
   margin-bottom: 12px;
+}
+
+.form {
+  max-width: 100%;
+}
+
+.headerWrapper {
+  margin-bottom: 24px;
+}
+
+.headerTitle {
+  margin: 0;
+  margin-bottom: 31px;
+  text-align: left;
 }
 
 .titleFieldWrapper {
@@ -32,6 +48,54 @@
   text-align: left;
 }
 
+.dayRow {
+  width: 100%;
+}
+
+.calendarIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.dateFieldWrapper {
+  flex: 1;
+}
+
+.dateField {
+  width: 180px;
+}
+
+.actions {
+  align-self: end;
+  flex-wrap: wrap;
+}
+
+@media (max-width: $layout-breakpoint) {
+  .headerTitle {
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  .dayRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .calendarIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dateField {
+    width: 100%;
+  }
+
+  .actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+}
 
 
 

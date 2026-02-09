@@ -5,6 +5,7 @@ import type { EPeriod, EPotType } from "@/core/enums";
 export interface IPlant {
   id: string;
   title?: string;
+  description?: string;
   startedAt?: string;
   potType?: EPotType;
   potSize?: number;
@@ -18,6 +19,7 @@ export interface ITemporaryPlant extends Pick<IPlant, "product"> {
 export interface IPlantPreview extends Pick<IPlant, "id" | "title" | "product"> {}
 export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   title?: string;
+  description?: string;
   startedAt?: string;
   potType?: EPotType;
   potSize?: number;

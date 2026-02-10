@@ -65,8 +65,13 @@ export const NoteForm: React.FC<NoteFormProps> = ({
 
   const handleSubmit = useCallback(
     async (values: INoteForm) => {
-      await onSubmit(values);
-      if (plantId) clearNoteFormDraft(plantId);
+      try {
+        await onSubmit(values);
+        if (plantId) clearNoteFormDraft(plantId);
+      } catch (err) {
+        // Submission failed — keep draft so user doesn't lose data
+        throw err;
+      }
     },
     [onSubmit, plantId]
   );

@@ -94,7 +94,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                       id="plant-title-input"
                       color="green"
                       placeholder="Введите заголовок"
-                      size="middle"
+                      size="small"
                       disabled={isLoading}
                       error={isFailed}
                       value={field.value}
@@ -161,7 +161,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                           setFieldValue("startedAt", undefined);
                         }
                       }}
-                      size="middle"
+                      size="small"
                       format={DATE_FORMAT}
                       disabled={isLoading}
                       style={{ width: "100%" }}
@@ -182,6 +182,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                       onChange={value => setFieldValue("potType", value)}
                       options={potTypeOptions}
                       disabled={isLoading}
+                      size="small"
                       style={{ width: "100%" }}
                     />
                   )}
@@ -200,6 +201,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                       onChange={value => setFieldValue("potSize", value ?? undefined)}
                       min={0}
                       disabled={isLoading}
+                      size="small"
                       style={{ width: "100%" }}
                     />
                   )}
@@ -213,6 +215,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                   name="period"
                   id="plant-period-select"
                   disabled={isLoading}
+                  size="small"
                   style={{ width: "100%" }}
                 />
               </AntdForm.Item>
@@ -229,6 +232,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                       onChange={value => setFieldValue("periodDays", value ?? undefined)}
                       min={0}
                       disabled={isLoading}
+                      size="small"
                       style={{ width: "100%" }}
                     />
                   )}
@@ -244,6 +248,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
                       id="plant-description-input"
                       placeholder="Добавьте описание"
                       disabled={isLoading}
+                      size="small"
                       value={field.value ?? ""}
                       onChange={({ target: { value } }) => setFieldValue("description", value)}
                       autoSize={{ minRows: 3, maxRows: 6 }}
@@ -262,7 +267,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               <Button
                 id="plant-submit-btn"
                 disabled={isLoading}
-                size="middle"
+                size="small"
                 type="primary"
                 htmlType="submit"
                 className={styles.actionButton}
@@ -272,7 +277,7 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               {onCancel && (
                 <Button
                   disabled={isLoading}
-                  size="middle"
+                  size="small"
                   onClick={onCancel}
                   className={classNames(styles.actionButton, styles.cancelButton)}
                 >

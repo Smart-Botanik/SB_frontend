@@ -57,7 +57,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                         id="diary-title-input"
                         color="green"
                         placeholder="Введите заголовок"
-                        size="middle"
+                        size="small"
                         disabled={isLoading}
                         error={isFailed}
                         value={field.value}
@@ -136,6 +136,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                         id="diary-description-textarea"
                         rows={5}
                         disabled={isLoading}
+                        size="small"
                         placeholder="Введите описание"
                         value={field.value}
                         onChange={({ target: { value } }) => setFieldValue("description", value)}
@@ -166,7 +167,7 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                 <Button
                   id="diary-submit-btn"
                   disabled={isLoading}
-                  size="middle"
+                  size="small"
                   type="primary"
                   htmlType="submit"
                   className={styles.actionButton}

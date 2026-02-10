@@ -18,7 +18,7 @@ export const Humidity: React.FC<IHumidityProps> = ({ fieldName, disabled }) => {
       //   options: [["%", "percent"]],
       // }}
       inputProps={{
-        size: "middle",
+        size: "small",
         type: "number",
       }}
       icon={<HumidityIcon />}

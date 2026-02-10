@@ -1,1 +1,5 @@
-$layout-breakpoint: 768px;
+/** ≥768px — Medium (md): планшеты, ноутбуки. Контейнер 768px. */
+$layout-breakpoint: 576px;
+
+/** <576px — Extra Small (xs): смартфоны в портретном режиме */
+$breakpoint-xs: 576px;

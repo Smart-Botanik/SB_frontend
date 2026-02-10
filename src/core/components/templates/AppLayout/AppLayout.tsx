@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { Link, Outlet, matchPath, useLocation } from "react-router-dom";
 
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
-import { Layout, Typography, Tooltip, Dropdown, Avatar, Flex, Button } from "antd";
+import { Layout, Row, Col, Typography, Tooltip, Dropdown, Avatar, Flex, Button } from "antd";
 
 import styles from "./AppLayout.module.scss";
 
@@ -15,8 +15,6 @@ import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
 import { routePatterns, routes } from "@/core/routing/routes";
 import { userSlice } from "@/core/store";
-
-const CONTAINER_WIDTH = 640;
 
 export const AppLayout: React.FC = () => {
   const { goToIndexPage, goToProfile, goToSearchPage, goToCreateDiaryPage, goToAuth } =
@@ -112,67 +110,67 @@ export const AppLayout: React.FC = () => {
   };
 
   return (
-      <Layout
-        className={styles.layout}
-        style={{
-          width: "100%",
-          maxWidth: CONTAINER_WIDTH + "px",
-        }}
-      >
+    <Layout className={styles.layout}>
       <Layout.Header color="green" className={styles.header}>
-        <Flex justify="space-between" align="center">
-          <Link to={routes.index()}>
-            <Typography.Text className={styles.title}>Growing-APP</Typography.Text>
-          </Link>
-          <Flex gap={8}>
-            <Tooltip title="Домой">
-              <Button
-                onClick={goToIndexPage}
-                color="green"
-                variant="solid"
-                shape="circle"
-                icon={<HomeOutlined />}
-              />
-            </Tooltip>
-
-            <Tooltip title="Поиск">
-              <Button
-                color="green"
-                variant="solid"
-                shape="circle"
-                onClick={goToSearchPage}
-                icon={<SearchOutlined />}
-              />
-            </Tooltip>
-
-            {isLoggedIn ? (
-              <Dropdown
-                menu={{ items: menuItems, onClick: handleMenuClick }}
-                trigger={["click"]}
-                placement="bottomRight"
-              >
-                <Tooltip title="Профиль">
-                  <Button color="green" variant="solid" shape="circle" icon={<UserOutlined />} />
-                </Tooltip>
-              </Dropdown>
-            ) : (
-              <Tooltip title="Профиль">
+        <Row align="middle" justify="space-between" wrap={false}>
+          <Col>
+            <Link to={routes.index()}>
+              <Typography.Text className={styles.title}>Growing-APP</Typography.Text>
+            </Link>
+          </Col>
+          <Col>
+            <Flex gap={8}>
+              <Tooltip title="Домой">
                 <Button
-                  onClick={goToAuth}
+                  onClick={goToIndexPage}
                   color="green"
                   variant="solid"
                   shape="circle"
-                  icon={<UserOutlined />}
+                  icon={<HomeOutlined />}
                 />
               </Tooltip>
-            )}
-          </Flex>
-        </Flex>
+              <Tooltip title="Поиск">
+                <Button
+                  color="green"
+                  variant="solid"
+                  shape="circle"
+                  onClick={goToSearchPage}
+                  icon={<SearchOutlined />}
+                />
+              </Tooltip>
+              {isLoggedIn ? (
+                <Dropdown
+                  menu={{ items: menuItems, onClick: handleMenuClick }}
+                  trigger={["click"]}
+                  placement="bottomRight"
+                >
+                  <Tooltip title="Профиль">
+                    <Button color="green" variant="solid" shape="circle" icon={<UserOutlined />} />
+                  </Tooltip>
+                </Dropdown>
+              ) : (
+                <Tooltip title="Профиль">
+                  <Button
+                    onClick={goToAuth}
+                    color="green"
+                    variant="solid"
+                    shape="circle"
+                    icon={<UserOutlined />}
+                  />
+                </Tooltip>
+              )}
+            </Flex>
+          </Col>
+        </Row>
       </Layout.Header>
       <Layout>
         <Layout.Content className={styles.content}>
-          <Outlet />
-          <ModalsManager />
+          <Row justify="center">
+            <Col className={styles.contentCol} xs={24}>
+              <Outlet />
+              <ModalsManager />
+            </Col>
+          </Row>
         </Layout.Content>
       </Layout>
     </Layout>

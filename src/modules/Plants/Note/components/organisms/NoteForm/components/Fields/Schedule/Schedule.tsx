@@ -17,7 +17,7 @@ export const Schedule: React.FC<IScheduleProps> = ({ fieldName, disabled }) => {
       inputProps={{
         type: "number",
         max: 24,
-        size: "middle",
+        size: "small",
       }}
       disabled={disabled}
     />

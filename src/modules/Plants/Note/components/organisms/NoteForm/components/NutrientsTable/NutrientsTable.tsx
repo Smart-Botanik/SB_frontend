@@ -124,15 +124,25 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
       {
         dataIndex: "delete",
         key: "delete",
-        render: (_: unknown, { addButton }: INutrientsFieldItem) => {
+        render: (_: unknown, { addButton, key }: INutrientsFieldItem) => {
+          const handleRemove = () => {
+            if (typeof key !== "number") return;
+            const next = nutrients.filter((_, i) => i !== key);
+            setValue(next);
+          };
           return !addButton ? (
-            <Button icon={<DeleteOutlined />} color="danger" variant="outlined" />
+            <Button
+              icon={<DeleteOutlined />}
+              color="danger"
+              variant="outlined"
+              onClick={handleRemove}
+            />
           ) : null;
         },
       },
     ],
 
-    [fieldName, setAddNutrient]
+    [fieldName, nutrients, setValue, setAddNutrient]
   );
 
   return (

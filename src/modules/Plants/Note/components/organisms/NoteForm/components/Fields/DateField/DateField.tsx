@@ -40,7 +40,7 @@ export const DateField: React.FC<IDateFieldProps> = ({
         id="dayDate"
         onChange={handleChange}
         placeholder={placeholder}
-        size="middle"
+        size="small"
         style={{ width: "100%" }}
         value={value}
       />

@@ -21,12 +21,13 @@ interface IStatisticsProps {
 }
 
 export const Statistics: React.FC<IStatisticsProps> = ({ activeNote }) => {
+  const plantId = activeNote.plant.id;
   const [deleteNote, { isLoading: isDeleting }] = useDeleteNoteMutation();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   const handleDelete = async () => {
     try {
-      await deleteNote({ noteId: activeNote.id }).unwrap();
+      await deleteNote({ noteId: activeNote.id, plantId }).unwrap();
       setIsDeleteModalOpen(false);
     } catch (error) {
       console.error("Failed to delete note:", error);

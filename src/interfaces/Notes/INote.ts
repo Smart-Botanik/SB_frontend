@@ -115,5 +115,6 @@ export interface IUpdateNoteRequestDto {
 
 // Note - Delete
 export interface IDeleteNoteDto {
+  plantId: string;
   noteId: string;
 }

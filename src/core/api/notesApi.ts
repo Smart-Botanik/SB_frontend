@@ -201,7 +201,9 @@ export const notesApi = api.injectEndpoints({
           },
         },
       }),
-      invalidatesTags: [{ type: "Note", id: "LIST" }],
+      invalidatesTags: (result, error, { plantId }) => [
+        { type: "Note" as const, id: `LIST_${plantId}` },
+      ],
     }),
     readLastNote: build.query<IGetLastNoteResponse, IGetLastNoteRequestDto>({
       query: ({ plantId, currentNoteId }) => {

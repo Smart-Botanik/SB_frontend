@@ -27,7 +27,7 @@ export const LengthField: React.FC<ILengthFieldProps> = ({
       //   options: Object.entries(ELengthUnit),
       // }}
       inputProps={{
-        size: "middle",
+        size: "small",
         type: "number",
       }}
       icon={icon}

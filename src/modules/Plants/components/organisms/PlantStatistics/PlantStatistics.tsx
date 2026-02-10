@@ -88,18 +88,20 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
             >
               Нет заголовка
             </Typography.Title>
-            <DashedButton icon={<EditOutlined />} onClick={handleAddStatistics} />
+            <DashedButton icon={<EditOutlined />} size="small" onClick={handleAddStatistics} />
           </Flex>
         )}
         <Flex align="center" gap={8} className={styles.headerActions}>
           <Button
             id="edit-plant-button"
             icon={<EditOutlined />}
+            size="small"
             type="dashed"
             onClick={handleAddStatistics}
           />
           <Button
             id="delete-plant-button"
+            size="small"
             icon={<DeleteOutlined color="red" />}
             danger
             onClick={handleDeletePlant}

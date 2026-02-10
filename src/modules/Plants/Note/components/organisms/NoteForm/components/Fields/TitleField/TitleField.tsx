@@ -14,7 +14,7 @@ export const TitleField: React.FC<ITitleFieldProps> = ({ name, disabled }) => {
     <Input
       id="note-title-input"
       disabled={isSubmitting || disabled}
-      size="middle"
+      size="small"
       placeholder="Введите заголовок"
       value={field.value}
       onChange={e => setFieldValue(field.name, e.target.value)}

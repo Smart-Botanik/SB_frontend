@@ -23,7 +23,7 @@ export const DayOrderField: React.FC<IDayOrderFieldProps> = ({ name, disabled })
           id="dayOrder"
           name={field.name}
           placeholder="№ День "
-          size="middle"
+          size="small"
           value={field.value}
           onChange={({ target: { value } }: React.ChangeEvent<HTMLInputElement>) =>
             setFieldValue(field.name, value)

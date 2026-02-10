@@ -33,6 +33,7 @@ export const CreateNoteForm: React.FC = () => {
         autofillEnabled={!!lastNote}
         isFailed={isFailed}
         isLoading={isLoading || isLoadingLastNote}
+        plantId={normalizedPlantId}
         onCancel={() => {
           if (diaryId && plantId) {
             goToPlantPage(diaryId, plantId);

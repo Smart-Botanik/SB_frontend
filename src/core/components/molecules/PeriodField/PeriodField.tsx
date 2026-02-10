@@ -21,7 +21,7 @@ export const PeriodField: React.FC<IPeriodFieldProps> = ({
   name,
   disabled,
   id = "period",
-  size = "middle",
+  size = "small",
   style,
   className,
   placeholder = "Выберите период",

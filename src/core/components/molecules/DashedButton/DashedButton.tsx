@@ -17,6 +17,7 @@ export const DashedButton: React.FC<IDashedButtonProps> = ({
   return (
     <Button
       type="dashed"
+      size="small"
       className={`${styles.dashedButton} ${className || ""}`}
       icon={icon}
       {...rest}

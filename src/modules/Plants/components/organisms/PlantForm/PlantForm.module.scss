@@ -30,6 +30,12 @@
   :global .ant-form-item {
     margin-bottom: 12px !important;
   }
+
+  /* отступ между label и input — 4px вместо стандартных 8px */
+  :global .ant-form-item-label {
+    margin-bottom: 2px;
+    padding-bottom: 0;
+  }
 }
 
 @media (max-width: $layout-breakpoint) {

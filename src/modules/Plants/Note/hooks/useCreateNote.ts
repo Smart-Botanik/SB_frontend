@@ -14,9 +14,9 @@ export const useCreateNote = () => {
 
   const createNote = useCallback(
     (noteForm: INoteForm) => {
-      return createNoteMutation({ plantId: plantId ?? "", noteForm }).then(() =>
-        goToPlantPage(diaryId ?? "", plantId ?? "")
-      );
+      return createNoteMutation({ plantId: plantId ?? "", noteForm })
+        .unwrap()
+        .then(() => goToPlantPage(diaryId ?? "", plantId ?? ""));
     },
     [createNoteMutation, plantId, diaryId, goToPlantPage]
   );

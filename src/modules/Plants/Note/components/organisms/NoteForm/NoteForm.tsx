@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 
 import { Button, Divider, Flex, Typography, Form as AntdForm } from "antd";
 import { Form, Formik } from "formik";
@@ -23,13 +23,22 @@ import styles from "./NoteForm.module.scss";
 import type { INoteForm } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
-import { mapNoteToFormValues } from "@/core/utils";
+import {
+  clearNoteFormDraft,
+  getNoteFormDraft,
+  mapNoteToFormValues,
+  setNoteFormDraft,
+} from "@/core/utils";
 import { TagsRadio } from "@/modules/Tags/components";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+
+const DRAFT_SAVE_DEBOUNCE_MS = 500;
 
 interface NoteFormProps {
   autofillEnabled?: boolean;
   note?: INoteForm;
+  /** Передаётся для кэширования черновика (восстановление при случайном уходе со страницы). */
+  plantId?: string;
   isFailed?: boolean;
   isLoading?: boolean;
   onCancel?: () => void;
@@ -38,18 +47,44 @@ interface NoteFormProps {
 
 export const NoteForm: React.FC<NoteFormProps> = ({
   note,
+  plantId,
   autofillEnabled,
   isFailed,
   isLoading,
   onCancel,
   onSubmit,
 }) => {
-  const initialValues = useMemo(() => mapNoteToFormValues(note), [note]);
+  const initialValues = useMemo(() => {
+    const fromNote = mapNoteToFormValues(note);
+    if (!note && plantId) {
+      const cached = getNoteFormDraft(plantId);
+      if (cached) return mapNoteToFormValues(cached);
+    }
+    return fromNote;
+  }, [note, plantId]);
+
+  const handleSubmit = useCallback(
+    async (values: INoteForm) => {
+      try {
+        await onSubmit(values);
+        if (plantId) clearNoteFormDraft(plantId);
+      } catch (err) {
+        // Submission failed — keep draft so user doesn't lose data
+        throw err;
+      }
+    },
+    [onSubmit, plantId]
+  );
 
   return (
-    <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={onSubmit}>
-      {({ handleSubmit, setFieldValue, values }) => {
-        return (
+    <Formik<INoteForm> enableReinitialize initialValues={initialValues} onSubmit={handleSubmit}>
+      {({ handleSubmit, setFieldValue, values }) => (
+        <>
+          <NoteFormDraftSaver
+            plantId={plantId}
+            note={note}
+            values={values}
+          />
           <Form
             onSubmit={e => {
               e.preventDefault();
@@ -212,12 +247,13 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                     htmlType="submit"
                     loading={isLoading}
                     type="primary"
+                    size="small"
                   >
                     Сохранить
                   </Button>
 
                   {onCancel && (
-                    <Button disabled={isLoading} onClick={onCancel}>
+                    <Button disabled={isLoading} onClick={onCancel} size="small">
                       Отменить
                     </Button>
                   )}
@@ -225,8 +261,22 @@ export const NoteForm: React.FC<NoteFormProps> = ({
               </Flex>
             </div>
           </Form>
-        );
-      }}
+        </>
+      )}
     </Formik>
   );
+};
+
+/** Сохраняет черновик формы в localStorage с задержкой (только для режима создания, когда передан plantId). */
+const NoteFormDraftSaver: React.FC<{
+  plantId?: string;
+  note?: INoteForm;
+  values: INoteForm;
+}> = ({ plantId, note, values }) => {
+  useEffect(() => {
+    if (!plantId || note) return;
+    const id = setTimeout(() => setNoteFormDraft(plantId, values), DRAFT_SAVE_DEBOUNCE_MS);
+    return () => clearTimeout(id);
+  }, [plantId, note, values]);
+  return null;
 };

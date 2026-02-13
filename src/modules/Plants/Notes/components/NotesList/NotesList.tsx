@@ -1,5 +1,7 @@
 import React from "react";
 
+import dayjs from "dayjs";
+
 import { PlusOutlined } from "@ant-design/icons";
 import { Collapse, Flex, Pagination, Typography, type CollapseProps } from "antd";
 
@@ -9,7 +11,7 @@ import styles from "./NotesList.module.scss";
 
 import { PeriodTag } from "@/core/components/atoms";
 import { DashedButton } from "@/core/components/molecules";
-import { periodTranslations } from "@/core/constants";
+import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
 import { Statistics } from "@/modules/Plants/Note/components";
 
@@ -22,35 +24,48 @@ interface INotesListProps {
 export const NotesList: React.FC<INotesListProps> = ({ plantId = "", onAdd }) => {
   const { notes, isLoading, pagination, setPage } = useNotes(plantId);
 
+  // console.log("note", note);
+
   const items: CollapseProps["items"] = notes?.map(note => ({
     key: note.id,
     label: (
       <Flex vertical gap={4}>
-        {note.title && <Typography.Text>{note.title}</Typography.Text>}
+        <Flex justify="space-between" align="center" wrap="wrap" gap={8}>
+          {note.title && <Typography.Text>{note.title}</Typography.Text>}
+        </Flex>
         <Flex gap={4} align="center">
-          <Typography.Text
-            style={{
-              fontSize: 12,
-            }}
-          >
-            {note.dayOrder ? note.dayOrder + " День." : ""}
-          </Typography.Text>
-          <Typography.Text
-            style={{
-              fontSize: 12,
-            }}
-          >
-            {note.weekOrder ? note.weekOrder + " Неделя." : ""}
-          </Typography.Text>
-          <Typography.Text>
-            {note.period ? (
-              <PeriodTag color={note.period as EPeriod}>
-                {periodTranslations[note.period as EPeriod] || note.period}
-              </PeriodTag>
-            ) : (
-              ""
-            )}
-          </Typography.Text>
+          <div>
+            <Typography.Text
+              style={{
+                fontSize: 12,
+              }}
+            >
+              {note.dayOrder ? note.dayOrder + " День." : ""}
+            </Typography.Text>
+            <Typography.Text
+              style={{
+                fontSize: 12,
+              }}
+            >
+              {note.weekOrder ? note.weekOrder + " Неделя." : ""}
+            </Typography.Text>
+          </div>
+          {note.dayDate && (
+            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              {dayjs(note.dayDate).format(DATE_FORMAT)}
+            </Typography.Text>
+          )}
+          {note.period && (
+            <Typography.Text>
+              {note.period ? (
+                <PeriodTag color={note.period as EPeriod}>
+                  {periodTranslations[note.period as EPeriod] || note.period}
+                </PeriodTag>
+              ) : (
+                ""
+              )}
+            </Typography.Text>
+          )}
         </Flex>
       </Flex>
     ),

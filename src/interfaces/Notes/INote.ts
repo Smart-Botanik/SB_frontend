@@ -17,7 +17,6 @@ export interface INote {
     id: string;
   };
   title: string;
-  createdAt: string;
   description: string;
   poster?: IFileDto;
   photos?: IPhoto[];

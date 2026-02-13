@@ -5,11 +5,13 @@ import { useParams } from "react-router-dom";
 import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
 import { Button, Dropdown, Flex, Typography } from "antd";
 
+import dayjs from "dayjs";
+
 import type { INote } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
 import { PeriodTag } from "@/core/components/atoms";
-import { periodTranslations } from "@/core/constants";
+import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
 
@@ -34,8 +36,8 @@ export const NoteHeader: React.FC<INoteHeaderProps> = ({ note, onDelete }) => {
       <Flex align="center" gap={16} style={{ padding: "0.25rem 0.25rem" }}>
         <div
           style={{
-            width: "35px",
-            height: "35px",
+            width: "24px",
+            height: "24px",
           }}
         >
           <CalendarIcon />
@@ -49,13 +51,34 @@ export const NoteHeader: React.FC<INoteHeaderProps> = ({ note, onDelete }) => {
             }}
           >
             <Flex gap={6}>
-              {note.dayOrder && <Typography.Text>{note.dayOrder} День.</Typography.Text>}
-              {note.weekOrder && <Typography.Text>{note.weekOrder} Неделя.</Typography.Text>}
+              {note.dayOrder && (
+                <Typography.Text
+                  style={{
+                    fontSize: "12px",
+                  }}
+                >
+                  {note.dayOrder} День.
+                </Typography.Text>
+              )}
+              {note.weekOrder && (
+                <Typography.Text
+                  style={{
+                    fontSize: "12px",
+                  }}
+                >
+                  {note.weekOrder} Неделя.
+                </Typography.Text>
+              )}
             </Flex>
+            {note.dayDate && (
+              <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                {dayjs(note.dayDate).format(DATE_FORMAT)}{" "}
+                <PeriodTag color={note.period as EPeriod}>
+                  {periodTranslations[note.period as EPeriod] || note.period}
+                </PeriodTag>
+              </Typography.Text>
+            )}
           </Typography.Title>
-          <PeriodTag color={note.period as EPeriod}>
-            {periodTranslations[note.period as EPeriod] || note.period}
-          </PeriodTag>
         </Flex>
       </Flex>
       <Dropdown

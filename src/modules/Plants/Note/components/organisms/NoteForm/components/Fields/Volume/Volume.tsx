@@ -7,5 +7,12 @@ interface IVolumveProps {
 }
 
 export const Volume: React.FC<IVolumveProps> = ({ fieldName }) => {
-  return <VolumeField fieldName={fieldName} placeholder="Объем в литрах" icon={<VolumeIcon />} />;
+  return (
+    <VolumeField
+      fieldName={fieldName}
+      placeholder="Объем в литрах"
+      icon={<VolumeIcon />}
+      inputProps={{ size: "small" }}
+    />
+  );
 };

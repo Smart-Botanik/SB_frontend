@@ -1,0 +1,180 @@
+/**
+ * Группы тегов для компота/дренажа: визуально объединены рамкой, сегменты разделены.
+ * Стрелка -> компот (полив), <- дренаж.
+ */
+.tagGroup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0 8px;
+  border: 1px solid var(--ant-color-border-secondary, #d9d9d9);
+  border-radius: 6px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.tagGroupLabel {
+  margin-right: 4px;
+  color: var(--ant-color-text-secondary);
+  white-space: nowrap;
+}
+
+.tagGroupArrow {
+  margin: 0 4px;
+  color: var(--ant-color-primary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.tagGroupInner {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0 6px;
+}
+
+.tagSegment {
+  white-space: nowrap;
+
+  &:not(:last-child)::after {
+    content: " | ";
+    margin: 0 4px;
+    color: var(--ant-color-text-tertiary);
+    font-weight: 400;
+  }
+}
+
+.techniqueTag {
+  border: 1.5px solid #bfbfbf !important;
+  background: #fafafa !important;
+  color: var(--ant-color-text-secondary);
+}
+
+.fertilizerTag {
+  border: 1.5px solid #bfbfbf !important;
+  background: #fafafa !important;
+  color: var(--ant-color-text-secondary);
+}
+
+/**
+ * Блоки тегов: дата (подсвечен синим), остальные — нейтральные.
+ */
+.tagBlock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1.5px solid #bfbfbf;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 12px;
+  line-height: 22px;
+
+  &.tagBlockDate {
+    border-color: #91caff;
+    border-width: 1.5px;
+    background: rgba(24, 144, 255, 0.06);
+  }
+}
+
+.tagBlockLabel {
+  margin-right: 4px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.tagBlockIcon {
+  margin-right: 4px;
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/**
+ * Одна большая группа «Поливы»: внутри отдельные поливы визуально разделены.
+ */
+.wateringsBlock {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1.5px solid #bfbfbf;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.wateringItem {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+
+  & + .wateringItem {
+    padding-left: 10px;
+    margin-left: 6px;
+    border-left: 1px solid var(--ant-color-border, #d9d9d9);
+  }
+}
+
+/* Подсветка при выбранном фильтре */
+.notesListTagTable {
+  &[data-active-filters~="characteristics"] [data-filter="characteristics"] {
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.5);
+    border-radius: 6px;
+
+    /* Разные цвета тегов внутри блока */
+    [data-characteristic="height"] :global(.ant-tag) {
+      border-color: #52c41a;
+      background: rgba(82, 196, 26, 0.08);
+      color: #389e0d;
+    }
+    [data-characteristic="humidity"] :global(.ant-tag) {
+      border-color: #1890ff;
+      background: rgba(24, 144, 255, 0.08);
+      color: #096dd9;
+    }
+    [data-characteristic="light"] :global(.ant-tag) {
+      border-color: #faad14;
+      background: rgba(250, 173, 20, 0.08);
+      color: #d48806;
+    }
+    [data-characteristic="temperature"] :global(.ant-tag) {
+      border-color: #eb2f96;
+      background: rgba(235, 47, 150, 0.08);
+      color: #c41d7f;
+    }
+  }
+  &[data-active-filters~="techniques"] [data-filter="techniques"] {
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.5);
+    border-radius: 6px;
+  }
+  &[data-active-filters~="waterings"] [data-filter="waterings"] {
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.5);
+    border-radius: 6px;
+  }
+  &[data-active-filters~="humidity_temperature"] [data-filter="humidity_temperature"][data-characteristic="humidity"] :global(.ant-tag) {
+    border-color: #1890ff;
+    background: rgba(24, 144, 255, 0.08);
+    color: #096dd9;
+  }
+  &[data-active-filters~="humidity_temperature"] [data-filter="humidity_temperature"][data-characteristic="temperature"] :global(.ant-tag) {
+    border-color: #eb2f96;
+    background: rgba(235, 47, 150, 0.08);
+    color: #c41d7f;
+  }
+  &[data-active-filters~="temp"] [data-filter="temp"] {
+    box-shadow: 0 0 0 2px rgba(250, 173, 20, 0.6);
+    border-radius: 6px;
+  }
+}

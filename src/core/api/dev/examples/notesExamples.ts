@@ -21,7 +21,6 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
     id: "plant-id-1",
   },
   title: "Note Title 1",
-  createdAt: "2023-12-01T15:10:03+03:00",
   description: "description",
   poster: {
     url: "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png",

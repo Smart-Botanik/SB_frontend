@@ -37,7 +37,7 @@ export const NotePhotosGrid: React.FC<INotePhotosGridProps> = ({ photos = [] }) 
         <Image.PreviewGroup>
           <Row className={styles.galleryContainer} gutter={[8, 8]}>
             {preparedPhotos.map(photo => (
-              <Col key={photo.uid || photo.documentId || photo.id} xs={12} sm={8} md={8} lg={8}>
+              <Col key={photo.uid || photo.documentId || photo.id} xs={12} sm={6} md={6} lg={6}>
                 <Image
                   className={styles.galleryItem}
                   src={photo.displayUrl}

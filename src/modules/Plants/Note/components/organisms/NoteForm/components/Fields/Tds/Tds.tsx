@@ -14,6 +14,7 @@ export const Tds: React.FC<IPhProps> = ({ fieldName }) => {
       fieldName={fieldName}
       placeholder="TDS"
       icon={<TdsIcon />}
+      inputProps={{ size: "small" }}
       // radioGroup={{
       //   defaultOption: ETdsUnit.PPM,
       //   options: Object.entries(ETdsUnit),

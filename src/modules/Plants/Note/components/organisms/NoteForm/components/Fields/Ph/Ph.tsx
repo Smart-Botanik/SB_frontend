@@ -17,6 +17,7 @@ export const Ph: React.FC<IPhProps> = ({ fieldName }) => {
       placeholder="pH"
       icon={<PhIcon />}
       inputProps={{
+        size: "small",
         type: "text",
         inputMode: "decimal",
         onChange: e => {

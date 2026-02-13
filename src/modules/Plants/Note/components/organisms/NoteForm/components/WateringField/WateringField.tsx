@@ -144,7 +144,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
                     classNames={{
                       popup: `watering-time-popup-${i}`,
                     }}
-                    size="middle"
+                    size="small"
                     placeholder="Выберите время"
                     style={{
                       width: "200px",

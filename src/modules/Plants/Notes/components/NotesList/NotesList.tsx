@@ -1,88 +1,66 @@
-import React from "react";
-
-import dayjs from "dayjs";
+import React, { useState } from "react";
 
 import { PlusOutlined } from "@ant-design/icons";
-import { Collapse, Flex, Pagination, Typography, type CollapseProps } from "antd";
+import { Flex, Pagination } from "antd";
 
 import { useNotes } from "../../hooks";
 
-import styles from "./NotesList.module.scss";
-
-import { PeriodTag } from "@/core/components/atoms";
 import { DashedButton } from "@/core/components/molecules";
-import { DATE_FORMAT, periodTranslations } from "@/core/constants";
-import { EPeriod } from "@/core/enums";
-import { Statistics } from "@/modules/Plants/Note/components";
+
+import { ENotesListView, type TNotesListView } from "./constants";
+import { NotesListDefault } from "./NotesListDefault";
+import { NotesListExtendedTable } from "./NotesListExtendedTable";
+import { NotesListTagTable } from "./NotesListTagTable";
+import {
+  NotesListTagFilter,
+  type TNotesListTagFilter,
+} from "./NotesListTagFilter";
+import { NotesListViewSwitcher } from "./NotesListViewSwitcher";
+import { NotesListWateringsTable } from "./NotesListWateringsTable";
 
 interface INotesListProps {
   plantId?: string;
-
   onAdd?: () => void;
 }
 
 export const NotesList: React.FC<INotesListProps> = ({ plantId = "", onAdd }) => {
+  const [view, setView] = useState<TNotesListView>(ENotesListView.DEFAULT);
+  const [tagFilters, setTagFilters] = useState<TNotesListTagFilter[]>([]);
   const { notes, isLoading, pagination, setPage } = useNotes(plantId);
 
-  // console.log("note", note);
-
-  const items: CollapseProps["items"] = notes?.map(note => ({
-    key: note.id,
-    label: (
-      <Flex vertical gap={4}>
-        <Flex justify="space-between" align="center" wrap="wrap" gap={8}>
-          {note.title && <Typography.Text>{note.title}</Typography.Text>}
-        </Flex>
-        <Flex gap={4} align="center">
-          <div>
-            <Typography.Text
-              style={{
-                fontSize: 12,
-              }}
-            >
-              {note.dayOrder ? note.dayOrder + " День." : ""}
-            </Typography.Text>
-            <Typography.Text
-              style={{
-                fontSize: 12,
-              }}
-            >
-              {note.weekOrder ? note.weekOrder + " Неделя." : ""}
-            </Typography.Text>
-          </div>
-          {note.dayDate && (
-            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-              {dayjs(note.dayDate).format(DATE_FORMAT)}
-            </Typography.Text>
-          )}
-          {note.period && (
-            <Typography.Text>
-              {note.period ? (
-                <PeriodTag color={note.period as EPeriod}>
-                  {periodTranslations[note.period as EPeriod] || note.period}
-                </PeriodTag>
-              ) : (
-                ""
-              )}
-            </Typography.Text>
-          )}
-        </Flex>
-      </Flex>
-    ),
-    // @todo Переименовать Statistics?
-    children: <Statistics activeNote={note} />,
-    className: styles.collapseItem,
-  }));
+  const renderContent = () => {
+    switch (view) {
+      case ENotesListView.TAG_TABLE:
+        return (
+          <>
+            <NotesListTagFilter
+              activeFilters={tagFilters}
+              onChange={setTagFilters}
+            />
+            <NotesListTagTable notes={notes} activeFilters={tagFilters} />
+          </>
+        );
+      case ENotesListView.DEFAULT:
+        return <NotesListDefault notes={notes} />;
+      case ENotesListView.EXTENDED_TABLE:
+        return <NotesListExtendedTable notes={notes} />;
+      case ENotesListView.WATERINGS_TABLE:
+        return <NotesListWateringsTable notes={notes} />;
+      default:
+        return <NotesListDefault notes={notes} />;
+    }
+  };
 
   return (
     <Flex vertical gap={10}>
       {isLoading && "isLoading"}
-      <Flex justify="end" align="center">
+      <Flex justify="space-between" align="center" wrap="wrap" gap={8}>
+        <NotesListViewSwitcher value={view} onChange={setView} />
         <DashedButton id="add-note-button" icon={<PlusOutlined />} onClick={onAdd}>
           Добавить новую запись
         </DashedButton>
       </Flex>
-      <Collapse size="small" className={styles.collapse} items={items} />
+      {renderContent()}
       <Flex justify="end">
         <Pagination
           size="small"

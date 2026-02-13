@@ -113,7 +113,6 @@ export const mapNoteToFormValues = (noteOrForm?: INote | INoteForm): INoteForm =
     return {
       title: note.title ?? "",
       description: note.description ?? "",
-      createdAt: note.createdAt ?? undefined,
       period: note.period ?? undefined,
       dayOrder: normalizeNumericField(note.dayOrder),
       weekOrder: normalizeNumericField(note.weekOrder),

@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.groupLabel {
+  font-size: 11px;
+  color: var(--ant-color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-right: 2px;
+}
+
+.filterTag {
+  cursor: pointer;
+  transition: opacity 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &.active {
+    box-shadow: 0 0 0 2px var(--ant-color-primary);
+  }
+}

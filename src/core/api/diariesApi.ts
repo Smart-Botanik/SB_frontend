@@ -9,7 +9,7 @@ import {
   CREATE_DIARY_MUTATION,
   UPDATE_DIARY_MUTATION,
   DELETE_DIARY_MUTATION,
-} from "./graphqlQueries";
+} from "./queries/diaries";
 
 import type { TDeleteDiaryResponseDto, TId } from "@/interfaces";
 import type {

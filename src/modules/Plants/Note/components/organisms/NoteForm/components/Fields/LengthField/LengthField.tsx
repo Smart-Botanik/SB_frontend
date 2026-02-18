@@ -29,6 +29,8 @@ export const LengthField: React.FC<ILengthFieldProps> = ({
       inputProps={{
         size: "small",
         type: "number",
+        step: "1",
+        min: 0,
       }}
       icon={icon}
       disabled={disabled}

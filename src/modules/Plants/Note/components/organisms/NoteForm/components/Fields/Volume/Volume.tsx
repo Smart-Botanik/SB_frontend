@@ -12,7 +12,7 @@ export const Volume: React.FC<IVolumveProps> = ({ fieldName }) => {
       fieldName={fieldName}
       placeholder="Объем в литрах"
       icon={<VolumeIcon />}
-      inputProps={{ size: "small" }}
+      inputProps={{ size: "small", type: "number", step: "any", min: 0 }}
     />
   );
 };

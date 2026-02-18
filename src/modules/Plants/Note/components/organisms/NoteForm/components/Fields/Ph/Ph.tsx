@@ -18,22 +18,13 @@ export const Ph: React.FC<IPhProps> = ({ fieldName }) => {
       icon={<PhIcon />}
       inputProps={{
         size: "small",
-        type: "text",
-        inputMode: "decimal",
-        onChange: e => {
-          const raw = e.target.value;
-          const normalized = raw
-            .replace(/,/g, ".")
-            .replace(/[^0-9.]/g, "")
-            .replace(/(\..*)\./g, "$1");
-
-          setFieldValue(fieldName, normalized);
-        },
+        type: "number",
+        step: "any",
+        min: 0,
+        max: 14,
         onBlur: e => {
           const raw = e.target.value;
-          if (!raw) {
-            return;
-          }
+          if (!raw) return;
 
           const parsed = Number.parseFloat(raw);
           if (Number.isNaN(parsed)) {
@@ -45,10 +36,6 @@ export const Ph: React.FC<IPhProps> = ({ fieldName }) => {
           setFieldValue(fieldName, clamped.toString());
         },
       }}
-      // radioGroup={{
-      //   defaultOption: "-",
-      //   options: [["-", "-"]],
-      // }}
     />
   );
 };

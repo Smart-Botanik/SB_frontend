@@ -32,6 +32,7 @@ export const TempField: React.FC<ITempFieldProps> = ({
       inputProps={{
         size: "small",
         type: "number",
+        step: "any",
       }}
       icon={icon}
       disabled={disabled}

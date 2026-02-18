@@ -6,7 +6,6 @@ import {
   Alert,
   Form as AntdForm,
   DatePicker,
-  InputNumber,
   Input as AntdInput,
   Select,
   Modal,
@@ -194,12 +193,21 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               <AntdForm.Item label="Размер горшка (л): " layout="vertical">
                 <Field name="potSize">
                   {({ field }: FieldProps) => (
-                    <InputNumber
+                    <AntdInput
                       id="plant-pot-size-input"
                       placeholder="Размер горшка"
-                      value={field.value}
-                      onChange={value => setFieldValue("potSize", value ?? undefined)}
+                      type="number"
                       min={0}
+                      step={1}
+                      value={field.value ?? ""}
+                      onChange={({ target: { value } }) => {
+                        if (value === "") {
+                          setFieldValue("potSize", undefined);
+                        } else {
+                          const num = Number(value);
+                          if (!Number.isNaN(num)) setFieldValue("potSize", num);
+                        }
+                      }}
                       disabled={isLoading}
                       size="small"
                       style={{ width: "100%" }}
@@ -225,12 +233,21 @@ export const PlantForm: React.FC<PlantFormProps> = ({
               <AntdForm.Item label="Дней по паспорту: " layout="vertical">
                 <Field name="periodDays">
                   {({ field }: FieldProps) => (
-                    <InputNumber
+                    <AntdInput
                       id="plant-period-days-input"
                       placeholder="Количество дней"
-                      value={field.value}
-                      onChange={value => setFieldValue("periodDays", value ?? undefined)}
+                      type="number"
                       min={0}
+                      step={1}
+                      value={field.value ?? ""}
+                      onChange={({ target: { value } }) => {
+                        if (value === "") {
+                          setFieldValue("periodDays", undefined);
+                        } else {
+                          const num = Number(value);
+                          if (!Number.isNaN(num)) setFieldValue("periodDays", num);
+                        }
+                      }}
                       disabled={isLoading}
                       size="small"
                       style={{ width: "100%" }}

@@ -16,6 +16,8 @@ export const Schedule: React.FC<IScheduleProps> = ({ fieldName, disabled }) => {
       icon={<ScheduleIcon />}
       inputProps={{
         type: "number",
+        step: "1",
+        min: 0,
         max: 24,
         size: "small",
       }}

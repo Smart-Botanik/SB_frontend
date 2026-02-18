@@ -24,6 +24,9 @@ export const DayOrderField: React.FC<IDayOrderFieldProps> = ({ name, disabled })
           name={field.name}
           placeholder="№ День "
           size="small"
+          type="number"
+          min={1}
+          step={1}
           value={field.value}
           onChange={({ target: { value } }: React.ChangeEvent<HTMLInputElement>) =>
             setFieldValue(field.name, value)

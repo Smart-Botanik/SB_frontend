@@ -71,7 +71,7 @@ export const DiariesPage = () => {
                         />
                       </Flex>
 
-                      <div>{diary.description} </div>
+                      <div className={styles.description}>{diary.description} </div>
 
                       <Flex gap={4} justify="center" vertical>
                         {diary.plants.map((plant, index, array) => (

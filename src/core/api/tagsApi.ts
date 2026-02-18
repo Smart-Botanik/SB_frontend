@@ -1,4 +1,4 @@
-import { READ_TAGS_QUERY } from "./graphqlQueries";
+import { READ_TAGS_QUERY } from "./queries/tags";
 import { omit } from "../utils";
 
 import type { ITag, TReadTagsResponseDto } from "@/interfaces";

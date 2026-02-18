@@ -4,7 +4,7 @@ import {
   LOGIN_MUTATION,
   REGISTER_MUTATION,
   GET_CURRENT_USER_QUERY,
-} from "./graphqlQueries";
+} from "./queries/user";
 
 import type {
   IUserUpdateRequestDto,

@@ -1,7 +1,7 @@
 import { renameProp } from "../utils/renameProp";
 
 import { api } from "./api";
-import { READ_BRANDS_QUERY } from "./graphqlQueries";
+import { READ_BRANDS_QUERY } from "./queries/brands";
 
 import type {
   IBrand,

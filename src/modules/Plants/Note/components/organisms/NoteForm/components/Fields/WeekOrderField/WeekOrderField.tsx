@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Select } from "antd";
+import { Input } from "antd";
 import { useField, useFormikContext } from "formik";
 
 import { OrderField } from "../OrderField";
@@ -18,21 +18,19 @@ export const WeekOrderField: React.FC<IWeekOrderFieldProps> = ({ name, disabled 
     <OrderField
       title="Неделя:"
       element={
-        <Select
+        <Input
           disabled={isSubmitting || disabled}
           id="weekOrder"
-          defaultValue="1"
-          value={field.value}
+          name={field.name}
+          placeholder="№ Неделя"
           size="small"
-          style={{ width: 180 }}
-          onChange={value => {
-            setFieldValue(field.name, value);
-          }}
-          options={Array.from({ length: 30 }).map((_, i) => ({
-            id: i,
-            value: i + 1 + "",
-            label: `Неделя: ${i + 1}`,
-          }))}
+          type="number"
+          min={1}
+          step={1}
+          value={field.value}
+          onChange={({ target: { value } }: React.ChangeEvent<HTMLInputElement>) =>
+            setFieldValue(field.name, value)
+          }
         />
       }
     />

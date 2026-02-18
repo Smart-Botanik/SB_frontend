@@ -1,7 +1,7 @@
 import { omit, renameProp } from "../utils";
 
 import { api } from "./api";
-import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./graphqlQueries";
+import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./queries/products";
 
 import type {
   TReadProductsResponseDto,

@@ -11,7 +11,7 @@ import {
   READ_LAST_NOTE_QUERY,
   READ_NOTES_QUERY,
   UPDATE_NOTE_MUTATION,
-} from "./graphqlQueries";
+} from "./queries/notes";
 
 import type {
   ICreateNoteRequestDto,

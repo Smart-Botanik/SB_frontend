@@ -1,3 +1,5 @@
+@use "../../../../../styles/breakpoints" as *;
+
 .page {
   width: 100%;
 }
@@ -33,4 +35,37 @@
 .date {
   align-self: end;
   margin-bottom: 14px;
+}
+
+.description {
+  font-size: inherit;
+}
+
+@media (max-width: $layout-breakpoint) {
+  .image {
+    max-width: 200px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .breaderLogo {
+    width: 12px;
+    height: 12px;
+  }
+
+  .diaryItem {
+    :global(.ant-card .ant-card-head-title) {
+      font-size: 14px;
+    }
+
+    :global(.ant-card-body) {
+      font-size: 13px;
+    }
+  }
 }

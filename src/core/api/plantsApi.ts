@@ -6,7 +6,7 @@ import {
   DELETE_PLANT_MUTATION,
   READ_PLANT_QUERY,
   UPDATE_PLANT_MUTATION,
-} from "./graphqlQueries";
+} from "./queries/plants";
 
 import type { TId } from "@/interfaces";
 import type {

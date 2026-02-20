@@ -2,7 +2,7 @@ import React from "react";
 
 import { Tabs } from "antd";
 
-import { PlantCalendar } from "@/core/components/organisms/PlantCalendar";
+import { PlantCalendarContainer } from "@/modules/Plants/components/PlantCalendar";
 import { useFeatureFlag } from "@/core/hooks";
 import { PlantTimeline } from "@/modules/Plants/components/PlantTimeline";
 
@@ -19,7 +19,7 @@ export const PlantEventsView: React.FC<PlantEventsViewProps> = ({ plantId }) => 
           {
             key: "calendar",
             label: "Календарь",
-            children: <PlantCalendar plantId={plantId} />,
+            children: <PlantCalendarContainer plantId={plantId} />,
           },
         ]
       : []),

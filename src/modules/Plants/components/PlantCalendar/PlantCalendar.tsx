@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 
 import { Calendar } from "antd";
 import type { Dayjs } from "dayjs";
@@ -6,17 +6,19 @@ import dayjs from "dayjs";
 
 import { CloudOutlined, FileTextOutlined } from "@ant-design/icons";
 
-import { CreatePlantEventModal } from "./CreatePlantEventModal";
 import { E_TRAINING_LABELS } from "./constants";
 
-import { useReadPlantEventsQuery } from "@/core/api";
 import { ETrainingType } from "@/core/enums";
 import type { IPlantEvent, EPlantEventType, ITrainingComponent } from "@/interfaces";
 
 import styles from "./PlantCalendar.module.scss";
 
 interface PlantCalendarProps {
-  plantId: string;
+  events: IPlantEvent[];
+  isLoading: boolean;
+  currentMonth: Dayjs;
+  onCellSelect: (date: Dayjs) => void;
+  onPanelChange: (date: Dayjs) => void;
 }
 
 const EventIcon: React.FC<{ type: EPlantEventType }> = ({ type }) => {
@@ -26,16 +28,13 @@ const EventIcon: React.FC<{ type: EPlantEventType }> = ({ type }) => {
   return null;
 };
 
-export const PlantCalendar: React.FC<PlantCalendarProps> = ({ plantId }) => {
-  const [currentMonth, setCurrentMonth] = useState(() => dayjs());
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
-
-  const { data: events = [], isLoading } = useReadPlantEventsQuery({
-    plantId,
-    month: currentMonth.toDate(),
-  });
-
+export const PlantCalendar: React.FC<PlantCalendarProps> = ({
+  events,
+  isLoading,
+  currentMonth,
+  onCellSelect,
+  onPanelChange,
+}) => {
   const eventsByDate = useMemo(() => {
     const map = new Map<string, IPlantEvent[]>();
     for (const ev of events) {
@@ -46,15 +45,6 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({ plantId }) => {
     }
     return map;
   }, [events]);
-
-  const handleSelect = (date: Dayjs) => {
-    setSelectedDate(date);
-    setModalOpen(true);
-  };
-
-  const handlePanelChange = (date: Dayjs) => {
-    setCurrentMonth(date);
-  };
 
   const cellRender = (current: Dayjs) => {
     const key = current.format("YYYY-MM-DD");
@@ -89,18 +79,11 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({ plantId }) => {
       ) : (
         <Calendar
           value={currentMonth}
-          onSelect={handleSelect}
-          onPanelChange={handlePanelChange}
+          onSelect={onCellSelect}
+          onPanelChange={onPanelChange}
           cellRender={cellRender}
         />
       )}
-      <CreatePlantEventModal
-        open={modalOpen}
-        plantId={plantId}
-        defaultDate={selectedDate}
-        onClose={() => setModalOpen(false)}
-        onSuccess={() => setModalOpen(false)}
-      />
     </div>
   );
 };

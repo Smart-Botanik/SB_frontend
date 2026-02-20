@@ -9,18 +9,8 @@ import {
 import { Button, DatePicker, Flex, Form, Modal, Radio, Typography } from "antd";
 import dayjs from "dayjs";
 
-import { PLANT_EVENT_TYPES } from "./constants";
-
-import { useCreatePlantEventMutation } from "@/core/api";
+import { PLANT_EVENT_TYPES } from "@/core/constants";
 import type { EPlantEventType } from "@/interfaces";
-
-interface CreatePlantEventModalProps {
-  open: boolean;
-  plantId: string;
-  defaultDate: dayjs.Dayjs;
-  onClose: () => void;
-  onSuccess?: () => void;
-}
 
 const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   note: <FileTextOutlined />,
@@ -31,29 +21,36 @@ const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   disease: <FileTextOutlined />,
 };
 
+export interface ICreatePlantEventFormValues {
+  eventDate: dayjs.Dayjs;
+  type: EPlantEventType;
+}
+
+interface CreatePlantEventModalProps {
+  open: boolean;
+  defaultDate: dayjs.Dayjs;
+  onClose: () => void;
+  onSubmit: (values: ICreatePlantEventFormValues) => void | Promise<void>;
+  isLoading?: boolean;
+}
+
 export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
   open,
-  plantId,
   defaultDate,
   onClose,
-  onSuccess,
+  onSubmit,
+  isLoading = false,
 }) => {
-  const [form] = Form.useForm<{ eventDate: dayjs.Dayjs; type: EPlantEventType }>();
-  const [createPlantEvent, { isLoading }] = useCreatePlantEventMutation();
+  const [form] = Form.useForm<ICreatePlantEventFormValues>();
 
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
-      await createPlantEvent({
-        plantId,
-        eventDate: values.eventDate.toISOString(),
-        type: values.type,
-      }).unwrap();
+      await onSubmit(values);
       form.resetFields();
-      onSuccess?.();
       onClose();
     } catch {
-      // Form validation or API error — handled by Form/Modal
+      // Form validation or submit error — handled by Form/Modal
     }
   };
 

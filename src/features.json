@@ -1,4 +1,5 @@
 {
-    "extendedNoteFields": false,
-    "extendedDiaryFields": false
+  "extendedNoteFields": false,
+  "extendedDiaryFields": false,
+  "plantCalendar": true
 }

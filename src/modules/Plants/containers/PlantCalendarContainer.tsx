@@ -1,13 +1,12 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
 
 import { CreatePlantEventModalContainer } from "@/modules/Plants/components/CreatePlantEventModal";
+import { PlantCalendar } from "@/modules/Plants/components/PlantCalendar";
 
 import { useReadPlantEventsQuery } from "@/core/api";
-
-import { PlantCalendar } from "./PlantCalendar";
 
 interface PlantCalendarContainerProps {
   plantId: string;
@@ -19,6 +18,7 @@ export const PlantCalendarContainer: React.FC<PlantCalendarContainerProps> = ({
   const [currentMonth, setCurrentMonth] = useState(() => dayjs());
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
+  const skipNextSelectRef = useRef(false);
 
   const { data: events = [], isLoading } = useReadPlantEventsQuery({
     plantId,
@@ -26,11 +26,16 @@ export const PlantCalendarContainer: React.FC<PlantCalendarContainerProps> = ({
   });
 
   const handleCellSelect = (date: Dayjs) => {
+    if (skipNextSelectRef.current) {
+      skipNextSelectRef.current = false;
+      return;
+    }
     setSelectedDate(date);
     setModalOpen(true);
   };
 
   const handlePanelChange = (date: Dayjs) => {
+    skipNextSelectRef.current = true;
     setCurrentMonth(date);
   };
 

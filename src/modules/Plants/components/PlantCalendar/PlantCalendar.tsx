@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 
-import { Calendar } from "antd";
+import { Calendar, Spin } from "antd";
 import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
 
@@ -74,16 +74,14 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({
 
   return (
     <div className={styles.calendarWrapper}>
-      {isLoading ? (
-        <div style={{ padding: 24, textAlign: "center" }}>Загрузка...</div>
-      ) : (
+      <Spin spinning={isLoading}>
         <Calendar
           value={currentMonth}
           onSelect={onCellSelect}
           onPanelChange={onPanelChange}
           cellRender={cellRender}
         />
-      )}
+      </Spin>
     </div>
   );
 };

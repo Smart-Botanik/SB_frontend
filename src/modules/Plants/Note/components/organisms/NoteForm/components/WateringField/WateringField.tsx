@@ -19,6 +19,8 @@ interface IWateringFieldProps {
   name: string;
   autofillEnabled?: boolean;
   disabled?: boolean;
+  /** Режим одного полива (для PlantEvent type=watering). Скрывает кнопки добавления/удаления. */
+  singleWatering?: boolean;
 }
 
 // @todo Watering[s]Field
@@ -26,6 +28,7 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
   autofillEnabled,
   name,
   disabled,
+  singleWatering = false,
 }) => {
   const { setFieldValue } = useFormikContext();
   const [field] = useField(name);
@@ -61,20 +64,22 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
               key={watering.id}
               fieldName={`${name}[${i}].nutrients`}
               headerExtra={
-                <Button
-                  id={`delete-watering-button-${i}`}
-                  type="text"
-                  danger
-                  icon={<DeleteOutlined />}
-                  disabled={disabled}
-                  onClick={() => {
-                    const updatedWaterings = waterings.filter(
-                      (_: IWateringItem, index: number) => index !== i
-                    );
-                    setFieldValue(field.name, updatedWaterings);
-                  }}
-                  style={{ flexShrink: 0 }}
-                />
+                !singleWatering ? (
+                  <Button
+                    id={`delete-watering-button-${i}`}
+                    type="text"
+                    danger
+                    icon={<DeleteOutlined />}
+                    disabled={disabled}
+                    onClick={() => {
+                      const updatedWaterings = waterings.filter(
+                        (_: IWateringItem, index: number) => index !== i
+                      );
+                      setFieldValue(field.name, updatedWaterings);
+                    }}
+                    style={{ flexShrink: 0 }}
+                  />
+                ) : undefined
               }
             />
             <Flex gap={12} vertical>
@@ -167,17 +172,19 @@ export const WateringField: React.FC<IWateringFieldProps> = ({
           </div>
         ))}
 
-        <Flex vertical gap={4}>
-          <DashedButton
-            id="add-watering-button"
-            block
-            disabled={disabled}
-            size="small"
-            onClick={() => setFieldValue(field.name, [...waterings, {}])}
-          >
-            Добавить полив
-          </DashedButton>
-        </Flex>
+        {!singleWatering && (
+          <Flex vertical gap={4}>
+            <DashedButton
+              id="add-watering-button"
+              block
+              disabled={disabled}
+              size="small"
+              onClick={() => setFieldValue(field.name, [...waterings, {}])}
+            >
+              Добавить полив
+            </DashedButton>
+          </Flex>
+        )}
       </Flex>
     </Card>
   );

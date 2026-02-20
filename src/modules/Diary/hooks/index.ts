@@ -1,4 +1,10 @@
-export * from './create';
-export * from './read';
-export * from './update';
-export * from './delete';
+/** Реэкспорт хуков из core. Импортируйте из @/core/hooks. */
+export {
+  useCreateDiary,
+  useDeleteDiaryManager,
+  useDeleteDiaryRequests,
+  useDiaries,
+  useDiary,
+  useEditDiary,
+  useGetDiaryPage,
+} from "@/core/hooks";

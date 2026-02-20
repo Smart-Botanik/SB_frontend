@@ -4,14 +4,13 @@ import { useParams } from "react-router-dom";
 
 import { PlantForm } from "../PlantForm";
 
-import { useAppRouter } from "@/core/hooks";
-import { useCreatePlant } from "@/modules/Plants/hooks";
+import { useAppRouter, useCreatePlant } from "@/core/hooks";
 import type { ICreatePlantForm } from "@/interfaces";
 
 export const CreatePlantForm: React.FC = () => {
-  const { isCreating, isCreatingFailed, createPlant } = useCreatePlant();
-  const { goToDiaryPage } = useAppRouter();
   const { diaryId } = useParams();
+  const { isCreating, isCreatingFailed, createPlant } = useCreatePlant(diaryId ?? undefined);
+  const { goToDiaryPage } = useAppRouter();
 
   const handleCancel = () => {
     if (diaryId) {

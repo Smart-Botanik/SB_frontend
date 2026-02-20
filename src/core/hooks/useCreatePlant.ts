@@ -1,20 +1,23 @@
 import { useCallback } from "react";
 
-import { useParams } from "react-router-dom";
-
 import type { ICreatePlantForm, IPlant } from "@/interfaces";
 
 import { useCreatePlantMutation } from "@/core/api";
 
-export const useCreatePlant = () => {
-  const { diaryId } = useParams();
+/**
+ * Хук создания растения/растений.
+ * @param diaryId — ID дневника (опционально). Для createPlant используется этот ID.
+ *   Для createPlants diaryId передаётся в вызов функции.
+ */
+export const useCreatePlant = (diaryId?: string) => {
   const [createPlantMutation, { isLoading, isError }] = useCreatePlantMutation();
+
   const createPlants = useCallback(
-    (plants: IPlant[], diaryId: string) => {
+    (plants: IPlant[], targetDiaryId: string) => {
       return Promise.all(
         plants.map(plant =>
           createPlantMutation({
-            diaryId,
+            diaryId: targetDiaryId,
             plantForm: plant,
           }).unwrap()
         )
@@ -22,6 +25,7 @@ export const useCreatePlant = () => {
     },
     [createPlantMutation]
   );
+
   const createPlant = useCallback(
     (plantForm: ICreatePlantForm) => {
       return createPlantMutation({
@@ -33,9 +37,9 @@ export const useCreatePlant = () => {
   );
 
   return {
+    createPlant,
+    createPlants,
     isCreating: isLoading,
     isCreatingFailed: isError,
-    createPlants,
-    createPlant,
   };
 };

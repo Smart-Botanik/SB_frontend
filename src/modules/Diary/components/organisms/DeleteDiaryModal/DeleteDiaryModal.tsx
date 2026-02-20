@@ -1,7 +1,10 @@
 import React, { useCallback } from "react";
 
 import { Modal } from "antd";
-import { useDeleteDiaryRequests, useDeleteDiaryManager } from "@/modules/Diary/hooks";
+import {
+  useDeleteDiaryRequests,
+  useDeleteDiaryManager,
+} from "@/core/hooks";
 import { useAppRouter } from "@/core/hooks";
 
 interface IDeleteDiaryModalProps {

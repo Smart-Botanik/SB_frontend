@@ -3,7 +3,10 @@ import React, { useCallback } from "react";
 import { Modal } from "antd";
 
 import { useAppRouter } from "@/core/hooks";
-import { useDeletePlantManager, useDeletePlantRequests } from "@/modules/Plants/hooks";
+import {
+  useDeletePlantManager,
+  useDeletePlantRequests,
+} from "@/core/hooks";
 
 interface IDeletePlantModalProps {
   open: boolean;

@@ -2,7 +2,7 @@ import React from "react";
 
 import { useParams } from "react-router-dom";
 
-import { useEditDiary } from "@/modules/Diary/hooks";
+import { useEditDiary } from "@/core/hooks";
 import { DiaryForm } from "../DiaryForm";
 
 export const EditDiaryForm: React.FC = () => {

@@ -19,10 +19,10 @@ export const useDiaries = () => {
   });
 
   return {
-    pagination: data?.pagination ?? DEFAULT_PAGINATION,
     diaries: data?.diaries ?? [],
-    isLoading,
     isLoaded: isSuccess,
+    isLoading,
+    pagination: data?.pagination ?? DEFAULT_PAGINATION,
     setPage,
   };
 };

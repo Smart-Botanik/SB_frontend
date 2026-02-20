@@ -1,0 +1,72 @@
+.timelineWrapper {
+  padding: 16px 0;
+}
+
+.timelineItem {
+  .eventDate {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .eventBody {
+    margin-top: 4px;
+  }
+}
+
+.wateringContent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.noteContent {
+  .noteTitle {
+    margin: 0 0 4px !important;
+    font-size: 14px !important;
+  }
+
+  .noteDescription {
+    margin-bottom: 8px !important;
+  }
+}
+
+.photosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.photoItem {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f5;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.trainingContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .trainingDesc {
+    font-size: 12px;
+  }
+}
+
+.loadMore {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.loading,
+.empty {
+  padding: 24px;
+  text-align: center;
+}

@@ -1,0 +1,51 @@
+.calendarWrapper {
+  :global {
+    .ant-picker-calendar-date-value {
+      cursor: pointer;
+    }
+    .ant-picker-cell {
+      padding: 2px;
+    }
+    .ant-picker-cell-inner {
+      min-height: 32px;
+      padding: 2px 4px;
+      font-size: 12px;
+    }
+    .ant-picker-calendar-date-value {
+      font-size: 13px;
+    }
+    .ant-picker-content th {
+      padding: 4px 0;
+      font-size: 12px;
+    }
+  }
+}
+
+.cellEvents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10px;
+}
+
+.eventItem {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eventIcon {
+  font-size: 10px;
+  color: #1677ff;
+  flex-shrink: 0;
+}
+
+.trainingLabel,
+.envLabel {
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.65);
+}

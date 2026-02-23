@@ -20,7 +20,7 @@ import {
 import { Field, Form, Formik } from "formik";
 import dayjs from "dayjs";
 
-import { PLANT_EVENT_TYPES } from "@/core/constants";
+import { PLANT_EVENT_FORM_IDS, PLANT_EVENT_TYPES } from "@/core/constants";
 import {
   EnvironmentEventForm,
   NoteEventForm,
@@ -35,8 +35,8 @@ const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   watering: <CloudOutlined />,
   environment: <EnvironmentOutlined />,
   training: <ThunderboltOutlined />,
-  booster: <ThunderboltOutlined />,
-  disease: <FileTextOutlined />,
+  // booster: <ThunderboltOutlined />,
+  // disease: <FileTextOutlined />,
 };
 
 const TAG_CATEGORY_TYPES: EPlantEventType[] = ["note", "watering", "environment", "training"];
@@ -135,24 +135,9 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
       onSubmit={(values, { resetForm }) => handleSubmit(values, resetForm)}
     >
       {({ values, handleSubmit, setFieldValue, resetForm }) => {
-        const isPayloadForm =
-          values.type === "watering" ||
-          values.type === "environment" ||
-          values.type === "note" ||
-          values.type === "training";
-        const showTags =
-          isPayloadForm && TAG_CATEGORY_TYPES.includes(values.type);
+        const isFormActive = values.type;
+        const showTags = isFormActive && TAG_CATEGORY_TYPES.includes(values.type);
         const tagCategory = showTags ? (values.type as TTagCategory) : null;
-        const payloadFormId =
-          values.type === "watering"
-            ? "watering-event-form"
-            : values.type === "environment"
-              ? "environment-event-form"
-              : values.type === "note"
-                ? "note-event-form"
-                : values.type === "training"
-                  ? "training-event-form"
-                  : undefined;
         const modalFooter = [
           <Button key="cancel" onClick={() => handleCancel(resetForm)} size="small">
             Отмена
@@ -162,9 +147,9 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
             type="primary"
             loading={isLoading}
             size="small"
-            htmlType={isPayloadForm ? "submit" : undefined}
-            form={payloadFormId}
-            onClick={!isPayloadForm ? () => handleSubmit() : undefined}
+            htmlType={isFormActive ? "submit" : undefined}
+            form={isFormActive ? PLANT_EVENT_FORM_IDS[values.type] : undefined}
+            onClick={!isFormActive ? () => handleSubmit() : undefined}
           >
             Создать
           </Button>,
@@ -241,14 +226,13 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
               )}
             </Form>
 
-            {isPayloadForm && (
+            {isFormActive && (
               <>
                 <Divider />
                 {values.type === "watering" && (
                   <WateringEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    formId="watering-event-form"
                     tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
@@ -257,7 +241,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <EnvironmentEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    formId="environment-event-form"
                     tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
@@ -266,7 +249,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <NoteEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    formId="note-event-form"
                     tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
@@ -275,7 +257,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <TrainingEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    formId="training-event-form"
                     tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />

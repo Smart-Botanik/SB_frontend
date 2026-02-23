@@ -36,13 +36,11 @@ const tagsApi = api.injectEndpoints({
           },
         },
       }),
-      transformResponse: (response: { data?: { tags?: Array<{ documentId: string; name: string; icon?: { url?: string }; type?: string; category?: string }> } }): ITag[] => {
+      transformResponse: (response: TReadTagsResponseDto): ITag[] => {
         const tags = response.data?.tags ?? [];
         return tags.map(tag => ({
+          ...omit(tag, "documentId"),
           id: tag.documentId,
-          name: tag.name,
-          icon: tag.icon ?? { url: "" },
-          type: (tag.type ?? "common") as "training" | "common",
         }));
       },
       providesTags: (_result, _error, category) => [{ type: "Tag" as const, id: `CATEGORY_${category}` }],

@@ -1,22 +1,24 @@
 import React, { useCallback, useMemo } from "react";
 
-import { Flex } from "antd";
+import { Form as AntdForm } from "antd";
 import { Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
-import { WateringField } from "@/modules/Plants/Note/components/organisms/NoteForm/components/WateringField";
-import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreating";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import type { IWateringComponent } from "@/interfaces";
 
-import type { IWateringComponent, IWateringItem } from "@/interfaces";
+import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 
 export interface IWateringEventFormValues {
-  waterings: Partial<IWateringItem>[];
+  solution?: unknown;
+  drainage?: unknown;
+  nutrients?: unknown[];
 }
 
 interface WateringEventFormProps {
   plantId: string;
   eventDate: Dayjs;
-  formId: string;
+  tagIds?: string[];
   onSuccess?: () => void;
 }
 
@@ -24,34 +26,36 @@ interface WateringEventFormProps {
 export const WateringEventForm: React.FC<WateringEventFormProps> = ({
   plantId,
   eventDate,
-  formId,
+  tagIds,
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("watering");
 
   const initialValues = useMemo<IWateringEventFormValues>(
     () => ({
-      waterings: [{}],
+      solution: {},
+      drainage: {},
+      nutrients: [],
     }),
     []
   );
 
   const handleSubmit = useCallback(
     async (values: IWateringEventFormValues) => {
-      const w = values.waterings[0];
       const payload: IWateringComponent = {
-        solution: w?.solution,
-        drainage: w?.drainage,
-        nutrients: w?.nutrients ?? [],
+        solution: values.solution as IWateringComponent["solution"],
+        drainage: values.drainage as IWateringComponent["drainage"],
+        nutrients: (values.nutrients ?? []) as IWateringComponent["nutrients"],
       };
       await createPlantEvent({
         plantId,
         eventDate: eventDate.toISOString(),
         payload,
+        tagIds,
       });
       onSuccess?.();
     },
-    [plantId, createPlantEvent, eventDate, onSuccess]
+    [plantId, createPlantEvent, eventDate, tagIds, onSuccess]
   );
 
   return (
@@ -62,13 +66,15 @@ export const WateringEventForm: React.FC<WateringEventFormProps> = ({
     >
       {({ handleSubmit }) => (
         <Form
-          id={formId}
+          id={PLANT_EVENT_FORM_IDS.watering}
           onSubmit={(e: React.FormEvent) => {
             e.preventDefault();
             handleSubmit();
           }}
         >
-          <WateringField name="waterings" singleWatering disabled={isLoading} />
+          <AntdForm.Item label="Полив" help="Минимальная форма — расширьте при необходимости">
+            <span style={{ color: "#999" }}>Параметры полива (solution, drainage, nutrients)</span>
+          </AntdForm.Item>
         </Form>
       )}
     </Formik>

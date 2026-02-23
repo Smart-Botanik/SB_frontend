@@ -1,5 +1,13 @@
 import type { EPlantEventType } from "@/interfaces";
 
+/** ID форм событий — для связи кнопки submit с формой (form attribute) */
+export const PLANT_EVENT_FORM_IDS: Record<EPlantEventType, string> = {
+  note: "note-event-form",
+  watering: "watering-event-form",
+  environment: "environment-event-form",
+  training: "training-event-form",
+};
+
 /** Типы событий растения, доступные для добавления */
 export const PLANT_EVENT_TYPES: { value: EPlantEventType; label: string }[] = [
   { value: "note", label: "Заметка" },

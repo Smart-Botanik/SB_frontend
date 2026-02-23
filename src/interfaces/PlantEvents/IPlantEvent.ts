@@ -5,13 +5,9 @@ import type { ITemperatureRecord } from "../Records";
 import type { ISolution } from "../Notes/IWatering";
 
 /** Тип события растения (соответствует enum в schema plant-event) */
-export type EPlantEventType =
-  | "note"
-  | "watering"
-  | "environment"
-  | "training"
-  | "booster"
-  | "disease";
+export type EPlantEventType = "note" | "watering" | "environment" | "training";
+// | "booster"
+// | "disease";
 
 /** Компонент: параметры среды (влажность, свет, температура) */
 export interface IEnvironmentComponent {

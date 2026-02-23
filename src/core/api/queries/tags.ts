@@ -5,10 +5,6 @@ export const READ_TAGS_QUERY = gql`
     tags {
       documentId
       name
-      icon {
-        url
-      }
-      type
     }
   }
 `;
@@ -18,10 +14,6 @@ export const READ_TAGS_BY_CATEGORY_QUERY = gql`
     tags(filters: $filters) {
       documentId
       name
-      icon {
-        url
-      }
-      type
       category
     }
   }

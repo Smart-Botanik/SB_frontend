@@ -4,14 +4,15 @@ import { Flex, Form as AntdForm, Image, Input, Select, Typography } from "antd";
 import { Field, Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
-import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreating";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import { ETrainingType } from "@/core/enums";
+import type { ITrainingComponent } from "@/interfaces";
+
+import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 import {
   trainingIconsMap,
   trainingLabels,
-} from "@/modules/Plants/Note/components/organisms/NoteForm/components/Fields/TechniquesRadio";
-
-import type { ITrainingComponent } from "@/interfaces";
+} from "../../Note/components/organisms/NoteForm/components/Fields/TechniquesRadio";
 
 export interface ITrainingEventFormValues {
   technique?: ETrainingType;
@@ -21,7 +22,6 @@ export interface ITrainingEventFormValues {
 interface TrainingEventFormProps {
   plantId: string;
   eventDate: Dayjs;
-  formId: string;
   tagIds?: string[];
   onSuccess?: () => void;
 }
@@ -30,7 +30,6 @@ interface TrainingEventFormProps {
 export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
   plantId,
   eventDate,
-  formId,
   tagIds,
   onSuccess,
 }) => {
@@ -76,7 +75,7 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
     >
       {({ handleSubmit, setFieldValue }) => (
         <Form
-          id={formId}
+          id={PLANT_EVENT_FORM_IDS.training}
           onSubmit={(e: React.FormEvent) => {
             e.preventDefault();
             handleSubmit();

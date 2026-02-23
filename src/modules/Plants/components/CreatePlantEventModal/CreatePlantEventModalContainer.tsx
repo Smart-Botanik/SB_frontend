@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import { CreatePlantEventModal, type ICreatePlantEventFormValues } from "./CreatePlantEventModal";
 
 import { useCreatePlantEventMutation } from "@/core/api";
+
 interface CreatePlantEventModalContainerProps {
   open: boolean;
   plantId: string;
@@ -13,9 +14,13 @@ interface CreatePlantEventModalContainerProps {
   onSuccess?: () => void;
 }
 
-export const CreatePlantEventModalContainer: React.FC<
-  CreatePlantEventModalContainerProps
-> = ({ open, plantId, defaultDate, onClose, onSuccess }) => {
+export const CreatePlantEventModalContainer: React.FC<CreatePlantEventModalContainerProps> = ({
+  open,
+  plantId,
+  defaultDate,
+  onClose,
+  onSuccess,
+}) => {
   const [createPlantEvent, { isLoading }] = useCreatePlantEventMutation();
 
   const handleSubmit = async (values: ICreatePlantEventFormValues) => {
@@ -25,6 +30,7 @@ export const CreatePlantEventModalContainer: React.FC<
       type: values.type,
       tagIds: values.tagIds?.length ? values.tagIds : undefined,
     }).unwrap();
+
     onSuccess?.();
   };
 

@@ -1,27 +1,24 @@
 import React, { useCallback, useMemo } from "react";
 
-import { Flex, Form as AntdForm } from "antd";
-import { Form, Formik } from "formik";
+import { Form as AntdForm, InputNumber } from "antd";
+import { Field, Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
-import { Humidity, Schedule, Temperature } from "@/modules/Plants/Note/components/organisms/NoteForm/components/Fields";
-import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreating";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import type { IEnvironmentComponent } from "@/interfaces";
 
-import type { IEnvironmentComponent, ITemperatureRecord } from "@/interfaces";
+import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 
 export interface IEnvironmentEventFormValues {
-  humidity?: string;
-  lightSchedule?: string;
-  temperature?: {
-    value?: string;
-    unit?: string;
-  };
+  humidity?: number;
+  lightSchedule?: number;
+  temperature?: number;
 }
 
 interface EnvironmentEventFormProps {
   plantId: string;
   eventDate: Dayjs;
-  formId: string;
+  tagIds?: string[];
   onSuccess?: () => void;
 }
 
@@ -29,7 +26,7 @@ interface EnvironmentEventFormProps {
 export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
   plantId,
   eventDate,
-  formId,
+  tagIds,
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("environment");
@@ -38,7 +35,7 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
     () => ({
       humidity: undefined,
       lightSchedule: undefined,
-      temperature: { value: undefined, unit: "C" },
+      temperature: undefined,
     }),
     []
   );
@@ -46,25 +43,22 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
   const handleSubmit = useCallback(
     async (values: IEnvironmentEventFormValues) => {
       const payload: IEnvironmentComponent = {
-        humidity: values.humidity != null ? parseFloat(values.humidity) : undefined,
-        lightSchedule:
-          values.lightSchedule != null ? parseInt(values.lightSchedule, 10) : undefined,
+        humidity: values.humidity,
+        lightSchedule: values.lightSchedule,
         temperature:
-          values.temperature?.value != null && values.temperature.value !== ""
-            ? {
-                value: parseFloat(values.temperature.value),
-                unit: values.temperature.unit,
-              } as ITemperatureRecord
+          values.temperature != null
+            ? { value: values.temperature, unit: "c" as const }
             : undefined,
       };
       await createPlantEvent({
         plantId,
         eventDate: eventDate.toISOString(),
         payload,
+        tagIds,
       });
       onSuccess?.();
     },
-    [plantId, createPlantEvent, eventDate, onSuccess]
+    [plantId, createPlantEvent, eventDate, tagIds, onSuccess]
   );
 
   return (
@@ -73,22 +67,57 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
       onSubmit={handleSubmit}
       enableReinitialize
     >
-      {({ handleSubmit }) => (
+      {({ handleSubmit, setFieldValue }) => (
         <Form
-          id={formId}
+          id={PLANT_EVENT_FORM_IDS.environment}
           onSubmit={(e: React.FormEvent) => {
             e.preventDefault();
             handleSubmit();
           }}
         >
-          <AntdForm.Item label={<strong>Параметры среды</strong>}>
-            <Flex vertical gap={8}>
-              <Temperature fieldName="temperature" disabled={isLoading} />
-              <Humidity fieldName="humidity" disabled={isLoading} />
-              <Schedule fieldName="lightSchedule" disabled={isLoading} />
-            </Flex>
-          </AntdForm.Item>
-
+          <Field name="humidity">
+            {({ field }: { field: { value?: number } }) => (
+              <AntdForm.Item label="Влажность %">
+                <InputNumber
+                  min={0}
+                  max={100}
+                  value={field.value}
+                  onChange={v => setFieldValue("humidity", v ?? undefined)}
+                  size="small"
+                  style={{ width: "100%" }}
+                  disabled={isLoading}
+                />
+              </AntdForm.Item>
+            )}
+          </Field>
+          <Field name="lightSchedule">
+            {({ field }: { field: { value?: number } }) => (
+              <AntdForm.Item label="Часы света">
+                <InputNumber
+                  min={0}
+                  max={24}
+                  value={field.value}
+                  onChange={v => setFieldValue("lightSchedule", v ?? undefined)}
+                  size="small"
+                  style={{ width: "100%" }}
+                  disabled={isLoading}
+                />
+              </AntdForm.Item>
+            )}
+          </Field>
+          <Field name="temperature">
+            {({ field }: { field: { value?: number } }) => (
+              <AntdForm.Item label="Температура °C">
+                <InputNumber
+                  value={field.value}
+                  onChange={v => setFieldValue("temperature", v ?? undefined)}
+                  size="small"
+                  style={{ width: "100%" }}
+                  disabled={isLoading}
+                />
+              </AntdForm.Item>
+            )}
+          </Field>
         </Form>
       )}
     </Formik>

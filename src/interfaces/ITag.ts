@@ -1,11 +1,8 @@
 import type { IGraphQLResponse } from "./IApi";
-import type { IMediaSrc } from "./IApi";
 
 export interface ITag {
   id: string;
   name: string;
-  icon: IMediaSrc;
-  type: "training" | "common";
   category?: "note" | "watering" | "environment" | "training";
 }
 

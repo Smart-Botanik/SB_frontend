@@ -4,9 +4,10 @@ import { Form as AntdForm, Input } from "antd";
 import { Field, Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
-import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreating";
-
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import type { INoteComponent } from "@/interfaces";
+
+import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 
 export interface INoteEventFormValues {
   title?: string;
@@ -16,7 +17,6 @@ export interface INoteEventFormValues {
 interface NoteEventFormProps {
   plantId: string;
   eventDate: Dayjs;
-  formId: string;
   tagIds?: string[];
   onSuccess?: () => void;
 }
@@ -25,7 +25,6 @@ interface NoteEventFormProps {
 export const NoteEventForm: React.FC<NoteEventFormProps> = ({
   plantId,
   eventDate,
-  formId,
   tagIds,
   onSuccess,
 }) => {
@@ -64,7 +63,7 @@ export const NoteEventForm: React.FC<NoteEventFormProps> = ({
     >
       {({ handleSubmit }) => (
         <Form
-          id={formId}
+          id={PLANT_EVENT_FORM_IDS.note}
           onSubmit={(e: React.FormEvent) => {
             e.preventDefault();
             handleSubmit();

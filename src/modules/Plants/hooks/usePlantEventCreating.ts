@@ -12,6 +12,7 @@ import type {
 type CreateParamsBase = {
   plantId: string;
   eventDate: string;
+  tagIds?: string[];
 };
 
 export type UsePlantEventCreatingResult<T extends EPlantEventType> = {
@@ -41,6 +42,7 @@ export function usePlantEventCreating<T extends EPlantEventType>(
         eventDate: params.eventDate,
         type: eventType,
         payload: params.payload,
+        tagIds: params.tagIds,
       }).unwrap();
     },
     [eventType, createMutation]

@@ -29,7 +29,6 @@ import {
   mapNoteToFormValues,
   setNoteFormDraft,
 } from "@/core/utils";
-import { TagsRadio } from "@/modules/Tags/components";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 
 const DRAFT_SAVE_DEBOUNCE_MS = 500;
@@ -220,16 +219,6 @@ export const NoteForm: React.FC<NoteFormProps> = ({
                       style={{ marginBottom: "10px" }}
                     >
                       <TechniquesRadio fieldName="techniques" disabled={isLoading} />
-                    </AntdForm.Item>
-
-                    <Divider className={styles.divider} />
-
-                    <AntdForm.Item
-                      label={<Typography.Text strong>Теги: </Typography.Text>}
-                      layout="vertical"
-                      style={{ marginBottom: "10px" }}
-                    >
-                      <TagsRadio fieldName="tags" />
                     </AntdForm.Item>
                   </Flex>
                 </Flex>

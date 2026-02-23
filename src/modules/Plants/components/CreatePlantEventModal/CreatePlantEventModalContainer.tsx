@@ -23,6 +23,7 @@ export const CreatePlantEventModalContainer: React.FC<
       plantId,
       eventDate: values.eventDate.toISOString(),
       type: values.type,
+      tagIds: values.tagIds?.length ? values.tagIds : undefined,
     }).unwrap();
     onSuccess?.();
   };
@@ -30,9 +31,11 @@ export const CreatePlantEventModalContainer: React.FC<
   return (
     <CreatePlantEventModal
       open={open}
+      plantId={plantId}
       defaultDate={defaultDate}
       onClose={onClose}
       onSubmit={handleSubmit}
+      onSuccess={onSuccess}
       isLoading={isLoading}
     />
   );

@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 
-import { Button, DatePicker, Flex, Form as AntdForm } from "antd";
-import { Field, Form, Formik } from "formik";
+import { Flex, Form as AntdForm } from "antd";
+import { Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
 import { Humidity, Schedule, Temperature } from "@/modules/Plants/Note/components/organisms/NoteForm/components/Fields";
@@ -10,7 +10,6 @@ import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreat
 import type { IEnvironmentComponent, ITemperatureRecord } from "@/interfaces";
 
 export interface IEnvironmentEventFormValues {
-  eventDate: Dayjs;
   humidity?: string;
   lightSchedule?: string;
   temperature?: {
@@ -21,28 +20,27 @@ export interface IEnvironmentEventFormValues {
 
 interface EnvironmentEventFormProps {
   plantId: string;
-  defaultDate: Dayjs;
+  eventDate: Dayjs;
+  formId: string;
   onSuccess?: () => void;
-  onCancel?: () => void;
 }
 
 /** Форма добавления события среды (PlantEvent type=environment). */
 export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
   plantId,
-  defaultDate,
+  eventDate,
+  formId,
   onSuccess,
-  onCancel,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("environment");
 
   const initialValues = useMemo<IEnvironmentEventFormValues>(
     () => ({
-      eventDate: defaultDate,
       humidity: undefined,
       lightSchedule: undefined,
       temperature: { value: undefined, unit: "C" },
     }),
-    [defaultDate]
+    []
   );
 
   const handleSubmit = useCallback(
@@ -61,12 +59,12 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
       };
       await createPlantEvent({
         plantId,
-        eventDate: values.eventDate.toISOString(),
+        eventDate: eventDate.toISOString(),
         payload,
       });
       onSuccess?.();
     },
-    [plantId, createPlantEvent, onSuccess]
+    [plantId, createPlantEvent, eventDate, onSuccess]
   );
 
   return (
@@ -74,38 +72,15 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
       initialValues={initialValues}
       onSubmit={handleSubmit}
       enableReinitialize
-      validate={values => {
-        const errors: Partial<Record<keyof IEnvironmentEventFormValues, string>> = {};
-        if (!values.eventDate) {
-          errors.eventDate = "Выберите дату";
-        }
-        return errors;
-      }}
     >
-      {({ handleSubmit, setFieldValue }) => (
+      {({ handleSubmit }) => (
         <Form
+          id={formId}
           onSubmit={(e: React.FormEvent) => {
             e.preventDefault();
             handleSubmit();
           }}
         >
-          <Field name="eventDate">
-            {({ field, meta }: { field: { value: Dayjs }; meta: { error?: string } }) => (
-              <AntdForm.Item
-                label="Дата"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <DatePicker
-                  style={{ width: "100%" }}
-                  format="DD.MM.YYYY"
-                  value={field.value}
-                  onChange={date => setFieldValue("eventDate", date ?? defaultDate)}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-
           <AntdForm.Item label={<strong>Параметры среды</strong>}>
             <Flex vertical gap={8}>
               <Temperature fieldName="temperature" disabled={isLoading} />
@@ -114,21 +89,6 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
             </Flex>
           </AntdForm.Item>
 
-          <Flex gap={8} style={{ marginTop: 16 }}>
-            <Button
-              type="primary"
-              htmlType="submit"
-              loading={isLoading}
-              disabled={isLoading}
-            >
-              Сохранить
-            </Button>
-            {onCancel && (
-              <Button onClick={onCancel} disabled={isLoading}>
-                Отмена
-              </Button>
-            )}
-          </Flex>
         </Form>
       )}
     </Formik>

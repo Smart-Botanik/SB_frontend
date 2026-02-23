@@ -12,3 +12,17 @@ export const READ_TAGS_QUERY = gql`
     }
   }
 `;
+
+export const READ_TAGS_BY_CATEGORY_QUERY = gql`
+  query ReadTagsByCategoryQuery($filters: TagFiltersInput) {
+    tags(filters: $filters) {
+      documentId
+      name
+      icon {
+        url
+      }
+      type
+      category
+    }
+  }
+`;

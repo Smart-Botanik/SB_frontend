@@ -14,7 +14,7 @@ import sogIconSvg from "@/assets/techniques/sog_training.svg";
 import toppingIconSvg from "@/assets/techniques/topping_training.svg";
 import { ETrainingType } from "@/core/enums";
 
-const trainingIconsMap = {
+export const trainingIconsMap = {
   [ETrainingType.DEFOLIATION]: defoliationIconSvg,
   [ETrainingType.FIMMING]: fimmingIconSvg,
   [ETrainingType.HST]: hstIconSvg,
@@ -26,7 +26,7 @@ const trainingIconsMap = {
   [ETrainingType.TOPPING]: toppingIconSvg,
 };
 
-const translations = {
+export const trainingLabels = {
   [ETrainingType.DEFOLIATION]: "Подрезка",
   [ETrainingType.FIMMING]: "Фиминг",
   [ETrainingType.HST]: "HST",
@@ -67,7 +67,7 @@ export const TechniquesRadio: React.FC<ITechniquesRadioProps> = ({ fieldName, di
           <Checkbox key={value} value={value}>
             <Flex gap="small" justify="center" align="center" vertical>
               <Image src={trainingIconsMap[value as ETrainingType]} width={30} preview={false} />
-              {translations[value]}
+              {trainingLabels[value]}
             </Flex>
           </Checkbox>
         );

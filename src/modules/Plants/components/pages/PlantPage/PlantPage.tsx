@@ -19,14 +19,6 @@ export const PlantPage: React.FC = () => {
   return (
     <Flex vertical gap={24}>
       <PlantEventsView plantId={plantId} />
-      <NotesList
-        plantId={plantId}
-        onAdd={() => {
-          if (diaryId && plantId) {
-            goToCreateNotePage(diaryId, plantId);
-          }
-        }}
-      />
     </Flex>
   );
 };

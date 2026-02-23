@@ -6,6 +6,7 @@ export interface ITag {
   name: string;
   icon: IMediaSrc;
   type: "training" | "common";
+  category?: "note" | "watering" | "environment" | "training";
 }
 
 export interface ITagDto extends Omit<ITag, "id"> {

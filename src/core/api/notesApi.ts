@@ -101,7 +101,6 @@ const mapFormToDto = (plantId: string, noteForm: INoteForm) => {
     }),
     // Связи
     plant: plantId,
-    tags: noteForm.tags && noteForm.tags.map(tag => tag.id),
   });
 };
 

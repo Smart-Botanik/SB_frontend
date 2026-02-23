@@ -1,10 +1,7 @@
 import dayjs from "dayjs";
 
 import { api } from "./api";
-import {
-  CREATE_PLANT_EVENT_MUTATION,
-  READ_PLANT_EVENTS_QUERY,
-} from "./queries/plantEvents";
+import { CREATE_PLANT_EVENT_MUTATION, READ_PLANT_EVENTS_QUERY } from "./queries/plantEvents";
 
 import type {
   IPlantEvent,
@@ -13,7 +10,9 @@ import type {
   ITrainingComponent,
   IWateringComponent,
   INoteComponent,
+  INutrientItem,
 } from "@/interfaces";
+import { ENutrientUnit } from "@/core/enums";
 
 interface IPlantEventNode {
   documentId: string;
@@ -84,6 +83,13 @@ const mapNodeToPlantEvent = (node: IPlantEventNode): IPlantEvent => ({
   payload: mapPayload(node.payload) ?? {},
 });
 
+const COMPONENT_GLOBAL_IDS: Partial<Record<EPlantEventType, string>> = {
+  note: "ComponentEventsNote",
+  watering: "ComponentEventsWatering",
+  environment: "ComponentEventsEnvironment",
+  training: "ComponentEventsTraining",
+};
+
 export interface IGetPlantEventsParams {
   plantId: string;
   month: Date;
@@ -106,13 +112,16 @@ export interface ICreatePlantEventParams {
   eventDate: string;
   type: EPlantEventType;
   payload?: IPlantEvent["payload"];
+  tagIds?: string[];
 }
 
 const buildPayloadForCreate = (
   type: EPlantEventType,
   payload?: IPlantEvent["payload"]
 ): Record<string, unknown> => {
-  const base = { __component: `events.${type}` };
+  const base = {
+    __typename: COMPONENT_GLOBAL_IDS[type] ?? `ComponentEvents${type}`,
+  };
   if (!payload) {
     switch (type) {
       case "note":
@@ -126,6 +135,29 @@ const buildPayloadForCreate = (
       default:
         return { ...base, title: "", description: "" };
     }
+  }
+  if (type === "watering") {
+    const watering = payload as IWateringComponent;
+    const nutrients = (watering.nutrients ?? []).map((item: INutrientItem) => {
+      const value =
+        typeof item.amount?.value === "string" ? parseFloat(item.amount.value) : item.amount?.value;
+      return {
+        nutrient_amount:
+          value != null && !Number.isNaN(value)
+            ? {
+                value,
+                unit: item.amount?.unit ?? ENutrientUnit.MLL,
+              }
+            : undefined,
+        product: item.product?.id ? item.product.id : undefined,
+      };
+    });
+    return {
+      ...base,
+      solution: watering.solution ?? {},
+      drainage: watering.drainage ?? {},
+      nutrients,
+    };
   }
   return { ...base, ...payload } as Record<string, unknown>;
 };
@@ -210,24 +242,26 @@ export const plantEventsApi = api.injectEndpoints({
       ],
     }),
     createPlantEvent: build.mutation<{ documentId: string }, ICreatePlantEventParams>({
-      query: ({ plantId, eventDate, type, payload }) => ({
-        url: "",
-        method: "POST",
-        body: {
-          query: CREATE_PLANT_EVENT_MUTATION,
-          variables: {
-            data: {
-              plant: plantId,
-              eventDate,
-              type,
-              payload: [buildPayloadForCreate(type, payload)],
-            },
+      query: ({ plantId, eventDate, type, payload, tagIds }) => {
+        const data: Record<string, unknown> = {
+          plant: plantId,
+          eventDate,
+          type,
+          payload: [buildPayloadForCreate(type, payload)],
+        };
+        if (tagIds?.length) {
+          data.tags = { set: tagIds };
+        }
+        return {
+          url: "",
+          method: "POST",
+          body: {
+            query: CREATE_PLANT_EVENT_MUTATION,
+            variables: { data },
           },
-        },
-      }),
-      transformResponse: (response: {
-        data?: { createPlantEvent?: { documentId: string } };
-      }) => ({
+        };
+      },
+      transformResponse: (response: { data?: { createPlantEvent?: { documentId: string } } }) => ({
         documentId: response.data?.createPlantEvent?.documentId ?? "",
       }),
       invalidatesTags: (_result, _error, { plantId }) => [

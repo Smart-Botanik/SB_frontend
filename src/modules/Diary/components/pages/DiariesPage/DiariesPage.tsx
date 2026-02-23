@@ -12,7 +12,7 @@ import styles from "./DiariesPage.module.scss";
 import posterDefaultUrl from "@/assets/diary_default.png";
 import { useAppRouter } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
-import { useDiaries } from "@/modules/Diary/hooks";
+import { useDiaries } from "@/core/hooks";
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);

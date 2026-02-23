@@ -10,7 +10,6 @@ const normalizeNumericField = (value?: string | number | null) => {
 
 const getDefaultValues = (): INoteForm => ({
   watering: [],
-  tags: [],
   techniques: [],
   title: "",
   description: "",
@@ -51,18 +50,17 @@ export const mapWateringToFormValues = (noteOrForm?: INote | INoteForm): INoteFo
 };
 
 /**
- * Маппинг характеристик (height, humidity, lightSchedule, temperature, tags) из INote или INoteForm
+ * Маппинг характеристик (height, humidity, lightSchedule, temperature) из INote или INoteForm
  */
 export const mapCharacteristicsToFormValues = (
   noteOrForm?: INote | INoteForm
-): Pick<INoteForm, "height" | "humidity" | "lightSchedule" | "temperature" | "tags"> => {
+): Pick<INoteForm, "height" | "humidity" | "lightSchedule" | "temperature"> => {
   if (!noteOrForm) {
     return {
       height: undefined,
       humidity: undefined,
       lightSchedule: undefined,
       temperature: undefined,
-      tags: [],
     };
   }
 
@@ -78,7 +76,6 @@ export const mapCharacteristicsToFormValues = (
             value: normalizeNumericField(note.temperature.value) as string,
           }
         : undefined,
-      tags: note.tags ?? [],
     };
   }
 
@@ -94,7 +91,6 @@ export const mapCharacteristicsToFormValues = (
           value: normalizeNumericField(form.temperature.value) as string,
         }
       : undefined,
-    tags: form.tags ?? [],
   };
 };
 
@@ -127,7 +123,6 @@ export const mapNoteToFormValues = (noteOrForm?: INote | INoteForm): INoteForm =
           }
         : undefined,
       watering: note.watering ?? [],
-      tags: note.tags ?? [],
       techniques: note.techniques ?? [],
     };
   }
@@ -141,7 +136,6 @@ export const mapNoteToFormValues = (noteOrForm?: INote | INoteForm): INoteForm =
     description: form.description ?? "",
     createdAt: form.createdAt ?? undefined,
     watering: form.watering ?? [],
-    tags: form.tags ?? [],
     techniques: form.techniques ?? [],
     period: form.period ?? undefined,
     dayOrder: normalizeNumericField(form.dayOrder),

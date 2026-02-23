@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 
 import { PlusCircleFilled, DeleteOutlined } from "@ant-design/icons";
-import { Button, Card, Flex, Image, Input, Table, Typography } from "antd";
+import { Button, Flex, Image, Input, Table, Typography } from "antd";
 import { Field, useField, type FieldProps } from "formik";
 
 import type { INutrientItem } from "@/interfaces";
@@ -32,6 +32,21 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
   const [field, _, { setValue }] = useField<INutrientItem[]>(fieldName);
   const nutrients = useMemo(() => field.value || [], [field.value]);
   const [addNutrient, setAddNutrient] = useState(false);
+  const compactCellStyle = useMemo(
+    () => ({
+      padding: "8px 12px",
+      fontSize: 12,
+      lineHeight: 1.2,
+    }),
+    []
+  );
+  const compactTextStyle = useMemo(
+    () => ({
+      fontSize: 12,
+      lineHeight: 1.2,
+    }),
+    []
+  );
 
   const handleCancelModal = () => {
     setAddNutrient(false);
@@ -58,8 +73,8 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
     [nutrients]
   );
 
-  const columns = useMemo(
-    () => [
+  const columns = useMemo(() => {
+    const rawColumns = [
       {
         key: "head",
         dataIndex: "head",
@@ -84,8 +99,10 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
         render: (_: unknown, { subTitle, title }: INutrientsFieldItem) => {
           return (
             <Flex vertical>
-              <Typography.Text strong>{subTitle}</Typography.Text>
-              <Typography.Text>{title}</Typography.Text>
+              <Typography.Text strong style={compactTextStyle}>
+                {subTitle}
+              </Typography.Text>
+              <Typography.Text style={compactTextStyle}>{title}</Typography.Text>
             </Flex>
           );
         },
@@ -118,7 +135,7 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
         dataIndex: "nutrientUnit",
         key: "nutrientUnit",
         render: (_: unknown, { nutrientUnit }: INutrientsFieldItem) => {
-          return nutrientUnit ? <div>мл/л</div> : null;
+          return nutrientUnit ? <span style={compactTextStyle}>мл/л</span> : null;
         },
       },
       {
@@ -132,52 +149,50 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
           };
           return !addButton ? (
             <Button
-              icon={<DeleteOutlined />}
+              icon={<DeleteOutlined style={{ fontSize: 12 }} />}
               color="danger"
               variant="outlined"
+              size="small"
               onClick={handleRemove}
+              style={{ padding: 0, minWidth: 22, height: 22 }}
             />
           ) : null;
         },
       },
-    ],
+    ];
 
-    [fieldName, nutrients, setValue, setAddNutrient]
-  );
+    return rawColumns.map(column => ({
+      ...column,
+      onCell: () => ({ style: compactCellStyle }),
+    }));
+  }, [compactCellStyle, fieldName, nutrients, setValue, setAddNutrient]);
 
   return (
-    <Card
-      variant="borderless"
+    <div
       style={{
         width: "100%",
         marginBottom: "28px",
       }}
     >
-      <Flex gap={18} vertical>
-        <Flex gap={12} vertical>
-          <Table
-            size="small"
-            title={() => (
-              <Flex justify="center" align="center" gap={14}>
-                <Typography.Title
-                  level={5}
-                  style={{
-                    margin: 0,
-                    padding: 0,
-                  }}
-                >
-                  Удобрения
-                </Typography.Title>
-                {headerExtra}
-              </Flex>
-            )}
-            showHeader={false}
-            columns={columns}
-            dataSource={source}
-            pagination={false}
-          />
-        </Flex>
+      <Flex align="center" gap={12} style={{ marginBottom: 8 }}>
+        <Typography.Title
+          level={5}
+          style={{
+            margin: 0,
+            padding: 0,
+          }}
+        >
+          Удобрения
+        </Typography.Title>
+        {headerExtra}
       </Flex>
+      <Table
+        size="small"
+        showHeader={false}
+        columns={columns}
+        dataSource={source}
+        pagination={false}
+      />
 
       {addNutrient && (
         <ProductsModal
@@ -197,6 +212,6 @@ export const NutrientsTable: React.FC<INutrientsTableProps> = ({ fieldName, head
           }}
         />
       )}
-    </Card>
+    </div>
   );
 };

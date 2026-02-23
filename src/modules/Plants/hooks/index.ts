@@ -1,4 +1,8 @@
-export * from "./create";
-export * from "./read";
-export * from "./update";
-export * from "./delete";
+export { usePlantEventCreating } from "./usePlantEventCreating";
+
+/** Реэкспорт хуков из core. Импортируйте из @/core/hooks. */
+export {
+  useCreatePlant,
+  useDeletePlantManager,
+  useDeletePlantRequests,
+} from "@/core/hooks";

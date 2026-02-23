@@ -4,12 +4,14 @@ import { useSelector } from "react-redux";
 
 import type { IStoreState } from "@/interfaces/IStore";
 
-import { useDispatch } from "@/core/hooks";
+import { useDispatch } from "./store";
 import { plantsSlice } from "@/core/store";
 
 export const useDeletePlantManager = () => {
   const dispatch = useDispatch();
-  const deletePlantId = useSelector((state: IStoreState) => state.plants.deletePlantId);
+  const deletePlantId = useSelector(
+    (state: IStoreState) => state.plants.deletePlantId
+  );
 
   const setDeletePlantId = useCallback(
     (plantId: string | null) => {
@@ -25,7 +27,7 @@ export const useDeletePlantManager = () => {
   return {
     deletePlantId,
     isDeletePlantOpen: !!deletePlantId,
-    setDeletePlantId,
     resetDeletePlantId,
+    setDeletePlantId,
   };
 };

@@ -46,13 +46,6 @@ export const READ_NOTES_QUERY = gql`
         humidity
         lightSchedule
         techniques
-        tags {
-          documentId
-          name
-          icon {
-            url
-          }
-        }
         photos {
           documentId
           name
@@ -151,13 +144,6 @@ export const READ_LAST_NOTE_QUERY = gql`
         temperature {
           value
           unit
-        }
-        tags {
-          documentId
-          name
-          icon {
-            url
-          }
         }
         watering {
           id

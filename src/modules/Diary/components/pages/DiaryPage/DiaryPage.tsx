@@ -7,7 +7,7 @@ import { Flex, Typography } from "antd";
 import styles from "./DiaryPage.module.scss";
 
 import { useAppRouter } from "@/core/hooks";
-import { useGetDiaryPage } from "@/modules/Diary/hooks";
+import { useGetDiaryPage } from "@/core/hooks";
 
 export const DiaryPage: React.FC = () => {
   const { diaryId } = useParams();

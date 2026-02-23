@@ -55,7 +55,6 @@ export const READ_PLANT_EVENTS_QUERY = gql`
               }
             }
             nutrients {
-              documentId
               nutrient_amount {
                 value
                 unit

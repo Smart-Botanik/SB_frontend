@@ -1,12 +1,14 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 
 import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
+import { useParams } from "react-router-dom";
 
 import { CreatePlantEventModalContainer } from "@/modules/Plants/components/CreatePlantEventModal";
 import { PlantCalendar } from "@/modules/Plants/components/PlantCalendar";
 
 import { useReadPlantEventsQuery } from "@/core/api";
+import { useAppRouter, usePlant } from "@/core/hooks";
 
 interface PlantCalendarContainerProps {
   plantId: string;
@@ -15,27 +17,30 @@ interface PlantCalendarContainerProps {
 export const PlantCalendarContainer: React.FC<PlantCalendarContainerProps> = ({
   plantId,
 }) => {
+  const { diaryId } = useParams();
   const [currentMonth, setCurrentMonth] = useState(() => dayjs());
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
-  const skipNextSelectRef = useRef(false);
 
+  const { plant } = usePlant();
+  const { goToPlantDay } = useAppRouter();
   const { data: events = [], isLoading } = useReadPlantEventsQuery({
     plantId,
     month: currentMonth.toDate(),
   });
 
-  const handleCellSelect = (date: Dayjs) => {
-    if (skipNextSelectRef.current) {
-      skipNextSelectRef.current = false;
-      return;
+  const handleDateClick = (date: Dayjs) => {
+    if (diaryId) {
+      goToPlantDay(diaryId, plantId, date.format("YYYY-MM-DD"));
     }
+  };
+
+  const handleAddEventClick = (date: Dayjs) => {
     setSelectedDate(date);
     setModalOpen(true);
   };
 
   const handlePanelChange = (date: Dayjs) => {
-    skipNextSelectRef.current = true;
     setCurrentMonth(date);
   };
 
@@ -53,7 +58,10 @@ export const PlantCalendarContainer: React.FC<PlantCalendarContainerProps> = ({
         events={events}
         isLoading={isLoading}
         currentMonth={currentMonth}
-        onCellSelect={handleCellSelect}
+        startedAt={plant?.startedAt}
+        period={plant?.period}
+        onDateClick={handleDateClick}
+        onAddEventClick={handleAddEventClick}
         onPanelChange={handlePanelChange}
       />
       <CreatePlantEventModalContainer

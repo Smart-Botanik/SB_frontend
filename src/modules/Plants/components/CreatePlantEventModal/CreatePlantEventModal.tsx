@@ -4,73 +4,39 @@ import {
   CloudOutlined,
   EnvironmentOutlined,
   FileTextOutlined,
+  HeartOutlined,
+  RiseOutlined,
   ThunderboltOutlined,
 } from "@ant-design/icons";
-import {
-  Button,
-  DatePicker,
-  Divider,
-  Flex,
-  Form as AntdForm,
-  Modal,
-  Radio,
-  Select,
-  Typography,
-} from "antd";
+import { Button, DatePicker, Divider, Form as AntdForm, Modal } from "antd";
 import { Field, Form, Formik } from "formik";
 import dayjs from "dayjs";
 
 import { PLANT_EVENT_FORM_IDS, PLANT_EVENT_TYPES } from "@/core/constants";
 import {
   EnvironmentEventForm,
+  HealthEventForm,
+  MeasurementEventForm,
   NoteEventForm,
   TrainingEventForm,
   WateringEventForm,
 } from "@/modules/Plants/forms";
 import type { EPlantEventType } from "@/interfaces";
-import { useGetTagsByCategoryQuery, type TTagCategory } from "@/core/api";
+
+import styles from "./CreatePlantEventModal.module.scss";
 
 const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   note: <FileTextOutlined />,
   watering: <CloudOutlined />,
   environment: <EnvironmentOutlined />,
   training: <ThunderboltOutlined />,
-  // booster: <ThunderboltOutlined />,
-  // disease: <FileTextOutlined />,
-};
-
-const TAG_CATEGORY_TYPES: EPlantEventType[] = ["note", "watering", "environment", "training"];
-
-/**
- * Компонент выбора тегов. Вынесен отдельно, чтобы useGetTagsByCategoryQuery
- * вызывался на верхнем уровне (Rules of Hooks).
- */
-const TagsMultiSelectByCategory: React.FC<{
-  category: TTagCategory;
-  value: string[];
-  onChange: (ids: string[]) => void;
-}> = ({ category, value, onChange }) => {
-  const { data: tags = [] } = useGetTagsByCategoryQuery(category, { skip: !category });
-  return (
-    <AntdForm.Item label="Теги" style={{ marginTop: 16 }}>
-      <Select
-        mode="multiple"
-        placeholder="Выберите теги"
-        size="small"
-        style={{ width: "100%" }}
-        value={value}
-        onChange={val => onChange(val ?? [])}
-        options={tags.map(t => ({ value: t.id, label: t.name }))}
-        allowClear
-      />
-    </AntdForm.Item>
-  );
+  measurement: <RiseOutlined />,
+  health: <HeartOutlined />,
 };
 
 export interface ICreatePlantEventFormValues {
   eventDate: dayjs.Dayjs;
   type: EPlantEventType;
-  tagIds: string[];
 }
 
 interface CreatePlantEventModalProps {
@@ -96,7 +62,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
     () => ({
       eventDate: defaultDate,
       type: "note",
-      tagIds: [],
     }),
     [defaultDate]
   );
@@ -136,8 +101,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
     >
       {({ values, handleSubmit, setFieldValue, resetForm }) => {
         const isFormActive = values.type;
-        const showTags = isFormActive && TAG_CATEGORY_TYPES.includes(values.type);
-        const tagCategory = showTags ? (values.type as TTagCategory) : null;
         const modalFooter = [
           <Button key="cancel" onClick={() => handleCancel(resetForm)} size="small">
             Отмена
@@ -182,6 +145,7 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                       size="small"
                       value={field.value}
                       onChange={date => setFieldValue("eventDate", date ?? defaultDate)}
+                      suffixIcon={null}
                     />
                   </AntdForm.Item>
                 )}
@@ -200,30 +164,23 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                     validateStatus={meta.error ? "error" : undefined}
                     help={meta.error}
                   >
-                    <Radio.Group
-                      value={field.value}
-                      onChange={event => setFieldValue("type", event.target.value)}
-                    >
+                    <div className={styles.eventTypeTags}>
                       {PLANT_EVENT_TYPES.map(({ value, label }) => (
-                        <Radio key={value} value={value}>
-                          <Flex align="center" gap={8} style={{ display: "inline-flex" }}>
-                            {EVENT_TYPE_ICONS[value]}
-                            <Typography.Text>{label}</Typography.Text>
-                          </Flex>
-                        </Radio>
+                        <Button
+                          key={value}
+                          type={field.value === value ? "primary" : "default"}
+                          size="small"
+                          icon={EVENT_TYPE_ICONS[value]}
+                          className={styles.eventTypeTag}
+                          onClick={() => setFieldValue("type", value)}
+                        >
+                          {label}
+                        </Button>
                       ))}
-                    </Radio.Group>
+                    </div>
                   </AntdForm.Item>
                 )}
               </Field>
-
-              {tagCategory && (
-                <TagsMultiSelectByCategory
-                  category={tagCategory}
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                />
-              )}
             </Form>
 
             {isFormActive && (
@@ -233,7 +190,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <WateringEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
                 )}
@@ -241,7 +197,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <EnvironmentEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
                 )}
@@ -249,7 +204,6 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <NoteEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    tagIds={values.tagIds}
                     onSuccess={handlePayloadSuccess}
                   />
                 )}
@@ -257,7 +211,20 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                   <TrainingEventForm
                     plantId={plantId}
                     eventDate={values.eventDate}
-                    tagIds={values.tagIds}
+                    onSuccess={handlePayloadSuccess}
+                  />
+                )}
+                {values.type === "measurement" && (
+                  <MeasurementEventForm
+                    plantId={plantId}
+                    eventDate={values.eventDate}
+                    onSuccess={handlePayloadSuccess}
+                  />
+                )}
+                {values.type === "health" && (
+                  <HealthEventForm
+                    plantId={plantId}
+                    eventDate={values.eventDate}
                     onSuccess={handlePayloadSuccess}
                   />
                 )}

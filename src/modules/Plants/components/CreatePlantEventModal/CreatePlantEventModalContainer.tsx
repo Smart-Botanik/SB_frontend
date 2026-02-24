@@ -28,7 +28,6 @@ export const CreatePlantEventModalContainer: React.FC<CreatePlantEventModalConta
       plantId,
       eventDate: values.eventDate.toISOString(),
       type: values.type,
-      tagIds: values.tagIds?.length ? values.tagIds : undefined,
     }).unwrap();
 
     onSuccess?.();

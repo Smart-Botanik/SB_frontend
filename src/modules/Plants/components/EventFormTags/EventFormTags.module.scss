@@ -1,0 +1,12 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dividerWrap {
+  display: flex;
+  align-items: center;
+  height: 24px;
+}

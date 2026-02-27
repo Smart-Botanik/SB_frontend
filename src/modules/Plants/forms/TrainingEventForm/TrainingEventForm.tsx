@@ -7,7 +7,9 @@ import type { Dayjs } from "dayjs";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import { ETrainingType } from "@/core/enums";
 import type { ITrainingComponent } from "@/interfaces";
+import { useGetTagsByCategoryQuery } from "@/core/api";
 
+import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 import {
   trainingIconsMap,
@@ -17,6 +19,7 @@ import {
 export interface ITrainingEventFormValues {
   technique?: ETrainingType;
   description?: string;
+  tagIds: string[];
 }
 
 interface TrainingEventFormProps {
@@ -30,17 +33,20 @@ interface TrainingEventFormProps {
 export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
   plantId,
   eventDate,
-  tagIds,
+  tagIds: initialTagIds,
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("training");
+  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("training");
+  const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<ITrainingEventFormValues>(
     () => ({
       technique: undefined,
       description: "",
+      tagIds: initialTagIds ?? [],
     }),
-    []
+    [initialTagIds]
   );
 
   const handleSubmit = useCallback(
@@ -53,11 +59,11 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
         plantId,
         eventDate: eventDate.toISOString(),
         payload,
-        tagIds,
+        tagIds: values.tagIds,
       });
       onSuccess?.();
     },
-    [plantId, createPlantEvent, eventDate, tagIds, onSuccess]
+    [plantId, createPlantEvent, eventDate, onSuccess]
   );
 
   return (
@@ -73,7 +79,7 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
         return errors;
       }}
     >
-      {({ handleSubmit, setFieldValue }) => (
+      {({ values, handleSubmit, setFieldValue }) => (
         <Form
           id={PLANT_EVENT_FORM_IDS.training}
           onSubmit={(e: React.FormEvent) => {
@@ -81,6 +87,21 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
             handleSubmit();
           }}
         >
+          {showTags && (
+            <AntdForm.Item
+              label="Теги"
+              style={{ marginBottom: 24 }}
+            >
+              <EventFormTags>
+                <EventFormTags.Static
+                  category="training"
+                  value={values.tagIds}
+                  onChange={ids => setFieldValue("tagIds", ids)}
+                  disabled={isLoading}
+                />
+              </EventFormTags>
+            </AntdForm.Item>
+          )}
           <Field name="technique">
             {({ field, meta }: { field: { value?: ETrainingType }; meta: { error?: string } }) => (
               <AntdForm.Item

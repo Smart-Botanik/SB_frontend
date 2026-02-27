@@ -6,12 +6,15 @@ import type { Dayjs } from "dayjs";
 
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import type { INoteComponent } from "@/interfaces";
+import { useGetTagsByCategoryQuery } from "@/core/api";
 
+import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 
 export interface INoteEventFormValues {
   title?: string;
   description?: string;
+  tagIds: string[];
 }
 
 interface NoteEventFormProps {
@@ -25,17 +28,20 @@ interface NoteEventFormProps {
 export const NoteEventForm: React.FC<NoteEventFormProps> = ({
   plantId,
   eventDate,
-  tagIds,
+  tagIds: initialTagIds,
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("note");
+  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("note");
+  const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<INoteEventFormValues>(
     () => ({
       title: "",
       description: "",
+      tagIds: initialTagIds ?? [],
     }),
-    []
+    [initialTagIds]
   );
 
   const handleSubmit = useCallback(
@@ -48,11 +54,11 @@ export const NoteEventForm: React.FC<NoteEventFormProps> = ({
         plantId,
         eventDate: eventDate.toISOString(),
         payload,
-        tagIds,
+        tagIds: values.tagIds,
       });
       onSuccess?.();
     },
-    [plantId, createPlantEvent, eventDate, tagIds, onSuccess]
+    [plantId, createPlantEvent, eventDate, onSuccess]
   );
 
   return (
@@ -61,7 +67,7 @@ export const NoteEventForm: React.FC<NoteEventFormProps> = ({
       onSubmit={handleSubmit}
       enableReinitialize
     >
-      {({ handleSubmit }) => (
+      {({ values, handleSubmit, setFieldValue }) => (
         <Form
           id={PLANT_EVENT_FORM_IDS.note}
           onSubmit={(e: React.FormEvent) => {
@@ -69,6 +75,21 @@ export const NoteEventForm: React.FC<NoteEventFormProps> = ({
             handleSubmit();
           }}
         >
+          {showTags && (
+            <AntdForm.Item
+              label="Теги"
+              style={{ marginBottom: 24 }}
+            >
+              <EventFormTags>
+                <EventFormTags.Static
+                  category="note"
+                  value={values.tagIds}
+                  onChange={ids => setFieldValue("tagIds", ids)}
+                  disabled={isLoading}
+                />
+              </EventFormTags>
+            </AntdForm.Item>
+          )}
           <Field name="title">
             {({ field, meta }: { field: { value?: string; name: string }; meta: { error?: string } }) => (
               <AntdForm.Item

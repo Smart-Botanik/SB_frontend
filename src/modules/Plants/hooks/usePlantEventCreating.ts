@@ -7,6 +7,8 @@ import type {
   IPlantEvent,
   IWateringComponent,
   IEnvironmentComponent,
+  IMeasurementComponent,
+  IHealthComponent,
 } from "@/interfaces";
 
 type CreateParamsBase = {
@@ -24,7 +26,11 @@ type PayloadForType<T extends EPlantEventType> = T extends "watering"
   ? IWateringComponent
   : T extends "environment"
     ? IEnvironmentComponent
-    : IPlantEvent["payload"];
+    : T extends "measurement"
+      ? IMeasurementComponent
+      : T extends "health"
+        ? IHealthComponent
+        : IPlantEvent["payload"];
 
 /**
  * Фабрика хуков для создания событий растения.

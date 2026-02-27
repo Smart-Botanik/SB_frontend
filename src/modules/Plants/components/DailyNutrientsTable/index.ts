@@ -1,0 +1,1 @@
+export { DailyNutrientsTable } from "./DailyNutrientsTable";

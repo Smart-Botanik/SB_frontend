@@ -72,6 +72,13 @@ export const useAppRouter = () => {
     [navigate]
   );
 
+  const goToPlantDay = useCallback(
+    (diaryId: string, plantId: string, date: string) => {
+      navigate(routes.plantDay(diaryId, plantId, date));
+    },
+    [navigate]
+  );
+
   const goToEditPlantPage = useCallback(
     (diaryId: string, plantId: string) => {
       navigate(routes.plantEdit(diaryId, plantId));
@@ -130,6 +137,7 @@ export const useAppRouter = () => {
       goToIndexPage,
       goToNotePage,
       goToPlantPage,
+      goToPlantDay,
       goToProfile,
       goToRegistration,
       goToSearchPage,
@@ -151,6 +159,7 @@ export const useAppRouter = () => {
     goToIndexPage,
     goToNotePage,
     goToPlantPage,
+    goToPlantDay,
     goToProfile,
     goToRegistration,
     goToSearchPage,

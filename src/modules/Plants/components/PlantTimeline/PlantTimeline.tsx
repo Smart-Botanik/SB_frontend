@@ -7,6 +7,7 @@ import {
   useReadPlantEventsTimelineQuery,
   useLazyReadPlantEventsTimelineQuery,
 } from "@/core/api";
+import { useAppRouter } from "@/core/hooks";
 import { ETrainingType } from "@/core/enums";
 import type {
   IPlantEvent,
@@ -21,6 +22,7 @@ import styles from "./PlantTimeline.module.scss";
 const PAGE_SIZE = 20;
 
 interface PlantTimelineProps {
+  diaryId: string;
   plantId: string;
 }
 
@@ -156,9 +158,13 @@ const EventContent: React.FC<{ event: IPlantEvent }> = ({ event }) => {
   }
 };
 
-export const PlantTimeline: React.FC<PlantTimelineProps> = ({ plantId }) => {
+export const PlantTimeline: React.FC<PlantTimelineProps> = ({
+  diaryId,
+  plantId,
+}) => {
   const [events, setEvents] = useState<IPlantEvent[]>([]);
   const [hasMore, setHasMore] = useState(true);
+  const { goToPlantDay } = useAppRouter();
 
   const { data: initialData, isLoading: isLoadingInitial } =
     useReadPlantEventsTimelineQuery({
@@ -202,19 +208,27 @@ export const PlantTimeline: React.FC<PlantTimelineProps> = ({ plantId }) => {
   return (
     <div className={styles.timelineWrapper}>
       <Timeline
-        items={events.map(ev => ({
-          key: ev.documentId,
-          children: (
-            <div className={styles.timelineItem}>
-              <Typography.Text type="secondary" className={styles.eventDate}>
-                {dayjs(ev.eventDate).format("DD.MM.YYYY HH:mm")}
-              </Typography.Text>
-              <div className={styles.eventBody}>
-                <EventContent event={ev} />
+        items={events.map(ev => {
+          const dateStr = dayjs(ev.eventDate).format("YYYY-MM-DD");
+          return {
+            key: ev.documentId,
+            children: (
+              <div className={styles.timelineItem}>
+                <Typography.Text
+                  type="secondary"
+                  className={styles.eventDate}
+                  style={{ cursor: "pointer", textDecoration: "underline" }}
+                  onClick={() => goToPlantDay(diaryId, plantId, dateStr)}
+                >
+                  {dayjs(ev.eventDate).format("DD.MM.YYYY HH:mm")}
+                </Typography.Text>
+                <div className={styles.eventBody}>
+                  <EventContent event={ev} />
+                </div>
               </div>
-            </div>
-          ),
-        }))}
+            ),
+          };
+        })}
       />
       {hasMore && (
         <div className={styles.loadMore}>

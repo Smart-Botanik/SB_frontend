@@ -6,6 +6,8 @@ export const PLANT_EVENT_FORM_IDS: Record<EPlantEventType, string> = {
   watering: "watering-event-form",
   environment: "environment-event-form",
   training: "training-event-form",
+  measurement: "measurement-event-form",
+  health: "health-event-form",
 };
 
 /** Типы событий растения, доступные для добавления */
@@ -14,4 +16,6 @@ export const PLANT_EVENT_TYPES: { value: EPlantEventType; label: string }[] = [
   { value: "watering", label: "Полив" },
   { value: "environment", label: "Среда" },
   { value: "training", label: "Тренировка" },
+  { value: "measurement", label: "Замеры" },
+  { value: "health", label: "Здоровье" },
 ];

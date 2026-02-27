@@ -7,10 +7,14 @@ import { useFeatureFlag } from "@/core/hooks";
 import { PlantTimeline } from "@/modules/Plants/components/PlantTimeline";
 
 interface PlantEventsViewProps {
+  diaryId: string;
   plantId: string;
 }
 
-export const PlantEventsView: React.FC<PlantEventsViewProps> = ({ plantId }) => {
+export const PlantEventsView: React.FC<PlantEventsViewProps> = ({
+  diaryId,
+  plantId,
+}) => {
   const plantCalendarEnabled = useFeatureFlag("plantCalendar");
 
   const tabItems = [
@@ -26,7 +30,9 @@ export const PlantEventsView: React.FC<PlantEventsViewProps> = ({ plantId }) => 
     {
       key: "timeline",
       label: "Лента событий",
-      children: <PlantTimeline plantId={plantId} />,
+      children: (
+        <PlantTimeline diaryId={diaryId} plantId={plantId} />
+      ),
     },
   ];
 

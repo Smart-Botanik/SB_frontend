@@ -5,7 +5,13 @@ import type { ITag, TReadTagsResponseDto } from "@/interfaces";
 
 import { api } from "@/core/api";
 
-export type TTagCategory = "note" | "watering" | "environment" | "training";
+export type TTagCategory =
+  | "note"
+  | "watering"
+  | "environment"
+  | "training"
+  | "measurement"
+  | "health";
 
 const tagsApi = api.injectEndpoints({
   endpoints: build => ({

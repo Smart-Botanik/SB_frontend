@@ -1,0 +1,25 @@
+.wrapper {
+  margin-bottom: 16px;
+}
+
+.alertBlock {
+  margin-bottom: 12px;
+
+  &.critical {
+    animation: pulseBorder 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes pulseBorder {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 77, 79, 0.1);
+  }
+}
+
+.footer {
+  margin-top: 8px;
+}

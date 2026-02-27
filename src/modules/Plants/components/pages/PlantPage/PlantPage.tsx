@@ -12,13 +12,13 @@ export const PlantPage: React.FC = () => {
   const { diaryId, plantId } = useParams();
   const { goToCreateNotePage } = useAppRouter();
 
-  if (!plantId) {
+  if (!plantId || !diaryId) {
     return null;
   }
 
   return (
     <Flex vertical gap={24}>
-      <PlantEventsView plantId={plantId} />
+      <PlantEventsView diaryId={diaryId} plantId={plantId} />
     </Flex>
   );
 };

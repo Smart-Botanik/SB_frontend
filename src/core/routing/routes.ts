@@ -17,6 +17,7 @@ export const routePatterns = {
 
   plantCreate: "/diary/:diaryId/plant/create",
   plant: "/diary/:diaryId/plant/:plantId",
+  plantDay: "/diary/:diaryId/plant/:plantId/day/:date",
   plantEdit: "/diary/:diaryId/plant/:plantId/edit",
 
   noteCreate: "/diary/:diaryId/plant/:plantId/note/create",
@@ -43,6 +44,8 @@ export const routes = {
   plantCreate: (diaryId: string) => generatePath(routePatterns.plantCreate, { diaryId }),
   plant: (diaryId: string, plantId: string) =>
     generatePath(routePatterns.plant, { diaryId, plantId }),
+  plantDay: (diaryId: string, plantId: string, date: string) =>
+    generatePath(routePatterns.plantDay, { diaryId, plantId, date }),
   plantEdit: (diaryId: string, plantId: string) =>
     generatePath(routePatterns.plantEdit, { diaryId, plantId }),
 

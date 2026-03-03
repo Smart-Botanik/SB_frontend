@@ -91,7 +91,6 @@ export const generateNote = (fields: Partial<INote> = {}): INote => ({
       createdAt: "10.10.2025",
     },
   ],
-  tags: [...tagsExample.slice(0, 2)],
   ...fields,
 });
 

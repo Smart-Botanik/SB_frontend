@@ -11,7 +11,23 @@ export type EPlantEventType =
   | "environment"
   | "training"
   | "measurement"
-  | "health";
+  | "health"
+  | "phase_change";
+
+/** Фаза роста растения */
+export type EPlantPhase =
+  | "germination"
+  | "vegetation"
+  | "flowering"
+  | "flushing"
+  | "drying"
+  | "dormancy";
+
+/** Компонент: смена фазы (phase, comment) — только для type=phase_change */
+export interface IPhaseDetailsComponent {
+  phase: EPlantPhase;
+  comment?: string;
+}
 
 /** Компонент: параметры среды (влажность, свет, температура, описание, фото) */
 export interface IEnvironmentComponent {
@@ -106,7 +122,8 @@ export type IPlantEventPayload =
   | IWateringComponent
   | INoteComponent
   | IMeasurementComponent
-  | IHealthComponent;
+  | IHealthComponent
+  | IPhaseDetailsComponent;
 
 /** Событие растения */
 export interface IPlantEvent {

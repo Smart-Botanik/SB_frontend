@@ -1,6 +1,7 @@
 import type { IGraphQLResponse, IPagination } from "../IApi";
 import type { IProduct, IProductDto } from "../IProduct";
 import type { EPeriod, EPotType } from "@/core/enums";
+import type { EPlantPhase } from "../PlantEvents/IPlantEvent";
 
 export interface IPlant {
   id: string;
@@ -11,6 +12,7 @@ export interface IPlant {
   potSize?: number;
   period?: EPeriod;
   periodDays?: number;
+  current_phase?: EPlantPhase;
   product?: IProduct;
 }
 export interface ITemporaryPlant extends Pick<IPlant, "product"> {

@@ -4,11 +4,11 @@ import { EBrandCategory, EProductCategory } from "@/core/enums";
 
 export const generateProduct = (sectionItem: Partial<IProduct> = {}): IProduct => ({
   id: "product-section-id-1",
-  name: "AK Auto",
+  name: "Помидоры F1",
   avatar: { url: "https://example.com/avatar.png" },
   brand: {
     id: "brand-id-1",
-    name: "Product Seeds",
+    name: "Сельские семена",
     category: EBrandCategory.BREADER,
     avatar: { url: "https://example.com/brand-avatar.png" },
   },

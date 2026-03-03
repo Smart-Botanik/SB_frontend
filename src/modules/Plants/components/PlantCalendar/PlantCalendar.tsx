@@ -2,8 +2,9 @@ import React, { useCallback, useMemo } from "react";
 
 import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
-import { Button, Calendar, Spin } from "antd";
-import { ExclamationCircleFilled } from "@ant-design/icons";
+import "dayjs/locale/ru";
+import { Button, Calendar, DatePicker, Spin } from "antd";
+import { ExclamationCircleFilled, LeftOutlined, RightOutlined } from "@ant-design/icons";
 import classNames from "classnames";
 
 import type {
@@ -17,6 +18,7 @@ import type {
 import type { EPeriod } from "@/core/enums";
 import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
 import { EPlantPeriod } from "@/core/enums";
+import { PhaseDisplay } from "../PhaseDisplay/PhaseDisplay";
 
 import styles from "./PlantCalendar.module.scss";
 
@@ -53,6 +55,8 @@ interface PlantCalendarProps {
   currentMonth: Dayjs;
   startedAt?: string;
   period?: EPeriod;
+  /** Текущая фаза с бэкенда (Plant.current_phase) — fallback при отсутствии phase_change событий */
+  currentPhaseFromPlant?: string | null;
   onDateClick: (date: Dayjs) => void;
   onAddEventClick: (date: Dayjs) => void;
   onPanelChange: (date: Dayjs) => void;
@@ -87,6 +91,7 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({
   currentMonth,
   startedAt,
   period,
+  currentPhaseFromPlant,
   onDateClick,
   onAddEventClick,
   onPanelChange,
@@ -316,6 +321,21 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({
     onAddEventClick(dayjs());
   }, [onAddEventClick]);
 
+  const handlePrevMonth = useCallback(() => {
+    onPanelChange(currentMonth.subtract(1, "month"));
+  }, [currentMonth, onPanelChange]);
+
+  const handleNextMonth = useCallback(() => {
+    onPanelChange(currentMonth.add(1, "month"));
+  }, [currentMonth, onPanelChange]);
+
+  const handleMonthYearChange = useCallback(
+    (date: Dayjs | null) => {
+      if (date) onPanelChange(date.startOf("month"));
+    },
+    [onPanelChange]
+  );
+
   if (isLoading) {
     return (
       <div className={styles.loading}>
@@ -333,7 +353,39 @@ export const PlantCalendar: React.FC<PlantCalendarProps> = ({
         fullCellRender={fullCellRender}
         headerRender={({ value }) => (
           <div className={styles.calendarHeader}>
-            <span>{value.format("MMMM YYYY")}</span>
+            <div className={styles.calendarHeaderLeft}>
+              <PhaseDisplay
+                events={events}
+                currentPhaseFromPlant={currentPhaseFromPlant}
+                compact
+              />
+              <Button
+                type="text"
+                size="small"
+                icon={<LeftOutlined />}
+                onClick={handlePrevMonth}
+                aria-label="Предыдущий месяц"
+                className={styles.navButton}
+              />
+              <DatePicker
+                picker="month"
+                value={value}
+                onChange={handleMonthYearChange}
+                format="MMMM YYYY"
+                allowClear={false}
+                variant="borderless"
+                className={styles.monthYearPicker}
+                suffixIcon={null}
+              />
+              <Button
+                type="text"
+                size="small"
+                icon={<RightOutlined />}
+                onClick={handleNextMonth}
+                aria-label="Следующий месяц"
+                className={styles.navButton}
+              />
+            </div>
             <Button type="dashed" size="small" onClick={handleHeaderAddClick}>
               Добавить событие
             </Button>

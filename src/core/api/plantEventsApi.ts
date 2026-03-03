@@ -17,6 +17,7 @@ import type {
   INutrientItem,
   IMeasurementComponent,
   IHealthComponent,
+  IPhaseDetailsComponent,
 } from "@/interfaces";
 import type { IDailyReport, IDailyReportNote } from "@/interfaces";
 import { ENutrientUnit } from "@/core/enums";
@@ -44,6 +45,8 @@ interface IPlantEventNode {
     symptoms?: string;
     treatment?: string;
     isResolved?: boolean;
+    phase?: string;
+    comment?: string;
   };
 }
 
@@ -115,6 +118,12 @@ const mapPayload = (payload: IPlantEventNode["payload"]): IPlantEvent["payload"]
         name: p.name ?? "",
       })),
     } as IHealthComponent;
+  }
+  if (typename === "ComponentEventsPhaseDetails") {
+    return {
+      phase: (payload.phase ?? "germination") as IPhaseDetailsComponent["phase"],
+      comment: payload.comment,
+    } as IPhaseDetailsComponent;
   }
   return undefined;
 };
@@ -212,6 +221,7 @@ const COMPONENT_GLOBAL_IDS: Partial<Record<EPlantEventType, string>> = {
   training: "ComponentEventsTraining",
   measurement: "ComponentEventsMeasurement",
   health: "ComponentEventsHealth",
+  phase_change: "ComponentEventsPhaseDetails",
 };
 
 export interface IGetPlantEventsParams {
@@ -282,6 +292,8 @@ const buildPayloadForCreate = (
           isResolved: false,
           photos: [],
         };
+      case "phase_change":
+        return { ...base, phase: "germination", comment: null };
       default:
         return { ...base, title: "", description: "" };
     }
@@ -323,6 +335,10 @@ const buildPayloadForCreate = (
   }
   if (type === "health") {
     return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<string, unknown>;
+  }
+  if (type === "phase_change") {
+    const p = payload as IPhaseDetailsComponent;
+    return { ...base, phase: p.phase, comment: p.comment ?? null } as Record<string, unknown>;
   }
   return { ...base, ...payload } as Record<string, unknown>;
 };

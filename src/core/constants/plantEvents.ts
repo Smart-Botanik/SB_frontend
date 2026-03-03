@@ -8,6 +8,7 @@ export const PLANT_EVENT_FORM_IDS: Record<EPlantEventType, string> = {
   training: "training-event-form",
   measurement: "measurement-event-form",
   health: "health-event-form",
+  phase_change: "phase-change-event-form",
 };
 
 /** Типы событий растения, доступные для добавления */
@@ -18,4 +19,5 @@ export const PLANT_EVENT_TYPES: { value: EPlantEventType; label: string }[] = [
   { value: "training", label: "Тренировка" },
   { value: "measurement", label: "Замеры" },
   { value: "health", label: "Здоровье" },
+  { value: "phase_change", label: "Смена фазы" },
 ];

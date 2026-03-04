@@ -16,8 +16,15 @@ import {
   EditDiaryForm,
 } from "@/modules/Diary";
 import {
+  CreateLocationFormPage,
+  EditLocationFormPage,
+  LocationPage,
+  LocationsPage,
+} from "@/modules/Locations";
+import {
   CreatePlantPage,
   EditPlantPage,
+  PlantsPage,
   PlantDayPage,
   PlantPage,
 } from "@/modules/Plants/components/pages";
@@ -50,6 +57,14 @@ function App() {
                       <Route path={routePatterns.diaries} element={<DiariesPage />} />
                       <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
                       <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
+                      <Route path={routePatterns.plants} element={<PlantsPage />} />
+                      <Route path={routePatterns.locations} element={<LocationsPage />} />
+                      <Route path={routePatterns.location} element={<LocationPage />} />
+                      <Route
+                        path={routePatterns.locationCreate}
+                        element={<CreateLocationFormPage />}
+                      />
+                      <Route path={routePatterns.locationEdit} element={<EditLocationFormPage />} />
                       <Route element={<DiaryPageLayout />}>
                         <Route path={routePatterns.diary + "/*"} element={<DiaryPage />} />
                         <Route path={routePatterns.plantCreate} element={<CreatePlantPage />} />

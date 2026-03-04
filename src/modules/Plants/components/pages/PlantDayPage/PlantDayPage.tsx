@@ -169,6 +169,21 @@ export const PlantDayPage: React.FC = () => {
               {plant?.period && ` · ${PERIOD_LABELS[plant.period] ?? plant.period}`}
             </Typography.Text>
           )}
+          {(plant?.location || plant?.light_cycle != null) && (
+            <div style={{ marginTop: 4 }}>
+              {plant?.location && (
+                <Typography.Text type="secondary">
+                  Место: {plant.location.name}
+                </Typography.Text>
+              )}
+              {plant?.light_cycle != null && (
+                <Typography.Text type="secondary">
+                  {plant?.location ? " · " : ""}
+                  Световой день: {plant.light_cycle}ч
+                </Typography.Text>
+              )}
+            </div>
+          )}
         </Col>
         <Col>
           {plant?.period && (

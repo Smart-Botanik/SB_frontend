@@ -17,3 +17,4 @@ export type * from "./Records";
 export type * from "./INutrient";
 export type * from "./IDs";
 export type * from "./PlantEvents/IPlantEvent";
+export type * from "./Locations/ILocation";

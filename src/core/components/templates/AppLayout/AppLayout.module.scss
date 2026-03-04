@@ -26,6 +26,14 @@
   padding: 16px 50px 14px;
 }
 
+.tabsWrapper {
+  margin-bottom: 12px;
+}
+
+.tabsContent {
+  padding-top: 4px;
+}
+
 /* планшеты: чуть меньше отступы */
 @media (max-width: $layout-breakpoint) {
   .layout {

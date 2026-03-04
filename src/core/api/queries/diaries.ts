@@ -14,6 +14,11 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
         plants {
           documentId
           title
+          light_cycle
+          location {
+            documentId
+            name
+          }
           product {
             documentId
             name
@@ -67,6 +72,11 @@ export const READ_DIARY_QUERY = gql`
         potSize
         period
         periodDays
+        light_cycle
+        location {
+          documentId
+          name
+        }
         product {
           documentId
           name

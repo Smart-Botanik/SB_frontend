@@ -1,5 +1,18 @@
 import { gql } from "graphql-request";
 
+export const READ_PLANTS_QUERY = gql`
+  query ReadPlantsQuery {
+    plants {
+      documentId
+      title
+      location {
+        documentId
+        name
+      }
+    }
+  }
+`;
+
 export const READ_PLANT_QUERY = gql`
   query ReadPlantQuery($documentId: ID!) {
     plant(documentId: $documentId) {
@@ -11,6 +24,11 @@ export const READ_PLANT_QUERY = gql`
       potSize
       period
       periodDays
+      light_cycle
+      location {
+        documentId
+        name
+      }
       product {
         documentId
         name

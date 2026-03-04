@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { Link, Outlet, matchPath, useLocation } from "react-router-dom";
 
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
-import { Layout, Row, Col, Typography, Tooltip, Dropdown, Avatar, Flex, Button } from "antd";
+import { Layout, Row, Col, Typography, Tooltip, Dropdown, Avatar, Flex, Button, Tabs } from "antd";
 
 import styles from "./AppLayout.module.scss";
 
@@ -17,8 +17,16 @@ import { routePatterns, routes } from "@/core/routing/routes";
 import { userSlice } from "@/core/store";
 
 export const AppLayout: React.FC = () => {
-  const { goToIndexPage, goToProfile, goToSearchPage, goToCreateDiaryPage, goToAuth } =
-    useAppRouter();
+  const {
+    goToIndexPage,
+    goToProfile,
+    goToSearchPage,
+    goToCreateDiaryPage,
+    goToDiariesPage,
+    goToLocationsPage,
+    goToPlantsPage,
+    goToAuth,
+  } = useAppRouter();
   const { userData, isLoggedIn } = useUser();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -28,10 +36,10 @@ export const AppLayout: React.FC = () => {
     const editRoutes = [
       routePatterns.diaryCreate,
       routePatterns.diaryEdit,
-      routePatterns.plantCreate,
-      routePatterns.plantEdit,
       routePatterns.noteCreate,
       routePatterns.noteEdit,
+      routePatterns.locationCreate,
+      routePatterns.locationEdit,
     ];
 
     return editRoutes.some(pattern => !!matchPath({ path: pattern, end: true }, path));
@@ -167,7 +175,41 @@ export const AppLayout: React.FC = () => {
         <Layout.Content className={styles.content}>
           <Row justify="center">
             <Col className={styles.contentCol} xs={24}>
-              <Outlet />
+              <div className={styles.tabsWrapper}>
+                {(() => {
+                  const activeKey = location.pathname.startsWith(routePatterns.locations)
+                    ? "locations"
+                    : location.pathname.startsWith(routePatterns.plants)
+                      ? "plants"
+                      : "diaries";
+
+                  return (
+                    <Tabs
+                      activeKey={activeKey}
+                      onChange={key => {
+                        if (key === activeKey) {
+                          return;
+                        }
+                        if (key === "locations") {
+                          goToLocationsPage();
+                        } else if (key === "plants") {
+                          goToPlantsPage();
+                        } else {
+                          goToDiariesPage();
+                        }
+                      }}
+                      items={[
+                        { key: "diaries", label: <span id="diaries-tab">Дневники</span> },
+                        { key: "plants", label: <span id="plants-tab">Растения</span> },
+                        { key: "locations", label: <span id="locations-tab">Локации</span> },
+                      ]}
+                    />
+                  );
+                })()}
+              </div>
+              <div className={styles.tabsContent}>
+                <Outlet />
+              </div>
               <ModalsManager />
             </Col>
           </Row>

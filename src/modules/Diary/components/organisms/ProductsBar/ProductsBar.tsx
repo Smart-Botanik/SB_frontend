@@ -24,6 +24,7 @@ interface IProductsBarProps {
   addButtonId?: string;
   onSelect: (item: IProduct) => void;
   getItemId?: (index: number, item: React.ReactElement) => string | undefined;
+  getItemOnClick?: (index: number, item: React.ReactElement) => (() => void) | undefined;
 }
 
 interface IProductsBarItemProps {
@@ -46,6 +47,7 @@ export const ProductsBar = ({
   addButtonId,
   onSelect,
   getItemId,
+  getItemOnClick,
 }: IProductsBarProps) => {
   const { openModal, isOpened, closeModal } = useModalManager();
 
@@ -64,8 +66,25 @@ export const ProductsBar = ({
       <Flex gap={16} wrap>
         {items.map((item, index) => {
           const itemId = getItemId ? getItemId(index, item) : undefined;
+          const onClick = getItemOnClick ? getItemOnClick(index, item) : undefined;
           return (
-            <div key={index} className={styles.item} id={itemId}>
+            <div
+              key={index}
+              className={styles.item}
+              id={itemId}
+              onClick={e => {
+                const target = e.target as HTMLElement | null;
+                const targetId = target?.id || "";
+                if (targetId.startsWith("remove-")) {
+                  return;
+                }
+                if (target?.tagName === "BUTTON") {
+                  return;
+                }
+                onClick?.();
+              }}
+              style={onClick ? { cursor: "pointer" } : undefined}
+            >
               {item}
             </div>
           );

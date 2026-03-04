@@ -26,6 +26,11 @@ export const PlantCard: React.FC<PlantCardProps> = ({
       onClick={onClick}
       style={onClick ? { cursor: "pointer" } : undefined}
     >
+      {plant.location && (
+        <div style={{ fontSize: 12, marginBottom: 4 }}>
+          Место: {plant.location.name}
+        </div>
+      )}
       <PhaseDisplay
         events={events}
         currentPhaseFromPlant={plant.current_phase}

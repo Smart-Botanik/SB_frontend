@@ -121,6 +121,14 @@ export const useAppRouter = () => {
     navigate(routes.search());
   }, [navigate]);
 
+  const goToLocationsPage = useCallback(() => {
+    navigate(routes.locations());
+  }, [navigate]);
+
+  const goToPlantsPage = useCallback(() => {
+    navigate(routes.plants());
+  }, [navigate]);
+
   return useMemo(() => {
     return {
       goToEditPlantPageViaParams,
@@ -141,6 +149,8 @@ export const useAppRouter = () => {
       goToProfile,
       goToRegistration,
       goToSearchPage,
+      goToLocationsPage,
+      goToPlantsPage,
       goToDiaryPage,
       goToViewNotePage,
       setAuthPage,
@@ -163,6 +173,8 @@ export const useAppRouter = () => {
     goToProfile,
     goToRegistration,
     goToSearchPage,
+    goToLocationsPage,
+    goToPlantsPage,
     goToDiaryPage,
     goToViewNotePage,
     setAuthPage,

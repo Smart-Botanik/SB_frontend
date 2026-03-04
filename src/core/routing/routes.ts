@@ -12,6 +12,13 @@ export const routePatterns = {
   diaries: "/diaries",
   diaryCreate: "/diaries/create",
 
+  plants: "/plants",
+
+  locations: "/locations",
+  location: "/locations/:locationId",
+  locationCreate: "/locations/create",
+  locationEdit: "/locations/:locationId/edit",
+
   diary: "/diary/:diaryId",
   diaryEdit: "/diary/:diaryId/edit",
 
@@ -37,6 +44,13 @@ export const routes = {
 
   diaries: () => routePatterns.diaries,
   diaryCreate: () => routePatterns.diaryCreate,
+
+  plants: () => routePatterns.plants,
+
+  locations: () => routePatterns.locations,
+  location: (locationId: string) => generatePath(routePatterns.location, { locationId }),
+  locationCreate: () => routePatterns.locationCreate,
+  locationEdit: (locationId: string) => generatePath(routePatterns.locationEdit, { locationId }),
 
   diary: (diaryId: string) => generatePath(routePatterns.diary, { diaryId }),
   diaryEdit: (diaryId: string) => generatePath(routePatterns.diaryEdit, { diaryId }),

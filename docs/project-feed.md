@@ -32,11 +32,74 @@
 
 Location — это контейнер для растений.
 
+В рамках этой итерации начали оформлять Location как полноценный доменный объект, а не просто «папку»:
+
+- **Типизация локации**
+  - Добавлены поля `type` и `sub_type` (enum), чтобы различать сценарии (indoor/outdoor/greenhouse) и подтипы (например: `indoor_growbox`).
+- **Вместимость**
+  - Добавлено поле `capacity` (число) — сколько посадочных мест всего.
+- **Технические спецификации (Dynamic Zone)**
+  - Добавлено поле `specs` (dynamic zone) как контейнер для расширяемых спецификаций.
+  - Начали с модуля `location-specs.lighting`.
+- **Атомарные кирпичики оборудования (components)**
+  - Добавлен компонент `equipment.lamp`.
+  - В `equipment.lamp` добавлена связь `product` (relation) на `Product`, чтобы переиспользовать каталог продуктов.
+
 - **Содержит растения**
   - Location агрегирует список Plant, “посаженных” (актуально размещённых) на этой локации.
 - **Содержит внутренние события**
   - Location хранит “внутренние события” (internal events), которые относятся к **всем актуальным растениям** на Location.
   - Идея: у Location появляется собственная временная шкала/календарь событий, где можно смотреть и управлять событиями не только в разрезе одного растения, а в разрезе всей локации.
+
+#### AI-NOTE: prompt для Cursor IDE (актуализирован)
+
+Task: Implement a dynamic hardware specification system for the Location entity in Strapi.
+
+Step 1: Create Atom Components
+
+- Create a component `equipment.lamp` with fields:
+  - `product_name` (String)
+  - `product` (Relation -> `api::product.product`)
+  - `wattage` (Number)
+  - `dimensions` (String)
+  - `count` (Number, default 1)
+
+Step 2: Create Specification Modules
+
+- Create a component `location-specs.lighting`.
+- Add two repeatable fields to it:
+  - `vegetation_lamps` (Repeatable) -> `equipment.lamp`
+  - `bloom_lamps` (Repeatable) -> `equipment.lamp`
+
+Step 3: Update Location Model
+
+- In the Location model, add a Dynamic Zone field named `specs`.
+- Include the `location-specs.lighting` component into this specs zone.
+- Add enums for `sub_type` and add `capacity`.
+
+Step 4: Frontend Implementation
+
+- Update Location Detail page to render components from the specs dynamic zone.
+- For the lighting component, calculate total wattage for each phase (sum of wattage \* count).
+- In the Location Form, allow users to add the Lighting block to the specs zone and populate it with lamps.
+
+Step 5: Logic
+
+- Ensure that when displaying a Plant, we can easily access its `location.specs` to see what light setup is currently available for its growth stage.
+
+#### Что нужно продумать: механизм «заселения» (occupancy)
+
+Добавление `capacity` имеет смысл только вместе с моделью “сколько занято”. Важно заранее договориться о механизме заселения:
+
+- **Источник истины**
+  - Считаем “занято” по количеству активных растений, привязанных к локации?
+  - Или вводим отдельную сущность/событие «посадка»/«перемещение», чтобы история перемещений была явной?
+- **Правила**
+  - Что делать при переполнении: запретить, предупреждать, или разрешать с флагом?
+  - Как учитывать растения в разных стадиях (например, рассадные боксы vs финальные горшки)?
+- **UX**
+  - Где показываем занятость: список локаций, карточка локации, форма перемещения растения.
+  - Как быстро “заселять” много растений (batch) и как контролировать лимиты.
 
 #### Metrics/logs вместо дневника Notes
 

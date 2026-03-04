@@ -8,6 +8,32 @@ export const READ_LOCATIONS_QUERY = gql`
       status
       type
       sub_type
+      capacity
+      specs {
+        __typename
+        ... on ComponentLocationSpecsLighting {
+          vegetation_lamps {
+            product_name
+            product {
+              documentId
+              name
+            }
+            wattage
+            dimensions
+            count
+          }
+          bloom_lamps {
+            product_name
+            product {
+              documentId
+              name
+            }
+            wattage
+            dimensions
+            count
+          }
+        }
+      }
       description
     }
   }
@@ -21,6 +47,32 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
       status
       type
       sub_type
+      capacity
+      specs {
+        __typename
+        ... on ComponentLocationSpecsLighting {
+          vegetation_lamps {
+            product_name
+            product {
+              documentId
+              name
+            }
+            wattage
+            dimensions
+            count
+          }
+          bloom_lamps {
+            product_name
+            product {
+              documentId
+              name
+            }
+            wattage
+            dimensions
+            count
+          }
+        }
+      }
       description
     }
   }

@@ -13,12 +13,33 @@ export type ELocationSubType =
   | "greenhouse_classic"
   | "greenhouse_tunnel";
 
+export interface IEquipmentLamp {
+  product_name?: string;
+  product?: {
+    documentId?: string;
+    name?: string;
+  };
+  wattage?: number;
+  dimensions?: string;
+  count?: number;
+}
+
+export interface ILocationSpecsLighting {
+  __typename?: "ComponentLocationSpecsLighting";
+  vegetation_lamps?: IEquipmentLamp[];
+  bloom_lamps?: IEquipmentLamp[];
+}
+
+export type TLocationSpecsBlock = ILocationSpecsLighting;
+
 export interface ILocation {
   id: string;
   name: string;
   status: ELocationStatus;
   type?: ELocationType;
   sub_type?: ELocationSubType;
+  capacity?: number;
+  specs?: TLocationSpecsBlock[];
   description?: string;
 }
 

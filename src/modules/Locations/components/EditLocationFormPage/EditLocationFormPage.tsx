@@ -25,6 +25,8 @@ export const EditLocationFormPage: React.FC = () => {
         status: values.status,
         type: values.type,
         sub_type: values.sub_type,
+        capacity: values.capacity,
+        specs: values.specs,
         description: values.description,
       }).unwrap();
 

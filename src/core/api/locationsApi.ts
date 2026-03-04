@@ -77,7 +77,15 @@ export const locationsApi = api.injectEndpoints({
     }),
     createLocation: build.mutation<
       TId,
-      { name: string; status?: string; type?: string; sub_type?: string; description?: string }
+      {
+        name: string;
+        status?: string;
+        type?: string;
+        sub_type?: string;
+        capacity?: number;
+        specs?: unknown[];
+        description?: string;
+      }
     >({
       query: data => ({
         url: "",
@@ -103,6 +111,8 @@ export const locationsApi = api.injectEndpoints({
         status?: string;
         type?: string;
         sub_type?: string;
+        capacity?: number;
+        specs?: unknown[];
         description?: string;
       }
     >({

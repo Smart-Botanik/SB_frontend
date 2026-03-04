@@ -9,4 +9,5 @@ export * from "./plantsApi";
 export * from "./plantEventsApi";
 export * from "./productsApi";
 export * from "./tagsApi";
+export * from "./locationsApi";
 export * from "./userApi";

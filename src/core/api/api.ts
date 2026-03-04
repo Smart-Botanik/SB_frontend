@@ -5,6 +5,6 @@ import { prepareBaseQuery } from "./utils";
 export const api = createApi({
   reducerPath: "api",
   baseQuery: prepareBaseQuery,
-  tagTypes: ["Note", "LastNote", "Diary", "DiaryPreview", "Plant", "PlantEvent", "Tag"],
+  tagTypes: ["Note", "LastNote", "Diary", "DiaryPreview", "Plant", "PlantEvent", "Tag", "Location"],
   endpoints: () => ({}),
 });

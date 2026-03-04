@@ -5,6 +5,7 @@ import {
   CREATE_PLANT_MUTATION,
   DELETE_PLANT_MUTATION,
   READ_PLANT_QUERY,
+  READ_PLANTS_QUERY,
   UPDATE_PLANT_MUTATION,
 } from "./queries/plants";
 
@@ -13,17 +14,42 @@ import type {
   ICreatePlantRequestDto,
   IDeletePlantRequestDto,
   IPlant,
+  IPlantPreview,
   IReadPlantRequestDto,
   IUpdatePlantRequestDto,
   TCreatePlantResponseDto,
   TDeletePlantResponseDto,
   TReadPlantResponseDto,
+  TReadPlantsResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
-import { mapPlantDtoToPlant, mapPlantFormToDto } from "../utils/plantMappingUtils";
+import {
+  mapPlantDtoToPlant,
+  mapPlantFormToDto,
+  mapPlantPreviewDtoToPlantPreview,
+} from "../utils/plantMappingUtils";
 
 export const plantsApi = api.injectEndpoints({
   endpoints: build => ({
+    readPlants: build.query<IPlantPreview[], void>({
+      query: () => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: READ_PLANTS_QUERY,
+          variables: {},
+        },
+      }),
+      transformResponse: (response: TReadPlantsResponseDto): IPlantPreview[] =>
+        (response.data?.plants ?? []).map(mapPlantPreviewDtoToPlantPreview),
+      providesTags: result =>
+        result
+          ? [
+              { type: "Plant" as const, id: "LIST" },
+              ...result.map(p => ({ type: "Plant" as const, id: p.id })),
+            ]
+          : [{ type: "Plant" as const, id: "LIST" }],
+    }),
     readPlant: build.query<IPlant, IReadPlantRequestDto>({
       query: ({ plantId }) => ({
         url: "",
@@ -72,11 +98,13 @@ export const plantsApi = api.injectEndpoints({
                 title: data.title,
                 description: data.description,
                 product: data.product || null,
+                location: data.location || null,
                 startedAt: data.startedAt,
                 potType: data.potType,
                 potSize: data.potSize,
                 period: data.period,
                 periodDays: data.periodDays,
+                light_cycle: data.light_cycle,
               }),
             },
           },
@@ -116,5 +144,6 @@ export const {
   useCreatePlantMutation,
   useDeletePlantMutation,
   useReadPlantQuery,
+  useReadPlantsQuery,
   useUpdatePlantMutation,
 } = plantsApi;

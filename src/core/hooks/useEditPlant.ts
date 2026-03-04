@@ -25,6 +25,8 @@ export const useEditPlant = (plantId?: string) => {
         diary: diaryId,
         title: plantForm.title,
         product: plantForm.product?.id,
+        location: plantForm.location?.id,
+        light_cycle: plantForm.light_cycle,
         startedAt: plantForm.startedAt,
         potType: plantForm.potType,
         potSize: plantForm.potSize,

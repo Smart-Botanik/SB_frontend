@@ -6,6 +6,7 @@ import { useFormikContext } from "formik";
 import { ProductsBar } from "../ProductsBar";
 
 import { DeletePlantModal } from "./DeletePlantModal";
+import { EditPlantInDiaryModal } from "./EditPlantInDiaryModal";
 
 import type { ICreateDiaryForm, IPlant, IProduct, ITemporaryPlant } from "@/interfaces";
 
@@ -26,6 +27,9 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, dis
 
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [plantToDelete, setPlantToDelete] = useState<IPlant | null>(null);
+
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [plantToEdit, setPlantToEdit] = useState<IPlant | ITemporaryPlant | null>(null);
 
   const handleRemoveFromForm = useCallback(
     (item: IPlant | ITemporaryPlant) => {
@@ -91,6 +95,40 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, dis
     }
   }, [plantToDelete, handleRemoveFromForm, closeDeleteModal]);
 
+  const openEditModal = useCallback((plant: IPlant | ITemporaryPlant) => {
+    setPlantToEdit(plant);
+    setEditModalOpen(true);
+  }, []);
+
+  const closeEditModal = useCallback(() => {
+    setEditModalOpen(false);
+    setPlantToEdit(null);
+  }, []);
+
+  const handleUpdatedPlant = useCallback(
+    (updated: IPlant | ITemporaryPlant) => {
+      const currentItems = (formik.values[field] as (IPlant | ITemporaryPlant)[]) ?? [];
+
+      const updatedItems = currentItems.map(p => {
+        if ("_tempId" in updated) {
+          if ("_tempId" in p) {
+            return p._tempId === updated._tempId ? updated : p;
+          }
+          return p;
+        }
+
+        if ("_tempId" in p) {
+          return p;
+        }
+
+        return p.id === updated.id ? updated : p;
+      });
+
+      formik.setFieldValue(field, updatedItems);
+    },
+    [field, formik]
+  );
+
   const isReactElement = (value: unknown): value is React.ReactElement => {
     return React.isValidElement(value);
   };
@@ -145,6 +183,19 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, dis
     [plants]
   );
 
+  const getPlantItemOnClick = useCallback(
+    (index: number): (() => void) | undefined => {
+      const plantsArray = plants as (IPlant | ITemporaryPlant)[] | undefined;
+      if (!plantsArray || index >= plantsArray.length) {
+        return undefined;
+      }
+
+      const plant = plantsArray[index];
+      return () => openEditModal(plant);
+    },
+    [plants, openEditModal]
+  );
+
   return (
     <>
       <ProductsBar
@@ -157,12 +208,19 @@ export const AddPlantBar: React.FC<IAddPlantBarProps> = ({ limit, fieldName, dis
         productCategory={EProductCategory.SEED}
         brandCategory={EBrandCategory.BREADER}
         getItemId={getPlantItemId}
+        getItemOnClick={getPlantItemOnClick}
       />
       <DeletePlantModal
         open={deleteModalOpen}
         onConfirm={handleConfirmDelete}
         onClose={closeDeleteModal}
         plant={plantToDelete as IPlant}
+      />
+      <EditPlantInDiaryModal
+        open={editModalOpen}
+        plant={plantToEdit}
+        onClose={closeEditModal}
+        onUpdatedPlant={handleUpdatedPlant}
       />
     </>
   );

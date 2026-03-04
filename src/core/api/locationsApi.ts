@@ -77,7 +77,7 @@ export const locationsApi = api.injectEndpoints({
     }),
     createLocation: build.mutation<
       TId,
-      { name: string; status?: string; type?: string; description?: string }
+      { name: string; status?: string; type?: string; sub_type?: string; description?: string }
     >({
       query: data => ({
         url: "",
@@ -90,7 +90,10 @@ export const locationsApi = api.injectEndpoints({
       transformResponse: (response: CreateLocationResponse): TId => ({
         id: response.data.createLocation.documentId,
       }),
-      invalidatesTags: [{ type: "Location" as const, id: "LIST" }, { type: "Location" as const, id: "ACTIVE" }],
+      invalidatesTags: [
+        { type: "Location" as const, id: "LIST" },
+        { type: "Location" as const, id: "ACTIVE" },
+      ],
     }),
     updateLocation: build.mutation<
       TId,
@@ -99,6 +102,7 @@ export const locationsApi = api.injectEndpoints({
         name?: string;
         status?: string;
         type?: string;
+        sub_type?: string;
         description?: string;
       }
     >({

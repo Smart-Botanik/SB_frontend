@@ -7,6 +7,7 @@ export const READ_LOCATIONS_QUERY = gql`
       name
       status
       type
+      sub_type
       description
     }
   }
@@ -19,6 +20,7 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
       name
       status
       type
+      sub_type
       description
     }
   }

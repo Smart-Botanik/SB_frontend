@@ -1,6 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import { Button, Form as AntdForm, Input, InputNumber, Modal, Select, Typography } from "antd";
+import {
+  Button,
+  Col,
+  Form as AntdForm,
+  Input,
+  InputNumber,
+  Modal,
+  Row,
+  Select,
+  Typography,
+} from "antd";
 
 import type { IProduct } from "@/interfaces";
 import type { ELampType, IEquipmentLamp } from "@/interfaces";
@@ -33,6 +43,9 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
   onCancel,
   onSave,
 }) => {
+  const itemStyle = useMemo(() => ({ marginBottom: 8 }), []);
+  const labelStyle = useMemo(() => ({ fontSize: 12, lineHeight: "16px" }), []);
+
   const [draft, setDraft] = useState<IEquipmentLamp>({});
   const [selectedProduct, setSelectedProduct] = useState<IProduct | null>(null);
 
@@ -126,7 +139,7 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
       }
     >
       <AntdForm layout="vertical">
-        <AntdForm.Item label="Продукт">
+        <AntdForm.Item label={<span style={labelStyle}>Продукт</span>} style={itemStyle}>
           <ProductsBar
             disabled={isLoading}
             icon={<LampIcon />}
@@ -149,13 +162,13 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
         </AntdForm.Item>
 
         {selectedProduct ? (
-          <AntdForm.Item label="Название">
+          <AntdForm.Item label={<span style={labelStyle}>Название</span>} style={itemStyle}>
             <Typography.Text type={productName ? undefined : "secondary"}>
               {productName || "Выберите продукт"}
             </Typography.Text>
           </AntdForm.Item>
         ) : (
-          <AntdForm.Item label="Название">
+          <AntdForm.Item label={<span style={labelStyle}>Название</span>} style={itemStyle}>
             <Input
               value={draft.product?.name ?? ""}
               placeholder="Например: Mars Hydro TS 1000"
@@ -171,7 +184,7 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
           </AntdForm.Item>
         )}
 
-        <AntdForm.Item label="Тип лампы">
+        <AntdForm.Item label={<span style={labelStyle}>Тип лампы</span>} style={itemStyle}>
           <Select
             value={draft.type}
             placeholder="Выберите тип"
@@ -188,7 +201,7 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
           />
         </AntdForm.Item>
 
-        <AntdForm.Item label="Мощность (Вт)">
+        <AntdForm.Item label={<span style={labelStyle}>Мощность (Вт)</span>} style={itemStyle}>
           <InputNumber
             value={draft.wattage}
             placeholder="Например: 100"
@@ -204,55 +217,61 @@ export const LampFormModal: React.FC<LampFormModalProps> = ({
           />
         </AntdForm.Item>
 
-        <AntdForm.Item label="Ширина (мм)">
-          <InputNumber
-            value={draft.width}
-            placeholder="Например: 300"
-            style={{ width: "100%" }}
-            disabled={isLoading}
-            min={1}
-            onChange={v => {
-              setDraft(prev => ({
-                ...prev,
-                width: v == null ? undefined : Number(v),
-              }));
-            }}
-          />
-        </AntdForm.Item>
+        <Row gutter={8}>
+          <Col span={8}>
+            <AntdForm.Item label={<span style={labelStyle}>Ширина (мм)</span>} style={itemStyle}>
+              <InputNumber
+                value={draft.width}
+                placeholder="300"
+                style={{ width: "100%" }}
+                disabled={isLoading}
+                min={1}
+                onChange={v => {
+                  setDraft(prev => ({
+                    ...prev,
+                    width: v == null ? undefined : Number(v),
+                  }));
+                }}
+              />
+            </AntdForm.Item>
+          </Col>
+          <Col span={8}>
+            <AntdForm.Item label={<span style={labelStyle}>Длина (мм)</span>} style={itemStyle}>
+              <InputNumber
+                value={draft.length}
+                placeholder="300"
+                style={{ width: "100%" }}
+                disabled={isLoading}
+                min={1}
+                onChange={v => {
+                  setDraft(prev => ({
+                    ...prev,
+                    length: v == null ? undefined : Number(v),
+                  }));
+                }}
+              />
+            </AntdForm.Item>
+          </Col>
+          <Col span={8}>
+            <AntdForm.Item label={<span style={labelStyle}>Толщина (мм)</span>} style={itemStyle}>
+              <InputNumber
+                value={draft.thickness}
+                placeholder="50"
+                style={{ width: "100%" }}
+                disabled={isLoading}
+                min={1}
+                onChange={v => {
+                  setDraft(prev => ({
+                    ...prev,
+                    thickness: v == null ? undefined : Number(v),
+                  }));
+                }}
+              />
+            </AntdForm.Item>
+          </Col>
+        </Row>
 
-        <AntdForm.Item label="Длина/Глубина (мм)">
-          <InputNumber
-            value={draft.length}
-            placeholder="Например: 300"
-            style={{ width: "100%" }}
-            disabled={isLoading}
-            min={1}
-            onChange={v => {
-              setDraft(prev => ({
-                ...prev,
-                length: v == null ? undefined : Number(v),
-              }));
-            }}
-          />
-        </AntdForm.Item>
-
-        <AntdForm.Item label="Толщина/Высота корпуса (мм)">
-          <InputNumber
-            value={draft.thickness}
-            placeholder="Например: 50"
-            style={{ width: "100%" }}
-            disabled={isLoading}
-            min={1}
-            onChange={v => {
-              setDraft(prev => ({
-                ...prev,
-                thickness: v == null ? undefined : Number(v),
-              }));
-            }}
-          />
-        </AntdForm.Item>
-
-        <AntdForm.Item label="Кол-во">
+        <AntdForm.Item label={<span style={labelStyle}>Кол-во</span>} style={itemStyle}>
           <InputNumber
             value={draft.count ?? 1}
             placeholder="Например: 1"

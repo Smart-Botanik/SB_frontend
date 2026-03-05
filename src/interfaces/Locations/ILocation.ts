@@ -8,7 +8,32 @@ export interface ILocationSpecsLighting {
   bloom_lamps?: IEquipmentLamp[];
 }
 
-export type TLocationSpecsBlock = ILocationSpecsLighting;
+export interface ILocationSpecsEnclosure {
+  __typename?: "ComponentLocationSpecsEnclosure";
+  product?: string;
+  width?: number;
+  height?: number;
+  depth?: number;
+}
+
+export interface ILocationSpecsSpace {
+  __typename?: "ComponentLocationSpecsSpace";
+  width?: number;
+  height?: number;
+  depth?: number;
+}
+
+export interface ILocationSpecsArea {
+  __typename?: "ComponentLocationSpecsArea";
+  width?: number;
+  depth?: number;
+}
+
+export type TLocationSpecsBlock =
+  | ILocationSpecsLighting
+  | ILocationSpecsEnclosure
+  | ILocationSpecsSpace
+  | ILocationSpecsArea;
 
 export interface ILocation {
   id: string;

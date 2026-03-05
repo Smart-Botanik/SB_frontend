@@ -6,9 +6,11 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { useReadLocationsQuery } from "@/core/api";
 import { routes } from "@/core/routing/routes";
+import { findDynamicZoneBlock } from "@/core/utils";
 import type {
   ELocationStatus,
   ELocationType,
+  ELampType,
   IEquipmentLamp,
   ILocationSpecsLighting,
 } from "@/interfaces";
@@ -24,6 +26,14 @@ const STATUS_LABELS: Record<ELocationStatus, string> = {
   archived: "В архиве",
 };
 
+const LAMP_TYPE_LABELS: Record<ELampType, string> = {
+  LED: "LED",
+  HPS: "HPS",
+  MH: "MH",
+  CFL: "CFL",
+  Mixed: "Mixed",
+};
+
 const calcTotalWattage = (lamps: IEquipmentLamp[] | undefined): number => {
   if (!lamps?.length) return 0;
   return lamps.reduce((sum, l) => {
@@ -31,6 +41,28 @@ const calcTotalWattage = (lamps: IEquipmentLamp[] | undefined): number => {
     const c = l.count != null ? Number(l.count) : 1;
     return sum + w * c;
   }, 0);
+};
+
+const calcTotalFootprintArea = (lamps: IEquipmentLamp[] | undefined): number => {
+  if (!lamps?.length) return 0;
+  return lamps.reduce((sum, l) => {
+    const width = l.width != null ? Number(l.width) : 0;
+    const length = l.length != null ? Number(l.length) : 0;
+    const c = l.count != null ? Number(l.count) : 1;
+    return sum + width * length * c;
+  }, 0);
+};
+
+const groupLampsByType = (
+  lamps: IEquipmentLamp[] | undefined
+): Record<string, IEquipmentLamp[]> => {
+  const base = lamps ?? [];
+  return base.reduce<Record<string, IEquipmentLamp[]>>((acc, l) => {
+    const key = l.type ? (LAMP_TYPE_LABELS[l.type as ELampType] ?? String(l.type)) : "Без типа";
+    acc[key] = acc[key] ?? [];
+    acc[key].push(l);
+    return acc;
+  }, {});
 };
 
 export const LocationPage: React.FC = () => {
@@ -66,12 +98,19 @@ export const LocationPage: React.FC = () => {
     );
   }
 
-  const lightingBlock = (location.specs ?? []).find(
-    b => (b as ILocationSpecsLighting)?.__typename === "ComponentLocationSpecsLighting"
-  ) as ILocationSpecsLighting | undefined;
+  const lightingBlock = findDynamicZoneBlock<ILocationSpecsLighting>(
+    location.specs,
+    "ComponentLocationSpecsLighting"
+  );
 
   const vegetationTotal = calcTotalWattage(lightingBlock?.vegetation_lamps);
   const bloomTotal = calcTotalWattage(lightingBlock?.bloom_lamps);
+
+  const vegetationArea = calcTotalFootprintArea(lightingBlock?.vegetation_lamps);
+  const bloomArea = calcTotalFootprintArea(lightingBlock?.bloom_lamps);
+
+  const vegetationGrouped = groupLampsByType(lightingBlock?.vegetation_lamps);
+  const bloomGrouped = groupLampsByType(lightingBlock?.bloom_lamps);
 
   return (
     <div style={{ padding: 24 }}>
@@ -120,13 +159,21 @@ export const LocationPage: React.FC = () => {
 
               <Flex vertical gap={6}>
                 <Typography.Text>Вега: {vegetationTotal} Вт</Typography.Text>
+                <Typography.Text type="secondary">
+                  Площадь ламп: {vegetationArea} мм²
+                </Typography.Text>
                 {(lightingBlock.vegetation_lamps ?? []).length ? (
                   <Flex vertical gap={4}>
-                    {(lightingBlock.vegetation_lamps ?? []).map((l, idx) => (
-                      <Typography.Text key={`veg_${idx}`} type="secondary">
-                        {l.product?.name ?? l.product_name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт
-                        x {Number(l.count ?? 1)}
-                      </Typography.Text>
+                    {Object.entries(vegetationGrouped).map(([type, lamps]) => (
+                      <Flex key={`veg_group_${type}`} vertical gap={4}>
+                        <Typography.Text strong>{type}</Typography.Text>
+                        {lamps.map((l, idx) => (
+                          <Typography.Text key={`veg_${type}_${idx}`} type="secondary">
+                            {l.product?.name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт x{" "}
+                            {Number(l.count ?? 1)}
+                          </Typography.Text>
+                        ))}
+                      </Flex>
                     ))}
                   </Flex>
                 ) : (
@@ -136,13 +183,19 @@ export const LocationPage: React.FC = () => {
 
               <Flex vertical gap={6}>
                 <Typography.Text>Цвет: {bloomTotal} Вт</Typography.Text>
+                <Typography.Text type="secondary">Площадь ламп: {bloomArea} мм²</Typography.Text>
                 {(lightingBlock.bloom_lamps ?? []).length ? (
                   <Flex vertical gap={4}>
-                    {(lightingBlock.bloom_lamps ?? []).map((l, idx) => (
-                      <Typography.Text key={`bloom_${idx}`} type="secondary">
-                        {l.product?.name ?? l.product_name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт
-                        x {Number(l.count ?? 1)}
-                      </Typography.Text>
+                    {Object.entries(bloomGrouped).map(([type, lamps]) => (
+                      <Flex key={`bloom_group_${type}`} vertical gap={4}>
+                        <Typography.Text strong>{type}</Typography.Text>
+                        {lamps.map((l, idx) => (
+                          <Typography.Text key={`bloom_${type}_${idx}`} type="secondary">
+                            {l.product?.name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт x{" "}
+                            {Number(l.count ?? 1)}
+                          </Typography.Text>
+                        ))}
+                      </Flex>
                     ))}
                   </Flex>
                 ) : (

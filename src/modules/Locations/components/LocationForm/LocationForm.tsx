@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
+import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { Button, Form as AntdForm, Input, InputNumber, Select, Typography } from "antd";
 import { Field, Form, Formik } from "formik";
 
 import type { ILocation } from "@/interfaces";
+import type { IProduct } from "@/interfaces";
+import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
 import type {
   ELocationStatus,
   ELocationSubType,
@@ -12,6 +15,12 @@ import type {
   ILocationSpecsLighting,
   TLocationSpecsBlock,
 } from "@/interfaces";
+
+import LampIcon from "@/assets/led_lamp.svg?react";
+import { EBrandCategory, EProductCategory } from "@/core/enums";
+import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
+
+import { LampFormModal } from "./LampFormModal";
 
 const TYPE_OPTIONS: { value: ELocationType; label: string }[] = [
   { value: "indoor", label: "В помещении" },
@@ -64,6 +73,11 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
     description: location?.description ?? "",
   };
 
+  const [lampEdit, setLampEdit] = useState<{
+    key: "vegetation_lamps" | "bloom_lamps";
+    idx: number;
+  } | null>(null);
+
   return (
     <Formik<ILocationFormValues>
       initialValues={initialValues}
@@ -78,19 +92,37 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
           }}
         >
           {(() => {
-            const subTypeOptions =
-              values.type === "indoor"
-                ? SUB_TYPE_OPTIONS.filter(o => o.value.startsWith("indoor_"))
-                : SUB_TYPE_OPTIONS;
+            const subTypeOptions = values.type
+              ? SUB_TYPE_OPTIONS.filter(o => o.value.startsWith(`${values.type}_`))
+              : SUB_TYPE_OPTIONS;
 
             const specs = values.specs ?? [];
-            const lightingBlock = specs.find(
-              b => (b as ILocationSpecsLighting)?.__typename === "ComponentLocationSpecsLighting"
-            ) as ILocationSpecsLighting | undefined;
+            const lightingBlock = findDynamicZoneBlock<ILocationSpecsLighting>(
+              specs,
+              "ComponentLocationSpecsLighting"
+            );
+
+            const getLampProduct = (lamp: IEquipmentLamp): IProduct | null => {
+              const id = lamp.product?.documentId;
+              const name = lamp.product?.name;
+              if (!name) return null;
+              return {
+                id: id || `custom-${name}`,
+                name,
+                avatar: { url: "" },
+                category: EProductCategory.LAMP,
+                brand: {
+                  id: "",
+                  avatar: { url: "" },
+                  name: "",
+                  category: EBrandCategory.LAMP,
+                },
+              };
+            };
 
             const setLightingBlock = (block: ILocationSpecsLighting | null) => {
               const without = specs.filter(
-                b => (b as ILocationSpecsLighting)?.__typename !== "ComponentLocationSpecsLighting"
+                b => getDynamicZoneBlockType(b) !== "ComponentLocationSpecsLighting"
               );
               const next = block ? [...without, block] : without;
               setFieldValue("specs", next);
@@ -110,6 +142,39 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 [key]: lamps,
               });
             };
+
+            const openLampEdit = useCallback(
+              (key: "vegetation_lamps" | "bloom_lamps", idx: number) => setLampEdit({ key, idx }),
+              []
+            );
+
+            const closeLampEdit = useCallback(() => setLampEdit(null), []);
+
+            const currentLamp = useMemo(() => {
+              if (!lampEdit) return null;
+              const lamps = (lightingBlock?.[lampEdit.key] ?? []) as IEquipmentLamp[];
+              return lamps[lampEdit.idx] ?? null;
+            }, [lampEdit, lightingBlock]);
+
+            const openNewLamp = useCallback(
+              (key: "vegetation_lamps" | "bloom_lamps") => {
+                const current = (lightingBlock?.[key] ?? []) as IEquipmentLamp[];
+                updateLightingLamps(key, [
+                  ...current,
+                  {
+                    product: undefined,
+                    type: undefined,
+                    wattage: undefined,
+                    width: undefined,
+                    length: undefined,
+                    thickness: undefined,
+                    count: 1,
+                  },
+                ]);
+                setLampEdit({ key, idx: current.length });
+              },
+              [lightingBlock, updateLightingLamps]
+            );
 
             return (
               <AntdForm layout="vertical" style={{ maxWidth: 400 }} component={false}>
@@ -139,11 +204,12 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     onChange={v => {
                       setFieldValue("type", v);
 
-                      if (
-                        v === "indoor" &&
-                        values.sub_type &&
-                        !values.sub_type.startsWith("indoor_")
-                      ) {
+                      if (!v) {
+                        setFieldValue("sub_type", undefined);
+                        return;
+                      }
+
+                      if (values.sub_type && !values.sub_type.startsWith(`${v}_`)) {
                         setFieldValue("sub_type", undefined);
                       }
                     }}
@@ -161,12 +227,12 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     placeholder="Выберите подтип"
                     allowClear
                     style={{ width: "100%" }}
-                    disabled={isLoading}
+                    disabled={isLoading || !values.type}
                     options={subTypeOptions}
                   />
                 </AntdForm.Item>
 
-                <AntdForm.Item label="Вместимость">
+                <AntdForm.Item label="Мест для растений">
                   <InputNumber
                     value={values.capacity}
                     onChange={v => setFieldValue("capacity", v == null ? undefined : Number(v))}
@@ -194,11 +260,45 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
 
                       {(
                         [
-                          { key: "vegetation_lamps" as const, title: "Вега" },
-                          { key: "bloom_lamps" as const, title: "Цвет" },
+                          { key: "vegetation_lamps" as const, title: "Лампы для веги" },
+                          { key: "bloom_lamps" as const, title: "Лампы для цвета" },
                         ] as const
                       ).map(section => {
                         const lamps = (lightingBlock?.[section.key] ?? []) as IEquipmentLamp[];
+
+                        const items = lamps
+                          .map((lamp, idx) => {
+                            const product = getLampProduct(lamp);
+                            if (!product) return null;
+
+                            const isIncomplete =
+                              !lamp.wattage ||
+                              !lamp.type ||
+                              !lamp.width ||
+                              !lamp.length ||
+                              !lamp.thickness ||
+                              !(lamp.count ?? 0) ||
+                              !lamp.product?.name;
+
+                            return (
+                              <ProductsBar.Item
+                                key={`${product.id}-${idx}`}
+                                item={product}
+                                statusIcon={
+                                  isIncomplete ? <ExclamationCircleOutlined /> : undefined
+                                }
+                                statusIconTooltip={
+                                  isIncomplete ? "Укажите характеристики" : undefined
+                                }
+                                onRemove={() => {
+                                  const next = lamps.slice();
+                                  next.splice(idx, 1);
+                                  updateLightingLamps(section.key, next);
+                                }}
+                              />
+                            );
+                          })
+                          .filter(Boolean) as React.ReactElement[];
 
                         return (
                           <div
@@ -207,97 +307,37 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                           >
                             <Typography.Text>{section.title}</Typography.Text>
 
-                            {lamps.map((lamp, idx) => (
-                              <div
-                                key={idx}
-                                style={{
-                                  border: "1px solid #f0f0f0",
-                                  borderRadius: 8,
-                                  padding: 12,
-                                  display: "flex",
-                                  flexDirection: "column",
-                                  gap: 8,
-                                }}
-                              >
-                                <Input
-                                  value={lamp.product_name}
-                                  placeholder="Название"
-                                  disabled={isLoading}
-                                  onChange={e => {
-                                    const next = lamps.slice();
-                                    next[idx] = { ...lamp, product_name: e.target.value };
-                                    updateLightingLamps(section.key, next);
-                                  }}
-                                />
-                                <InputNumber
-                                  value={lamp.wattage}
-                                  placeholder="Мощность (Вт)"
-                                  style={{ width: "100%" }}
-                                  disabled={isLoading}
-                                  onChange={v => {
-                                    const next = lamps.slice();
-                                    next[idx] = {
-                                      ...lamp,
-                                      wattage: v == null ? undefined : Number(v),
-                                    };
-                                    updateLightingLamps(section.key, next);
-                                  }}
-                                />
-                                <Input
-                                  value={lamp.dimensions}
-                                  placeholder="Размеры"
-                                  disabled={isLoading}
-                                  onChange={e => {
-                                    const next = lamps.slice();
-                                    next[idx] = { ...lamp, dimensions: e.target.value };
-                                    updateLightingLamps(section.key, next);
-                                  }}
-                                />
-                                <InputNumber
-                                  value={lamp.count ?? 1}
-                                  placeholder="Кол-во"
-                                  min={1}
-                                  style={{ width: "100%" }}
-                                  disabled={isLoading}
-                                  onChange={v => {
-                                    const next = lamps.slice();
-                                    next[idx] = { ...lamp, count: v == null ? 1 : Number(v) };
-                                    updateLightingLamps(section.key, next);
-                                  }}
-                                />
-                                <Button
-                                  danger
-                                  disabled={isLoading}
-                                  onClick={() => {
-                                    const next = lamps.slice();
-                                    next.splice(idx, 1);
-                                    updateLightingLamps(section.key, next);
-                                  }}
-                                >
-                                  Удалить лампу
-                                </Button>
-                              </div>
-                            ))}
-
-                            <Button
+                            <ProductsBar
                               disabled={isLoading}
-                              onClick={() => {
-                                updateLightingLamps(section.key, [
-                                  ...lamps,
-                                  {
-                                    product_name: "",
-                                    wattage: undefined,
-                                    dimensions: "",
-                                    count: 1,
-                                  },
-                                ]);
-                              }}
-                            >
-                              Добавить лампу
-                            </Button>
+                              icon={<LampIcon />}
+                              addText="Добавить лампу"
+                              items={items}
+                              onAddClick={() => openNewLamp(section.key)}
+                              onSelect={() => void 0}
+                              productCategory={EProductCategory.LAMP}
+                              brandCategory={EBrandCategory.LAMP}
+                              getItemOnClick={(index: number) => () =>
+                                openLampEdit(section.key, index)
+                              }
+                            />
                           </div>
                         );
                       })}
+
+                      <LampFormModal
+                        open={!!lampEdit}
+                        lamp={currentLamp}
+                        isLoading={isLoading}
+                        onCancel={closeLampEdit}
+                        onSave={nextLamp => {
+                          if (!lampEdit) return;
+                          const lamps = (lightingBlock?.[lampEdit.key] ?? []) as IEquipmentLamp[];
+                          const next = lamps.slice();
+                          next[lampEdit.idx] = nextLamp;
+                          updateLightingLamps(lampEdit.key, next);
+                          closeLampEdit();
+                        }}
+                      />
                     </div>
                   ) : (
                     <Button

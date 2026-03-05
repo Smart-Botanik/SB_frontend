@@ -27,7 +27,7 @@ import type {
   TGetLastNoteResponseDto,
   TGetNotesResponseDto,
 } from "@/interfaces";
-import type { ISolution } from "@/interfaces/Notes/IWatering";
+import type { ISolution } from "@/interfaces/Notes";
 
 const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
   const { ph, tds, volume } = solution;

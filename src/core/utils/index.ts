@@ -11,3 +11,5 @@ export * from "./renameProp";
 export * from "./date";
 export * from "./units";
 export * from "./form";
+
+export * from "./type-guards";

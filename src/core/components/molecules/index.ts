@@ -12,3 +12,4 @@ export * from "./ProductLabel";
 export * from "./RoomTypeSelect";
 export * from "./SetupItem";
 export * from "./ToolPanel";
+export * from "./DynamicZone/DynamicZone";

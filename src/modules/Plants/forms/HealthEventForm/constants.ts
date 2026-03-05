@@ -2,7 +2,7 @@ import {
   EHealthAffectedParts,
   EHealthIssueCategory,
   EHealthSeverity,
-} from "@/interfaces/PlantEvents/IPlantEvent";
+} from "@/interfaces/PlantEvents";
 
 export const HEALTH_ISSUE_CATEGORY_OPTIONS: { value: EHealthIssueCategory; label: string }[] = [
   { value: EHealthIssueCategory.Deficiency_N, label: "Дефицит N" },

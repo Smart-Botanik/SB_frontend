@@ -22,6 +22,7 @@ interface IProductsBarProps {
   disabled?: boolean;
   limit?: number;
   addButtonId?: string;
+  onAddClick?: () => void;
   onSelect: (item: IProduct) => void;
   getItemId?: (index: number, item: React.ReactElement) => string | undefined;
   getItemOnClick?: (index: number, item: React.ReactElement) => (() => void) | undefined;
@@ -45,6 +46,7 @@ export const ProductsBar = ({
   disabled,
   limit = 10,
   addButtonId,
+  onAddClick,
   onSelect,
   getItemId,
   getItemOnClick,
@@ -102,7 +104,7 @@ export const ProductsBar = ({
             }
             disabled={disabled}
             icon={icon}
-            onClick={openModal}
+            onClick={onAddClick || openModal}
           >
             + {addText}
           </AddButtonBar>

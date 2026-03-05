@@ -47,10 +47,13 @@ interface IPlantEventNode {
     isResolved?: boolean;
     phase?: string;
     comment?: string;
-  };
+  }[];
 }
 
-const mapPayload = (payload: IPlantEventNode["payload"]): IPlantEvent["payload"] | undefined => {
+const mapPayload = (
+  payloadZone: IPlantEventNode["payload"]
+): IPlantEvent["payload"] | undefined => {
+  const payload = payloadZone?.[0];
   if (!payload) return undefined;
   const typename = payload.__typename;
 
@@ -156,15 +159,15 @@ export function buildDailyReport(events: IPlantEvent[]): IDailyReport {
     const p = ev.payload as IWateringComponent;
     const sol = p.solution?.volume;
     const drain = p.drainage?.volume;
-    if (sol?.value != null)
-      totalVolumeIn += volumeToLiters(Number(sol.value), sol.unit);
-    if (drain?.value != null)
-      totalVolumeOut += volumeToLiters(Number(drain.value), drain.unit);
+    if (sol?.value != null) totalVolumeIn += volumeToLiters(Number(sol.value), sol.unit);
+    if (drain?.value != null) totalVolumeOut += volumeToLiters(Number(drain.value), drain.unit);
   }
 
   const dayPhotos: IDailyReport["dayPhotos"] = [];
   for (const ev of events) {
-    const p = ev.payload as { photos?: { documentId?: string; uid?: string; url?: string; name?: string }[] };
+    const p = ev.payload as {
+      photos?: { documentId?: string; uid?: string; url?: string; name?: string }[];
+    };
     if (p?.photos?.length) {
       for (const photo of p.photos) {
         dayPhotos.push({
@@ -195,8 +198,17 @@ export function buildDailyReport(events: IPlantEvent[]): IDailyReport {
     if (p?.description) {
       notes.push({ eventDate: ev.eventDate, text: p.description, source: "description" });
     }
-    if (p && "symptoms" in p && typeof (p as { symptoms?: string }).symptoms === "string" && (p as { symptoms: string }).symptoms) {
-      notes.push({ eventDate: ev.eventDate, text: (p as { symptoms: string }).symptoms, source: "symptoms" });
+    if (
+      p &&
+      "symptoms" in p &&
+      typeof (p as { symptoms?: string }).symptoms === "string" &&
+      (p as { symptoms: string }).symptoms
+    ) {
+      notes.push({
+        eventDate: ev.eventDate,
+        text: (p as { symptoms: string }).symptoms,
+        source: "symptoms",
+      });
     }
   }
   notes.sort((a, b) => a.eventDate.localeCompare(b.eventDate));
@@ -278,7 +290,14 @@ const buildPayloadForCreate = (
       case "training":
         return { ...base, technique: "lst", description: "" };
       case "environment":
-        return { ...base, humidity: null, lightSchedule: null, temperature: null, description: null, photos: [] };
+        return {
+          ...base,
+          humidity: null,
+          lightSchedule: null,
+          temperature: null,
+          description: null,
+          photos: [],
+        };
       case "measurement":
         return { ...base, height: null, description: null };
       case "health":
@@ -321,20 +340,32 @@ const buildPayloadForCreate = (
       nutrients,
     };
   }
-  type PayloadWithPhotos = { photos?: { documentId?: string; uid?: string }[] } & Record<string, unknown>;
+  type PayloadWithPhotos = { photos?: { documentId?: string; uid?: string }[] } & Record<
+    string,
+    unknown
+  >;
   const payloadWithPhotoIds = (p: PayloadWithPhotos): Record<string, unknown> => {
     const photoIds = p.photos?.map(x => x.documentId ?? x.uid).filter(Boolean);
     const { photos: _ph, ...rest } = p;
     return photoIds?.length ? { ...rest, photos: photoIds } : rest;
   };
   if (type === "environment") {
-    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<string, unknown>;
+    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<
+      string,
+      unknown
+    >;
   }
   if (type === "note") {
-    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<string, unknown>;
+    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<
+      string,
+      unknown
+    >;
   }
   if (type === "health") {
-    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<string, unknown>;
+    return { ...base, ...payloadWithPhotoIds(payload as PayloadWithPhotos) } as Record<
+      string,
+      unknown
+    >;
   }
   if (type === "phase_change") {
     const p = payload as IPhaseDetailsComponent;

@@ -1,28 +1,6 @@
-export type ELocationStatus = "active" | "archived";
-export type ELocationType = "indoor" | "outdoor" | "greenhouse";
-
-export type ELocationSubType =
-  | "indoor_growbox"
-  | "indoor_cabinet"
-  | "indoor_pc_case"
-  | "indoor_shelf"
-  | "indoor_room"
-  | "outdoor_bed"
-  | "outdoor_soil"
-  | "outdoor_pot"
-  | "greenhouse_classic"
-  | "greenhouse_tunnel";
-
-export interface IEquipmentLamp {
-  product_name?: string;
-  product?: {
-    documentId?: string;
-    name?: string;
-  };
-  wattage?: number;
-  dimensions?: string;
-  count?: number;
-}
+import type { TDynamicZone } from "../DynamicZone";
+import type { IEquipmentLamp } from "../Equipment";
+import type { ELocationStatus, ELocationSubType, ELocationType } from "./LocationEnums";
 
 export interface ILocationSpecsLighting {
   __typename?: "ComponentLocationSpecsLighting";
@@ -39,7 +17,7 @@ export interface ILocation {
   type?: ELocationType;
   sub_type?: ELocationSubType;
   capacity?: number;
-  specs?: TLocationSpecsBlock[];
+  specs?: TDynamicZone<TLocationSpecsBlock>;
   description?: string;
 }
 

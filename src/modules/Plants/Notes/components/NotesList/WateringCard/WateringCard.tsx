@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { Popover, Tag } from "antd";
 
-import type { IWateringItem } from "@/interfaces/Notes/IWatering";
+import type { IWateringItem } from "@/interfaces/Notes";
 import type { INutrientItem } from "@/interfaces/INutrient";
 
 import styles from "./WateringCard.module.scss";
@@ -29,10 +29,7 @@ interface IWateringCardProps {
   dataFilterTemp?: string;
 }
 
-export const WateringCard: React.FC<IWateringCardProps> = ({
-  watering,
-  dataFilterTemp,
-}) => {
+export const WateringCard: React.FC<IWateringCardProps> = ({ watering, dataFilterTemp }) => {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const nutrients = watering.nutrients ?? [];
   const visible = nutrients.slice(0, NUTRIENTS_VISIBLE);

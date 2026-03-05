@@ -9,7 +9,7 @@ import { PeriodTag } from "@/core/components/atoms";
 import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
 import type { INote } from "@/interfaces";
-import type { IWateringItem } from "@/interfaces/Notes/IWatering";
+import type { IWateringItem } from "@/interfaces/Notes";
 
 type TWateringRow = {
   id: string;
@@ -62,8 +62,7 @@ function formatNutrientsSummary(watering: IWateringItem): string {
   return watering.nutrients
     .map(n => {
       const name = n.product?.name ?? n.id ?? "—";
-      const amount =
-        n.amount?.value != null ? ` - ${n.amount.value}ml / 1l` : "";
+      const amount = n.amount?.value != null ? ` - ${n.amount.value}ml / 1l` : "";
       return `${name}${amount}`;
     })
     .join(", ");

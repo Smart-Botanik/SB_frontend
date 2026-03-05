@@ -13,23 +13,27 @@ export const READ_LOCATIONS_QUERY = gql`
         __typename
         ... on ComponentLocationSpecsLighting {
           vegetation_lamps {
-            product_name
             product {
               documentId
               name
             }
+            type
             wattage
-            dimensions
+            width
+            length
+            thickness
             count
           }
           bloom_lamps {
-            product_name
             product {
               documentId
               name
             }
+            type
             wattage
-            dimensions
+            width
+            length
+            thickness
             count
           }
         }
@@ -52,23 +56,27 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
         __typename
         ... on ComponentLocationSpecsLighting {
           vegetation_lamps {
-            product_name
             product {
               documentId
               name
             }
+            type
             wattage
-            dimensions
+            width
+            length
+            thickness
             count
           }
           bloom_lamps {
-            product_name
             product {
               documentId
               name
             }
+            type
             wattage
-            dimensions
+            width
+            length
+            thickness
             count
           }
         }

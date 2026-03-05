@@ -8,7 +8,7 @@ import type {
   IProduct,
   IProductDto,
 } from "@/interfaces";
-import type { IWateringItem, IWateringItemDto } from "@/interfaces/Notes/IWatering";
+import type { IWateringItem, IWateringItemDto } from "@/interfaces/Notes";
 
 import { omit } from "@/core/utils";
 

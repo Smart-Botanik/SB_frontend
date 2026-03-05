@@ -17,7 +17,7 @@ export const CreateLocationFormPage: React.FC = () => {
         name: values.name,
         status: values.status,
         type: values.type,
-        sub_type: values.sub_type,
+        sub_type: values.type ? values.sub_type : undefined,
         capacity: values.capacity,
         specs: values.specs,
         description: values.description,

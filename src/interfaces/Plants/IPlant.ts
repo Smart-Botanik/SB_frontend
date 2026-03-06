@@ -67,7 +67,6 @@ export type TReadPlantsResponseDto = IGraphQLResponse<IPlantPreviewDto[], "plant
 
 // Plant - Update
 export interface IUpdatePlantRequestDto extends Omit<ICreatePlantForm, "product" | "location"> {
-  diary?: string;
   product?: string;
   location?: string;
   documentId: string;

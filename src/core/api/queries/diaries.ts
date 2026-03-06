@@ -11,31 +11,6 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
         poster {
           url
         }
-        plants {
-          documentId
-          title
-          light_cycle
-          location {
-            documentId
-            name
-          }
-          product {
-            documentId
-            name
-            category
-            avatar {
-              url
-            }
-            brand {
-              documentId
-              name
-              category
-              avatar {
-                url
-              }
-            }
-          }
-        }
       }
       pageInfo {
         total
@@ -62,37 +37,9 @@ export const READ_DIARY_QUERY = gql`
       title
       description
       createdAt
-      roomType
-      wateringType
-      plants {
+      locations {
         documentId
-        startedAt
-        title
-        potType
-        potSize
-        period
-        periodDays
-        light_cycle
-        location {
-          documentId
-          name
-        }
-        product {
-          documentId
-          name
-          category
-          avatar {
-            url
-          }
-          brand {
-            documentId
-            name
-            category
-            avatar {
-              url
-            }
-          }
-        }
+        name
       }
       # substrates {
       #   documentId
@@ -109,44 +56,6 @@ export const READ_DIARY_QUERY = gql`
       #     url
       #   }
       # }
-      bloomLamps {
-        documentId
-        name
-        properties {
-          power
-          type
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-        }
-        category
-        avatar {
-          url
-        }
-      }
-      vegetationLamps {
-        documentId
-        name
-        properties {
-          power
-          type
-        }
-        brand {
-          name
-          documentId
-          avatar {
-            url
-          }
-        }
-        category
-        avatar {
-          url
-        }
-      }
     }
   }
 `;

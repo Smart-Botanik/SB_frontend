@@ -4,7 +4,7 @@ import { useFormikContext } from "formik";
 
 import { ProductsBar } from "../ProductsBar";
 
-import type { ICreateDiaryForm, IProduct } from "@/interfaces";
+import type { IProduct } from "@/interfaces";
 
 import LampIcon from "@/assets/led_lamp.svg?react";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
@@ -15,25 +15,24 @@ interface IAddLampsBarProps {
 }
 
 export const AddLampsBar: React.FC<IAddLampsBarProps> = ({ fieldName, disabled }) => {
-  const formik = useFormikContext<ICreateDiaryForm>();
-  const field = fieldName as keyof ICreateDiaryForm;
-  const lamps = formik.values[field] as IProduct[];
+  const formik = useFormikContext<any>();
+  const lamps = (formik.values?.[fieldName] as IProduct[]) ?? [];
 
   const handleRemove = useCallback(
     (item: IProduct) => {
-      const currentItems = formik.values[field] as IProduct[];
+      const currentItems = ((formik.values?.[fieldName] as IProduct[]) ?? []) as IProduct[];
       const updatedItems = currentItems.filter(product => product.id !== item.id);
-      formik.setFieldValue(field, updatedItems);
+      formik.setFieldValue(fieldName, updatedItems);
     },
-    [field, formik]
+    [fieldName, formik]
   );
   const handleSelect = useCallback(
     (item: IProduct) => {
-      const currentItems = formik.values[field] as IProduct[];
+      const currentItems = ((formik.values?.[fieldName] as IProduct[]) ?? []) as IProduct[];
       const updatedItems = [...currentItems, item];
-      formik.setFieldValue(field, updatedItems);
+      formik.setFieldValue(fieldName, updatedItems);
     },
-    [field, formik]
+    [fieldName, formik]
   );
 
   const items =

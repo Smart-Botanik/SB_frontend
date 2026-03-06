@@ -22,7 +22,6 @@ export const useEditPlant = (plantId?: string) => {
 
       updatePlant({
         documentId: plantId,
-        diary: diaryId,
         title: plantForm.title,
         product: plantForm.product?.id,
         location: plantForm.location?.id,

@@ -48,10 +48,9 @@ export const mapPlantPreviewDtoToPlantPreview = (plantDto: IPlantPreviewDto): IP
 
 export const mapPlantFormToDto = (
   plantForm: ICreatePlantRequestDto["plantForm"],
-  diaryId?: string
+  _diaryId?: string
 ) => {
   return cleanUpObject({
-    diary: diaryId,
     title: plantForm.title,
     description: plantForm.description,
     product: plantForm.product?.id,

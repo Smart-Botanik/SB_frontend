@@ -1,22 +1,19 @@
 import React from "react";
 
-import { Button, Divider, Input as AntdInput, Alert, Form as AntdForm } from "antd";
+import { Button, Divider, Input as AntdInput, Alert, Form as AntdForm, Select } from "antd";
 import classNames from "classnames";
 import { Form, Formik, Field, type FieldProps } from "formik";
 
-import { WateringTypeSelect } from "../../molecules";
 import { AddAirFilter } from "../AddAirFilter";
 import { AddGrowTentBar } from "../AddGrowTentBar";
-import { AddLampsBar } from "../AddLampsBar";
-import { AddPlantBar } from "../AddPlantBar";
 import { AddVentilationBar } from "../AddVentilationBar";
 
 import styles from "./DiaryForm.module.scss";
 
-import type { ICreateDiaryForm, IDiary } from "@/interfaces";
+import type { ICreateDiaryForm, IDiary, ILocation } from "@/interfaces";
 
-import { Input, RoomTypeSelect } from "@/core/components";
-import { ERoomType } from "@/core/enums";
+import { Input } from "@/core/components";
+import { useReadActiveLocationsQuery } from "@/core/api";
 import { useFeatureFlag } from "@/core/hooks";
 import { mapDiaryToFormValues } from "@/core/utils";
 
@@ -28,25 +25,26 @@ interface DiaryFormProps {
 }
 
 const getDefaultValues = (): ICreateDiaryForm => ({
-  bloomLamps: [],
-  vegetationLamps: [],
-  plants: [],
+  locations: [],
   // substrates: [],
   title: "",
   description: "",
-  roomType: undefined,
-  wateringType: undefined,
 });
 
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
   const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
+  const { data: activeLocations = [] } = useReadActiveLocationsQuery();
+  const locationOptions = activeLocations.map((loc: ILocation) => ({
+    value: loc.id,
+    label: loc.name,
+  }));
 
   return (
     <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
       {({ setFieldValue, handleSubmit, values }) => {
         return (
-            <Form onSubmit={handleSubmit}>
+          <Form onSubmit={handleSubmit}>
             {/* <RoomTypeWatcher /> */}
             <div className={styles.form}>
               <div className={styles.formFieldWrapper}>
@@ -68,30 +66,24 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                 </AntdForm.Item>
               </div>
               <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Растения: " layout="vertical" rules={[{ required: true }]}>
-                  <AddPlantBar fieldName="plants" limit={10} disabled={isLoading} />
+                <AntdForm.Item label="Локации: " layout="vertical">
+                  <Select
+                    mode="multiple"
+                    value={(values.locations ?? []).map(l => l.id)}
+                    onChange={(ids: string[]) => {
+                      const nextLocations = ids
+                        .map(id => activeLocations.find(l => l.id === id))
+                        .filter((l): l is ILocation => !!l);
+                      setFieldValue("locations", nextLocations);
+                    }}
+                    placeholder="Выберите локации"
+                    allowClear
+                    style={{ width: "100%" }}
+                    disabled={isLoading}
+                    options={locationOptions}
+                  />
                 </AntdForm.Item>
               </div>
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Тип помещения: " layout="vertical">
-                  <RoomTypeSelect fieldName="roomType" disabled={isLoading} />
-                </AntdForm.Item>
-              </div>
-              {(values.roomType === ERoomType.GREENHOUSE ||
-                values.roomType === ERoomType.INDOOR) && (
-                <>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Лампы для веги: " layout="vertical">
-                      <AddLampsBar fieldName="vegetationLamps" disabled={isLoading} />
-                    </AntdForm.Item>
-                  </div>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Лампы для цвета: " layout="vertical">
-                      <AddLampsBar fieldName="bloomLamps" disabled={isLoading} />
-                    </AntdForm.Item>
-                  </div>
-                </>
-              )}
               {extended && (
                 <>
                   <div className={styles.formFieldWrapper}>
@@ -113,16 +105,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   </div>
                 </>
               )}
-
-              <div className={styles.formFieldWrapper}>
-                <AntdForm.Item
-                  label="Способ полива: "
-                  layout="vertical"
-                  rules={[{ required: true }]}
-                >
-                  <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
-                </AntdForm.Item>
-              </div>
               {/* <div className={styles.formFieldWrapper}>
               <AntdForm.Item label="Субстрат: " layout="vertical">
                 <AddSubstrateBar fieldName="substrates" disabled={isLoading} />

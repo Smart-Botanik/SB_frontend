@@ -2,30 +2,23 @@ import React from "react";
 
 import { Outlet, useParams } from "react-router-dom";
 
-import { DeleteOutlined, EditOutlined, PlusOutlined, SettingOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, SettingOutlined } from "@ant-design/icons";
 import { Divider, Dropdown, Flex, Skeleton, Typography } from "antd";
 import dayjs from "dayjs";
 
 import styles from "./DiaryPageLayout.module.scss";
 
 import { DashedButton, InfoItem } from "@/core/components/molecules";
-import { EPeriod, ERoomType, EWateringType } from "@/core/enums";
 import { useAppRouter, useDispatch } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
 import { diariesSlice } from "@/core/store";
-import {
-  DiaryBreadcrumbs,
-  LampItem,
-  PlantItem,
-  RoomTypeInfoItem,
-  WateringInfoItem,
-} from "@/modules/Diary/components";
+import { DiaryBreadcrumbs } from "@/modules/Diary/components";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
 export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
   const { diaryId } = useParams();
-  const { goToEditDiaryPage, goToCreatePlantPage, goToPlantPage } = useAppRouter();
+  const { goToEditDiaryPage } = useAppRouter();
   const dispatch = useDispatch();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
   const handleDeleteDiary = () => {
@@ -114,47 +107,7 @@ export const DiaryPageLayout: React.FC = () => {
                 }
               />
             ))}
-          <Flex vertical gap={26}>
-            <Flex gap={6} align="center" wrap>
-              {diaryPage?.plants?.map(plant => {
-                return (
-                  <PlantItem
-                    key={plant.id}
-                    title={plant.title}
-                    plantId={plant.id}
-                    product={plant.product}
-                    href={routes.plant(normalizedDiaryId, plant.id)}
-                    onClick={() => goToPlantPage(normalizedDiaryId, plant.id)}
-                  />
-                );
-              })}
-              <DashedButton
-                id="add-plant-button"
-                className={styles.addPlantButton}
-                icon={<PlusOutlined />}
-                onClick={() => goToCreatePlantPage(normalizedDiaryId)}
-              >
-                Добавить растение
-              </DashedButton>
-            </Flex>
-            <Flex gap={20} wrap>
-              {(diaryPage?.roomType === ERoomType.INDOOR ||
-                diaryPage?.roomType === ERoomType.GREENHOUSE) && (
-                <>
-                  {diaryPage?.vegetationLamps.map(lamp => (
-                    <LampItem key={lamp.id} product={lamp} period={EPeriod.VEGA} />
-                  ))}
-                  {diaryPage?.bloomLamps.map(lamp => (
-                    <LampItem key={lamp.id} product={lamp} period={EPeriod.BLOOM} />
-                  ))}
-                </>
-              )}
-              {diaryPage?.roomType && <RoomTypeInfoItem roomType={diaryPage.roomType} />}
-              {diaryPage?.wateringType && (
-                <WateringInfoItem wateringType={diaryPage.wateringType} />
-              )}
-            </Flex>
-          </Flex>
+          <Flex vertical gap={26} />
 
           {/* {diaryPage?.nutrients.map(item => (
             <ProductLabel

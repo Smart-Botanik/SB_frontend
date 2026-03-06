@@ -16,10 +16,10 @@ export const CreateLocationFormPage: React.FC = () => {
       await createLocation({
         name: values.name,
         status: values.status,
-        type: values.type,
-        sub_type: values.type ? values.sub_type : undefined,
-        capacity: values.capacity,
+        type: values.locationType,
+        environment: values.locationType ? values.environment : undefined,
         specs: values.specs,
+        wateringType: values.wateringType,
         description: values.description,
       }).unwrap();
 

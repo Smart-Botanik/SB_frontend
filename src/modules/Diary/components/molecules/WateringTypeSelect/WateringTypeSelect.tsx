@@ -4,8 +4,6 @@ import { Field, type FieldProps } from "formik";
 
 import { HorizontalSelect } from "@/core/components/molecules";
 
-import type { ICreateDiaryForm } from "@/interfaces";
-
 import WateringAeroIcon from "@/assets/watering_types/watering_aeroponics.svg?react";
 import WateringDripIcon from "@/assets/watering_types/watering_drip.svg?react";
 import WateringHydroIcon from "@/assets/watering_types/watering_hydroponics.svg?react";

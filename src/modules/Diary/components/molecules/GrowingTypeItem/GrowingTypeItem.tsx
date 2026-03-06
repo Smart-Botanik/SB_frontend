@@ -22,17 +22,17 @@ const roomTypeTranslations = {
 };
 
 interface RoomTypeItemProps {
-  roomType: ERoomType;
+  locationType: ERoomType;
 }
 
-export const RoomTypeInfoItem: React.FC<RoomTypeItemProps> = ({ roomType }) => {
+export const RoomTypeInfoItem: React.FC<RoomTypeItemProps> = ({ locationType }) => {
   return (
-    <Tooltip title="Тип помещения">
+    <Tooltip title="Тип локации">
       <div>
         <InfoItem
-          iconSlot={roomTypeIcons[roomType]}
-          title={roomTypeTranslations[roomType]}
-          subTitle="Тип помещения"
+          iconSlot={roomTypeIcons[locationType]}
+          title={roomTypeTranslations[locationType]}
+          subTitle="Тип локации"
         />
       </div>
     </Tooltip>

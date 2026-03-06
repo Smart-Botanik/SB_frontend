@@ -1,6 +1,6 @@
 import { omit } from "../utils";
 import { mapDiaryDtoToDiary, mapDiaryFormToDto } from "../utils/form/diaryFormUtils";
-import { mapPlantPreviewDtoToPlantPreview, mapPlantDtoToPlant } from "../utils/plantMappingUtils";
+import { mapPlantDtoToPlant } from "../utils/plantMappingUtils";
 
 import { api } from "./api";
 import {
@@ -49,9 +49,8 @@ export const diariesApi = api.injectEndpoints({
       ): IGetDiariesPreviewsResponse => {
         const pagination = response.data.diaries_connection.pageInfo;
         const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
-          ...omit(diary, ["documentId", "plants"]),
+          ...omit(diary, ["documentId"]),
           id: diary.documentId,
-          plants: diary.plants?.map(mapPlantPreviewDtoToPlantPreview) ?? [],
         }));
 
         return {
@@ -82,17 +81,10 @@ export const diariesApi = api.injectEndpoints({
         mapDiaryDtoToDiary(response.data.diary),
       providesTags: (result, _error, { diaryId }) => {
         if (!result) {
-          return [{ type: "Plant", id: "LIST" }];
+          return [{ type: "Diary", id: diaryId }];
         }
 
-        const plantTags =
-          result.plants?.map(plant => ({ type: "Plant" as const, id: plant.id })) ?? [];
-
-        return [
-          { type: "Diary", id: result.id },
-          { type: "Plant", id: `LIST_${diaryId}` },
-          ...plantTags,
-        ];
+        return [{ type: "Diary", id: result.id }];
       },
     }),
     createDiary: build.mutation<TId, ICreateDiaryRequestDto>({
@@ -114,26 +106,7 @@ export const diariesApi = api.injectEndpoints({
       invalidatesTags: [{ type: "DiaryPreview" as const, id: "LIST" }],
     }),
     updateDiary: build.mutation<IDiary, IUpdateDiaryRequestDto>({
-      query: ({
-        documentId,
-        bloomLamps,
-        vegetationLamps,
-        description,
-        title,
-        plants,
-        wateringType,
-        roomType,
-      }) => {
-        const data = {
-          bloomLamps,
-          vegetationLamps,
-          description,
-          title,
-          plants,
-          wateringType,
-          roomType,
-        };
-
+      query: ({ documentId, ...data }) => {
         return {
           url: "",
           method: "POST",
@@ -151,7 +124,6 @@ export const diariesApi = api.injectEndpoints({
       invalidatesTags: (_result, _error, { documentId }) => [
         { type: "Diary", id: documentId },
         { type: "DiaryPreview" as const, id: "LIST" },
-        { type: "Plant", id: `LIST_${documentId}` },
       ],
     }),
     deleteDiary: build.mutation<TDeleteDiaryResponseDto, IDeleteDiaryRequestDto>({

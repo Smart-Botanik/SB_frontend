@@ -81,9 +81,9 @@ export const locationsApi = api.injectEndpoints({
         name: string;
         status?: string;
         type?: string;
-        sub_type?: string;
-        capacity?: number;
+        environment?: string;
         specs?: unknown[];
+        wateringType?: string;
         description?: string;
       }
     >({
@@ -110,9 +110,9 @@ export const locationsApi = api.injectEndpoints({
         name?: string;
         status?: string;
         type?: string;
-        sub_type?: string;
-        capacity?: number;
+        environment?: string;
         specs?: unknown[];
+        wateringType?: string;
         description?: string;
       }
     >({

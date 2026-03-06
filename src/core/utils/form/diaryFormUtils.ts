@@ -7,13 +7,11 @@ import type {
   ICreateDiaryForm,
   IDiary,
   IDiaryDto,
+  ILocation,
+  ILocationDto,
   IProduct,
   IProductDto,
-  IPlant,
-  IPlantDto,
 } from "@/interfaces";
-import { mapPlantDtoToPlant } from "@/core/utils/plantMappingUtils";
-import { ERoomType } from "@/core/enums";
 
 /**
  * Маппинг бренда из DTO в доменную модель
@@ -36,12 +34,15 @@ export const mapProductDtoToProduct = (productDto: IProductDto): IProduct => ({
  * Маппинг дневника из DTO в доменную модель
  */
 export const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
+  const mapLocationDtoToLocation = (locationDto: ILocationDto): ILocation => ({
+    ...omit(locationDto, "documentId"),
+    id: locationDto.documentId,
+  });
+
   return {
-    ...omit(diaryDto, ["documentId", "bloomLamps", "vegetationLamps", "plants"]),
+    ...omit(diaryDto, ["documentId", "locations"]),
     id: diaryDto.documentId,
-    bloomLamps: diaryDto.bloomLamps?.map(mapProductDtoToProduct) ?? [],
-    vegetationLamps: diaryDto.vegetationLamps?.map(mapProductDtoToProduct) ?? [],
-    plants: diaryDto.plants?.map(mapPlantDtoToPlant) ?? [],
+    locations: diaryDto.locations?.map(mapLocationDtoToLocation) ?? [],
     // substrates: diaryDto.substrates?.map(mapProductDtoToProduct) ?? [],
   };
 };
@@ -50,20 +51,10 @@ export const mapDiaryDtoToDiary = (diaryDto: IDiaryDto): IDiary => {
  * Маппинг формы дневника в DTO для отправки на сервер
  */
 export const mapDiaryFormToDto = (diaryForm: ICreateDiaryForm): ICreateDiaryDto => {
-  const withLamps =
-    diaryForm.roomType === ERoomType.GREENHOUSE || diaryForm.roomType === ERoomType.INDOOR;
-  const baseDto = cleanUpObject(omit(diaryForm, ["bloomLamps", "vegetationLamps", "plants"]));
-  const { bloomLamps, vegetationLamps } = {
-    bloomLamps: withLamps ? diaryForm.bloomLamps?.map(lamp => lamp.id) || [] : [],
-    vegetationLamps: withLamps ? diaryForm.vegetationLamps?.map(lamp => lamp.id) || [] : [],
-  };
+  const baseDto = cleanUpObject(omit(diaryForm, ["locations"]));
 
   return {
     ...baseDto,
-    bloomLamps,
-    vegetationLamps,
-    // plants не передаем при создании Diary, так как связь управляется со стороны Plant (mappedBy: "diary")
-    // Plants будут созданы отдельно после создания Diary
-    plants: [],
+    locations: diaryForm.locations?.map(l => l.id).filter((id): id is string => !!id) ?? [],
   };
 };

@@ -51,7 +51,7 @@ export const ProductsBar = ({
   getItemId,
   getItemOnClick,
 }: IProductsBarProps) => {
-  const { openModal, isOpened, closeModal } = useModalManager();
+  const { closeModal, openModal, isOpened } = useModalManager();
 
   const handleSelect = useCallback(
     (item: IProduct) => {

@@ -1,53 +1,29 @@
 import { useCallback } from "react";
 
-import type { ICreateDiaryForm, TId } from "@/interfaces";
+import type { ICreateDiaryForm } from "@/interfaces";
 
 import { useUpdateDiaryMutation } from "@/core/api";
 import { useAppRouter } from "./ui";
-import { useCreatePlant } from "./useCreatePlant";
 import { useDiary } from "./useDiary";
-import {
-  mapDiaryFormToDto,
-  mapPlantsToReadyPlants,
-  mapPlantsToPlantIds,
-  separateNewAndExistingPlants,
-} from "@/core/utils";
+import { mapDiaryFormToDto } from "@/core/utils";
 
 export const useEditDiary = (diaryId?: string) => {
   const { data, isLoading } = useDiary(diaryId);
-  const [updateDiary, { isLoading: isSaving, isError: isFailed }] =
-    useUpdateDiaryMutation();
-  const { createPlants } = useCreatePlant(diaryId);
+  const [updateDiary, { isLoading: isSaving, isError: isFailed }] = useUpdateDiaryMutation();
   const { goToDiaryPage } = useAppRouter();
 
   const editDiary = useCallback(
-    async ({ plants, ...diaryForm }: ICreateDiaryForm) => {
+    async (diaryForm: ICreateDiaryForm) => {
       if (!diaryId) {
         return;
       }
 
       try {
-        const { newPlants, existingPlants } =
-          separateNewAndExistingPlants(plants);
-        const readyNewPlants = mapPlantsToReadyPlants(newPlants);
-
-        let createdPlants: TId[] = [];
-        if (readyNewPlants.length > 0) {
-          createdPlants = await createPlants(readyNewPlants, diaryId);
-        }
-
-        const createdPlantIds = createdPlants
-          .map(plant => plant.id)
-          .filter((id): id is string => !!id);
-        const existingPlantIds = mapPlantsToPlantIds(existingPlants);
-        const allPlantIds = [...createdPlantIds, ...existingPlantIds];
-
         const diaryDto = mapDiaryFormToDto(diaryForm);
 
         await updateDiary({
           documentId: diaryId,
           ...diaryDto,
-          plants: allPlantIds,
         }).unwrap();
 
         goToDiaryPage(diaryId);
@@ -56,7 +32,7 @@ export const useEditDiary = (diaryId?: string) => {
         throw error;
       }
     },
-    [diaryId, goToDiaryPage, updateDiary, createPlants]
+    [diaryId, goToDiaryPage, updateDiary]
   );
 
   return {

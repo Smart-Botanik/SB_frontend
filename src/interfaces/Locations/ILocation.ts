@@ -1,6 +1,7 @@
 import type { TDynamicZone } from "../DynamicZone";
 import type { IEquipmentLamp } from "../Equipment";
 import type { ELocationStatus, ELocationSubType, ELocationType } from "./LocationEnums";
+import type { EWateringType } from "@/core/enums";
 
 export interface ILocationSpecsLighting {
   __typename?: "ComponentLocationSpecsLighting";
@@ -14,6 +15,7 @@ export interface ILocationSpecsEnclosure {
   width?: number;
   height?: number;
   depth?: number;
+  capacity?: number;
 }
 
 export interface ILocationSpecsSpace {
@@ -21,12 +23,14 @@ export interface ILocationSpecsSpace {
   width?: number;
   height?: number;
   depth?: number;
+  capacity?: number;
 }
 
 export interface ILocationSpecsArea {
   __typename?: "ComponentLocationSpecsArea";
   width?: number;
   depth?: number;
+  capacity?: number;
 }
 
 export type TLocationSpecsBlock =
@@ -40,9 +44,9 @@ export interface ILocation {
   name: string;
   status: ELocationStatus;
   type?: ELocationType;
-  sub_type?: ELocationSubType;
-  capacity?: number;
+  environment?: ELocationSubType;
   specs?: TDynamicZone<TLocationSpecsBlock>;
+  wateringType?: EWateringType;
   description?: string;
 }
 

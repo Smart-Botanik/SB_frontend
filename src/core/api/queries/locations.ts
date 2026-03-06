@@ -7,8 +7,8 @@ export const READ_LOCATIONS_QUERY = gql`
       name
       status
       type
-      sub_type
-      capacity
+      environment
+      wateringType
       specs {
         __typename
         ... on ComponentLocationSpecsLighting {
@@ -37,6 +37,24 @@ export const READ_LOCATIONS_QUERY = gql`
             count
           }
         }
+        ... on ComponentLocationSpecsEnclosure {
+          product
+          width
+          height
+          depth
+          capacity
+        }
+        ... on ComponentLocationSpecsSpace {
+          width
+          height
+          depth
+          capacity
+        }
+        ... on ComponentLocationSpecsArea {
+          width
+          depth
+          capacity
+        }
       }
       description
     }
@@ -50,8 +68,8 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
       name
       status
       type
-      sub_type
-      capacity
+      environment
+      wateringType
       specs {
         __typename
         ... on ComponentLocationSpecsLighting {
@@ -79,6 +97,24 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
             thickness
             count
           }
+        }
+        ... on ComponentLocationSpecsEnclosure {
+          product
+          width
+          height
+          depth
+          capacity
+        }
+        ... on ComponentLocationSpecsSpace {
+          width
+          height
+          depth
+          capacity
+        }
+        ... on ComponentLocationSpecsArea {
+          width
+          depth
+          capacity
         }
       }
       description

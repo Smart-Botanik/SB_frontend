@@ -1,14 +1,6 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
-import type {
-  IPlant,
-  IPlantDto,
-  IPlantPreviewDto,
-  IPlantPreview,
-  ITemporaryPlant,
-} from "../Plants/IPlant";
-import type { IProduct, IProductDto } from "../IProduct";
 import type { IMediaSrc } from "../IApi";
-import type { ERoomType, EWateringType } from "@/core/enums";
+import type { ILocation, ILocationDto } from "../Locations/ILocation";
 
 export interface IDiary {
   id: string;
@@ -16,64 +8,43 @@ export interface IDiary {
   createdAt: string;
   description: string;
   poster: IMediaSrc;
-  plants: IPlant[];
-  // tents: IProduct[];
-  vegetationLamps: IProduct[];
-  bloomLamps: IProduct[];
+  locations: ILocation[];
   // ventilationFans: IProduct[];
   // airConditioners: IProduct[];
   // airFilters: IProduct[];
-  wateringType: EWateringType;
   // substrates: IProduct[];
-  roomType: ERoomType;
 }
 
 export interface IDiaryPreview extends Pick<
   IDiary,
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
-  plants: IPlantPreview[];
+  // preview doesn't include relations currently
 }
 
 export interface ICreateDiaryForm extends Partial<
-  Omit<IDiary, "id" | "createdAt" | "poster" | "plants">
+  Omit<IDiary, "id" | "createdAt" | "poster" | "locations">
 > {
   title?: string;
   description?: string;
-  roomType?: ERoomType;
-  bloomLamps?: IProduct[];
-  vegetationLamps?: IProduct[];
   // substrates?: IProduct[];
-  plants?: IPlant[] | ITemporaryPlant[]; // При создании дневника выбираются продукты, растения создаются позже
-  wateringType?: EWateringType;
+  locations?: ILocation[];
 }
 
 // Diary - DTOs and requests
-export interface IDiaryDto extends Omit<
-  IDiary,
-  "id" | "bloomLamps" | "vegetationLamps" | "plants"
-> {
+export interface IDiaryDto extends Omit<IDiary, "id" | "locations"> {
   documentId: string;
-  bloomLamps: IProductDto[];
-  vegetationLamps: IProductDto[];
-  plants: IPlantDto[];
+  locations: ILocationDto[];
   // substrates: IProductDto[];
 }
 
-export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id" | "plants"> {
-  plants: IPlantPreviewDto[];
+export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id"> {
   documentId: string;
 }
 
 // Diary - Create
-export interface ICreateDiaryDto extends Omit<
-  ICreateDiaryForm,
-  "bloomLamps" | "vegetationLamps" | "plants"
-> {
-  bloomLamps: string[];
-  vegetationLamps: string[];
-  // substrates: string[];
-  plants: string[];
+export interface ICreateDiaryDto extends Omit<ICreateDiaryForm, "locations"> {
+  locations: string[];
 }
 export interface ICreateDiaryRequestDto {
   diaryForm: ICreateDiaryForm;

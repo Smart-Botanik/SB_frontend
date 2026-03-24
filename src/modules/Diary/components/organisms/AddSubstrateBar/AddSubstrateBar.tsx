@@ -16,12 +16,12 @@ interface IAddSubstrateBarProps {
 
 export const AddSubstrateBar: React.FC<IAddSubstrateBarProps> = ({ fieldName, disabled }) => {
   const formik = useFormikContext<ICreateDiaryForm>();
-  const field = fieldName as keyof ICreateDiaryForm;
-  const substrates = formik.values[field] as IProduct[];
+  const field = fieldName as "substrates";
+  const substrates = (formik.values[field] ?? []) as IProduct[];
 
   const handleRemove = useCallback(
     (item: IProduct) => {
-      const currentItems = formik.values[field] as IProduct[];
+      const currentItems = ((formik.values[field] ?? []) as IProduct[]) ?? [];
       const updatedItems = currentItems.filter(product => product.id !== item.id);
       formik.setFieldValue(field, updatedItems);
     },

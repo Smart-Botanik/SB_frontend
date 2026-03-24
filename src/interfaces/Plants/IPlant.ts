@@ -16,12 +16,15 @@ export interface IPlant {
   light_cycle?: number;
   current_phase?: EPlantPhase;
   product?: IProduct;
-  location?: ILocation;
+  current_location?: ILocation;
 }
 export interface ITemporaryPlant extends Partial<Omit<IPlant, "id">> {
   _tempId: string;
 }
-export interface IPlantPreview extends Pick<IPlant, "id" | "title" | "product" | "location"> {}
+export interface IPlantPreview extends Pick<
+  IPlant,
+  "id" | "title" | "product" | "current_location"
+> {}
 export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   title?: string;
   description?: string;
@@ -31,19 +34,19 @@ export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   period?: EPeriod;
   periodDays?: number;
   product?: IProduct;
-  location?: ILocation;
+  current_location?: ILocation;
   light_cycle?: number;
 }
 
 // DTOs
-export interface IPlantPreviewDto extends Omit<IPlantPreview, "id" | "location"> {
+export interface IPlantPreviewDto extends Omit<IPlantPreview, "id" | "current_location"> {
   documentId: string;
-  location?: { documentId: string; name: string };
+  current_location?: { documentId: string; name: string };
 }
-export interface IPlantDto extends Omit<IPlant, "id" | "product" | "location"> {
+export interface IPlantDto extends Omit<IPlant, "id" | "product" | "current_location"> {
   documentId: string;
   product: IProductDto;
-  location?: { documentId: string; name: string };
+  current_location?: { documentId: string; name: string };
 }
 
 // Request/Response DTOs
@@ -66,9 +69,12 @@ export type TReadPlantResponseDto = IGraphQLResponse<IPlantDto, "plant">;
 export type TReadPlantsResponseDto = IGraphQLResponse<IPlantPreviewDto[], "plants">;
 
 // Plant - Update
-export interface IUpdatePlantRequestDto extends Omit<ICreatePlantForm, "product" | "location"> {
+export interface IUpdatePlantRequestDto extends Omit<
+  ICreatePlantForm,
+  "product" | "current_location"
+> {
   product?: string;
-  location?: string;
+  current_location?: string;
   documentId: string;
 }
 export type TUpdatePlantResponseDto = IGraphQLResponse<IPlantDto, "updatePlant">;

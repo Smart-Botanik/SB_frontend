@@ -53,7 +53,7 @@ export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
               <Button
                 disabled={isSubmitting}
                 key={tag.id}
-                icon={<SVG src={tag.icon.url} width={18} />}
+                icon={tag.icon?.url ? <SVG src={tag.icon.url} width={18} /> : undefined}
                 onClick={() => onSelect(tag)}
                 style={{ height: "26px" }}
                 type={checked ? "primary" : "default"}

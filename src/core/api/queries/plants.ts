@@ -5,7 +5,7 @@ export const READ_PLANTS_QUERY = gql`
     plants {
       documentId
       title
-      location {
+      current_location {
         documentId
         name
       }
@@ -25,7 +25,7 @@ export const READ_PLANT_QUERY = gql`
       period
       periodDays
       light_cycle
-      location {
+      current_location {
         documentId
         name
       }

@@ -15,7 +15,6 @@ export interface ILocationSpecsEnclosure {
   width?: number;
   height?: number;
   depth?: number;
-  capacity?: number;
 }
 
 export interface ILocationSpecsSpace {
@@ -23,14 +22,12 @@ export interface ILocationSpecsSpace {
   width?: number;
   height?: number;
   depth?: number;
-  capacity?: number;
 }
 
 export interface ILocationSpecsArea {
   __typename?: "ComponentLocationSpecsArea";
   width?: number;
   depth?: number;
-  capacity?: number;
 }
 
 export type TLocationSpecsBlock =
@@ -48,6 +45,8 @@ export interface ILocation {
   specs?: TDynamicZone<TLocationSpecsBlock>;
   wateringType?: EWateringType;
   description?: string;
+  capacity?: number;
+  occupied_slots?: number;
 }
 
 export interface ILocationDto extends Omit<ILocation, "id"> {

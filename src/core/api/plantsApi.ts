@@ -98,7 +98,7 @@ export const plantsApi = api.injectEndpoints({
                 title: data.title,
                 description: data.description,
                 product: data.product || null,
-                location: data.location || null,
+                current_location: data.current_location || null,
                 startedAt: data.startedAt,
                 potType: data.potType,
                 potSize: data.potSize,
@@ -112,11 +112,8 @@ export const plantsApi = api.injectEndpoints({
       },
       transformResponse: (response: TUpdatePlantResponseDto): IPlant =>
         mapPlantDtoToPlant(response.data.updatePlant),
-      invalidatesTags: (_result, _error, { documentId, diary }) => {
-        return [
-          { type: "Diary", id: diary },
-          { type: "Plant", id: documentId },
-        ];
+      invalidatesTags: (_result, _error, { documentId }) => {
+        return [{ type: "Plant", id: documentId }];
       },
     }),
     deletePlant: build.mutation<TId, IDeletePlantRequestDto>({

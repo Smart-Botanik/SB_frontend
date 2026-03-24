@@ -13,13 +13,13 @@ export const generateDiaryData = (diaryData: Partial<IDiary>) => ({
 export const generateDiaryPreview = (diary: Partial<IDiaryPreview> = {}) =>
   generateDiaryData({
     id: "diary-id-1",
-    plants: [],
+    locations: [],
     ...diary,
   });
 
 export const generateDiary = (diary: Partial<IDiary> = {}) =>
   generateDiaryData({
-    plants: [generatePlantPreview({})],
+    locations: [],
     // vegetationLamps: [generateProduct({})],
     // bloomLamps: [generateProduct({})],
     // ventilationFans: [generateProduct({})],

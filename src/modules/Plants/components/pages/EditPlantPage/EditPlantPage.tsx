@@ -19,7 +19,7 @@ export const EditPlantPage: React.FC = () => {
             period: plant.period,
             periodDays: plant.periodDays,
             product: plant.product,
-            location: plant.location,
+            current_location: plant.current_location,
             light_cycle: plant.light_cycle,
           }
         : {
@@ -31,7 +31,7 @@ export const EditPlantPage: React.FC = () => {
             period: undefined,
             periodDays: undefined,
             product: undefined,
-            location: undefined,
+            current_location: undefined,
             light_cycle: undefined,
           },
     [plant]

@@ -1,6 +1,7 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
 import type { IMediaSrc } from "../IApi";
 import type { ILocation, ILocationDto } from "../Locations/ILocation";
+import type { IProduct } from "../IProduct";
 
 export interface IDiary {
   id: string;
@@ -9,17 +10,17 @@ export interface IDiary {
   description: string;
   poster: IMediaSrc;
   locations: ILocation[];
+  substrates?: IProduct[];
   // ventilationFans: IProduct[];
   // airConditioners: IProduct[];
   // airFilters: IProduct[];
-  // substrates: IProduct[];
 }
 
 export interface IDiaryPreview extends Pick<
   IDiary,
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
-  // preview doesn't include relations currently
+  locations: ILocation[];
 }
 
 export interface ICreateDiaryForm extends Partial<
@@ -27,7 +28,7 @@ export interface ICreateDiaryForm extends Partial<
 > {
   title?: string;
   description?: string;
-  // substrates?: IProduct[];
+  substrates?: IProduct[];
   locations?: ILocation[];
 }
 
@@ -38,8 +39,16 @@ export interface IDiaryDto extends Omit<IDiary, "id" | "locations"> {
   // substrates: IProductDto[];
 }
 
-export interface IDiaryPreviewDto extends Omit<IDiaryPreview, "id"> {
+export interface IDiaryPreviewDto {
   documentId: string;
+  title: string;
+  description: string;
+  createdAt: string;
+  poster: { url: string };
+  locations: Array<{
+    documentId: string;
+    name: string;
+  }>;
 }
 
 // Diary - Create

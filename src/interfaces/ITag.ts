@@ -3,6 +3,9 @@ import type { IGraphQLResponse } from "./IApi";
 export interface ITag {
   id: string;
   name: string;
+  icon?: {
+    url: string;
+  };
   category?: "note" | "watering" | "environment" | "training";
 }
 

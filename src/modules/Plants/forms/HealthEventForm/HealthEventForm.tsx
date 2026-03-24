@@ -5,12 +5,8 @@ import { Field, Form, Formik } from "formik";
 import type { Dayjs } from "dayjs";
 
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import type {
-  EHealthAffectedParts,
-  EHealthIssueCategory,
-  EHealthSeverity,
-  IHealthComponent,
-} from "@/interfaces";
+import { EHealthSeverity } from "@/interfaces";
+import type { EHealthAffectedParts, EHealthIssueCategory, IHealthComponent } from "@/interfaces";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 import { useGetTagsByCategoryQuery } from "@/core/api";
 
@@ -40,7 +36,7 @@ interface HealthEventFormProps {
   onSuccess?: () => void;
 }
 
-const DEFAULT_SEVERITY: EHealthSeverity = "Medium";
+const DEFAULT_SEVERITY: EHealthSeverity = EHealthSeverity.Medium;
 
 /** Форма добавления события здоровья (PlantEvent type=health). */
 export const HealthEventForm: React.FC<HealthEventFormProps> = ({
@@ -115,10 +111,7 @@ export const HealthEventForm: React.FC<HealthEventFormProps> = ({
           }}
         >
           {showTags && (
-            <AntdForm.Item
-              label="Теги"
-              style={{ marginBottom: 24 }}
-            >
+            <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
               <EventFormTags>
                 <EventFormTags.Static
                   category="health"
@@ -213,11 +206,7 @@ export const HealthEventForm: React.FC<HealthEventFormProps> = ({
           </Field>
 
           <Field name="treatment">
-            {({
-              field,
-            }: {
-              field: { value?: string; name: string };
-            }) => (
+            {({ field }: { field: { value?: string; name: string } }) => (
               <AntdForm.Item label="Лечение">
                 <Input.TextArea
                   {...field}

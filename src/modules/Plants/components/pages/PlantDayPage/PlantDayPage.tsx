@@ -115,10 +115,7 @@ export const PlantDayPage: React.FC = () => {
     [date, plant?.startedAt]
   );
 
-  const displayDate = useMemo(
-    () => (date ? dayjs(date).format("D MMMM YYYY") : ""),
-    [date]
-  );
+  const displayDate = useMemo(() => (date ? dayjs(date).format("D MMMM YYYY") : ""), [date]);
 
   const avgPh = useMemo(() => {
     if (!report?.wateringEvents?.length) return null;
@@ -169,16 +166,16 @@ export const PlantDayPage: React.FC = () => {
               {plant?.period && ` · ${PERIOD_LABELS[plant.period] ?? plant.period}`}
             </Typography.Text>
           )}
-          {(plant?.location || plant?.light_cycle != null) && (
+          {(plant?.current_location || plant?.light_cycle != null) && (
             <div style={{ marginTop: 4 }}>
-              {plant?.location && (
+              {plant?.current_location && (
                 <Typography.Text type="secondary">
-                  Место: {plant.location.name}
+                  Место: {plant.current_location.name}
                 </Typography.Text>
               )}
               {plant?.light_cycle != null && (
                 <Typography.Text type="secondary">
-                  {plant?.location ? " · " : ""}
+                  {plant?.current_location ? " · " : ""}
                   Световой день: {plant.light_cycle}ч
                 </Typography.Text>
               )}
@@ -186,9 +183,7 @@ export const PlantDayPage: React.FC = () => {
           )}
         </Col>
         <Col>
-          {plant?.period && (
-            <Tag color="blue">{PERIOD_LABELS[plant.period] ?? plant.period}</Tag>
-          )}
+          {plant?.period && <Tag color="blue">{PERIOD_LABELS[plant.period] ?? plant.period}</Tag>}
         </Col>
         <Col>
           <Button type="link" onClick={() => goToPlantPage(diaryId, plantId)}>
@@ -208,9 +203,7 @@ export const PlantDayPage: React.FC = () => {
             </Button>
           )}
           {nextDay && (
-            <Button
-              onClick={() => goToPlantDay(diaryId, plantId, nextDay)}
-            >
+            <Button onClick={() => goToPlantDay(diaryId, plantId, nextDay)}>
               Следующий день →
             </Button>
           )}
@@ -234,8 +227,7 @@ export const PlantDayPage: React.FC = () => {
           <Card size="small">
             <Typography.Text type="secondary">Всего полито (л)</Typography.Text>
             <div>
-              <ThunderboltOutlined />{" "}
-              {(report.totalVolumeIn + report.totalVolumeOut).toFixed(1)}
+              <ThunderboltOutlined /> {(report.totalVolumeIn + report.totalVolumeOut).toFixed(1)}
             </div>
           </Card>
         </Col>

@@ -21,7 +21,7 @@ export const CreatePlantPage: React.FC = () => {
     period: undefined,
     periodDays: undefined,
     product: undefined,
-    location: undefined,
+    current_location: undefined,
     light_cycle: undefined,
   };
 
@@ -42,11 +42,7 @@ export const CreatePlantPage: React.FC = () => {
 
   return (
     <div style={{ padding: 24 }}>
-      <PlantForm
-        initialValues={initialValues}
-        onSubmit={handleSubmit}
-        isLoading={isCreating}
-      />
+      <PlantForm initialValues={initialValues} onSubmit={handleSubmit} isLoading={isCreating} />
     </div>
   );
 };

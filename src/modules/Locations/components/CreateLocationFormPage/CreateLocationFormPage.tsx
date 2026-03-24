@@ -17,10 +17,11 @@ export const CreateLocationFormPage: React.FC = () => {
         name: values.name,
         status: values.status,
         type: values.locationType,
-        environment: values.locationType ? values.environment : undefined,
+        sub_type: values.locationType ? values.environment : undefined,
         specs: values.specs,
         wateringType: values.wateringType,
         description: values.description,
+        capacity: values.capacity,
       }).unwrap();
 
       navigate(routes.locations());

@@ -81,10 +81,11 @@ export const locationsApi = api.injectEndpoints({
         name: string;
         status?: string;
         type?: string;
-        environment?: string;
+        sub_type?: string;
         specs?: unknown[];
         wateringType?: string;
         description?: string;
+        capacity?: number;
       }
     >({
       query: data => ({
@@ -110,10 +111,11 @@ export const locationsApi = api.injectEndpoints({
         name?: string;
         status?: string;
         type?: string;
-        environment?: string;
+        sub_type?: string;
         specs?: unknown[];
         wateringType?: string;
         description?: string;
+        capacity?: number;
       }
     >({
       query: ({ documentId, ...data }) => ({

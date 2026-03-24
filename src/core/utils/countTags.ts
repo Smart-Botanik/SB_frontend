@@ -3,7 +3,8 @@ import type { INote } from "@/interfaces/Notes";
 
 export const countTags = (notes: INote[]) => {
   const tags = notes.reduce((acc: ITag[], cur: INote) => {
-    const uniqueTags = cur.tags.filter(
+    const curTags = (cur as INote & { tags?: ITag[] }).tags ?? [];
+    const uniqueTags = curTags.filter(
       (tag: ITag) => !acc.find((accTag: ITag) => accTag.id === tag.id)
     );
 

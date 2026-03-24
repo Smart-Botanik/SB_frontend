@@ -47,14 +47,14 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
   const [selectedEnclosureProduct, setSelectedEnclosureProduct] = useState<IProduct | null>(null);
 
   useEffect(() => {
-    const name = (enclosureBlock?.product ?? "").trim();
-    if (!name) {
+    const productId = (enclosureBlock?.product ?? "").trim();
+    if (!productId) {
       setSelectedEnclosureProduct(null);
       return;
     }
     setSelectedEnclosureProduct({
-      id: `custom-${name}`,
-      name,
+      id: productId,
+      name: productId,
       avatar: { url: "" },
       category: EProductCategory.TENT,
       brand: {
@@ -121,43 +121,11 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                   setSelectedEnclosureProduct(item);
                   setEnclosureBlock({
                     ...enclosureBlock,
-                    product: item.name,
+                    product: item.id,
                   });
                 }}
                 productCategory={EProductCategory.TENT}
                 brandCategory={EBrandCategory.TENT}
-              />
-            </AntdForm.Item>
-
-            {!selectedEnclosureProduct && (
-              <AntdForm.Item label="Название" style={{ marginBottom: 8 }}>
-                <Input
-                  value={enclosureBlock.product ?? ""}
-                  disabled={isLoading}
-                  placeholder="Например: Secret Jardin Dark Room 90"
-                  onChange={e =>
-                    setEnclosureBlock({
-                      ...enclosureBlock,
-                      product: e.target.value,
-                    })
-                  }
-                />
-              </AntdForm.Item>
-            )}
-
-            <AntdForm.Item label="Мест для растений" style={{ marginBottom: 8 }}>
-              <InputNumber
-                value={enclosureBlock.capacity}
-                onChange={v =>
-                  setEnclosureBlock({
-                    ...enclosureBlock,
-                    capacity: v == null ? undefined : Number(v),
-                  })
-                }
-                placeholder="Например: 4"
-                min={0}
-                style={{ width: "100%" }}
-                disabled={isLoading}
               />
             </AntdForm.Item>
 
@@ -238,22 +206,6 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
           </Button>
         ) : (
           <>
-            <AntdForm.Item label="Мест для растений" style={{ marginBottom: 8 }}>
-              <InputNumber
-                value={spaceBlock.capacity}
-                onChange={v =>
-                  setSpaceBlock({
-                    ...spaceBlock,
-                    capacity: v == null ? undefined : Number(v),
-                  })
-                }
-                placeholder="Например: 4"
-                min={0}
-                style={{ width: "100%" }}
-                disabled={isLoading}
-              />
-            </AntdForm.Item>
-
             <Row gutter={8}>
               <Col span={8}>
                 <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
@@ -331,21 +283,6 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
           </Button>
         ) : (
           <>
-            <AntdForm.Item label="Мест для растений" style={{ marginBottom: 8 }}>
-              <InputNumber
-                value={areaBlock.capacity}
-                onChange={v =>
-                  setAreaBlock({
-                    ...areaBlock,
-                    capacity: v == null ? undefined : Number(v),
-                  })
-                }
-                placeholder="Например: 4"
-                min={0}
-                style={{ width: "100%" }}
-                disabled={isLoading}
-              />
-            </AntdForm.Item>
             <Row gutter={8}>
               <Col span={12}>
                 <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>

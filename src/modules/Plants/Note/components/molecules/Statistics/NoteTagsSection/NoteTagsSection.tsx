@@ -7,10 +7,10 @@ import { Separator } from "@/modules/Plants/Note/components";
 
 import styles from "./NoteTagsSection.module.scss";
 
-import type { INote } from "@/interfaces";
+import type { ITag } from "@/interfaces";
 
 interface INoteTagsSectionProps {
-  tags: INote["tags"];
+  tags?: ITag[];
 }
 
 export const NoteTagsSection: React.FC<INoteTagsSectionProps> = ({ tags }) => {
@@ -22,8 +22,8 @@ export const NoteTagsSection: React.FC<INoteTagsSectionProps> = ({ tags }) => {
     <div className={styles.techniques}>
       <Separator className={styles.separator}>Теги</Separator>
       <Flex wrap gap={12}>
-        {tags.map(tag => (
-          <Tag checked key={tag.id} icon={tag.icon.url} name={tag.name} />
+        {tags.map((tag: ITag) => (
+          <Tag checked key={tag.id} icon={tag.icon?.url ?? ""} name={tag.name} />
         ))}
       </Flex>
     </div>

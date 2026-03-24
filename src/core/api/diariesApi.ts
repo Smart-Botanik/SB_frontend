@@ -51,6 +51,12 @@ export const diariesApi = api.injectEndpoints({
         const diaries: IDiaryPreview[] = response.data.diaries_connection.nodes.map(diary => ({
           ...omit(diary, ["documentId"]),
           id: diary.documentId,
+          locations:
+            diary.locations?.map((location: { documentId: string; name: string }) => ({
+              id: location.documentId,
+              name: location.name,
+              status: "active",
+            })) ?? [],
         }));
 
         return {

@@ -30,19 +30,23 @@ const mapLocationRefToLocation = (dto: { documentId: string; name: string }) => 
 
 export const mapPlantDtoToPlant = (plantDto: IPlantDto): IPlant => {
   return cleanUpObject({
-    ...omit(plantDto, ["documentId", "product", "location"]),
+    ...omit(plantDto, ["documentId", "product", "current_location"]),
     id: plantDto.documentId,
     product: plantDto.product ? mapProductDtoToProduct(plantDto.product) : undefined,
-    location: plantDto.location ? mapLocationRefToLocation(plantDto.location) : undefined,
+    current_location: plantDto.current_location
+      ? mapLocationRefToLocation(plantDto.current_location)
+      : undefined,
   }) as IPlant;
 };
 
 export const mapPlantPreviewDtoToPlantPreview = (plantDto: IPlantPreviewDto): IPlantPreview => {
   return cleanUpObject({
-    ...omit(plantDto, ["documentId", "product", "location"]),
+    ...omit(plantDto, ["documentId", "product", "current_location"]),
     id: plantDto.documentId,
     product: plantDto.product,
-    location: plantDto.location ? mapLocationRefToLocation(plantDto.location) : undefined,
+    current_location: plantDto.current_location
+      ? mapLocationRefToLocation(plantDto.current_location)
+      : undefined,
   }) as IPlantPreview;
 };
 
@@ -54,7 +58,7 @@ export const mapPlantFormToDto = (
     title: plantForm.title,
     description: plantForm.description,
     product: plantForm.product?.id,
-    location: plantForm.location?.id,
+    current_location: plantForm.current_location?.id,
     startedAt: plantForm.startedAt,
     potType: plantForm.potType,
     potSize: plantForm.potSize,

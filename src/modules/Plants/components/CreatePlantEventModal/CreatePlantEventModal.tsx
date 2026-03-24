@@ -32,6 +32,7 @@ const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   training: <ThunderboltOutlined />,
   measurement: <RiseOutlined />,
   health: <HeartOutlined />,
+  phase_change: <EnvironmentOutlined />,
 };
 
 export interface ICreatePlantEventFormValues {

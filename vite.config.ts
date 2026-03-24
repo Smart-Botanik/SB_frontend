@@ -24,16 +24,16 @@ export default defineConfig({
     },
     proxy: {
       "/api": {
-        target: "http://localhost:1337",
+        target: "http://127.0.0.1:1337",
         changeOrigin: true,
       },
       "/graphql": {
-        target: "http://localhost:1337",
+        target: "http://127.0.0.1:1337",
         changeOrigin: true,
         secure: false,
       },
       "/uploads": {
-        target: "http://localhost:1337",
+        target: "http://127.0.0.1:1337",
         changeOrigin: true,
       },
     },

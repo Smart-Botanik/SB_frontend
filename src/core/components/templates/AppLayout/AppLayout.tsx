@@ -201,7 +201,10 @@ export const AppLayout: React.FC = () => {
                       items={[
                         { key: "diaries", label: <span id="diaries-tab">Дневники</span> },
                         { key: "plants", label: <span id="plants-tab">Растения</span> },
-                        { key: "locations", label: <span id="locations-tab">Локации</span> },
+                        {
+                          key: "locations",
+                          label: <span id="locations-tab">Места выращивания</span>,
+                        },
                       ]}
                     />
                   );

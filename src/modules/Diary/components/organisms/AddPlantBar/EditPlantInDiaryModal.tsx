@@ -33,7 +33,7 @@ export const EditPlantInDiaryModal: React.FC<EditPlantInDiaryModalProps> = ({
       period: plant?.period,
       periodDays: plant?.periodDays,
       product: plant?.product,
-      location: plant?.location,
+      current_location: plant?.current_location,
       light_cycle: plant?.light_cycle,
     };
   }, [plant]);
@@ -63,7 +63,7 @@ export const EditPlantInDiaryModal: React.FC<EditPlantInDiaryModalProps> = ({
           period: values.period,
           periodDays: values.periodDays,
           product: values.product?.id,
-          location: values.location?.id,
+          current_location: values.current_location?.id,
           light_cycle: values.light_cycle,
         }).unwrap();
 

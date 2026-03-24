@@ -11,7 +11,7 @@ import {
   GlobalOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
-import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Select, Typography } from "antd";
+import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Typography } from "antd";
 import { Field, Form, Formik, useFormikContext } from "formik";
 
 import type { ILocation } from "@/interfaces";
@@ -39,11 +39,6 @@ import { WateringTypeSelect } from "@/modules/Diary/components/molecules/Waterin
 import { LampFormModal } from "./LampFormModal";
 import { LocationSpecsEnsureBlocks } from "./LocationSpecsEnsureBlocks";
 
-const STATUS_OPTIONS: { value: ELocationStatus; label: string }[] = [
-  { value: "active", label: "Активна" },
-  { value: "archived", label: "В архиве" },
-];
-
 export interface ILocationFormValues {
   name: string;
   locationType?: ELocationType;
@@ -52,6 +47,7 @@ export interface ILocationFormValues {
   specs?: TLocationSpecsBlock[];
   wateringType?: EWateringType;
   description?: string;
+  capacity?: number;
 }
 
 const RoomTypeSubTypeSync: React.FC = () => {
@@ -93,6 +89,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
     specs: location?.specs ?? [],
     wateringType: location?.wateringType,
     description: location?.description ?? "",
+    capacity: location?.capacity,
   };
 
   const [lampEdit, setLampEdit] = useState<{
@@ -181,7 +178,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 width: undefined,
                 height: undefined,
                 depth: undefined,
-                capacity: undefined,
               });
             };
 
@@ -192,7 +188,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 width: undefined,
                 height: undefined,
                 depth: undefined,
-                capacity: undefined,
               });
             };
 
@@ -202,7 +197,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 __typename: "ComponentLocationSpecsArea",
                 width: undefined,
                 depth: undefined,
-                capacity: undefined,
               });
             };
 
@@ -435,16 +429,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     )}
                   </div>
                 </AntdForm.Item>
-
-                <AntdForm.Item label="Статус">
-                  <Select
-                    value={values.status}
-                    onChange={(v: ELocationStatus) => setFieldValue("status", v)}
-                    style={{ width: "100%" }}
-                    disabled={isLoading}
-                    options={STATUS_OPTIONS}
-                  />
-                </AntdForm.Item>
                 <AntdForm.Item label="Способ полива">
                   <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
                 </AntdForm.Item>
@@ -454,6 +438,16 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     onChange={e => setFieldValue("description", e.target.value)}
                     placeholder="Заметки о помещении"
                     rows={3}
+                    disabled={isLoading}
+                  />
+                </AntdForm.Item>
+                <AntdForm.Item label="Мест для растений">
+                  <InputNumber
+                    value={values.capacity}
+                    onChange={v => setFieldValue("capacity", v == null ? undefined : Number(v))}
+                    placeholder="Например: 4"
+                    min={0}
+                    style={{ width: "100%" }}
                     disabled={isLoading}
                   />
                 </AntdForm.Item>

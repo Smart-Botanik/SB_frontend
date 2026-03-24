@@ -14,11 +14,7 @@ interface PlantCardProps {
 /**
  * Карточка растения с отображением текущей фазы и счётчика дней.
  */
-export const PlantCard: React.FC<PlantCardProps> = ({
-  plant,
-  events = [],
-  onClick,
-}) => {
+export const PlantCard: React.FC<PlantCardProps> = ({ plant, events = [], onClick }) => {
   return (
     <Card
       title={plant.title ?? plant.product?.name ?? "Растение"}
@@ -26,16 +22,10 @@ export const PlantCard: React.FC<PlantCardProps> = ({
       onClick={onClick}
       style={onClick ? { cursor: "pointer" } : undefined}
     >
-      {plant.location && (
-        <div style={{ fontSize: 12, marginBottom: 4 }}>
-          Место: {plant.location.name}
-        </div>
+      {plant.current_location && (
+        <div style={{ fontSize: 12, marginBottom: 4 }}>Место: {plant.current_location.name}</div>
       )}
-      <PhaseDisplay
-        events={events}
-        currentPhaseFromPlant={plant.current_phase}
-        compact
-      />
+      <PhaseDisplay events={events} currentPhaseFromPlant={plant.current_phase} compact />
     </Card>
   );
 };

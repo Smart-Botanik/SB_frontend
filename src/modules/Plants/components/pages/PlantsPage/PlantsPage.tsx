@@ -22,9 +22,11 @@ export const PlantsPage: React.FC = () => {
               <Typography.Text strong>
                 {plant.title ?? plant.product?.name ?? "Растение"}
               </Typography.Text>
-              {plant.location ? (
+              {plant.current_location ? (
                 <div style={{ marginTop: 4 }}>
-                  <Typography.Text type="secondary">Место: {plant.location.name}</Typography.Text>
+                  <Typography.Text type="secondary">
+                    Место: {plant.current_location.name}
+                  </Typography.Text>
                 </div>
               ) : null}
             </Card>

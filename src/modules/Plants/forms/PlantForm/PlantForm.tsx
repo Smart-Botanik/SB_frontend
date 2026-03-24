@@ -104,10 +104,10 @@ export const PlantForm: React.FC<PlantFormProps> = ({ initialValues, onSubmit, i
 
             <AntdForm.Item label="Место (локация)">
               <Select
-                value={values.location?.id}
+                value={values.current_location?.id}
                 onChange={id => {
                   const loc = activeLocations.find(l => l.id === id);
-                  setFieldValue("location", loc);
+                  setFieldValue("current_location", loc);
                 }}
                 placeholder="Выберите локацию"
                 allowClear

@@ -74,15 +74,11 @@ export const DiariesPage = () => {
                       <div className={styles.description}>{diary.description} </div>
 
                       <Flex gap={4} justify="center" vertical>
-                        {diary.plants.map((plant, index, array) => (
-                          <Flex align="center" justify="center" gap={4} key={plant.id}>
-                            <img
-                              className={styles.breaderLogo}
-                              src={plant.product?.avatar.url}
-                              alt={"diary poster - #" + index}
-                            />
+                        {(diary.locations ?? []).map((location, index, array) => (
+                          <Flex align="center" justify="center" gap={4} key={location.id}>
                             <span>
-                              {plant.product?.name} {index < array.length - 1 ? "," : ""}
+                              {location.name}
+                              {index < array.length - 1 ? "," : ""}
                             </span>
                           </Flex>
                         ))}

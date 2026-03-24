@@ -8,6 +8,10 @@ export const READ_DIARIES_PREVIEW_QUERY = gql`
         description
         createdAt
         documentId
+        locations {
+          documentId
+          name
+        }
         poster {
           url
         }

@@ -117,12 +117,14 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
         />
       </Flex>
 
-      {(plant.location || plant.light_cycle != null) && (
+      {(plant.current_location || plant.light_cycle != null) && (
         <div className={styles.statistics}>
-          {plant.location && (
+          {plant.current_location && (
             <div className={styles.statisticsItem}>
               <Typography.Text className={styles.label}>Место:</Typography.Text>
-              <Typography.Text className={styles.value}>{plant.location.name}</Typography.Text>
+              <Typography.Text className={styles.value}>
+                {plant.current_location.name}
+              </Typography.Text>
             </div>
           )}
           {plant.light_cycle != null && (

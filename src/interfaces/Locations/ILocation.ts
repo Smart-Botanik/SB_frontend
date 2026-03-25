@@ -11,7 +11,12 @@ export interface ILocationSpecsLighting {
 
 export interface ILocationSpecsEnclosure {
   __typename?: "ComponentLocationSpecsEnclosure";
-  product?: string;
+  product?:
+    | string
+    | {
+        documentId: string;
+        name?: string;
+      };
   width?: number;
   height?: number;
   depth?: number;

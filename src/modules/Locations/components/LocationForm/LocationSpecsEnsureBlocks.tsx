@@ -47,7 +47,9 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
   const [selectedEnclosureProduct, setSelectedEnclosureProduct] = useState<IProduct | null>(null);
 
   useEffect(() => {
-    const productId = (enclosureBlock?.product ?? "").trim();
+    const productIdRaw = enclosureBlock?.product;
+    const productId =
+      typeof productIdRaw === "string" ? productIdRaw.trim() : (productIdRaw?.documentId ?? "");
     if (!productId) {
       setSelectedEnclosureProduct(null);
       return;

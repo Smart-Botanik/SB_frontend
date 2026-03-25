@@ -4,6 +4,8 @@ export * from "./AddLampsBar";
 export * from "./AddPlantBar";
 export * from "./AddSubstrateBar";
 export * from "./AddVentilationBar";
+export * from "./LocationCard";
+export * from "./StagingArea";
 export * from "./CreateDiaryForm";
 export * from "./DiaryCommonInfo";
 export * from "./DeleteDiaryModal";

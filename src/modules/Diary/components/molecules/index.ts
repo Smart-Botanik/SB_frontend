@@ -3,6 +3,7 @@ export * from "./GrowingTypeItem";
 export * from "./DiaryBreadcrumbs";
 export * from "./LampItem";
 export * from "./PlantItem";
+export * from "./PlantUnitCard";
 export * from "./StatisticItem";
 export * from "./WateringInfoItem";
 export * from "./WateringTypeSelect";

@@ -3,6 +3,7 @@ export type * from "./IBrand";
 export type * from "./ICommonStore";
 export type * from "./IPlantsStore";
 export type * from "./Diary";
+export type * from "./Batch";
 export type * from "./ILoading";
 export type * from "./Notes";
 export type * from "./IPhoto";

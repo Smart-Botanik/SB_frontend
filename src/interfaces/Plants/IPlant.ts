@@ -1,4 +1,5 @@
 import type { IGraphQLResponse, IPagination } from "../IApi";
+import type { IBatch, IBatchDto } from "../Batch/IBatch";
 import type { ILocation } from "../Locations/ILocation";
 import type { IProduct, IProductDto } from "../IProduct";
 import type { EPeriod, EPotType } from "@/core/enums";
@@ -17,13 +18,14 @@ export interface IPlant {
   current_phase?: EPlantPhase;
   product?: IProduct;
   current_location?: ILocation;
+  batch?: IBatch;
 }
 export interface ITemporaryPlant extends Partial<Omit<IPlant, "id">> {
   _tempId: string;
 }
 export interface IPlantPreview extends Pick<
   IPlant,
-  "id" | "title" | "product" | "current_location"
+  "id" | "title" | "product" | "current_location" | "batch"
 > {}
 export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   title?: string;
@@ -35,18 +37,21 @@ export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   periodDays?: number;
   product?: IProduct;
   current_location?: ILocation;
+  batch?: IBatch;
   light_cycle?: number;
 }
 
 // DTOs
-export interface IPlantPreviewDto extends Omit<IPlantPreview, "id" | "current_location"> {
+export interface IPlantPreviewDto extends Omit<IPlantPreview, "id" | "current_location" | "batch"> {
   documentId: string;
   current_location?: { documentId: string; name: string };
+  batch?: IBatchDto;
 }
-export interface IPlantDto extends Omit<IPlant, "id" | "product" | "current_location"> {
+export interface IPlantDto extends Omit<IPlant, "id" | "product" | "current_location" | "batch"> {
   documentId: string;
   product: IProductDto;
   current_location?: { documentId: string; name: string };
+  batch?: IBatchDto;
 }
 
 // Request/Response DTOs
@@ -73,8 +78,8 @@ export interface IUpdatePlantRequestDto extends Omit<
   ICreatePlantForm,
   "product" | "current_location"
 > {
-  product?: string;
-  current_location?: string;
+  product?: string | null;
+  current_location?: string | null;
   documentId: string;
 }
 export type TUpdatePlantResponseDto = IGraphQLResponse<IPlantDto, "updatePlant">;

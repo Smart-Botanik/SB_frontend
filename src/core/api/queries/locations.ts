@@ -40,7 +40,10 @@ export const READ_LOCATIONS_QUERY = gql`
           }
         }
         ... on ComponentLocationSpecsEnclosure {
-          product
+          product {
+            documentId
+            name
+          }
           width
           height
           depth
@@ -100,7 +103,10 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
           }
         }
         ... on ComponentLocationSpecsEnclosure {
-          product
+          product {
+            documentId
+            name
+          }
           width
           height
           depth

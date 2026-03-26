@@ -27,6 +27,10 @@ export default defineConfig({
         target: "http://127.0.0.1:1337",
         changeOrigin: true,
       },
+      "/auth": {
+        target: "http://127.0.0.1:3001",
+        changeOrigin: true,
+      },
       "/graphql": {
         target: "http://127.0.0.1:1337",
         changeOrigin: true,

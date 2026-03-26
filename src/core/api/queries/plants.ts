@@ -26,6 +26,9 @@ export const READ_DIARY_PLANTS_QUERY = gql`
     plants(filters: { diary: { documentId: { eq: $diaryId } } }) {
       documentId
       title
+      startedAt
+      birth_date
+      createdAt
       batch {
         documentId
         title

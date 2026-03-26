@@ -10,6 +10,8 @@ export interface IPlant {
   title?: string;
   description?: string;
   startedAt?: string;
+  birth_date?: string;
+  createdAt?: string;
   potType?: EPotType;
   potSize?: number;
   period?: EPeriod;
@@ -25,7 +27,14 @@ export interface ITemporaryPlant extends Partial<Omit<IPlant, "id">> {
 }
 export interface IPlantPreview extends Pick<
   IPlant,
-  "id" | "title" | "product" | "current_location" | "batch"
+  | "id"
+  | "title"
+  | "product"
+  | "current_location"
+  | "batch"
+  | "startedAt"
+  | "birth_date"
+  | "createdAt"
 > {}
 export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
   title?: string;
@@ -44,6 +53,9 @@ export interface ICreatePlantForm extends Partial<Omit<IPlant, "id">> {
 // DTOs
 export interface IPlantPreviewDto extends Omit<IPlantPreview, "id" | "current_location" | "batch"> {
   documentId: string;
+  startedAt?: string;
+  birth_date?: string;
+  createdAt?: string;
   current_location?: { documentId: string; name: string };
   batch?: IBatchDto;
 }

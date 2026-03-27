@@ -26,6 +26,8 @@ export interface IDiaryPreview extends Pick<
 export interface ICreateDiaryForm extends Partial<
   Omit<IDiary, "id" | "createdAt" | "poster" | "locations">
 > {
+  plantId?: string;
+  plantName?: string;
   title?: string;
   description?: string;
   substrates?: IProduct[];

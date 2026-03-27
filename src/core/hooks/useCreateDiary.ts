@@ -2,19 +2,37 @@ import { useCallback } from "react";
 
 import type { ICreateDiaryForm } from "@/interfaces";
 
-import { useCreateDiaryMutation } from "@/core/api";
+import { useCleanCreateDiaryMutation } from "@/core/api";
+import { useCleanCreatePlantMutation } from "@/core/api";
 import { useAppRouter } from "./ui";
 
 export const useCreateDiary = () => {
   const [createDiary, { isLoading: isCreatingDiary, isError: isDiaryError }] =
-    useCreateDiaryMutation();
+    useCleanCreateDiaryMutation();
+  const [createPlant] = useCleanCreatePlantMutation();
   const { goToDiaryPage } = useAppRouter();
 
   const handleCreateDiary = useCallback(
     async (diaryForm: ICreateDiaryForm) => {
       try {
+        let plantId = diaryForm.plantId;
+
+        if (!plantId) {
+          const plantName = diaryForm.plantName?.trim();
+          if (!plantName) {
+            throw new Error("Missing plantId or plantName");
+          }
+
+          const plant = await createPlant({ input: { name: plantName } }).unwrap();
+          plantId = plant.id;
+        }
+
         const diaryData = await createDiary({
-          diaryForm,
+          input: {
+            plantId,
+            title: diaryForm.title ?? null,
+            body: diaryForm.description ?? "",
+          },
         }).unwrap();
 
         goToDiaryPage(diaryData?.id);
@@ -22,7 +40,7 @@ export const useCreateDiary = () => {
         console.error("Failed to create diary or plants:", error);
       }
     },
-    [createDiary, goToDiaryPage]
+    [createDiary, createPlant, goToDiaryPage]
   );
 
   return {

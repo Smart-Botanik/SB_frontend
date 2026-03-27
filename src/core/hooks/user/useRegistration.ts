@@ -17,18 +17,40 @@ export const useRegistration = () => {
   const isCreating = useAppSelector(state => state.user.creating.status === ELoadingState.PENDING);
   const registration = useCallback(
     (payload: IRegistrationForm) => {
+      dispatch(
+        userSlice.actions.setCreating({
+          status: ELoadingState.PENDING,
+          errorMessage: null,
+        })
+      );
+
       userRegister({
         username: payload.username,
         email: payload.email,
         password: payload.password,
-      }).then(({ data }) => {
+      }).then(({ data, error }) => {
         if (data) {
           authTransport.setTokens({ accessToken: data?.jwt || "", refreshToken: "" });
           dispatch(userSlice.actions.setUser(data.user));
+          dispatch(
+            userSlice.actions.setCreating({ status: ELoadingState.IDLE, errorMessage: null })
+          );
+          return;
         }
+
+        const status: number | undefined =
+          (error as any)?.status ??
+          (error as any)?.originalStatus ??
+          (error as any)?.response?.status;
+
+        const message =
+          status === 409 ? "Пользователь уже существует в системе" : "Ошибка регистрации";
+        dispatch(
+          userSlice.actions.setCreating({ status: ELoadingState.IDLE, errorMessage: message })
+        );
       });
     },
-    [dispatch]
+    [dispatch, userRegister]
   );
 
   return {

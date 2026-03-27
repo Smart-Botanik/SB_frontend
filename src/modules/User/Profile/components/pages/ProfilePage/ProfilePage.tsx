@@ -22,7 +22,7 @@ import styles from "./ProfilePage.module.scss";
 import type { UploadFile } from "antd/es/upload/interface";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
-import { useGetDiariesPreviewsQuery } from "@/core/api";
+import { useCleanDiariesQuery } from "@/core/api";
 import { useUserEdit, useUser, useAppRouter } from "@/core/hooks";
 
 const PAGE_SIZE = 6;
@@ -57,9 +57,11 @@ export const ProfilePage: React.FC = () => {
   const { goToDiaryPage } = useAppRouter();
 
   const [page, setPage] = React.useState(1);
-  const { data: diariesData, isLoading: isDiariesLoading } = useGetDiariesPreviewsQuery({
-    page,
-    pageSize: PAGE_SIZE,
+  const limit = PAGE_SIZE;
+  const offset = (page - 1) * PAGE_SIZE;
+  const { data: diariesData, isLoading: isDiariesLoading } = useCleanDiariesQuery({
+    limit,
+    offset,
   });
 
   const initialValues = useMemo<IProfileForm>(
@@ -226,16 +228,14 @@ export const ProfilePage: React.FC = () => {
 
       {/* Дневники */}
       <div className={styles.diariesSection}>
-        <Typography.Title level={5}>
-          Дневники ({diariesData?.pagination.total || 0})
-        </Typography.Title>
+        <Typography.Title level={5}>Дневники ({diariesData?.length || 0})</Typography.Title>
 
         {isDiariesLoading && <DiariesLoading />}
 
         {!isDiariesLoading && diariesData && (
           <>
             <div className={styles.diariesGrid}>
-              {diariesData.diaries.map(diary => (
+              {diariesData.map(diary => (
                 <Card
                   key={diary.id}
                   className={styles.diaryCard}
@@ -244,12 +244,12 @@ export const ProfilePage: React.FC = () => {
                 >
                   <Image
                     className={styles.diaryPoster}
-                    src={diary.poster?.url || posterDefaultUrl}
-                    alt={diary.title}
+                    src={posterDefaultUrl}
+                    alt={diary.title ?? "Diary"}
                     preview={false}
                   />
                   <Typography.Title level={5} className={styles.diaryTitle}>
-                    {diary.title}
+                    {diary.title ?? "Без названия"}
                   </Typography.Title>
                   <Typography.Text type="secondary" className={styles.diaryDate}>
                     {dayjs(diary.createdAt).format("DD.MM.YYYY")}
@@ -258,12 +258,12 @@ export const ProfilePage: React.FC = () => {
               ))}
             </div>
 
-            {diariesData.pagination.total > PAGE_SIZE && (
+            {diariesData.length > PAGE_SIZE && (
               <Flex justify="center" style={{ marginTop: 24 }}>
                 <Pagination
                   current={page}
                   pageSize={PAGE_SIZE}
-                  total={diariesData.pagination.total}
+                  total={diariesData.length}
                   onChange={setPage}
                   showSizeChanger={false}
                 />
@@ -272,23 +272,10 @@ export const ProfilePage: React.FC = () => {
           </>
         )}
 
-        {!isDiariesLoading && diariesData?.diaries.length === 0 && (
+        {!isDiariesLoading && diariesData?.length === 0 && (
           <Typography.Text type="secondary">У вас пока нет дневников</Typography.Text>
         )}
       </div>
     </div>
   );
 };
-
-
-
-
-
-
-
-
-
-
-
-
-

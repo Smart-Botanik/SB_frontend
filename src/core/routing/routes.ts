@@ -75,6 +75,7 @@ export const backendUrls = {
   apiPrefix: "/api",
 
   graphql: "/graphql",
+  graphqlStrapi: "/graphql-strapi",
   upload: "/api/upload",
 
   auth: {

@@ -2,7 +2,7 @@ import { omit } from "../utils";
 import { mapDiaryDtoToDiary, mapDiaryFormToDto } from "../utils/form/diaryFormUtils";
 import { mapPlantDtoToPlant } from "../utils/plantMappingUtils";
 
-import { api } from "./api";
+import { apiStrapi } from "./apiStrapi";
 import {
   READ_DIARIES_PREVIEW_QUERY,
   READ_DIARY_QUERY,
@@ -27,7 +27,7 @@ import type {
   IUpdateDiaryRequestDto,
 } from "@/interfaces";
 
-export const diariesApi = api.injectEndpoints({
+export const diariesApi = apiStrapi.injectEndpoints({
   endpoints: build => ({
     getDiariesPreviews: build.query<IGetDiariesPreviewsResponse, TPaginationParams>({
       query: pagination => ({

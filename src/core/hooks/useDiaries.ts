@@ -1,6 +1,9 @@
 import { useState } from "react";
 
-import { useGetDiariesPreviewsQuery } from "@/core/api";
+import { useCleanDiariesQuery } from "@/core/api";
+
+import type { IDiaryPreview } from "@/interfaces";
+import type { Diary } from "@growing/contracts";
 
 const PAGE_SIZE = 5;
 const DEFAULT_PAGE = 1;
@@ -13,16 +16,35 @@ const DEFAULT_PAGINATION = {
 
 export const useDiaries = () => {
   const [page, setPage] = useState(DEFAULT_PAGE);
-  const { data, isLoading, isSuccess } = useGetDiariesPreviewsQuery({
+  const limit = PAGE_SIZE;
+  const offset = (page - 1) * PAGE_SIZE;
+  const { data, isLoading, isSuccess } = useCleanDiariesQuery({ limit, offset });
+
+  const diaries: IDiaryPreview[] = (data ?? []).map(mapCleanDiaryToDiaryPreview);
+
+  const pagination = {
     page,
     pageSize: PAGE_SIZE,
-  });
+    total: data?.length ?? 0,
+    pageCount: 1,
+  };
 
   return {
-    diaries: data?.diaries ?? [],
+    diaries,
     isLoaded: isSuccess,
     isLoading,
-    pagination: data?.pagination ?? DEFAULT_PAGINATION,
+    pagination: data ? pagination : DEFAULT_PAGINATION,
     setPage,
+  };
+};
+
+const mapCleanDiaryToDiaryPreview = (diary: Diary): IDiaryPreview => {
+  return {
+    id: diary.id,
+    title: diary.title ?? "",
+    createdAt: diary.createdAt,
+    description: diary.body,
+    poster: { url: "" },
+    locations: [],
   };
 };

@@ -35,11 +35,26 @@ export interface ILocationSpecsArea {
   depth?: number;
 }
 
+export type TAirFilterType = "Carbon" | "HEPA" | "Pre-filter";
+
+export interface ILocationSpecsAirFilter {
+  __typename?: "ComponentLocationSpecsAirFilter";
+  product?:
+    | string
+    | {
+        documentId: string;
+        name?: string;
+      };
+  airflowCapacity?: number;
+  filterType?: TAirFilterType;
+}
+
 export type TLocationSpecsBlock =
   | ILocationSpecsLighting
   | ILocationSpecsEnclosure
   | ILocationSpecsSpace
-  | ILocationSpecsArea;
+  | ILocationSpecsArea
+  | ILocationSpecsAirFilter;
 
 export interface ILocation {
   id: string;

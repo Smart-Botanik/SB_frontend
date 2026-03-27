@@ -45,6 +45,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
   ensureAreaBlock,
 }) => {
   const [selectedEnclosureProduct, setSelectedEnclosureProduct] = useState<IProduct | null>(null);
+  const [showSpaceDimensions, setShowSpaceDimensions] = useState(false);
 
   useEffect(() => {
     const productIdRaw = enclosureBlock?.product;
@@ -188,6 +189,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
   }
 
   if (subType === "indoor_room" || subType === "indoor_shelf") {
+    const hasSpaceDimensions = !!(spaceBlock?.width || spaceBlock?.height || spaceBlock?.depth);
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
@@ -208,56 +210,62 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
           </Button>
         ) : (
           <>
-            <Row gutter={8}>
-              <Col span={8}>
-                <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
-                  <InputNumber
-                    value={spaceBlock.width}
-                    disabled={isLoading}
-                    style={{ width: "100%" }}
-                    min={0}
-                    onChange={v =>
-                      setSpaceBlock({
-                        ...spaceBlock,
-                        width: v == null ? undefined : Number(v),
-                      })
-                    }
-                  />
-                </AntdForm.Item>
-              </Col>
-              <Col span={8}>
-                <AntdForm.Item label="Высота" style={{ marginBottom: 0 }}>
-                  <InputNumber
-                    value={spaceBlock.height}
-                    disabled={isLoading}
-                    style={{ width: "100%" }}
-                    min={0}
-                    onChange={v =>
-                      setSpaceBlock({
-                        ...spaceBlock,
-                        height: v == null ? undefined : Number(v),
-                      })
-                    }
-                  />
-                </AntdForm.Item>
-              </Col>
-              <Col span={8}>
-                <AntdForm.Item label="Глубина" style={{ marginBottom: 0 }}>
-                  <InputNumber
-                    value={spaceBlock.depth}
-                    disabled={isLoading}
-                    style={{ width: "100%" }}
-                    min={0}
-                    onChange={v =>
-                      setSpaceBlock({
-                        ...spaceBlock,
-                        depth: v == null ? undefined : Number(v),
-                      })
-                    }
-                  />
-                </AntdForm.Item>
-              </Col>
-            </Row>
+            {showSpaceDimensions || hasSpaceDimensions ? (
+              <Row gutter={8}>
+                <Col span={8}>
+                  <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
+                    <InputNumber
+                      value={spaceBlock.width}
+                      disabled={isLoading}
+                      style={{ width: "100%" }}
+                      min={0}
+                      onChange={v =>
+                        setSpaceBlock({
+                          ...spaceBlock,
+                          width: v == null ? undefined : Number(v),
+                        })
+                      }
+                    />
+                  </AntdForm.Item>
+                </Col>
+                <Col span={8}>
+                  <AntdForm.Item label="Высота" style={{ marginBottom: 0 }}>
+                    <InputNumber
+                      value={spaceBlock.height}
+                      disabled={isLoading}
+                      style={{ width: "100%" }}
+                      min={0}
+                      onChange={v =>
+                        setSpaceBlock({
+                          ...spaceBlock,
+                          height: v == null ? undefined : Number(v),
+                        })
+                      }
+                    />
+                  </AntdForm.Item>
+                </Col>
+                <Col span={8}>
+                  <AntdForm.Item label="Глубина" style={{ marginBottom: 0 }}>
+                    <InputNumber
+                      value={spaceBlock.depth}
+                      disabled={isLoading}
+                      style={{ width: "100%" }}
+                      min={0}
+                      onChange={v =>
+                        setSpaceBlock({
+                          ...spaceBlock,
+                          depth: v == null ? undefined : Number(v),
+                        })
+                      }
+                    />
+                  </AntdForm.Item>
+                </Col>
+              </Row>
+            ) : (
+              <Button disabled={isLoading} onClick={() => setShowSpaceDimensions(true)}>
+                Добавить размеры
+              </Button>
+            )}
           </>
         )}
       </div>

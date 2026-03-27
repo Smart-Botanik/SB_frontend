@@ -57,6 +57,14 @@ export const READ_LOCATIONS_QUERY = gql`
           width
           depth
         }
+        ... on ComponentLocationSpecsAirFilter {
+          product {
+            documentId
+            name
+          }
+          airflowCapacity
+          filterType
+        }
       }
       description
     }
@@ -119,6 +127,14 @@ export const READ_LOCATIONS_ACTIVE_QUERY = gql`
         ... on ComponentLocationSpecsArea {
           width
           depth
+        }
+        ... on ComponentLocationSpecsAirFilter {
+          product {
+            documentId
+            name
+          }
+          airflowCapacity
+          filterType
         }
       }
       description

@@ -108,7 +108,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
 
         {!enclosureBlock ? (
           <Button disabled={isLoading} onClick={ensureEnclosureBlock}>
-            Добавить характеристики
+            Добавить гроубокс / шкаф
           </Button>
         ) : (
           <>

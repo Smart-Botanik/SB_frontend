@@ -285,7 +285,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                         case "indoor_growbox":
                         case "indoor_cabinet":
                         case "indoor_pc_case":
-                          ensureEnclosureBlock();
                           break;
                         case "indoor_room":
                         case "indoor_shelf":
@@ -432,15 +431,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 <AntdForm.Item label="Способ полива">
                   <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
                 </AntdForm.Item>
-                <AntdForm.Item label="Описание">
-                  <Input.TextArea
-                    value={values.description}
-                    onChange={e => setFieldValue("description", e.target.value)}
-                    placeholder="Заметки о помещении"
-                    rows={3}
-                    disabled={isLoading}
-                  />
-                </AntdForm.Item>
                 <AntdForm.Item label="Мест для растений">
                   <InputNumber
                     value={values.capacity}
@@ -448,6 +438,15 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     placeholder="Например: 4"
                     min={0}
                     style={{ width: "100%" }}
+                    disabled={isLoading}
+                  />
+                </AntdForm.Item>
+                <AntdForm.Item label="Описание">
+                  <Input.TextArea
+                    value={values.description}
+                    onChange={e => setFieldValue("description", e.target.value)}
+                    placeholder="Заметки о помещении"
+                    rows={3}
                     disabled={isLoading}
                   />
                 </AntdForm.Item>

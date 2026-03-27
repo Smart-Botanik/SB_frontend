@@ -1,39 +1,53 @@
 import { gql } from "graphql-request";
 
 export const READ_PRODUCTS_QUERY = gql`
-  query ReadProductsQuery($pagination: PaginationArg, $filters: ProductFiltersInput) {
-    products_connection(pagination: $pagination, filters: $filters) {
-      nodes {
+  query ReadProductsQuery(
+    $limit: Int
+    $offset: Int
+    $query: String
+    $category: String
+    $brandId: ID
+  ) {
+    products(
+      limit: $limit
+      offset: $offset
+      query: $query
+      category: $category
+      brandId: $brandId
+    ) {
+      items {
+        id
         name
+        category
         avatar {
           url
         }
         brand {
+          id
           name
-          documentId
+          category
+          avatar {
+            url
+          }
         }
-        category
-        documentId
       }
-      pageInfo {
-        total
-        page
-        pageSize
-        pageCount
-      }
+      total
     }
   }
 `;
 
 export const READ_PRODUCT_QUERY = gql`
-  query ReadProductQuery($documentId: ID!) {
-    product(documentId: $documentId) {
-      documentId
+  query ReadProductQuery($id: ID!) {
+    product(id: $id) {
+      id
       name
       category
+      avatar {
+        url
+      }
       brand {
+        id
         name
-        documentId
         category
         avatar {
           url

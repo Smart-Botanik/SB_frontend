@@ -1,18 +1,13 @@
 import axios from "axios";
 
-import type {
-  IHttpTransport,
-  IHttpTransportOptions,
-} from "../interfaces/common";
-import type {
-  AxiosInstance,
-  AxiosRequestConfig,
-  InternalAxiosRequestConfig,
-} from "axios";
-
+import type { IHttpTransport, IHttpTransportOptions } from "../interfaces/common";
+import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
+import { BACKEND_URL } from "@/core/constants/common";
 
 export class HttpTransport implements IHttpTransport {
-  private readonly _client: AxiosInstance = axios.create();
+  private readonly _client: AxiosInstance = axios.create({
+    baseURL: `http://${BACKEND_URL}`,
+  });
 
   async makeRequest<R>(config: AxiosRequestConfig): Promise<R> {
     const { data: responseData } = await this._client(config);
@@ -20,10 +15,7 @@ export class HttpTransport implements IHttpTransport {
     return responseData;
   }
 
-  async delete<R = any>(
-    url: string,
-    config?: IHttpTransportOptions
-  ): Promise<R> {
+  async delete<R = any>(url: string, config?: IHttpTransportOptions): Promise<R> {
     const { data: responseData } = await this._client.delete(url, config);
 
     return responseData;
@@ -66,9 +58,7 @@ export class HttpTransport implements IHttpTransport {
   }
 
   requestMiddleware(
-    onFulfilled?: (
-      value: InternalAxiosRequestConfig
-    ) => InternalAxiosRequestConfig,
+    onFulfilled?: (value: InternalAxiosRequestConfig) => InternalAxiosRequestConfig,
     onRejected?: (error: any) => any
   ): void {
     this._client.interceptors.request.use(onFulfilled, onRejected);
@@ -78,7 +68,7 @@ export class HttpTransport implements IHttpTransport {
     onFulfilled: (value: R) => Promise<R>,
     onRejected: (error: any, retry?: boolean) => any
   ): void {
-    this._client.interceptors.response.use((resp) => {
+    this._client.interceptors.response.use(resp => {
       return {
         ...resp,
         data: onFulfilled(resp.data),

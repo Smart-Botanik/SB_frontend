@@ -45,11 +45,24 @@ export const createPrepareBaseQuery = (
         e?.message === "UnauthorizedException"
     );
 
-    // 2. Проверяем, является ли ошибка 401
-    if ((result.error && result.error.status === 401) || hasUnauthenticatedGqlError) {
-      console.log("Got 401, logging out...");
+    const hasForbiddenGqlError = !!gqlErrors?.some(
+      e =>
+        e?.extensions?.code === "FORBIDDEN" ||
+        e?.extensions?.code === "UNAUTHORIZED" ||
+        e?.message === "FORBIDDEN" ||
+        e?.message === "Access denied" ||
+        e?.message === "Access denied. You don't have permission"
+    );
 
-      // 3. Если 401, диспетчеризируем действие выхода из системы
+    // 2. Проверяем, является ли ошибка 401 или 403
+    if (
+      (result.error && (result.error.status === 401 || result.error.status === 403)) ||
+      hasUnauthenticatedGqlError ||
+      hasForbiddenGqlError
+    ) {
+      console.log("Got authorization error (401/403), logging out...");
+
+      // 3. Если 401 или 403, диспетчеризируем действие выхода из системы
       // Это очистит токен в Redux и может перенаправить пользователя на страницу входа
       // api.dispatch(loggedOut());
       authTransport.logout();

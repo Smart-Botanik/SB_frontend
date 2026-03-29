@@ -7,10 +7,8 @@ export const mapDiaryToFormValues = ({
   locations,
   title,
   description,
-  id,
 }: Partial<IDiary>): ICreateDiaryForm => ({
   locations,
-  plantId: id,
   title,
   description,
 });

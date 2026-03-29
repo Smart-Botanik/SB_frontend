@@ -7,8 +7,8 @@ import type {
   ILoginForm,
 } from "@/interfaces";
 
-const REGISTRATION_URL = "/api/auth/local/register";
-const LOGIN_URL = "/api/auth/local";
+const REGISTRATION_URL = "/auth/register";
+const LOGIN_URL = "/auth/login";
 const EDIT_USER_URL = "/api/users/me";
 
 export const userService = {

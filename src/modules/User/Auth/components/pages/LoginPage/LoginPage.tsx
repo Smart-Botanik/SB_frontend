@@ -148,7 +148,7 @@ export const LoginPage: React.FC<ILoginPageProps> = ({
                     <Form.Item name="repeatedPassword" rules={[requredFieldRule]}>
                       <Input.Password
                         prefix={<LockOutlined className={"prefixIcon"} />}
-                        placeholder="Пароль"
+                        placeholder="Повторите пароль"
                       />
                     </Form.Item>
                     {registrationErrorMessage && (

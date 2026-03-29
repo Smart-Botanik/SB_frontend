@@ -1,5 +1,5 @@
 import { Provider } from "react-redux";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import { ConfigProvider, App as AntdApp } from "antd";
 import { PersistGate } from "redux-persist/integration/react";
@@ -48,7 +48,8 @@ function App() {
               <Router>
                 <Routes>
                   <Route path={routePatterns.index} element={<NavigateToDiariesPage />} />
-                  <Route path={routePatterns.auth} element={<LoginPageContainer />} />
+                  <Route path="/auth" element={<Navigate to="/auth/authorization" replace />} />
+                  <Route path="/auth/:formType?" element={<LoginPageContainer />} />
 
                   <Route element={<PrivateRoute />}>
                     <Route element={<AppLayout />}>

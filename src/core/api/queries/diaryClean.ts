@@ -8,7 +8,7 @@ export const CLEAN_DIARIES_QUERY = gql`
       body
       createdAt
       updatedAt
-      plant {
+      plants {
         id
         name
       }
@@ -24,7 +24,7 @@ export const CLEAN_DIARY_QUERY = gql`
       body
       createdAt
       updatedAt
-      plant {
+      plants {
         id
         name
       }

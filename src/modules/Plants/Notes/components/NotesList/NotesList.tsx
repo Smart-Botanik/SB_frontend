@@ -5,18 +5,19 @@ import { Flex, Pagination } from "antd";
 
 import { useNotes } from "../../hooks";
 
-import { DashedButton } from "@/core/components/molecules";
 
 import { ENotesListView, type TNotesListView } from "./constants";
 import { NotesListDefault } from "./NotesListDefault";
 import { NotesListExtendedTable } from "./NotesListExtendedTable";
-import { NotesListTagTable } from "./NotesListTagTable";
 import {
   NotesListTagFilter,
   type TNotesListTagFilter,
 } from "./NotesListTagFilter";
+import { NotesListTagTable } from "./NotesListTagTable";
 import { NotesListViewSwitcher } from "./NotesListViewSwitcher";
 import { NotesListWateringsTable } from "./NotesListWateringsTable";
+
+import { DashedButton } from "@/core/components/molecules";
 
 interface INotesListProps {
   plantId?: string;

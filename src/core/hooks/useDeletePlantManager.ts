@@ -2,9 +2,10 @@ import { useCallback } from "react";
 
 import { useSelector } from "react-redux";
 
+import { useDispatch } from "./store";
+
 import type { IStoreState } from "@/interfaces/IStore";
 
-import { useDispatch } from "./store";
 import { plantsSlice } from "@/core/store";
 
 export const useDeletePlantManager = () => {

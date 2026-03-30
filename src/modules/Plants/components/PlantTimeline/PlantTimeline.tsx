@@ -3,12 +3,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Button, Tag, Timeline, Typography } from "antd";
 import dayjs from "dayjs";
 
-import {
-  useReadPlantEventsTimelineQuery,
-  useLazyReadPlantEventsTimelineQuery,
-} from "@/core/api";
-import { useAppRouter } from "@/core/hooks";
-import { ETrainingType } from "@/core/enums";
+import { E_TRAINING_LABELS } from "./constants";
+import styles from "./PlantTimeline.module.scss";
+
 import type {
   IPlantEvent,
   IWateringComponent,
@@ -16,8 +13,13 @@ import type {
   ITrainingComponent,
 } from "@/interfaces";
 
-import { E_TRAINING_LABELS } from "./constants";
-import styles from "./PlantTimeline.module.scss";
+import {
+  useReadPlantEventsTimelineQuery,
+  useLazyReadPlantEventsTimelineQuery,
+} from "@/core/api";
+import { ETrainingType } from "@/core/enums";
+import { useAppRouter } from "@/core/hooks";
+
 
 const PAGE_SIZE = 20;
 

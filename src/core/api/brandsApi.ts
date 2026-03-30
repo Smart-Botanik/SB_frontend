@@ -58,7 +58,10 @@ const brandsApi = api.injectEndpoints({
 
         return {
           brands: (response as any).data.brands.items.map((brand: any) => {
-            return brand satisfies IBrand;
+            return {
+              ...brand,
+              avatar: brand.avatar || { url: "" }, // Обрабатываем случай когда avatar = null
+            } satisfies IBrand;
           }),
           pagination: {
             total,

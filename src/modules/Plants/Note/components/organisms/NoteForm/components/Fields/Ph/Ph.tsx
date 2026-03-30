@@ -1,8 +1,10 @@
+import React from "react";
+
+import { useFormikContext } from "formik";
+
 import { NoteField } from "../NoteField";
 
 import PhIcon from "@/assets/diarySetup/ph.svg?react";
-import { useFormikContext } from "formik";
-import React from "react";
 
 interface IPhProps {
   fieldName: string;

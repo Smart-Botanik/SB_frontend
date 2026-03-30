@@ -3,9 +3,9 @@ import XHRAdapter from "@pollyjs/adapter-xhr";
 import { Polly } from "@pollyjs/core";
 import LocalStoragePersister from "@pollyjs/persister-local-storage";
 
+import { tokensMock } from "@/core/api/dev/mocks";
 import { backendUrls } from "@/core/routing/routes";
 
-import { tokensMock } from "@/core/api/dev/mocks";
 
 export const setupDevServer = () => {
   Polly.register(FetchAdapter);

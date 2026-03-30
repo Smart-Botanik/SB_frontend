@@ -1,8 +1,8 @@
 import React from "react";
 
+import smellLevelIconSrc from "@/assets/diarySetup/smell_level.svg";
 import { SetupItem } from "@/core/components/molecules";
 
-import smellLevelIconSrc from "@/assets/diarySetup/smell_level.svg";
 
 const getSmellLevelTitle = (smellLevel: "0" | "1" | "2") => {
   if (smellLevel === "0") {

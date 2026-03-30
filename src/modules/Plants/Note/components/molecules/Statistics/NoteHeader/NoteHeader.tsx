@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 
 import { DeleteOutlined, EditOutlined, EllipsisOutlined } from "@ant-design/icons";
 import { Button, Dropdown, Flex, Typography } from "antd";
-
 import dayjs from "dayjs";
 
 import type { INote } from "@/interfaces";

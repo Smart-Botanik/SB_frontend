@@ -3,9 +3,10 @@ import React from "react";
 import { HistoryOutlined } from "@ant-design/icons";
 import { Tooltip } from "antd";
 
+import { useFillCharacteristics } from "../../../hooks/useFillCharacteristics";
+
 import { DashedButton } from "@/core/components/molecules";
 
-import { useFillCharacteristics } from "../../../hooks/useFillCharacteristics";
 
 interface IAutofillCharacteristicsButtonProps {
   disabled?: boolean;

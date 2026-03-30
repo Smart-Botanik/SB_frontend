@@ -2,9 +2,10 @@ import React from "react";
 
 import { Card, Flex, Typography } from "antd";
 
+import type { IPlantPreview } from "@/interfaces";
+
 import { useReadPlantsQuery } from "@/core/api";
 
-import type { IPlantPreview } from "@/interfaces";
 
 export const PlantsPage: React.FC = () => {
   const { data: plants = [], isLoading } = useReadPlantsQuery();

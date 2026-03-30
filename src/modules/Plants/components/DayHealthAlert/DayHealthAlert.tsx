@@ -2,13 +2,14 @@ import React, { useCallback } from "react";
 
 import { Alert, Button } from "antd";
 
-import { useUpdatePlantEventMutation } from "@/core/api";
+import styles from "./DayHealthAlert.module.scss";
+
 import type { IPlantEvent, IHealthComponent } from "@/interfaces";
 
+import { useUpdatePlantEventMutation } from "@/core/api";
 import { HEALTH_ISSUE_CATEGORY_OPTIONS } from "@/modules/Plants/forms/HealthEventForm/constants";
 import { HEALTH_SEVERITY_OPTIONS } from "@/modules/Plants/forms/HealthEventForm/constants";
 
-import styles from "./DayHealthAlert.module.scss";
 
 interface DayHealthAlertProps {
   healthEvents: IPlantEvent[];

@@ -1,8 +1,10 @@
 import React, { useCallback, useMemo } from "react";
 
-import { useEditPlant } from "@/core/hooks";
 import { PlantForm } from "../../../forms/PlantForm/PlantForm";
+
 import type { ICreatePlantForm } from "@/interfaces";
+
+import { useEditPlant } from "@/core/hooks";
 
 export const EditPlantPage: React.FC = () => {
   const { plant, editPlant, isLoading, isSaving } = useEditPlant();

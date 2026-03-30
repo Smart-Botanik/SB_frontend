@@ -2,12 +2,6 @@ import React, { useCallback, useMemo } from "react";
 
 import { Flex, Form as AntdForm, Image, Input, Select, Typography } from "antd";
 import { Field, Form, Formik } from "formik";
-import type { Dayjs } from "dayjs";
-
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import { ETrainingType } from "@/core/enums";
-import type { ITrainingComponent } from "@/interfaces";
-import { useGetTagsByCategoryQuery } from "@/core/api";
 
 import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
@@ -15,6 +9,14 @@ import {
   trainingIconsMap,
   trainingLabels,
 } from "../../Note/components/organisms/NoteForm/components/Fields/TechniquesRadio";
+
+import type { ITrainingComponent } from "@/interfaces";
+import type { Dayjs } from "dayjs";
+
+import { useGetTagsByCategoryQuery } from "@/core/api";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import { ETrainingType } from "@/core/enums";
+
 
 export interface ITrainingEventFormValues {
   technique?: ETrainingType;

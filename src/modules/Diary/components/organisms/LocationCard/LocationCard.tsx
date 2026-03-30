@@ -3,6 +3,7 @@ import React, { useCallback, useMemo } from "react";
 import { Card, Flex, Typography } from "antd";
 
 import type { ILocation, IPlantPreview } from "@/interfaces";
+
 import { PlantUnitCard } from "@/modules/Diary/components";
 
 interface LocationCardProps {

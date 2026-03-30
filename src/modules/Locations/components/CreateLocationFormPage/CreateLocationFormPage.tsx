@@ -2,9 +2,10 @@ import React, { useCallback } from "react";
 
 import { useNavigate } from "react-router-dom";
 
+import { LocationForm, type ILocationFormValues } from "../LocationForm";
+
 import { useCreateLocationMutation } from "@/core/api";
 import { routes } from "@/core/routing/routes";
-import { LocationForm, type ILocationFormValues } from "../LocationForm";
 
 export const CreateLocationFormPage: React.FC = () => {
   const navigate = useNavigate();

@@ -1,12 +1,18 @@
 import React, { useCallback, useMemo } from "react";
 
 import type { Dayjs } from "dayjs";
+
 import dayjs from "dayjs";
 import "dayjs/locale/ru";
-import { Button, Calendar, DatePicker, Spin } from "antd";
 import { ExclamationCircleFilled, LeftOutlined, RightOutlined } from "@ant-design/icons";
+import { Button, Calendar, DatePicker, Spin } from "antd";
 import classNames from "classnames";
 
+import { PhaseDisplay } from "../PhaseDisplay/PhaseDisplay";
+
+import styles from "./PlantCalendar.module.scss";
+
+import type { EPeriod } from "@/core/enums";
 import type {
   IPlantEvent,
   IWateringComponent,
@@ -15,12 +21,9 @@ import type {
   IHealthComponent,
   EHealthSeverity,
 } from "@/interfaces";
-import type { EPeriod } from "@/core/enums";
-import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
-import { EPlantPeriod } from "@/core/enums";
-import { PhaseDisplay } from "../PhaseDisplay/PhaseDisplay";
 
-import styles from "./PlantCalendar.module.scss";
+import { EPlantPeriod } from "@/core/enums";
+import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
 
 const getDayOrder = (
   date: Dayjs,

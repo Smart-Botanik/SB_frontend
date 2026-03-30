@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { NavLink } from "react-router-dom";
 
@@ -10,9 +10,11 @@ import dayjs from "dayjs";
 import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
+import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { useAppRouter } from "@/core/hooks";
-import { routes } from "@/core/routing/routes";
 import { useDiaries } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
+import { ProductsModal } from "@/modules/Modals/organisms/ProductsModal/ProductsModal";
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
@@ -36,6 +38,7 @@ const DiariesLoading: React.FC = () => {
 export const DiariesPage = () => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
+  const [productModalOpen, setProductModalOpen] = useState(true); // Для тестирования - открываем сразу
 
   return (
     <div>
@@ -101,6 +104,22 @@ export const DiariesPage = () => {
           />
         </Flex>
       </div>
+
+      {/* Тестовая модалка для проверки интеграции с NestJS backend */}
+      <ProductsModal
+        open={productModalOpen}
+        title="Выбор продукта (тест BK-1-frontend.1)"
+        brandCategory={EBrandCategory.BREADER}
+        productCategory={EProductCategory.SEED}
+        onSelect={product => {
+          console.log("Выбран продукт:", product);
+          setProductModalOpen(false);
+        }}
+        onCancel={() => {
+          console.log("Закрытие модалки");
+          setProductModalOpen(false);
+        }}
+      />
     </div>
   );
 };

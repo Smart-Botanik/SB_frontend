@@ -6,10 +6,10 @@ import type {
 } from "../IApi";
 import type { IFileDto } from "../IFileDto";
 import type { IPhoto, IPhotoDto } from "../IPhoto";
-import type { ITemperatureRecord } from "../Records";
 import type { ITag } from "../ITag";
-import type { EPeriod, ETemperatureUnit, ETrainingType } from "@/core/enums";
+import type { ITemperatureRecord } from "../Records";
 import type { IWateringItem, IWateringItemDto } from "./IWatering";
+import type { EPeriod, ETemperatureUnit, ETrainingType } from "@/core/enums";
 
 export interface INote {
   id: string;

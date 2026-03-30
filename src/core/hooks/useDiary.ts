@@ -1,9 +1,10 @@
 import { skipToken } from "@reduxjs/toolkit/query";
 
-import { useCleanDiaryQuery } from "@/core/api";
 
 import type { IDiary } from "@/interfaces";
 import type { Diary } from "@growing/contracts";
+
+import { useCleanDiaryQuery } from "@/core/api";
 
 export const useDiary = (diaryId?: string) => {
   const { data, isLoading } = useCleanDiaryQuery(diaryId ? { id: diaryId } : (skipToken as any));

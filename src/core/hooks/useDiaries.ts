@@ -1,9 +1,10 @@
 import { useState } from "react";
 
-import { useCleanDiariesQuery } from "@/core/api";
 
 import type { IDiaryPreview } from "@/interfaces";
 import type { Diary } from "@growing/contracts";
+
+import { useCleanDiariesQuery } from "@/core/api";
 
 const PAGE_SIZE = 5;
 const DEFAULT_PAGE = 1;

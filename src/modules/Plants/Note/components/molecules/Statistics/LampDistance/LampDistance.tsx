@@ -1,8 +1,7 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
-
 import lampDistanceIconSrc from "@/assets/diarySetup/lamp_distance.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { ELengthUnit } from "@/core/enums";
 import { useLengthUnit } from "@/core/hooks";
 

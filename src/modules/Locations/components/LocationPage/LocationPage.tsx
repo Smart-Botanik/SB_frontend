@@ -1,12 +1,10 @@
 import React, { useMemo } from "react";
 
-import { EditOutlined, LeftOutlined } from "@ant-design/icons";
-import { Button, Card, Flex, Tag, Typography } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { useReadLocationsQuery } from "@/core/api";
-import { routes } from "@/core/routing/routes";
-import { findDynamicZoneBlock } from "@/core/utils";
+import { EditOutlined, LeftOutlined } from "@ant-design/icons";
+import { Button, Card, Flex, Tag, Typography } from "antd";
+
 import type {
   ELocationStatus,
   ELocationType,
@@ -14,6 +12,10 @@ import type {
   IEquipmentLamp,
   ILocationSpecsLighting,
 } from "@/interfaces";
+
+import { useReadLocationsQuery } from "@/core/api";
+import { routes } from "@/core/routing/routes";
+import { findDynamicZoneBlock } from "@/core/utils";
 
 const TYPE_LABELS: Record<ELocationType, string> = {
   indoor: "В помещении",

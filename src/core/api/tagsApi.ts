@@ -1,5 +1,6 @@
-import { READ_TAGS_QUERY, READ_TAGS_BY_CATEGORY_QUERY } from "./queries/tags";
 import { omit } from "../utils";
+
+import { READ_TAGS_QUERY, READ_TAGS_BY_CATEGORY_QUERY } from "./queries/tags";
 
 import type { ITag, TReadTagsResponseDto } from "@/interfaces";
 

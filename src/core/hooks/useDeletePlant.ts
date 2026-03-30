@@ -1,7 +1,8 @@
 import { useCallback } from "react";
 
-import { useDeletePlantMutation } from "@/core/api";
 import { useParams } from "react-router-dom";
+
+import { useDeletePlantMutation } from "@/core/api";
 
 export const useDeletePlant = () => {
   const { diaryId } = useParams<{ diaryId: string }>();

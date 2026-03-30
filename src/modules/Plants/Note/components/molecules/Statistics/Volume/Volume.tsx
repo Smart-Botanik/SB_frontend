@@ -1,10 +1,10 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
 
 import type { IVolumeRecord } from "@/interfaces";
 
 import wateringVolumeIconSrc from "@/assets/diarySetup/watering_volume.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { EVolumeUnit } from "@/core/enums";
 import { useVolumeUnit } from "@/core/hooks";
 import { transformVolume } from "@/core/utils";

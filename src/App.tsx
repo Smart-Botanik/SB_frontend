@@ -5,9 +5,8 @@ import { ConfigProvider, App as AntdApp } from "antd";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/core/components";
-import { persistor, store } from "@/core/store";
 import { routePatterns } from "@/core/routing/routes";
-
+import { persistor, store } from "@/core/store";
 import {
   CreateDiaryForm,
   DiaryPage,

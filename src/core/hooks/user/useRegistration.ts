@@ -5,9 +5,9 @@ import { useDispatch } from "../store/useDispatch";
 
 import type { IRegistrationForm } from "@/interfaces";
 
+import { authTransport } from "@/core/api/authTransport";
 import { useRegisterMutation } from "@/core/api/userApi";
 import { ELoadingState } from "@/core/enums";
-import { authTransport } from "@/core/api/authTransport";
 import { userSlice } from "@/core/store/userSlice";
 
 export const useRegistration = () => {

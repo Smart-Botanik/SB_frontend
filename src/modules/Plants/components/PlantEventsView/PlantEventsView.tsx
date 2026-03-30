@@ -2,9 +2,9 @@ import React from "react";
 
 import { Tabs } from "antd";
 
-import { PlantCalendarContainer } from "@/modules/Plants/containers";
 import { useFeatureFlag } from "@/core/hooks";
 import { PlantTimeline } from "@/modules/Plants/components/PlantTimeline";
+import { PlantCalendarContainer } from "@/modules/Plants/containers";
 
 interface PlantEventsViewProps {
   diaryId: string;

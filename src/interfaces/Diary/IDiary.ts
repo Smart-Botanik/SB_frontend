@@ -1,7 +1,7 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
 import type { IMediaSrc } from "../IApi";
-import type { ILocation, ILocationDto } from "../Locations/ILocation";
 import type { IProduct } from "../IProduct";
+import type { ILocation, ILocationDto } from "../Locations/ILocation";
 
 export interface IDiary {
   id: string;

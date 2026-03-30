@@ -12,8 +12,8 @@ import styles from "./DiaryForm.module.scss";
 
 import type { ICreateDiaryForm, IDiary, ILocation } from "@/interfaces";
 
-import { Input } from "@/core/components";
 import { useReadActiveLocationsQuery } from "@/core/api";
+import { Input } from "@/core/components";
 import { useFeatureFlag } from "@/core/hooks";
 import { mapDiaryToFormValues } from "@/core/utils";
 

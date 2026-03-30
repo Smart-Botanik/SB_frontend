@@ -1,15 +1,18 @@
 import React from "react";
 
+import { Flex, Table } from "antd";
 import dayjs from "dayjs";
 
-import { Flex, Table } from "antd";
+import type { IWateringItem } from "@/interfaces/Notes";
+
+import type { INote } from "@/interfaces";
 import type { ColumnsType } from "antd/es/table";
 
 import { PeriodTag } from "@/core/components/atoms";
 import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
-import type { INote } from "@/interfaces";
-import type { IWateringItem } from "@/interfaces/Notes";
+
+
 
 type TWateringRow = {
   id: string;

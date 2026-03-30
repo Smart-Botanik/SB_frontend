@@ -4,8 +4,9 @@ import { useParams } from "react-router-dom";
 
 import { PlantForm } from "../PlantForm";
 
-import { useAppRouter, useCreatePlant } from "@/core/hooks";
 import type { ICreatePlantForm } from "@/interfaces";
+
+import { useAppRouter, useCreatePlant } from "@/core/hooks";
 
 export const CreatePlantForm: React.FC = () => {
   const { diaryId } = useParams();

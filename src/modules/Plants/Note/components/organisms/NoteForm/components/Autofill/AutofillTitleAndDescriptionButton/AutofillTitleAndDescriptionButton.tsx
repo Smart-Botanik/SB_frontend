@@ -3,9 +3,10 @@ import React from "react";
 import { HistoryOutlined } from "@ant-design/icons";
 import { Tooltip } from "antd";
 
+import { useFillTitleAndDescription } from "../../../hooks/useFillTitleAndDescription";
+
 import { DashedButton } from "@/core/components/molecules";
 
-import { useFillTitleAndDescription } from "../../../hooks/useFillTitleAndDescription";
 
 interface IAutofillTitleAndDescriptionButtonProps {
   disabled?: boolean;

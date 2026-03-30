@@ -9,7 +9,6 @@ import {
 import { Flex, Radio } from "antd";
 
 import { ENotesListView, notesListViewLabels, type TNotesListView } from "./constants";
-
 import styles from "./NotesListViewSwitcher.module.scss";
 
 interface INotesListViewSwitcherProps {

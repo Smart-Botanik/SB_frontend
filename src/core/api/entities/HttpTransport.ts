@@ -2,6 +2,7 @@ import axios from "axios";
 
 import type { IHttpTransport, IHttpTransportOptions } from "../interfaces/common";
 import type { AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
+
 import { BACKEND_URL } from "@/core/constants/common";
 
 export class HttpTransport implements IHttpTransport {

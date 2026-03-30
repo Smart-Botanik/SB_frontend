@@ -2,9 +2,10 @@ import React, { useMemo } from "react";
 
 import { Field, type FieldProps } from "formik";
 
+import { HorizontalSelect } from "../HorizontalSelect";
+
 import styles from "./EnvironmentTypeSelect.module.scss";
 
-import { HorizontalSelect } from "../HorizontalSelect";
 
 import type { ELocationSubType, ELocationType } from "@/interfaces";
 

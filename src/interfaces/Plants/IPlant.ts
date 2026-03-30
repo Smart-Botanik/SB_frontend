@@ -1,9 +1,9 @@
-import type { IGraphQLResponse, IPagination } from "../IApi";
 import type { IBatch, IBatchDto } from "../Batch/IBatch";
-import type { ILocation } from "../Locations/ILocation";
+import type { IGraphQLResponse, IPagination } from "../IApi";
 import type { IProduct, IProductDto } from "../IProduct";
-import type { EPeriod, EPotType } from "@/core/enums";
+import type { ILocation } from "../Locations/ILocation";
 import type { EPlantPhase } from "../PlantEvents/IPlantEvent";
+import type { EPeriod, EPotType } from "@/core/enums";
 
 export interface IPlant {
   id: string;

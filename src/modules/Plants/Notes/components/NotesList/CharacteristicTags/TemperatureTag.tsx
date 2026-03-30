@@ -1,7 +1,10 @@
 import React from "react";
+
 import { Tag } from "antd";
-import type { ITemperatureRecord } from "@/interfaces/Records";
+
 import styles from "./CharacteristicTags.module.scss";
+
+import type { ITemperatureRecord } from "@/interfaces/Records";
 
 interface ITemperatureTagProps {
   value: ITemperatureRecord;

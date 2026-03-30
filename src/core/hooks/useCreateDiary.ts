@@ -1,9 +1,10 @@
 import { useCallback } from "react";
 
+import { useAppRouter } from "./ui";
+
 import type { ICreateDiaryForm } from "@/interfaces";
 
 import { useCleanCreateDiaryMutation } from "@/core/api";
-import { useAppRouter } from "./ui";
 
 export const useCreateDiary = () => {
   const [createDiary, { isLoading: isCreatingDiary, isError: isDiaryError }] =

@@ -1,4 +1,9 @@
 import { cleanUpObject, omit } from "../utils";
+import {
+  mapPlantDtoToPlant,
+  mapPlantFormToDto,
+  mapPlantPreviewDtoToPlantPreview,
+} from "../utils/plantMappingUtils";
 
 import { api } from "./api";
 import {
@@ -24,11 +29,6 @@ import type {
   TReadPlantsResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
-import {
-  mapPlantDtoToPlant,
-  mapPlantFormToDto,
-  mapPlantPreviewDtoToPlantPreview,
-} from "../utils/plantMappingUtils";
 
 export const plantsApi = api.injectEndpoints({
   endpoints: build => ({

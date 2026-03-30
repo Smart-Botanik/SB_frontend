@@ -1,4 +1,5 @@
 import { api } from "./api";
+import { authTransport } from "./authTransport";
 import { UPDATE_USER_MUTATION } from "./queries/user";
 
 import type {
@@ -10,7 +11,6 @@ import type {
   TUserCreateRequestDto,
 } from "@/interfaces";
 
-import { authTransport } from "./authTransport";
 
 export const userApi = api.injectEndpoints({
   endpoints: builder => ({

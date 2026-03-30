@@ -2,11 +2,11 @@ import React from "react";
 
 import { Tooltip } from "antd";
 
-import { InfoItem } from "@/core/components/molecules";
 
 import GreenHouseIcon from "@/assets/greenhouse.svg?react";
 import IndoorIcon from "@/assets/indoor.svg?react";
 import OutdoorIcon from "@/assets/outdoor.svg?react";
+import { InfoItem } from "@/core/components/molecules";
 import { ERoomType } from "@/core/enums";
 
 const roomTypeIcons = {

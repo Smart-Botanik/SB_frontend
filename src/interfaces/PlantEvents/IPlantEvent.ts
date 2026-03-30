@@ -1,8 +1,8 @@
-import type { ETrainingType } from "@/core/enums";
 import type { INutrientItem } from "../INutrient";
 import type { IPhoto } from "../IPhoto";
-import type { ITemperatureRecord } from "../Records";
 import type { ISolution } from "../Notes/IWatering";
+import type { ITemperatureRecord } from "../Records";
+import type { ETrainingType } from "@/core/enums";
 
 /** Тип события растения (соответствует enum в schema plant-event) */
 export type EPlantEventType =

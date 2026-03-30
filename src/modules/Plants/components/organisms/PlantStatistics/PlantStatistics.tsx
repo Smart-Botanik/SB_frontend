@@ -15,9 +15,9 @@ import { DashedButton } from "@/core/components/molecules";
 import { periodTranslations } from "@/core/constants";
 import { EPeriod, EPotType } from "@/core/enums";
 import { useAppRouter, useDispatch } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
 import { plantsSlice } from "@/core/store";
 import { PlantItem } from "@/modules/Diary/components";
-import { routes } from "@/core/routing/routes";
 
 interface IPlantStatisticsProps {
   plant: IPlant;

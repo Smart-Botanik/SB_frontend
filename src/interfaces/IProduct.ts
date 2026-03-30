@@ -1,6 +1,6 @@
 import type { IPagination, IGraphQLResponse } from "./IApi";
-import type { IBrand, IBrandDto } from "./IBrand";
 import type { IMediaSrc } from "./IApi";
+import type { IBrand, IBrandDto } from "./IBrand";
 import type { EProductCategory } from "@/core/enums";
 
 export interface IProduct {

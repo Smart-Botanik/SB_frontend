@@ -2,9 +2,10 @@ import React, { useCallback } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
+import { LocationForm, type ILocationFormValues } from "../LocationForm";
+
 import { useReadLocationsQuery, useUpdateLocationMutation } from "@/core/api";
 import { routes } from "@/core/routing/routes";
-import { LocationForm, type ILocationFormValues } from "../LocationForm";
 
 export const EditLocationFormPage: React.FC = () => {
   const { locationId } = useParams();

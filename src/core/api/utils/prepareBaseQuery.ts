@@ -1,9 +1,10 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
-import { backendUrls } from "@/core/routing/routes";
 import { authTransport } from "../authTransport";
 
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
+
+import { backendUrls } from "@/core/routing/routes";
 
 const createBaseQuery = (baseUrl: string) =>
   fetchBaseQuery({

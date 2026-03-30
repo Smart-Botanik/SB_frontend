@@ -14,11 +14,12 @@ import {
 import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Typography } from "antd";
 import { Field, Form, Formik, useFormikContext } from "formik";
 
+import { LampFormModal } from "./LampFormModal";
+import { LocationSpecsEnsureBlocks } from "./LocationSpecsEnsureBlocks";
+
+import type { EWateringType } from "@/core/enums";
 import type { ILocation } from "@/interfaces";
 import type { IProduct } from "@/interfaces";
-import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
-import { EnvironmentTypeSelect, RoomTypeSelect } from "@/core/components";
-import type { EWateringType } from "@/core/enums";
 import type {
   ELocationStatus,
   ELocationSubType,
@@ -32,12 +33,12 @@ import type {
 } from "@/interfaces";
 
 import LampIcon from "@/assets/led_lamp.svg?react";
+import { EnvironmentTypeSelect, RoomTypeSelect } from "@/core/components";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
-import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
+import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
 import { WateringTypeSelect } from "@/modules/Diary/components/molecules/WateringTypeSelect";
+import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 
-import { LampFormModal } from "./LampFormModal";
-import { LocationSpecsEnsureBlocks } from "./LocationSpecsEnsureBlocks";
 
 export interface ILocationFormValues {
   name: string;

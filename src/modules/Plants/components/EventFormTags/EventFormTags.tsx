@@ -2,9 +2,10 @@ import React from "react";
 
 import { Divider, Flex, Tag } from "antd";
 
+import styles from "./EventFormTags.module.scss";
+
 import { useGetTagsByCategoryQuery, type TTagCategory } from "@/core/api";
 
-import styles from "./EventFormTags.module.scss";
 
 export type TReactiveTagColor = "blue" | "purple";
 

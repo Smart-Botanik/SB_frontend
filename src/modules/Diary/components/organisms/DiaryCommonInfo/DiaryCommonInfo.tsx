@@ -3,9 +3,10 @@ import React from "react";
 import { Typography, Divider } from "antd";
 import { Formik } from "formik";
 
+import styles from "./DiaryCommonInfo.module.scss";
+
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
-import styles from "./DiaryCommonInfo.module.scss";
 
 export const DiaryCommonInfo: React.FC = () => {
   const { diaryPage } = useGetDiaryPage();

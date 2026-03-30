@@ -4,11 +4,12 @@ import { Flex, Modal } from "antd";
 
 import { NoteDescription } from "../NoteDescription";
 import { NoteHeader } from "../NoteHeader";
-import { NotePhotosGrid } from "./NotePhotosGrid";
 import { NoteStatisticsSection } from "../NoteStatisticsSection";
 import { NoteTagsSection } from "../NoteTagsSection";
 import { NoteTechniquesSection } from "../NoteTechniquesSection";
 import { NoteWateringSection } from "../NoteWateringSection";
+
+import { NotePhotosGrid } from "./NotePhotosGrid";
 
 import type { INote } from "@/interfaces";
 

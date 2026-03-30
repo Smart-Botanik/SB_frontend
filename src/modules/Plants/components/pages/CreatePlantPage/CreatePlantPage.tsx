@@ -2,10 +2,12 @@ import React, { useCallback } from "react";
 
 import { useParams, useNavigate } from "react-router-dom";
 
+import { PlantForm } from "../../../forms/PlantForm/PlantForm";
+
+import type { ICreatePlantForm } from "@/interfaces";
+
 import { useCreatePlant } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
-import { PlantForm } from "../../../forms/PlantForm/PlantForm";
-import type { ICreatePlantForm } from "@/interfaces";
 
 export const CreatePlantPage: React.FC = () => {
   const { diaryId } = useParams();

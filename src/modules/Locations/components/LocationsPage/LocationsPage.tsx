@@ -31,7 +31,7 @@ export const LocationsPage: React.FC = () => {
   const handleDelete = async (record: ILocation) => {
     try {
       setDeletingId(record.id);
-      await deleteLocation({ documentId: record.id }).unwrap();
+      await deleteLocation({ id: record.id }).unwrap();
       message.success("Локация удалена");
     } catch (err: unknown) {
       const msg =

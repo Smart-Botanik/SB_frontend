@@ -4,15 +4,18 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { LocationForm, type ILocationFormValues } from "../LocationForm";
 
-import { useReadLocationsQuery, useUpdateLocationMutation } from "@/core/api";
+import { useReadLocationQuery, useUpdateLocationMutation } from "@/core/api";
+import { mapFormSpecsToNestSpecBlocks } from "@/core/utils/locationMappingUtils";
 import { routes } from "@/core/routing/routes";
 
 export const EditLocationFormPage: React.FC = () => {
   const { locationId } = useParams();
   const navigate = useNavigate();
 
-  const { data: locations = [] } = useReadLocationsQuery();
-  const location = locations.find(l => l.id === locationId) ?? null;
+  const { data: location = null, isLoading: isLoadingLocation } = useReadLocationQuery(
+    { id: locationId ?? "" },
+    { skip: !locationId }
+  );
 
   const [updateLocation, { isLoading: isUpdating }] = useUpdateLocationMutation();
 
@@ -20,22 +23,39 @@ export const EditLocationFormPage: React.FC = () => {
     async (values: ILocationFormValues) => {
       if (!locationId) return;
 
+      const specBlocks = mapFormSpecsToNestSpecBlocks(values.specs);
+
       await updateLocation({
-        documentId: locationId,
-        name: values.name,
-        status: values.status,
-        type: values.locationType,
-        sub_type: values.locationType ? values.environment : undefined,
-        specs: values.specs,
-        wateringType: values.wateringType,
-        description: values.description,
-        capacity: values.capacity,
+        id: locationId,
+        input: {
+          name: values.name,
+          status: values.status,
+          type: values.locationType ?? null,
+          subType: values.environment ?? null,
+          wateringType: values.wateringType ?? null,
+          description: values.description?.trim() ? values.description.trim() : null,
+          capacity: values.capacity ?? null,
+          occupiedSlots: values.occupiedSlots ?? null,
+          specBlocks,
+        },
       }).unwrap();
 
-      navigate(routes.locations());
+      navigate(routes.location(locationId));
     },
     [locationId, updateLocation, navigate]
   );
+
+  if (!locationId) {
+    return <div style={{ padding: 24 }}>Некорректный адрес</div>;
+  }
+
+  if (isLoadingLocation || !location) {
+    return (
+      <div style={{ padding: 24 }}>
+        {isLoadingLocation ? "Загрузка..." : "Локация не найдена"}
+      </div>
+    );
+  }
 
   return (
     <div style={{ padding: 24 }}>

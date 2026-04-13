@@ -1,151 +1,88 @@
 import { gql } from "graphql-request";
 
+const LOCATION_LIST_FIELDS = `
+  id
+  name
+  status
+  type
+  subType
+  wateringType
+  description
+  capacity
+  occupiedSlots
+`;
+
 export const READ_LOCATIONS_QUERY = gql`
-  query ReadLocationsQuery {
-    locations {
-      documentId
-      name
-      status
-      type
-      environment: sub_type
-      wateringType
-      capacity
-      occupied_slots
-      specs {
-        __typename
-        ... on ComponentLocationSpecsLighting {
-          vegetation_lamps {
-            product {
-              documentId
-              name
-            }
-            type
-            wattage
-            width
-            length
-            thickness
-            count
-          }
-          bloom_lamps {
-            product {
-              documentId
-              name
-            }
-            type
-            wattage
-            width
-            length
-            thickness
-            count
-          }
-        }
-        ... on ComponentLocationSpecsEnclosure {
-          product {
-            documentId
-            name
-          }
-          width
-          height
-          depth
-        }
-        ... on ComponentLocationSpecsSpace {
-          width
-          height
-          depth
-        }
-        ... on ComponentLocationSpecsArea {
-          width
-          depth
-        }
-      }
-      description
+  query ReadLocationsQuery($limit: Int, $offset: Int) {
+    locations(limit: $limit, offset: $offset) {
+      ${LOCATION_LIST_FIELDS}
     }
   }
 `;
 
-export const READ_LOCATIONS_ACTIVE_QUERY = gql`
-  query ReadLocationsActiveQuery($filters: LocationFiltersInput) {
-    locations(filters: $filters) {
-      documentId
-      name
-      status
-      type
-      environment: sub_type
-      wateringType
-      capacity
-      occupied_slots
-      specs {
-        __typename
-        ... on ComponentLocationSpecsLighting {
-          vegetation_lamps {
-            product {
-              documentId
-              name
-            }
-            type
-            wattage
-            width
-            length
-            thickness
-            count
-          }
-          bloom_lamps {
-            product {
-              documentId
-              name
-            }
-            type
-            wattage
-            width
-            length
-            thickness
-            count
-          }
+export const READ_LOCATION_QUERY = gql`
+  query ReadLocationQuery($id: ID!) {
+    location(id: $id) {
+      ${LOCATION_LIST_FIELDS}
+      specBlocks {
+        id
+        position
+        kind
+        lighting {
+          vegetationLamps
+          bloomLamps
         }
-        ... on ComponentLocationSpecsEnclosure {
+        enclosure {
           product {
-            documentId
+            id
             name
           }
           width
           height
           depth
         }
-        ... on ComponentLocationSpecsSpace {
+        space {
           width
           height
           depth
         }
-        ... on ComponentLocationSpecsArea {
+        area {
           width
           depth
         }
       }
-      description
+      plants {
+        id
+        name
+      }
+      diaries {
+        id
+        title
+      }
     }
   }
 `;
 
 export const CREATE_LOCATION_MUTATION = gql`
-  mutation CreateLocationMutation($data: LocationInput!) {
-    createLocation(data: $data) {
-      documentId
+  mutation CreateLocationMutation($input: CreateLocationInput!) {
+    createLocation(input: $input) {
+      id
+      name
     }
   }
 `;
 
 export const UPDATE_LOCATION_MUTATION = gql`
-  mutation UpdateLocationMutation($documentId: ID!, $data: LocationInput!) {
-    updateLocation(documentId: $documentId, data: $data) {
-      documentId
+  mutation UpdateLocationMutation($id: ID!, $input: UpdateLocationInput!) {
+    updateLocation(id: $id, input: $input) {
+      id
+      name
     }
   }
 `;
 
 export const DELETE_LOCATION_MUTATION = gql`
-  mutation DeleteLocationMutation($documentId: ID!) {
-    deleteLocation(documentId: $documentId) {
-      documentId
-    }
+  mutation DeleteLocationMutation($id: ID!) {
+    deleteLocation(id: $id)
   }
 `;

@@ -49,6 +49,7 @@ export interface ILocationFormValues {
   wateringType?: EWateringType;
   description?: string;
   capacity?: number;
+  occupiedSlots?: number;
 }
 
 const RoomTypeSubTypeSync: React.FC = () => {
@@ -91,6 +92,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
     wateringType: location?.wateringType,
     description: location?.description ?? "",
     capacity: location?.capacity,
+    occupiedSlots: location?.occupied_slots,
   };
 
   const [lampEdit, setLampEdit] = useState<{
@@ -447,6 +449,18 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     value={values.capacity}
                     onChange={v => setFieldValue("capacity", v == null ? undefined : Number(v))}
                     placeholder="Например: 4"
+                    min={0}
+                    style={{ width: "100%" }}
+                    disabled={isLoading}
+                  />
+                </AntdForm.Item>
+                <AntdForm.Item label="Занято мест">
+                  <InputNumber
+                    value={values.occupiedSlots}
+                    onChange={v =>
+                      setFieldValue("occupiedSlots", v == null ? undefined : Number(v))
+                    }
+                    placeholder="0"
                     min={0}
                     style={{ width: "100%" }}
                     disabled={isLoading}

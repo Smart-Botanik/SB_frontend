@@ -54,6 +54,12 @@ export interface ILocation {
   occupied_slots?: number;
 }
 
+/** Карточка локации с Nest (связи подгружаются отдельным запросом `readLocation`). */
+export interface ILocationDetail extends ILocation {
+  plantsInLocation?: { id: string; name: string }[];
+  diariesInLocation?: { id: string; title?: string | null }[];
+}
+
 export interface ILocationDto extends Omit<ILocation, "id"> {
   documentId: string;
 }

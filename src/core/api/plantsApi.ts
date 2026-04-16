@@ -1,4 +1,4 @@
-import { cleanUpObject, omit } from "../utils";
+import { cleanUpObject } from "../utils";
 import {
   mapPlantDtoToPlant,
   mapPlantFormToDto,
@@ -30,6 +30,18 @@ import type {
   TUpdatePlantResponseDto,
 } from "@/interfaces";
 
+type TNestPlantsListResponse = {
+  data?: {
+    plants?: Array<{
+      id: string;
+      name: string;
+      diaryId?: string | null;
+      current?: Record<string, unknown> | null;
+      location?: { id: string; name: string } | null;
+    }>;
+  };
+};
+
 export const plantsApi = api.injectEndpoints({
   endpoints: build => ({
     readPlants: build.query<IPlantPreview[], void>({
@@ -41,8 +53,20 @@ export const plantsApi = api.injectEndpoints({
           variables: {},
         },
       }),
-      transformResponse: (response: TReadPlantsResponseDto): IPlantPreview[] =>
-        (response.data?.plants ?? []).map(mapPlantPreviewDtoToPlantPreview),
+      transformResponse: (response: TNestPlantsListResponse): IPlantPreview[] =>
+        (response.data?.plants ?? []).map(plant => ({
+          id: plant.id,
+          title: plant.name,
+          diaryId: plant.diaryId ?? undefined,
+          current: plant.current ?? undefined,
+          current_location: plant.location
+            ? {
+                id: plant.location.id,
+                name: plant.location.name,
+                status: "active",
+              }
+            : undefined,
+        })),
       providesTags: result =>
         result
           ? [

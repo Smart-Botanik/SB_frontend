@@ -16,6 +16,24 @@ const PAGE = 1;
 
 const productsApi = api.injectEndpoints({
   endpoints: build => ({
+    readProductsList: build.query<IProduct[], void>({
+      query: () => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: READ_PRODUCTS_QUERY,
+          variables: {
+            limit: 100,
+            offset: 0,
+            query: null,
+            category: null,
+            brandId: null,
+          },
+        },
+      }),
+      transformResponse: (response: TReadProductsResponseDto): IProduct[] =>
+        response?.data?.products?.items ?? [],
+    }),
     getProductPreview: build.query<TReadProductPreviewResponse, string>({
       query: productId => {
         return {
@@ -93,4 +111,8 @@ const productsApi = api.injectEndpoints({
   }),
 });
 
-export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } = productsApi;
+export const {
+  useReadProductsInfiniteQuery,
+  useReadProductsListQuery,
+  useGetProductPreviewQuery,
+} = productsApi;

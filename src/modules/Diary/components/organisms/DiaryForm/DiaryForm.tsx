@@ -14,7 +14,6 @@ import type { ICreateDiaryForm, IDiary, ILocation } from "@/interfaces";
 
 import { useReadActiveLocationsQuery } from "@/core/api";
 import { Input } from "@/core/components";
-import { useFeatureFlag } from "@/core/hooks";
 import { mapDiaryToFormValues } from "@/core/utils";
 
 interface DiaryFormProps {
@@ -32,7 +31,6 @@ const getDefaultValues = (): ICreateDiaryForm => ({
 });
 
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
-  const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
   const { data: activeLocations = [] } = useReadActiveLocationsQuery();
   const locationOptions = activeLocations.map((loc: ILocation) => ({
@@ -84,32 +82,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   />
                 </AntdForm.Item>
               </div>
-              {extended && (
-                <>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Гроутент: " layout="vertical">
-                      <AddGrowTentBar />
-                    </AntdForm.Item>
-                  </div>
-
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Вентиляторы: " layout="vertical">
-                      <AddVentilationBar />
-                    </AntdForm.Item>
-                  </div>
-
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Фильтр воздуха: " layout="vertical">
-                      <AddAirFilter />
-                    </AntdForm.Item>
-                  </div>
-                </>
-              )}
-              {/* <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Субстрат: " layout="vertical">
-                <AddSubstrateBar fieldName="substrates" disabled={isLoading} />
-              </AntdForm.Item>
-            </div> */}
               <div className={styles.formFieldWrapper}>
                 <AntdForm.Item label="Описание: " layout="vertical">
                   <Field name="description">
@@ -128,18 +100,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   </Field>
                 </AntdForm.Item>
               </div>
-              {/* <Divider /> */}
-              {/* <Field name="photos">
-                {({ field }: FieldProps) => (
-                  <div className={css.formFieldWrapper}>
-                    <PhotoController
-                      onChange={(photos) => setFieldValue("photos", photos)}
-                      photos={field.value}
-                      disabled={isLoading}
-                    />
-                  </div>
-                )}
-              </Field> */}
               <Divider
                 style={{
                   margin: "12px 0",

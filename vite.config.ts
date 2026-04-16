@@ -18,10 +18,6 @@ export default defineConfig({
     css: true,
   },
   server: {
-    fs: {
-      // Исключаем тестовые файлы из файловой системы сервера
-      deny: ["**/*.test.tsx", "**/*.test.ts", "**/*.spec.tsx", "**/*.spec.ts"],
-    },
     proxy: {
       "/api": {
         target: "http://127.0.0.1:1337",

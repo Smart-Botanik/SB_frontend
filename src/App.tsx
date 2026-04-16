@@ -26,6 +26,7 @@ import {
   PlantsPage,
   PlantDayPage,
   PlantPage,
+  PlantNestPage,
 } from "@/modules/Plants/components/pages";
 import { PlantPageLayout } from "@/modules/Plants/components/templates";
 import { CreateNotePage, EditNotePage } from "@/modules/Plants/Note";
@@ -58,6 +59,7 @@ function App() {
                       <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
                       <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
                       <Route path={routePatterns.plants} element={<PlantsPage />} />
+                      <Route path={routePatterns.plantPublic} element={<PlantNestPage />} />
                       <Route path={routePatterns.locations} element={<LocationsPage />} />
                       <Route path={routePatterns.location} element={<LocationPage />} />
                       <Route

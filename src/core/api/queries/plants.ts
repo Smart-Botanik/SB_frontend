@@ -3,18 +3,12 @@ import { gql } from "graphql-request";
 export const READ_PLANTS_QUERY = gql`
   query ReadPlantsQuery {
     plants {
-      documentId
-      title
-      diary {
-        documentId
-      }
-      batch {
-        documentId
-        title
-        code
-      }
-      current_location {
-        documentId
+      id
+      name
+      diaryId
+      current
+      location {
+        id
         name
       }
     }

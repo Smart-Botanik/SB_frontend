@@ -57,6 +57,7 @@ export const diariesApi = apiStrapi.injectEndpoints({
               name: location.name,
               status: "active",
             })) ?? [],
+          plantCount: 0,
         }));
 
         return {

@@ -1,29 +1,17 @@
 import { skipToken } from "@reduxjs/toolkit/query";
 
-
 import type { IDiary } from "@/interfaces";
-import type { Diary } from "@growing/contracts";
 
 import { useCleanDiaryQuery } from "@/core/api";
+import { mapNestDiaryToIDiary } from "@/core/utils/diaryMappingUtils";
 
 export const useDiary = (diaryId?: string) => {
-  const { data, isLoading } = useCleanDiaryQuery(diaryId ? { id: diaryId } : (skipToken as any));
+  const { data, isLoading } = useCleanDiaryQuery(diaryId ? { id: diaryId } : skipToken);
 
-  const mapped: IDiary | undefined = data ? mapCleanDiaryToDiary(data) : undefined;
+  const mapped: IDiary | undefined = data ? mapNestDiaryToIDiary(data) : undefined;
 
   return {
     data: mapped,
     isLoading,
-  };
-};
-
-const mapCleanDiaryToDiary = (diary: Diary): IDiary => {
-  return {
-    id: diary.id,
-    title: diary.title ?? "",
-    createdAt: diary.createdAt,
-    description: diary.body,
-    poster: { url: "" },
-    locations: [],
   };
 };

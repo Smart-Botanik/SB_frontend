@@ -12,6 +12,11 @@ export const CLEAN_DIARIES_QUERY = gql`
         id
         name
       }
+      locations {
+        id
+        name
+        status
+      }
     }
   }
 `;
@@ -27,6 +32,11 @@ export const CLEAN_DIARY_QUERY = gql`
       plants {
         id
         name
+      }
+      locations {
+        id
+        name
+        status
       }
     }
   }

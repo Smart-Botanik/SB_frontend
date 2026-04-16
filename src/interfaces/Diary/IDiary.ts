@@ -21,6 +21,8 @@ export interface IDiaryPreview extends Pick<
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
   locations: ILocation[];
+  /** Число растений в дневнике (Nest `plants` в списке). */
+  plantCount: number;
 }
 
 export interface ICreateDiaryForm extends Partial<

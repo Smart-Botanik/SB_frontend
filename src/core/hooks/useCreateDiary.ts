@@ -13,11 +13,16 @@ export const useCreateDiary = () => {
 
   const handleCreateDiary = useCallback(
     async (diaryForm: ICreateDiaryForm) => {
+      const body = diaryForm.description?.trim() ?? "";
+      if (!body) {
+        return;
+      }
+
       try {
         const diaryData = await createDiary({
           input: {
-            title: diaryForm.title ?? null,
-            body: diaryForm.description ?? "",
+            title: diaryForm.title?.trim() ? diaryForm.title.trim() : undefined,
+            body,
           },
         }).unwrap();
 

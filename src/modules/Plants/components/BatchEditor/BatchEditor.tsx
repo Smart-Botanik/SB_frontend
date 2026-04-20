@@ -1,13 +1,13 @@
 import React, { useCallback, useState } from "react";
 
 import { Checkbox, Flex, Space } from "antd";
-
-import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
 
-import type { IPlant } from "@/interfaces";
 import { BatchPhaseChangeModal } from "../BatchPhaseChange/BatchPhaseChangeModal";
 import { PlantCard } from "../PlantCard/PlantCard";
+
+import type { IPlant } from "@/interfaces";
+import type { Dayjs } from "dayjs";
 
 interface BatchEditorProps {
   /** Растения в Location (Diary) */

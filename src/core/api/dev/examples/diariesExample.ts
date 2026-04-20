@@ -14,6 +14,7 @@ export const generateDiaryPreview = (diary: Partial<IDiaryPreview> = {}) =>
   generateDiaryData({
     id: "diary-id-1",
     locations: [],
+    plantCount: 0,
     ...diary,
   });
 

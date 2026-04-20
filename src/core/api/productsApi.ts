@@ -1,5 +1,3 @@
-import { omit, renameProp } from "../utils";
-
 import { api } from "./api";
 import { READ_PRODUCTS_QUERY, READ_PRODUCT_QUERY } from "./queries/products";
 
@@ -11,7 +9,6 @@ import type {
   IProduct,
   TReadProductPreviewResponseDto,
   TReadProductPreviewResponse,
-  IBrand,
 } from "@/interfaces";
 
 const PAGE_OFFSET = 30;
@@ -19,6 +16,24 @@ const PAGE = 1;
 
 const productsApi = api.injectEndpoints({
   endpoints: build => ({
+    readProductsList: build.query<IProduct[], void>({
+      query: () => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: READ_PRODUCTS_QUERY,
+          variables: {
+            limit: 100,
+            offset: 0,
+            query: null,
+            category: null,
+            brandId: null,
+          },
+        },
+      }),
+      transformResponse: (response: TReadProductsResponseDto): IProduct[] =>
+        response?.data?.products?.items ?? [],
+    }),
     getProductPreview: build.query<TReadProductPreviewResponse, string>({
       query: productId => {
         return {
@@ -27,25 +42,13 @@ const productsApi = api.injectEndpoints({
           body: {
             query: READ_PRODUCT_QUERY,
             variables: {
-              documentId: productId,
+              id: productId,
             },
           },
         };
       },
-      transformResponse: (
-        response: TReadProductPreviewResponseDto
-      ): TReadProductPreviewResponse => {
-        const product: IProduct = {
-          ...omit(response.data.product, "documentId"),
-          id: response.data.product.documentId,
-          brand: {
-            ...omit(response.data.product.brand, "documentId"),
-            id: response.data.product.brand.documentId,
-          },
-        };
-
-        return { data: { product } };
-      },
+      transformResponse: (response: TReadProductPreviewResponseDto): TReadProductPreviewResponse =>
+        response,
     }),
     readProducts: build.infiniteQuery<
       IReadProductsResponse,
@@ -71,49 +74,45 @@ const productsApi = api.injectEndpoints({
           };
         },
       },
-      query: ({ pageParam, queryArg: { category, query, brandId } }) => {
-        // Строим фильтры динамически
-        const filters: {
-          name?: { contains: string };
-          category?: { eq: string };
-          brand?: { documentId: { eq: string } };
-        } = {
-          name: { contains: query },
-          category: { eq: category },
-        };
-
-        // Добавляем фильтр по бренду только если brandId передан и не пустой
-        if (brandId) {
-          filters.brand = {
-            documentId: { eq: brandId },
-          };
-        }
-
-        return {
-          url: "",
-          method: "POST",
-          body: {
-            query: READ_PRODUCTS_QUERY,
-            variables: {
-              pagination: pageParam,
-              filters,
-            },
+      query: ({ pageParam, queryArg: { category, query, brandId } }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: READ_PRODUCTS_QUERY,
+          variables: {
+            limit: pageParam.pageSize,
+            offset: (pageParam.page - 1) * pageParam.pageSize,
+            category,
+            query,
+            brandId: brandId || null,
           },
-        };
-      },
+        },
+      }),
       transformResponse: (response: TReadProductsResponseDto): IReadProductsResponse => {
+        const total = (response as any)?.data?.products?.total ?? 0;
+        const pageSize = PAGE_OFFSET;
+        const page =
+          Math.floor(((response as any)?.data?.products?.items?.length ?? 0) / pageSize) + 1;
+        const pageCount = Math.ceil(total / pageSize);
+
         return {
-          products: response.data.products_connection.nodes.map(product => {
-            return {
-              ...renameProp(product, "documentId", "id"),
-              brand: renameProp(product.brand, "documentId", "id") satisfies IBrand,
-            } satisfies IProduct;
+          products: (response as any).data.products.items.map((product: any) => {
+            return product satisfies IProduct;
           }),
-          pagination: response.data.products_connection.pageInfo,
+          pagination: {
+            total,
+            page,
+            pageSize,
+            pageCount,
+          },
         };
       },
     }),
   }),
 });
 
-export const { useReadProductsInfiniteQuery, useGetProductPreviewQuery } = productsApi;
+export const {
+  useReadProductsInfiniteQuery,
+  useReadProductsListQuery,
+  useGetProductPreviewQuery,
+} = productsApi;

@@ -1,15 +1,15 @@
 import { useCallback } from "react";
 
-import type { ICreateDiaryForm } from "@/interfaces";
-
-import { useUpdateDiaryMutation } from "@/core/api";
 import { useAppRouter } from "./ui";
 import { useDiary } from "./useDiary";
-import { mapDiaryFormToDto } from "@/core/utils";
+
+import type { ICreateDiaryForm } from "@/interfaces";
+
+import { useCleanUpdateDiaryMutation } from "@/core/api";
 
 export const useEditDiary = (diaryId?: string) => {
   const { data, isLoading } = useDiary(diaryId);
-  const [updateDiary, { isLoading: isSaving, isError: isFailed }] = useUpdateDiaryMutation();
+  const [updateDiary, { isLoading: isSaving, isError: isFailed }] = useCleanUpdateDiaryMutation();
   const { goToDiaryPage } = useAppRouter();
 
   const editDiary = useCallback(
@@ -19,11 +19,12 @@ export const useEditDiary = (diaryId?: string) => {
       }
 
       try {
-        const diaryDto = mapDiaryFormToDto(diaryForm);
-
         await updateDiary({
-          documentId: diaryId,
-          ...diaryDto,
+          id: diaryId,
+          input: {
+            title: diaryForm.title?.trim() ? diaryForm.title.trim() : undefined,
+            body: diaryForm.description?.trim() ? diaryForm.description.trim() : undefined,
+          },
         }).unwrap();
 
         goToDiaryPage(diaryId);

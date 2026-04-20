@@ -1,16 +1,18 @@
 import React, { useCallback, useMemo } from "react";
 
-import { Form, Formik } from "formik";
 import { Form as AntdForm } from "antd";
-import type { Dayjs } from "dayjs";
-
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import type { IWateringComponent, ISolution } from "@/interfaces";
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { Form, Formik } from "formik";
 
 import { EventFormTags } from "../../components/EventFormTags";
-import { WateringField } from "../../Note/components/organisms/NoteForm/components/WateringField";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
+import { WateringField } from "../../Note/components/organisms/NoteForm/components/WateringField";
+
+import type { IWateringComponent, ISolution } from "@/interfaces";
+import type { Dayjs } from "dayjs";
+
+import { useGetTagsByCategoryQuery } from "@/core/api";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+
 
 export interface IWateringEventFormValues {
   watering: Array<{

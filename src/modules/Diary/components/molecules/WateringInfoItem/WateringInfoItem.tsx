@@ -2,12 +2,12 @@ import React from "react";
 
 import { Tooltip } from "antd";
 
-import { InfoItem } from "@/core/components/molecules";
 
 import WateringAeroIcon from "@/assets/watering_types/watering_aeroponics.svg?react";
 import WateringDripIcon from "@/assets/watering_types/watering_drip.svg?react";
 import WateringHydroIcon from "@/assets/watering_types/watering_hydroponics.svg?react";
 import WateringManualIcon from "@/assets/watering_types/watering_manual.svg?react";
+import { InfoItem } from "@/core/components/molecules";
 import { EWateringType } from "@/core/enums";
 
 const wateringTypeIcons = {

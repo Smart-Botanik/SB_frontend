@@ -1,7 +1,7 @@
 import type { ITag } from "@/interfaces";
 
-import defoliationIcon from "@/assets/techniques/defoliation_training.svg";
 import dropsIcon from "@/assets/drops.svg";
+import defoliationIcon from "@/assets/techniques/defoliation_training.svg";
 import fimmingIcon from "@/assets/techniques/fimming_training.svg";
 import hstIcon from "@/assets/techniques/hst_training.svg";
 import lstIcon from "@/assets/techniques/lst_training.svg";

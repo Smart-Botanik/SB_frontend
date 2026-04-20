@@ -8,6 +8,7 @@ import { plantsSlice } from "./plantsSlice";
 import { userSlice } from "./userSlice";
 
 import { api } from "@/core/api";
+import { apiStrapi } from "@/core/api/apiStrapi";
 
 const persistedUserReducer = persistReducer(
   {
@@ -25,11 +26,12 @@ export const store = configureStore({
     [diariesSlice.reducerPath]: diariesSlice.reducer,
     [plantsSlice.reducerPath]: plantsSlice.reducer,
     [api.reducerPath]: api.reducer,
+    [apiStrapi.reducerPath]: apiStrapi.reducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat(api.middleware),
+    }).concat(api.middleware, apiStrapi.middleware),
 });
 export const persistor = persistStore(store);
 

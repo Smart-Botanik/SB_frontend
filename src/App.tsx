@@ -1,13 +1,12 @@
 import { Provider } from "react-redux";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import { ConfigProvider, App as AntdApp } from "antd";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/core/components";
-import { persistor, store } from "@/core/store";
 import { routePatterns } from "@/core/routing/routes";
-
+import { persistor, store } from "@/core/store";
 import {
   CreateDiaryForm,
   DiaryPage,
@@ -27,6 +26,7 @@ import {
   PlantsPage,
   PlantDayPage,
   PlantPage,
+  PlantNestPage,
 } from "@/modules/Plants/components/pages";
 import { PlantPageLayout } from "@/modules/Plants/components/templates";
 import { CreateNotePage, EditNotePage } from "@/modules/Plants/Note";
@@ -48,7 +48,8 @@ function App() {
               <Router>
                 <Routes>
                   <Route path={routePatterns.index} element={<NavigateToDiariesPage />} />
-                  <Route path={routePatterns.auth} element={<LoginPageContainer />} />
+                  <Route path="/auth" element={<Navigate to="/auth/authorization" replace />} />
+                  <Route path="/auth/:formType?" element={<LoginPageContainer />} />
 
                   <Route element={<PrivateRoute />}>
                     <Route element={<AppLayout />}>
@@ -58,6 +59,7 @@ function App() {
                       <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
                       <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
                       <Route path={routePatterns.plants} element={<PlantsPage />} />
+                      <Route path={routePatterns.plantPublic} element={<PlantNestPage />} />
                       <Route path={routePatterns.locations} element={<LocationsPage />} />
                       <Route path={routePatterns.location} element={<LocationPage />} />
                       <Route

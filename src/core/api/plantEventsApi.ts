@@ -20,6 +20,7 @@ import type {
   IPhaseDetailsComponent,
 } from "@/interfaces";
 import type { IDailyReport, IDailyReportNote } from "@/interfaces";
+
 import { ENutrientUnit } from "@/core/enums";
 
 interface IPlantEventNode {

@@ -3,8 +3,9 @@ import React from "react";
 import { Tag } from "antd";
 
 import type { IPlantEvent } from "@/interfaces";
-import { getPlantAgeMetrics } from "@/core/utils/plantAgeMetrics";
+
 import { E_PHASE_LABELS } from "@/core/constants/phaseLabels";
+import { getPlantAgeMetrics } from "@/core/utils/plantAgeMetrics";
 
 interface PhaseDisplayProps {
   events: IPlantEvent[];

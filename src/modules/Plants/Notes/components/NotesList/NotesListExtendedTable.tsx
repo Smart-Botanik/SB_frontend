@@ -1,14 +1,15 @@
 import React from "react";
 
+import { Flex, Table, Typography } from "antd";
 import dayjs from "dayjs";
 
-import { Flex, Table, Typography } from "antd";
+import type { INote } from "@/interfaces";
 import type { ColumnsType } from "antd/es/table";
 
 import { PeriodTag } from "@/core/components/atoms";
 import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
-import type { INote } from "@/interfaces";
+
 
 interface INotesListExtendedTableProps {
   notes: INote[];

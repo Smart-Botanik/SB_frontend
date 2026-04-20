@@ -2,17 +2,19 @@ import React, { useCallback, useMemo } from "react";
 
 import { Flex, Form as AntdForm, Input } from "antd";
 import { Field, Form, Formik } from "formik";
-import type { Dayjs } from "dayjs";
-
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import { ETemperatureUnit } from "@/core/enums";
-import type { IEnvironmentComponent } from "@/interfaces";
-import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
-import { useGetTagsByCategoryQuery } from "@/core/api";
 
 import { EventFormTags } from "../../components/EventFormTags";
-import { Humidity, Schedule, Temperature } from "../../Note/components/organisms/NoteForm/components/Fields";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
+import { Humidity, Schedule, Temperature } from "../../Note/components/organisms/NoteForm/components/Fields";
+
+import type { IEnvironmentComponent } from "@/interfaces";
+import type { Dayjs } from "dayjs";
+
+import { useGetTagsByCategoryQuery } from "@/core/api";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import { ETemperatureUnit } from "@/core/enums";
+
 
 export interface IEnvironmentEventFormValues {
   humidity?: number | string;

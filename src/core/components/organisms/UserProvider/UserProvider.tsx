@@ -32,9 +32,9 @@ export const UserProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
     }
 
     // Если нет токенов, то очистить пользователя
-    // if (!tokens?.accessToken) {
-    //   dispatch(userSlice.actions.clearUser());
-    // }
+    if (!tokens?.accessToken) {
+      dispatch(userSlice.actions.clearUser());
+    }
 
     // Подписаться на обновление токенов
     // И если нет токенов, очистить пользователя

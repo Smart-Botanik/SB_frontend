@@ -1,10 +1,10 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
 
 import type { TTdsRecord } from "@/interfaces";
 
 import tdsIconSrc from "@/assets/diarySetup/tds.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { ETdsUnit } from "@/core/enums";
 import { useTdsUnit } from "@/core/hooks";
 import { transformTds } from "@/core/utils";

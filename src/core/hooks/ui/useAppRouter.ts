@@ -125,6 +125,24 @@ export const useAppRouter = () => {
     navigate(routes.locations());
   }, [navigate]);
 
+  const goToLocationPage = useCallback(
+    (locationId: string) => {
+      navigate(routes.location(locationId));
+    },
+    [navigate]
+  );
+
+  const goToCreateLocationPage = useCallback(() => {
+    navigate(routes.locationCreate());
+  }, [navigate]);
+
+  const goToEditLocationPage = useCallback(
+    (locationId: string) => {
+      navigate(routes.locationEdit(locationId));
+    },
+    [navigate]
+  );
+
   const goToPlantsPage = useCallback(() => {
     navigate(routes.plants());
   }, [navigate]);
@@ -150,6 +168,9 @@ export const useAppRouter = () => {
       goToRegistration,
       goToSearchPage,
       goToLocationsPage,
+      goToLocationPage,
+      goToCreateLocationPage,
+      goToEditLocationPage,
       goToPlantsPage,
       goToDiaryPage,
       goToViewNotePage,
@@ -174,6 +195,9 @@ export const useAppRouter = () => {
     goToRegistration,
     goToSearchPage,
     goToLocationsPage,
+    goToLocationPage,
+    goToCreateLocationPage,
+    goToEditLocationPage,
     goToPlantsPage,
     goToDiaryPage,
     goToViewNotePage,

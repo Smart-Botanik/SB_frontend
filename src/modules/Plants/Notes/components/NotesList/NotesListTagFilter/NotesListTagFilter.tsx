@@ -2,13 +2,13 @@ import React from "react";
 
 import { Tag } from "antd";
 
+import styles from "./NotesListTagFilter.module.scss";
 import {
   ENotesListTagFilter,
   notesListTagFilterLabels,
   type TNotesListTagFilter,
 } from "./notesListTagFilterConstants";
 
-import styles from "./NotesListTagFilter.module.scss";
 
 const ALL_FILTERS: TNotesListTagFilter[] = [
   ENotesListTagFilter.CHARACTERISTICS,

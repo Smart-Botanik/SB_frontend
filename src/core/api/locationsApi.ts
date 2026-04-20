@@ -1,37 +1,56 @@
-import { omit } from "../utils";
-
 import { api } from "./api";
 import {
-  READ_LOCATIONS_QUERY,
-  READ_LOCATIONS_ACTIVE_QUERY,
   CREATE_LOCATION_MUTATION,
-  UPDATE_LOCATION_MUTATION,
   DELETE_LOCATION_MUTATION,
+  READ_LOCATIONS_QUERY,
+  READ_LOCATION_QUERY,
+  UPDATE_LOCATION_MUTATION,
 } from "./queries/locations";
 
-import type { ILocation, ILocationDto } from "@/interfaces";
+import type {
+  INestLocationDetailGql,
+  INestLocationGql,
+  TNestSpecBlockInput,
+} from "@/core/utils/locationMappingUtils";
+import {
+  mapNestGqlLocationDetailToILocationDetail,
+  mapNestGqlLocationToILocation,
+} from "@/core/utils/locationMappingUtils";
+import type { ILocation, ILocationDetail } from "@/interfaces";
 import type { TId } from "@/interfaces";
 
-interface LocationsResponse {
-  data: { locations: ILocationDto[] };
-}
+type LocationsListResponse = { data?: { locations?: INestLocationGql[] } };
+type LocationOneResponse = { data?: { location?: INestLocationDetailGql | null } };
+type CreateLocationResponse = { data?: { createLocation?: { id: string; name: string } } };
+type UpdateLocationResponse = { data?: { updateLocation?: { id: string; name: string } } };
+type DeleteLocationResponse = { data?: { deleteLocation?: boolean } };
 
-interface CreateLocationResponse {
-  data: { createLocation: { documentId: string } };
-}
+export type TCreateLocationNestInput = {
+  name: string;
+  status?: "active" | "archived";
+  type?: string | null;
+  subType?: string | null;
+  wateringType?: string | null;
+  description?: string | null;
+  capacity?: number | null;
+  occupiedSlots?: number | null;
+  specBlocks?: TNestSpecBlockInput[];
+};
 
-interface UpdateLocationResponse {
-  data: { updateLocation: { documentId: string } };
-}
+export type TUpdateLocationNestInput = {
+  name?: string | null;
+  status?: "active" | "archived" | null;
+  type?: string | null;
+  subType?: string | null;
+  wateringType?: string | null;
+  description?: string | null;
+  capacity?: number | null;
+  occupiedSlots?: number | null;
+  /** Если передан — полная замена блоков specs на бэке. */
+  specBlocks?: TNestSpecBlockInput[] | null;
+};
 
-interface DeleteLocationResponse {
-  data: { deleteLocation: { documentId: string } };
-}
-
-const mapLocationDtoToLocation = (dto: ILocationDto): ILocation => ({
-  ...omit(dto, "documentId"),
-  id: dto.documentId,
-});
+const LIST_LIMIT = 100;
 
 export const locationsApi = api.injectEndpoints({
   endpoints: build => ({
@@ -41,11 +60,14 @@ export const locationsApi = api.injectEndpoints({
         method: "POST",
         body: {
           query: READ_LOCATIONS_QUERY,
-          variables: {},
+          variables: {
+            limit: LIST_LIMIT,
+            offset: 0,
+          },
         },
       }),
-      transformResponse: (response: LocationsResponse): ILocation[] =>
-        (response.data?.locations ?? []).map(mapLocationDtoToLocation),
+      transformResponse: (response: LocationsListResponse): ILocation[] =>
+        (response.data?.locations ?? []).map(mapNestGqlLocationToILocation),
       providesTags: result =>
         result
           ? [
@@ -59,14 +81,14 @@ export const locationsApi = api.injectEndpoints({
         url: "",
         method: "POST",
         body: {
-          query: READ_LOCATIONS_ACTIVE_QUERY,
-          variables: {
-            filters: { status: { eq: "active" } },
-          },
+          query: READ_LOCATIONS_QUERY,
+          variables: { limit: LIST_LIMIT, offset: 0 },
         },
       }),
-      transformResponse: (response: LocationsResponse): ILocation[] =>
-        (response.data?.locations ?? []).map(mapLocationDtoToLocation),
+      transformResponse: (response: LocationsListResponse): ILocation[] =>
+        (response.data?.locations ?? [])
+          .map(mapNestGqlLocationToILocation)
+          .filter(loc => loc.status === "active"),
       providesTags: result =>
         result
           ? [
@@ -75,81 +97,75 @@ export const locationsApi = api.injectEndpoints({
             ]
           : [{ type: "Location" as const, id: "ACTIVE" }],
     }),
-    createLocation: build.mutation<
-      TId,
-      {
-        name: string;
-        status?: string;
-        type?: string;
-        sub_type?: string;
-        specs?: unknown[];
-        wateringType?: string;
-        description?: string;
-        capacity?: number;
-      }
-    >({
-      query: data => ({
+    readLocation: build.query<ILocationDetail, { id: string }>({
+      query: ({ id }) => ({
+        url: "",
+        method: "POST",
+        body: {
+          query: READ_LOCATION_QUERY,
+          variables: { id },
+        },
+      }),
+      transformResponse: (response: LocationOneResponse): ILocationDetail => {
+        const raw = response.data?.location;
+        if (!raw) {
+          throw new Error("Location not found");
+        }
+        return mapNestGqlLocationDetailToILocationDetail(raw);
+      },
+      providesTags: (result, _e, { id }) =>
+        result ? [{ type: "Location" as const, id }] : [{ type: "Location" as const, id }],
+    }),
+    createLocation: build.mutation<TId, TCreateLocationNestInput>({
+      query: input => ({
         url: "",
         method: "POST",
         body: {
           query: CREATE_LOCATION_MUTATION,
-          variables: { data },
+          variables: { input },
         },
       }),
       transformResponse: (response: CreateLocationResponse): TId => ({
-        id: response.data.createLocation.documentId,
+        id: response.data?.createLocation?.id ?? "",
       }),
       invalidatesTags: [
         { type: "Location" as const, id: "LIST" },
         { type: "Location" as const, id: "ACTIVE" },
       ],
     }),
-    updateLocation: build.mutation<
-      TId,
-      {
-        documentId: string;
-        name?: string;
-        status?: string;
-        type?: string;
-        sub_type?: string;
-        specs?: unknown[];
-        wateringType?: string;
-        description?: string;
-        capacity?: number;
-      }
-    >({
-      query: ({ documentId, ...data }) => ({
+    updateLocation: build.mutation<TId, { id: string; input: TUpdateLocationNestInput }>({
+      query: ({ id, input }) => ({
         url: "",
         method: "POST",
         body: {
           query: UPDATE_LOCATION_MUTATION,
-          variables: { documentId, data },
+          variables: { id, input },
         },
       }),
       transformResponse: (response: UpdateLocationResponse): TId => ({
-        id: response.data.updateLocation.documentId,
+        id: response.data?.updateLocation?.id ?? "",
       }),
-      invalidatesTags: (_result, _error, { documentId }) => [
+      invalidatesTags: (_r, _e, { id }) => [
         { type: "Location" as const, id: "LIST" },
         { type: "Location" as const, id: "ACTIVE" },
-        { type: "Location" as const, id: documentId },
+        { type: "Location" as const, id },
       ],
     }),
-    deleteLocation: build.mutation<TId, { documentId: string }>({
-      query: ({ documentId }) => ({
+    deleteLocation: build.mutation<boolean, { id: string }>({
+      query: ({ id }) => ({
         url: "",
         method: "POST",
         body: {
           query: DELETE_LOCATION_MUTATION,
-          variables: { documentId },
+          variables: { id },
         },
       }),
-      transformResponse: (response: DeleteLocationResponse): TId => ({
-        id: response.data.deleteLocation.documentId,
-      }),
-      invalidatesTags: [
+      transformResponse: (response: DeleteLocationResponse): boolean =>
+        Boolean(response.data?.deleteLocation),
+      invalidatesTags: (_r, _e, { id }) => [
         { type: "Location" as const, id: "LIST" },
         { type: "Location" as const, id: "ACTIVE" },
+        { type: "Location" as const, id },
       ],
     }),
   }),
@@ -158,6 +174,7 @@ export const locationsApi = api.injectEndpoints({
 export const {
   useReadLocationsQuery,
   useReadActiveLocationsQuery,
+  useReadLocationQuery,
   useCreateLocationMutation,
   useUpdateLocationMutation,
   useDeleteLocationMutation,

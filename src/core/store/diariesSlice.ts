@@ -1,7 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { ELoadingState } from "@/core/enums";
 import type { IDiariesStoreState } from "@/interfaces/IStore";
+
+import { ELoadingState } from "@/core/enums";
 
 const initialState: IDiariesStoreState = {
   deleteDiaryId: null,

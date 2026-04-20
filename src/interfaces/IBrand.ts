@@ -18,7 +18,14 @@ export interface IReadBrandsDto {
   category?: EBrandCategory;
 }
 
-export type TReadBrandsResponseDto = TGraphQLCollectionResponse<IBrandDto, "brands">;
+export type TReadBrandsResponseDto = {
+  data: {
+    brands: {
+      items: IBrand[];
+      total: number;
+    };
+  };
+};
 
 export interface TReadBrandsResponse {
   brands: IBrand[];

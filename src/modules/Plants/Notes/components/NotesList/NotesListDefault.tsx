@@ -1,16 +1,17 @@
 import React from "react";
 
+import { Collapse, Flex, Typography, type CollapseProps } from "antd";
 import dayjs from "dayjs";
 
-import { Collapse, Flex, Typography, type CollapseProps } from "antd";
 
 import styles from "./NotesList.module.scss";
+
+import type { INote } from "@/interfaces";
 
 import { PeriodTag } from "@/core/components/atoms";
 import { DATE_FORMAT, periodTranslations } from "@/core/constants";
 import { EPeriod } from "@/core/enums";
 import { Statistics } from "@/modules/Plants/Note/components";
-import type { INote } from "@/interfaces";
 
 interface INotesListDefaultProps {
   notes: INote[];

@@ -53,7 +53,7 @@ export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSele
                 display: "flex",
                 alignItems: "center",
               }}
-              avatar={<Avatar shape="square" src={item.avatar.url} />}
+              avatar={<Avatar shape="square" src={item.avatar?.url || undefined} />}
               title={<span className={styles.listTitle}>{item.name}</span>}
               description={item.category}
             />

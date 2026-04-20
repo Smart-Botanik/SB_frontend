@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 
 import { Button, Divider, Flex, Typography, Form as AntdForm } from "antd";
-import { Form, Formik } from "formik";
 import classNames from "classnames";
+import { Form, Formik } from "formik";
 
 import {
   AutofillTitleAndDescriptionButton,
@@ -12,9 +12,8 @@ import { Height, Humidity, Schedule, TechniquesRadio, Temperature } from "./comp
 import { DateField } from "./components/Fields/DateField";
 import { DayOrderField } from "./components/Fields/DayOrderField";
 import { DescriptionField } from "./components/Fields/DescriptionField";
-import orderFieldStyles from "./components/Fields/OrderField/OrderField.module.scss";
-import { PeriodField } from "@/core/components";
 import { OrderField } from "./components/Fields/OrderField";
+import orderFieldStyles from "./components/Fields/OrderField/OrderField.module.scss";
 import { TitleField } from "./components/Fields/TitleField";
 import { WeekOrderField } from "./components/Fields/WeekOrderField";
 import { WateringField } from "./components/WateringField";
@@ -23,13 +22,14 @@ import styles from "./NoteForm.module.scss";
 import type { INoteForm } from "@/interfaces";
 
 import CalendarIcon from "@/assets/calendar.svg?react";
+import { PeriodField } from "@/core/components";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 import {
   clearNoteFormDraft,
   getNoteFormDraft,
   mapNoteToFormValues,
   setNoteFormDraft,
 } from "@/core/utils";
-import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 
 const DRAFT_SAVE_DEBOUNCE_MS = 500;
 

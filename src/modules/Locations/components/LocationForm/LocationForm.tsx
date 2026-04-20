@@ -11,35 +11,34 @@ import {
   GlobalOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
-import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Select, Typography } from "antd";
+import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Typography } from "antd";
 import { Field, Form, Formik, useFormikContext } from "formik";
 
+import { LampFormModal } from "./LampFormModal";
+import { LocationSpecsEnsureBlocks } from "./LocationSpecsEnsureBlocks";
+
+import type { EWateringType } from "@/core/enums";
 import type { ILocation } from "@/interfaces";
 import type { IProduct } from "@/interfaces";
-import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
-import { EnvironmentTypeSelect, RoomTypeSelect } from "@/core/components";
-import type { EWateringType } from "@/core/enums";
 import type {
   ELocationStatus,
   ELocationSubType,
   ELocationType,
   IEquipmentLamp,
   ILocationSpecsArea,
-  ILocationSpecsAirFilter,
   ILocationSpecsEnclosure,
   ILocationSpecsLighting,
   ILocationSpecsSpace,
-  TAirFilterType,
   TLocationSpecsBlock,
 } from "@/interfaces";
 
 import LampIcon from "@/assets/led_lamp.svg?react";
+import { EnvironmentTypeSelect, RoomTypeSelect } from "@/core/components";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
-import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
+import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
 import { WateringTypeSelect } from "@/modules/Diary/components/molecules/WateringTypeSelect";
+import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 
-import { LampFormModal } from "./LampFormModal";
-import { LocationSpecsEnsureBlocks } from "./LocationSpecsEnsureBlocks";
 
 export interface ILocationFormValues {
   name: string;
@@ -50,6 +49,7 @@ export interface ILocationFormValues {
   wateringType?: EWateringType;
   description?: string;
   capacity?: number;
+  occupiedSlots?: number;
 }
 
 const RoomTypeSubTypeSync: React.FC = () => {
@@ -92,6 +92,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
     wateringType: location?.wateringType,
     description: location?.description ?? "",
     capacity: location?.capacity,
+    occupiedSlots: location?.occupied_slots,
   };
 
   const [lampEdit, setLampEdit] = useState<{
@@ -131,12 +132,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
               null;
             const areaBlock =
               findDynamicZoneBlock<ILocationSpecsArea>(specs, "ComponentLocationSpecsArea") ?? null;
-
-            const airFilterBlock =
-              findDynamicZoneBlock<ILocationSpecsAirFilter>(
-                specs,
-                "ComponentLocationSpecsAirFilter"
-              ) ?? null;
 
             const setSpecsBlock = (type: string, block: TLocationSpecsBlock | null) => {
               const without = specs.filter(b => getDynamicZoneBlockType(b) !== type);
@@ -178,10 +173,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
               setSpecsBlock("ComponentLocationSpecsArea", block);
             };
 
-            const setAirFilterBlock = (block: ILocationSpecsAirFilter | null) => {
-              setSpecsBlock("ComponentLocationSpecsAirFilter", block);
-            };
-
             const ensureEnclosureBlock = () => {
               if (enclosureBlock) return;
               setEnclosureBlock({
@@ -209,16 +200,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 __typename: "ComponentLocationSpecsArea",
                 width: undefined,
                 depth: undefined,
-              });
-            };
-
-            const ensureAirFilterBlock = () => {
-              if (airFilterBlock) return;
-              setAirFilterBlock({
-                __typename: "ComponentLocationSpecsAirFilter",
-                product: "",
-                airflowCapacity: undefined,
-                filterType: "Carbon",
               });
             };
 
@@ -307,6 +288,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                         case "indoor_growbox":
                         case "indoor_cabinet":
                         case "indoor_pc_case":
+                          ensureEnclosureBlock();
                           break;
                         case "indoor_room":
                         case "indoor_shelf":
@@ -338,117 +320,6 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                       ensureSpaceBlock={ensureSpaceBlock}
                       ensureAreaBlock={ensureAreaBlock}
                     />
-
-                    {airFilterBlock ? (
-                      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-                          <Typography.Text strong>Воздушный фильтр</Typography.Text>
-                          <Button
-                            danger
-                            type="link"
-                            disabled={isLoading}
-                            onClick={() => setAirFilterBlock(null)}
-                          >
-                            Удалить
-                          </Button>
-                        </div>
-
-                        <AntdForm.Item label="Продукт" style={{ marginBottom: 8 }}>
-                          <ProductsBar
-                            disabled={isLoading}
-                            icon={<InboxOutlined />}
-                            addText={
-                              airFilterBlock.product &&
-                              typeof airFilterBlock.product !== "string" &&
-                              airFilterBlock.product.name
-                                ? "Заменить продукт"
-                                : "Выбрать продукт"
-                            }
-                            items={(() => {
-                              const p = airFilterBlock.product;
-                              if (!p) return [];
-                              const id = typeof p === "string" ? p : p.documentId;
-                              const name = typeof p === "string" ? p : (p.name ?? p.documentId);
-                              if (!id || !name) return [];
-                              const item: IProduct = {
-                                id,
-                                name,
-                                avatar: { url: "" },
-                                category: EProductCategory.FILTER,
-                                brand: {
-                                  id: "",
-                                  avatar: { url: "" },
-                                  name: "",
-                                  category: EBrandCategory.FILTER,
-                                },
-                              };
-                              return [
-                                <ProductsBar.Item
-                                  key={item.id}
-                                  item={item}
-                                  onRemove={() =>
-                                    setAirFilterBlock({
-                                      ...airFilterBlock,
-                                      product: "",
-                                    })
-                                  }
-                                />,
-                              ];
-                            })()}
-                            limit={1}
-                            onSelect={(item: IProduct) =>
-                              setAirFilterBlock({
-                                ...airFilterBlock,
-                                product: item.id,
-                              })
-                            }
-                            productCategory={EProductCategory.FILTER}
-                            brandCategory={EBrandCategory.FILTER}
-                          />
-                        </AntdForm.Item>
-
-                        <Row gutter={8}>
-                          <Col span={12}>
-                            <AntdForm.Item label="Производительность" style={{ marginBottom: 0 }}>
-                              <InputNumber
-                                value={airFilterBlock.airflowCapacity}
-                                disabled={isLoading}
-                                style={{ width: "100%" }}
-                                min={0}
-                                onChange={v =>
-                                  setAirFilterBlock({
-                                    ...airFilterBlock,
-                                    airflowCapacity: v == null ? undefined : Number(v),
-                                  })
-                                }
-                              />
-                            </AntdForm.Item>
-                          </Col>
-                          <Col span={12}>
-                            <AntdForm.Item label="Тип фильтра" style={{ marginBottom: 0 }}>
-                              <Select<TAirFilterType>
-                                value={(airFilterBlock.filterType ?? "Carbon") as TAirFilterType}
-                                disabled={isLoading}
-                                onChange={v =>
-                                  setAirFilterBlock({
-                                    ...airFilterBlock,
-                                    filterType: v,
-                                  })
-                                }
-                                options={(["Carbon", "HEPA", "Pre-filter"] as const).map(v => ({
-                                  value: v,
-                                  label: v,
-                                }))}
-                              />
-                            </AntdForm.Item>
-                          </Col>
-                        </Row>
-                      </div>
-                    ) : (
-                      <Button disabled={isLoading} onClick={ensureAirFilterBlock}>
-                        Добавить воздушный фильтр
-                      </Button>
-                    )}
 
                     {lightingBlock ? (
                       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -564,6 +435,15 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 <AntdForm.Item label="Способ полива">
                   <WateringTypeSelect fieldName="wateringType" disabled={isLoading} />
                 </AntdForm.Item>
+                <AntdForm.Item label="Описание">
+                  <Input.TextArea
+                    value={values.description}
+                    onChange={e => setFieldValue("description", e.target.value)}
+                    placeholder="Заметки о помещении"
+                    rows={3}
+                    disabled={isLoading}
+                  />
+                </AntdForm.Item>
                 <AntdForm.Item label="Мест для растений">
                   <InputNumber
                     value={values.capacity}
@@ -574,12 +454,15 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     disabled={isLoading}
                   />
                 </AntdForm.Item>
-                <AntdForm.Item label="Описание">
-                  <Input.TextArea
-                    value={values.description}
-                    onChange={e => setFieldValue("description", e.target.value)}
-                    placeholder="Заметки о помещении"
-                    rows={3}
+                <AntdForm.Item label="Занято мест">
+                  <InputNumber
+                    value={values.occupiedSlots}
+                    onChange={v =>
+                      setFieldValue("occupiedSlots", v == null ? undefined : Number(v))
+                    }
+                    placeholder="0"
+                    min={0}
+                    style={{ width: "100%" }}
                     disabled={isLoading}
                   />
                 </AntdForm.Item>

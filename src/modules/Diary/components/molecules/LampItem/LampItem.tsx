@@ -2,12 +2,12 @@ import React from "react";
 
 import { Tooltip } from "antd";
 
-import { InfoItem } from "@/core/components/molecules";
 import type { IProduct } from "@/interfaces";
 
 import dnatSvg from "@/assets/dnat_lamp.svg";
 import fluoSvg from "@/assets/fluo_lamp.svg";
 import ledSvg from "@/assets/led_lamp.svg";
+import { InfoItem } from "@/core/components/molecules";
 import { ELampType, EPeriod } from "@/core/enums";
 
 interface ILampItemProps {

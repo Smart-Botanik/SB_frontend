@@ -12,9 +12,8 @@ import styles from "./DiaryForm.module.scss";
 
 import type { ICreateDiaryForm, IDiary, ILocation } from "@/interfaces";
 
-import { Input } from "@/core/components";
 import { useReadActiveLocationsQuery } from "@/core/api";
-import { useFeatureFlag } from "@/core/hooks";
+import { Input } from "@/core/components";
 import { mapDiaryToFormValues } from "@/core/utils";
 
 interface DiaryFormProps {
@@ -31,8 +30,15 @@ const getDefaultValues = (): ICreateDiaryForm => ({
   description: "",
 });
 
+const validateDiaryForm = (values: ICreateDiaryForm) => {
+  const errors: Partial<Record<keyof ICreateDiaryForm, string>> = {};
+  if (!values.description?.trim()) {
+    errors.description = "Введите описание — для дневника нужен текст (поле body в API).";
+  }
+  return errors;
+};
+
 export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
-  const extended = useFeatureFlag("extendedDiaryFields");
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
   const { data: activeLocations = [] } = useReadActiveLocationsQuery();
   const locationOptions = activeLocations.map((loc: ILocation) => ({
@@ -41,8 +47,13 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
   }));
 
   return (
-    <Formik<ICreateDiaryForm> onSubmit={onSubmit} enableReinitialize initialValues={initialValues}>
-      {({ setFieldValue, handleSubmit, values }) => {
+    <Formik<ICreateDiaryForm>
+      onSubmit={onSubmit}
+      validate={validateDiaryForm}
+      enableReinitialize
+      initialValues={initialValues}
+    >
+      {({ setFieldValue, handleSubmit, values, errors, touched }) => {
         return (
           <Form onSubmit={handleSubmit}>
             {/* <RoomTypeWatcher /> */}
@@ -84,34 +95,15 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   />
                 </AntdForm.Item>
               </div>
-              {extended && (
-                <>
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Гроутент: " layout="vertical">
-                      <AddGrowTentBar />
-                    </AntdForm.Item>
-                  </div>
-
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Вентиляторы: " layout="vertical">
-                      <AddVentilationBar />
-                    </AntdForm.Item>
-                  </div>
-
-                  <div className={styles.formFieldWrapper}>
-                    <AntdForm.Item label="Фильтр воздуха: " layout="vertical">
-                      <AddAirFilter />
-                    </AntdForm.Item>
-                  </div>
-                </>
-              )}
-              {/* <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Субстрат: " layout="vertical">
-                <AddSubstrateBar fieldName="substrates" disabled={isLoading} />
-              </AntdForm.Item>
-            </div> */}
               <div className={styles.formFieldWrapper}>
-                <AntdForm.Item label="Описание: " layout="vertical">
+                <AntdForm.Item
+                  label="Описание: "
+                  layout="vertical"
+                  validateStatus={
+                    touched.description && errors.description ? "error" : undefined
+                  }
+                  help={touched.description && errors.description ? errors.description : undefined}
+                >
                   <Field name="description">
                     {({ field }: FieldProps) => (
                       <AntdInput.TextArea
@@ -128,18 +120,6 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
                   </Field>
                 </AntdForm.Item>
               </div>
-              {/* <Divider /> */}
-              {/* <Field name="photos">
-                {({ field }: FieldProps) => (
-                  <div className={css.formFieldWrapper}>
-                    <PhotoController
-                      onChange={(photos) => setFieldValue("photos", photos)}
-                      photos={field.value}
-                      disabled={isLoading}
-                    />
-                  </div>
-                )}
-              </Field> */}
               <Divider
                 style={{
                   margin: "12px 0",

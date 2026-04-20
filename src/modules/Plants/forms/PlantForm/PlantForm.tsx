@@ -5,11 +5,11 @@ import { Field, Form, Formik } from "formik";
 
 import type { ICreatePlantForm, IProduct } from "@/interfaces";
 import type { ILocation } from "@/interfaces";
-import { EPlantPeriod, EPotType } from "@/core/enums";
-import { EBrandCategory, EProductCategory } from "@/core/enums";
-import { useReadActiveLocationsQuery } from "@/core/api";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
+import { useReadActiveLocationsQuery } from "@/core/api";
+import { EPlantPeriod, EPotType } from "@/core/enums";
+import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 
 const POT_TYPE_OPTIONS: { value: EPotType; label: string }[] = [

@@ -1,7 +1,7 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
 import type { IMediaSrc } from "../IApi";
-import type { ILocation, ILocationDto } from "../Locations/ILocation";
 import type { IProduct } from "../IProduct";
+import type { ILocation, ILocationDto } from "../Locations/ILocation";
 
 export interface IDiary {
   id: string;
@@ -21,6 +21,8 @@ export interface IDiaryPreview extends Pick<
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
   locations: ILocation[];
+  /** Число растений в дневнике (Nest `plants` в списке). */
+  plantCount: number;
 }
 
 export interface ICreateDiaryForm extends Partial<

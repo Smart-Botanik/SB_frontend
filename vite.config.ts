@@ -18,19 +18,23 @@ export default defineConfig({
     css: true,
   },
   server: {
-    fs: {
-      // Исключаем тестовые файлы из файловой системы сервера
-      deny: ["**/*.test.tsx", "**/*.test.ts", "**/*.spec.tsx", "**/*.spec.ts"],
-    },
     proxy: {
       "/api": {
         target: "http://127.0.0.1:1337",
         changeOrigin: true,
       },
+      "/api/auth": {
+        target: "http://127.0.0.1:3001",
+        changeOrigin: true,
+      },
       "/graphql": {
-        target: "http://127.0.0.1:1337",
+        target: "http://127.0.0.1:3001",
         changeOrigin: true,
         secure: false,
+      },
+      "/graphql-strapi": {
+        target: "http://127.0.0.1:1337",
+        changeOrigin: true,
       },
       "/uploads": {
         target: "http://127.0.0.1:1337",

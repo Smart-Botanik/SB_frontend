@@ -1,10 +1,10 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
 
 import type { ITemperatureRecord } from "@/interfaces";
 
 import substrateTemperatureIconSrc from "@/assets/diarySetup/substrate_temperature.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { ETemperatureUnit } from "@/core/enums";
 import { useTemperatureUnit } from "@/core/hooks";
 import { transformTemperatureUnits } from "@/core/utils";

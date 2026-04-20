@@ -1,8 +1,8 @@
 import React from "react";
 
+import co2IconSrc from "@/assets/diarySetup/co2.svg";
 import { SetupItem } from "@/core/components/molecules";
 
-import co2IconSrc from "@/assets/diarySetup/co2.svg";
 
 interface ICo2Props {
   co2: number;

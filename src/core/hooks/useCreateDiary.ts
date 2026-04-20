@@ -1,20 +1,29 @@
 import { useCallback } from "react";
 
+import { useAppRouter } from "./ui";
+
 import type { ICreateDiaryForm } from "@/interfaces";
 
-import { useCreateDiaryMutation } from "@/core/api";
-import { useAppRouter } from "./ui";
+import { useCleanCreateDiaryMutation } from "@/core/api";
 
 export const useCreateDiary = () => {
   const [createDiary, { isLoading: isCreatingDiary, isError: isDiaryError }] =
-    useCreateDiaryMutation();
+    useCleanCreateDiaryMutation();
   const { goToDiaryPage } = useAppRouter();
 
   const handleCreateDiary = useCallback(
     async (diaryForm: ICreateDiaryForm) => {
+      const body = diaryForm.description?.trim() ?? "";
+      if (!body) {
+        return;
+      }
+
       try {
         const diaryData = await createDiary({
-          diaryForm,
+          input: {
+            title: diaryForm.title?.trim() ? diaryForm.title.trim() : undefined,
+            body,
+          },
         }).unwrap();
 
         goToDiaryPage(diaryData?.id);

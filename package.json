@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.0.0",
+    "@growing/contracts": "file:../packages/contracts",
+    "@growing/ui": "file:../packages/ui",
     "@reduxjs/toolkit": "^2.8.2",
     "@rtk-query/graphql-request-base-query": "^2.3.1",
     "@siberiacancode/reactuse": "^0.2.29",
@@ -32,6 +34,8 @@
     "dayjs": "^1.11.19",
     "formik": "^2.4.6",
     "graphql-request": "^7.2.0",
+    "mobx": "^6.15.0",
+    "mobx-state-tree": "^7.0.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-inlinesvg": "^4.2.0",

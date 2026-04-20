@@ -4,7 +4,6 @@ import { ENutrientUnit } from "../enums";
 import { cleanUpObject } from "../utils";
 
 import { api } from "./api";
-import { mapNoteDtoToNote } from "./utils/notesMappers";
 import {
   CREATE_NOTE_MUTATION,
   DELETE_NOTE_MUTATION,
@@ -12,6 +11,9 @@ import {
   READ_NOTES_QUERY,
   UPDATE_NOTE_MUTATION,
 } from "./queries/notes";
+import { mapNoteDtoToNote } from "./utils/notesMappers";
+
+import type { ISolution } from "@/interfaces/Notes";
 
 import type {
   ICreateNoteRequestDto,
@@ -27,7 +29,6 @@ import type {
   TGetLastNoteResponseDto,
   TGetNotesResponseDto,
 } from "@/interfaces";
-import type { ISolution } from "@/interfaces/Notes";
 
 const mapSolutionToRequest = (solution = {} as ISolution): ISolution => {
   const { ph, tds, volume } = solution;

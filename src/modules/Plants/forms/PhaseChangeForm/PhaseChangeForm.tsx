@@ -3,11 +3,11 @@ import React, { useCallback, useMemo } from "react";
 import { Form as AntdForm, Input, Select } from "antd";
 import { Form, Formik } from "formik";
 
+import type { IPhaseDetailsComponent, EPlantPhase } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import type { IPhaseDetailsComponent, EPlantPhase } from "@/interfaces";
 import { useCreatePlantEventMutation } from "@/core/api";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 const PHASE_OPTIONS: { value: EPlantPhase; label: string }[] = [
   { value: "germination", label: "Проращивание" },

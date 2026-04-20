@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from "react";
 
 import { Button, message, Modal } from "antd";
-
-import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
 
-import type { IPlant } from "@/interfaces";
 import { PhaseChangeForm } from "../../forms/PhaseChangeForm/PhaseChangeForm";
+
+import type { IPlant } from "@/interfaces";
+import type { Dayjs } from "dayjs";
 
 interface BatchPhaseChangeModalProps {
   /** Растения в Location (Diary) */

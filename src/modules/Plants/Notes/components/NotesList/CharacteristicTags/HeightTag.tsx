@@ -1,5 +1,7 @@
 import React from "react";
+
 import { Tag } from "antd";
+
 import styles from "./CharacteristicTags.module.scss";
 
 interface IHeightTagProps {

@@ -1,5 +1,7 @@
 import React, { useMemo } from "react";
 
+import { useParams } from "react-router-dom";
+
 import {
   ExperimentOutlined,
   HeartOutlined,
@@ -9,15 +11,7 @@ import {
 import { Button, Card, Col, Image, Row, Spin, Tag, Timeline, Typography } from "antd";
 import dayjs from "dayjs";
 
-import { useParams } from "react-router-dom";
 
-import { useAppRouter, usePlant } from "@/core/hooks";
-import { useReadPlantEventsByDayQuery } from "@/core/api";
-import { EPlantPeriod } from "@/core/enums";
-
-import { DailyNutrientsTable } from "@/modules/Plants/components/DailyNutrientsTable";
-import { DayHealthAlert } from "@/modules/Plants/components/DayHealthAlert";
-import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
 import type {
   IPlantEvent,
   IWateringComponent,
@@ -27,6 +21,14 @@ import type {
   IHealthComponent,
   INoteComponent,
 } from "@/interfaces";
+
+import { useReadPlantEventsByDayQuery } from "@/core/api";
+import { EPlantPeriod } from "@/core/enums";
+import { useAppRouter, usePlant } from "@/core/hooks";
+import { DailyNutrientsTable } from "@/modules/Plants/components/DailyNutrientsTable";
+import { DayHealthAlert } from "@/modules/Plants/components/DayHealthAlert";
+import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
+
 
 const PERIOD_LABELS: Record<string, string> = {
   [EPlantPeriod.GERM]: "Проращивание",

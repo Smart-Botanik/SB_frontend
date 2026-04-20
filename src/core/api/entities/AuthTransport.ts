@@ -7,8 +7,8 @@ import type {
 import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
 import type { InternalAxiosRequestConfig } from "axios";
 
-import { backendUrls } from "@/core/routing/routes";
 import { REFRESH_TOKEN_LOCAL_STORAGE_KEY } from "@/core/constants";
+import { backendUrls } from "@/core/routing/routes";
 
 interface IAuthTransportOptions {
   httpTransport: IHttpTransport;

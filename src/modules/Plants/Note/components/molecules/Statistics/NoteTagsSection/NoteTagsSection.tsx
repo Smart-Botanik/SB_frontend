@@ -2,12 +2,14 @@ import React from "react";
 
 import { Flex } from "antd";
 
-import { Tag } from "@/core/components/atoms";
-import { Separator } from "@/modules/Plants/Note/components";
-
 import styles from "./NoteTagsSection.module.scss";
 
 import type { ITag } from "@/interfaces";
+
+import { Tag } from "@/core/components/atoms";
+import { Separator } from "@/modules/Plants/Note/components";
+
+
 
 interface INoteTagsSectionProps {
   tags?: ITag[];

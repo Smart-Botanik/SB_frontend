@@ -2,8 +2,9 @@ import React from "react";
 
 import { Card } from "antd";
 
-import type { IPlant, IPlantEvent } from "@/interfaces";
 import { PhaseDisplay } from "../PhaseDisplay/PhaseDisplay";
+
+import type { IPlant, IPlantEvent } from "@/interfaces";
 
 interface PlantCardProps {
   plant: IPlant;

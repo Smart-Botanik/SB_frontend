@@ -1,23 +1,16 @@
 import { api } from "./api";
-import {
-  UPDATE_USER_MUTATION,
-  LOGIN_MUTATION,
-  REGISTER_MUTATION,
-  GET_CURRENT_USER_QUERY,
-} from "./queries/user";
+import { authTransport } from "./authTransport";
+import { UPDATE_USER_MUTATION } from "./queries/user";
 
 import type {
   IUserUpdateRequestDto,
-  TUserRegisterResponseDto,
-  TUserLoginResponseDto,
-  TGetCurrentUserResponseDto,
   TUserUpdateResponseDto,
   ILoginForm,
-  IRegistrationForm,
   IUserResponseDto,
   ILoggedUser,
   TUserCreateRequestDto,
 } from "@/interfaces";
+
 
 export const userApi = api.injectEndpoints({
   endpoints: builder => ({
@@ -29,33 +22,36 @@ export const userApi = api.injectEndpoints({
       }),
     }),
     login: builder.mutation<IUserResponseDto, ILoginForm>({
-      query: input => ({
-        url: "",
-        method: "POST",
-        body: { query: LOGIN_MUTATION, variables: { input } },
-      }),
-      transformResponse: (response: TUserLoginResponseDto) => {
-        return response.data.login;
+      queryFn: async input => {
+        try {
+          const data = await authTransport.post<IUserResponseDto, ILoginForm>("/auth/login", input);
+          return { data };
+        } catch (error) {
+          return { error } as any;
+        }
       },
     }),
     register: builder.mutation<IUserResponseDto, TUserCreateRequestDto>({
-      query: input => ({
-        url: "",
-        method: "POST",
-        body: { query: REGISTER_MUTATION, variables: { input } },
-      }),
-      transformResponse: (response: TUserRegisterResponseDto) => {
-        return response.data.register;
+      queryFn: async input => {
+        try {
+          const data = await authTransport.post<IUserResponseDto, TUserCreateRequestDto>(
+            "/auth/register",
+            input
+          );
+          return { data };
+        } catch (error) {
+          return { error } as any;
+        }
       },
     }),
     getCurrentUser: builder.query<ILoggedUser, void>({
-      query: () => ({
-        url: "",
-        method: "POST",
-        body: { query: GET_CURRENT_USER_QUERY },
-      }),
-      transformResponse: (response: TGetCurrentUserResponseDto) => {
-        return response.data.me;
+      queryFn: async () => {
+        try {
+          const data = await authTransport.get<ILoggedUser>("/auth/me");
+          return { data };
+        } catch (error) {
+          return { error } as any;
+        }
       },
     }),
   }),

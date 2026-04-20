@@ -11,9 +11,8 @@ export const useAuthTokens = () => {
     return authTransport.onRefreshToken(() => {
       const tokens = authTransport.getToken();
 
-      if (tokens.accessToken || tokens.refreshToken) {
-        setTokens(authTransport.getToken());
-      }
+      // Always update tokens, even if they are cleared (logout case)
+      setTokens(authTransport.getToken());
     });
   }, []);
 

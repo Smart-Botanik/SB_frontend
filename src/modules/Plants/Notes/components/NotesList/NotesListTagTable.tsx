@@ -1,6 +1,5 @@
 import React from "react";
 
-import dayjs from "dayjs";
 
 import {
   CalendarOutlined,
@@ -10,13 +9,7 @@ import {
   CheckCircleOutlined,
 } from "@ant-design/icons";
 import { Flex, Tag, Typography } from "antd";
-
-import { PeriodTag } from "@/core/components/atoms";
-import { DATE_FORMAT, periodTranslations } from "@/core/constants";
-import { EPeriod, ETrainingType } from "@/core/enums";
-import type { INote } from "@/interfaces";
-import type { TNotesListTagFilter } from "./NotesListTagFilter";
-import { ENotesListTagFilter } from "./NotesListTagFilter";
+import dayjs from "dayjs";
 
 import {
   HeightTag,
@@ -24,8 +17,16 @@ import {
   LightScheduleTag,
   TemperatureTag,
 } from "./CharacteristicTags";
+import { ENotesListTagFilter } from "./NotesListTagFilter";
 import styles from "./NotesListTagTable.module.scss";
 import { WateringCard } from "./WateringCard/WateringCard";
+
+import type { TNotesListTagFilter } from "./NotesListTagFilter";
+import type { INote } from "@/interfaces";
+
+import { PeriodTag } from "@/core/components/atoms";
+import { DATE_FORMAT, periodTranslations } from "@/core/constants";
+import { EPeriod, ETrainingType } from "@/core/enums";
 
 const techniqueTranslations: Record<string, string> = {
   [ETrainingType.DEFOLIATION]: "Подрезка",

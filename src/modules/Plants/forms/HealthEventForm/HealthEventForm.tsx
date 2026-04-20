@@ -2,21 +2,25 @@ import React, { useCallback, useMemo } from "react";
 
 import { Form as AntdForm, Input, Select, Switch } from "antd";
 import { Field, Form, Formik } from "formik";
-import type { Dayjs } from "dayjs";
-
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import { EHealthSeverity } from "@/interfaces";
-import type { EHealthAffectedParts, EHealthIssueCategory, IHealthComponent } from "@/interfaces";
-import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
-import { useGetTagsByCategoryQuery } from "@/core/api";
 
 import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
+
 import {
   HEALTH_AFFECTED_PARTS_OPTIONS,
   HEALTH_ISSUE_CATEGORY_OPTIONS,
   HEALTH_SEVERITY_OPTIONS,
 } from "./constants";
+
+import type { EHealthAffectedParts, EHealthIssueCategory, IHealthComponent } from "@/interfaces";
+import type { Dayjs } from "dayjs";
+
+import { useGetTagsByCategoryQuery } from "@/core/api";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import { EHealthSeverity } from "@/interfaces";
+
+
 
 export interface IHealthEventFormValues {
   issueCategory?: EHealthIssueCategory;

@@ -2,10 +2,11 @@ import React, { useState } from "react";
 
 import { Popover, Tag } from "antd";
 
-import type { IWateringItem } from "@/interfaces/Notes";
-import type { INutrientItem } from "@/interfaces/INutrient";
-
 import styles from "./WateringCard.module.scss";
+
+import type { INutrientItem } from "@/interfaces/INutrient";
+import type { IWateringItem } from "@/interfaces/Notes";
+
 
 const NUTRIENTS_VISIBLE = 3;
 

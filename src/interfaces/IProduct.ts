@@ -1,6 +1,6 @@
-import type { IPagination, IGraphQLResponse, TGraphQLCollectionResponse } from "./IApi";
-import type { IBrand, IBrandDto } from "./IBrand";
+import type { IPagination, IGraphQLResponse } from "./IApi";
 import type { IMediaSrc } from "./IApi";
+import type { IBrand, IBrandDto } from "./IBrand";
 import type { EProductCategory } from "@/core/enums";
 
 export interface IProduct {
@@ -10,12 +10,13 @@ export interface IProduct {
   category: EProductCategory;
   brand: IBrand;
 }
+
 export interface IProductDto extends Omit<IProduct, "id" | "brand"> {
   documentId: string;
   brand: IBrandDto;
 }
 
-export type TReadProductPreviewResponseDto = IGraphQLResponse<IProductDto, "product">;
+export type TReadProductPreviewResponseDto = IGraphQLResponse<IProduct, "product">;
 export type TReadProductPreviewResponse = IGraphQLResponse<IProduct, "product">;
 
 export interface IReadProductsRequestDto {
@@ -24,7 +25,14 @@ export interface IReadProductsRequestDto {
   category: EProductCategory;
 }
 
-export type TReadProductsResponseDto = TGraphQLCollectionResponse<IProductDto, "products">;
+export type TReadProductsResponseDto = {
+  data: {
+    products: {
+      items: IProduct[];
+      total: number;
+    };
+  };
+};
 
 export interface IReadProductsResponse {
   products: IProduct[];

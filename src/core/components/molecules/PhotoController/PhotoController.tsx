@@ -1,17 +1,18 @@
 import React, { useState, useCallback } from "react";
 
 import { Upload, Modal, type UploadProps } from "antd";
-
-import styles from "./PhotoController.module.scss";
 import ImgCrop from "antd-img-crop";
 
+import styles from "./PhotoController.module.scss";
+import { getBase64, getReadyFile, normalizeUploadResponse } from "./utils";
+
 import type { IPhoto } from "@/interfaces";
-import { authTransport } from "@/core/api/authTransport";
-import { backendUrls } from "@/core/routing/routes";
 import type { RcFile } from "antd/es/upload";
 import type { UploadFile } from "antd/es/upload/interface";
 import type { UploadChangeParam } from "antd/lib/upload";
-import { getBase64, getReadyFile, normalizeUploadResponse } from "./utils";
+
+import { authTransport } from "@/core/api/authTransport";
+import { backendUrls } from "@/core/routing/routes";
 
 interface IPhotoControllerProps {
   photos?: IPhoto[];

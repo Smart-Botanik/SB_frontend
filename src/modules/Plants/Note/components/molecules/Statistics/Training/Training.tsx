@@ -1,6 +1,5 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
 
 import twelveIconSvg from "@/assets/techniques/12-12_technique.svg";
 import defolitationIconSvg from "@/assets/techniques/defoliation_training.svg";
@@ -11,6 +10,7 @@ import mainLineIconSvg from "@/assets/techniques/main_line_training.svg";
 import scrogIconSvg from "@/assets/techniques/scrog_training.svg";
 import sogIconSvg from "@/assets/techniques/sog_training.svg";
 import toppingIconSvg from "@/assets/techniques/topping_training.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { ETrainingType } from "@/core/enums";
 
 const translations = {

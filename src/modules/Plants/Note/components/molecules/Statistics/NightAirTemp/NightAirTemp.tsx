@@ -1,8 +1,7 @@
 import React from "react";
 
-import { SetupItem } from "@/core/components/molecules";
-
 import nightTemperatureIconSrc from "@/assets/diarySetup/temperature_night.svg";
+import { SetupItem } from "@/core/components/molecules";
 import { ETemperatureUnit } from "@/core/enums";
 import { useTemperatureUnit } from "@/core/hooks";
 

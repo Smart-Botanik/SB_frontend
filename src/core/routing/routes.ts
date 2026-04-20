@@ -13,6 +13,7 @@ export const routePatterns = {
   diaryCreate: "/diaries/create",
 
   plants: "/plants",
+  plantPublic: "/plants/:plantId",
 
   locations: "/locations",
   location: "/locations/:locationId",
@@ -46,6 +47,8 @@ export const routes = {
   diaryCreate: () => routePatterns.diaryCreate,
 
   plants: () => routePatterns.plants,
+  plantPublic: (plantId: string) =>
+    generatePath(routePatterns.plantPublic, { plantId }),
 
   locations: () => routePatterns.locations,
   location: (locationId: string) => generatePath(routePatterns.location, { locationId }),
@@ -75,6 +78,7 @@ export const backendUrls = {
   apiPrefix: "/api",
 
   graphql: "/graphql",
+  graphqlStrapi: "/graphql-strapi",
   upload: "/api/upload",
 
   auth: {

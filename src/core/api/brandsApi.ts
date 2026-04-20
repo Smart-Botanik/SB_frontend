@@ -1,5 +1,3 @@
-import { renameProp } from "../utils/renameProp";
-
 import { api } from "./api";
 import { READ_BRANDS_QUERY } from "./queries/brands";
 
@@ -43,7 +41,8 @@ const brandsApi = api.injectEndpoints({
           body: {
             query: READ_BRANDS_QUERY,
             variables: {
-              pagination: pageParam,
+              limit: pageParam.pageSize,
+              offset: (pageParam.page - 1) * pageParam.pageSize,
               category,
               query,
             },
@@ -51,11 +50,25 @@ const brandsApi = api.injectEndpoints({
         };
       },
       transformResponse: (response: TReadBrandsResponseDto): TReadBrandsResponse => {
+        const total = (response as any)?.data?.brands?.total ?? 0;
+        const pageSize = PAGE_OFFSET;
+        const page =
+          Math.floor(((response as any)?.data?.brands?.items?.length ?? 0) / pageSize) + 1;
+        const pageCount = Math.ceil(total / pageSize);
+
         return {
-          brands: response.data.brands_connection.nodes.map(brand => {
-            return renameProp(brand, "documentId", "id") satisfies IBrand;
+          brands: (response as any).data.brands.items.map((brand: any) => {
+            return {
+              ...brand,
+              avatar: brand.avatar || { url: "" }, // Обрабатываем случай когда avatar = null
+            } satisfies IBrand;
           }),
-          pagination: response.data.brands_connection.pageInfo,
+          pagination: {
+            total,
+            page,
+            pageSize,
+            pageCount,
+          },
         };
       },
     }),

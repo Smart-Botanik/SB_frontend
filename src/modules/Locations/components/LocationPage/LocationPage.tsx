@@ -1,12 +1,10 @@
-import React, { useMemo } from "react";
+import React from "react";
+
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { EditOutlined, LeftOutlined } from "@ant-design/icons";
 import { Button, Card, Flex, Tag, Typography } from "antd";
-import { useNavigate, useParams } from "react-router-dom";
 
-import { useReadLocationsQuery } from "@/core/api";
-import { routes } from "@/core/routing/routes";
-import { findDynamicZoneBlock } from "@/core/utils";
 import type {
   ELocationStatus,
   ELocationType,
@@ -14,6 +12,10 @@ import type {
   IEquipmentLamp,
   ILocationSpecsLighting,
 } from "@/interfaces";
+
+import { useReadLocationQuery } from "@/core/api";
+import { routes } from "@/core/routing/routes";
+import { findDynamicZoneBlock } from "@/core/utils";
 
 const TYPE_LABELS: Record<ELocationType, string> = {
   indoor: "В помещении",
@@ -68,12 +70,10 @@ const groupLampsByType = (
 export const LocationPage: React.FC = () => {
   const { locationId } = useParams();
   const navigate = useNavigate();
-  const { data: locations = [], isLoading } = useReadLocationsQuery();
-
-  const location = useMemo(() => {
-    if (!locationId) return null;
-    return locations.find(l => l.id === locationId) ?? null;
-  }, [locations, locationId]);
+  const { data: location, isLoading } = useReadLocationQuery(
+    { id: locationId ?? "" },
+    { skip: !locationId }
+  );
 
   if (isLoading) {
     return (
@@ -83,7 +83,7 @@ export const LocationPage: React.FC = () => {
     );
   }
 
-  if (!location) {
+  if (!locationId || !location) {
     return (
       <div style={{ padding: 24 }}>
         <Flex vertical gap={12}>
@@ -149,8 +149,42 @@ export const LocationPage: React.FC = () => {
             ) : (
               <Typography.Text type="secondary">Без описания</Typography.Text>
             )}
+
+            <Flex vertical gap={4} style={{ marginTop: 8 }}>
+              {location.wateringType ? (
+                <Typography.Text type="secondary">Полив: {location.wateringType}</Typography.Text>
+              ) : null}
+              {location.capacity != null ? (
+                <Typography.Text type="secondary">
+                  Вместимость: {location.capacity}
+                  {location.occupied_slots != null ? ` (занято: ${location.occupied_slots})` : ""}
+                </Typography.Text>
+              ) : null}
+            </Flex>
           </Flex>
         </Card>
+
+        {location.plantsInLocation?.length ? (
+          <Card title="Растения" style={{ width: "100%" }}>
+            <Flex vertical gap={4}>
+              {location.plantsInLocation.map(p => (
+                <Typography.Text key={p.id}>{p.name}</Typography.Text>
+              ))}
+            </Flex>
+          </Card>
+        ) : null}
+
+        {location.diariesInLocation?.length ? (
+          <Card title="Дневники" style={{ width: "100%" }}>
+            <Flex vertical gap={4}>
+              {location.diariesInLocation.map(d => (
+                <Typography.Text key={d.id}>
+                  <Link to={routes.diary(d.id)}>{d.title?.trim() || "Без названия"}</Link>
+                </Typography.Text>
+              ))}
+            </Flex>
+          </Card>
+        ) : null}
 
         {lightingBlock ? (
           <Card title="Спецификации" style={{ width: "100%" }}>

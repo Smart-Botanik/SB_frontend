@@ -1,6 +1,7 @@
 import React from "react";
 
 import type { IPlantPreview } from "@/interfaces";
+
 import { PlantItem } from "@/modules/Diary/components";
 
 interface PlantUnitCardProps {

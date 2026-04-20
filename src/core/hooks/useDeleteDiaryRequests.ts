@@ -1,13 +1,12 @@
 import { useCallback } from "react";
 
-import { useDeleteDiaryMutation } from "@/core/api";
+import { useCleanDeleteDiaryMutation } from "@/core/api";
 
 export const useDeleteDiaryRequests = () => {
-  const [deleteDiary, { isLoading: isDeletingDiary }] =
-    useDeleteDiaryMutation();
+  const [deleteDiary, { isLoading: isDeletingDiary }] = useCleanDeleteDiaryMutation();
   const handleDeleteDiary = useCallback(
     async (diaryId: string) => {
-      await deleteDiary({ diaryId }).unwrap();
+      await deleteDiary({ id: diaryId }).unwrap();
     },
     [deleteDiary]
   );

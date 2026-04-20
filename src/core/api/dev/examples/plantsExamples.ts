@@ -1,8 +1,9 @@
+import { generateProduct } from "./productsExample";
+
 import type { IPlant } from "@/interfaces";
 
 import { EPeriod, EPotType } from "@/core/enums";
 
-import { generateProduct } from "./productsExample";
 
 export const generatePlantPreview = (plant: Partial<IPlant> = {}): IPlant => ({
   id: "plant-id-1",

@@ -31,6 +31,9 @@ export const userSlice = createSlice({
     setUser: (state, action) => {
       state.userData = action.payload;
     },
+    setCreating: (state, action) => {
+      state.creating = { ...state.creating, ...action.payload };
+    },
     setEditing: (state, action) => {
       state.editing = { ...state.editing, ...action.payload };
     },

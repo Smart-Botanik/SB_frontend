@@ -2,8 +2,8 @@ import React from "react";
 
 import { NavLink } from "react-router-dom";
 
-import { FileAddFilled } from "@ant-design/icons";
-import { Button, Card, Skeleton, Image, Flex, Pagination } from "antd";
+import { CalendarOutlined, EnvironmentOutlined, FileAddFilled, TeamOutlined } from "@ant-design/icons";
+import { Button, Card, Skeleton, Image, Flex, Pagination, Tag, Typography } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
 
@@ -11,20 +11,31 @@ import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
 import { useAppRouter } from "@/core/hooks";
-import { routes } from "@/core/routing/routes";
 import { useDiaries } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
+
+const { Text, Paragraph } = Typography;
+
+function formatPlantCountLabel(count: number): string {
+  const n = Math.abs(count) % 100;
+  const n1 = count % 10;
+  if (n > 10 && n < 20) return `${count} растений`;
+  if (n1 === 1) return `${count} растение`;
+  if (n1 >= 2 && n1 <= 4) return `${count} растения`;
+  return `${count} растений`;
+}
 
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
 
   return (
-    <div className={styles.page}>
-      {items.map((item, index) => (
+    <div className={styles.grid}>
+      {items.map((_, index) => (
         <Skeleton.Node
           key={index}
-          className={classNames(styles.cardSkeleton, styles.diaryItem)}
+          className={classNames(styles.cardSkeleton, styles.skeletonCell)}
           style={{
-            height: "160px",
+            height: "148px",
             width: "100%",
           }}
         />
@@ -38,8 +49,8 @@ export const DiariesPage = () => {
   const { goToCreateDiaryPage } = useAppRouter();
 
   return (
-    <div>
-      <div className={styles.addBtnWrapper}>
+    <div className={styles.pageRoot}>
+      <div className={styles.toolbar}>
         <Button
           color="green"
           variant="solid"
@@ -47,50 +58,68 @@ export const DiariesPage = () => {
           icon={<FileAddFilled />}
           onClick={goToCreateDiaryPage}
         >
-          Добавить
+          Добавить дневник
         </Button>
       </div>
       {isLoading && <DiariesLoading />}
-      <div className={styles.listWrapper}>
-        {!isLoading &&
-          diaries?.map(diary => {
-            return (
-              <div className={styles.diaryItem} key={diary.id}>
-                <NavLink to={routes.diary(diary.id)}>
-                  <Card title={diary.title} variant="borderless" hoverable>
-                    <div>
-                      <Flex vertical>
-                        <span className={styles.date}>
-                          {dayjs(diary.createdAt).format("MMMM YYYY")}
-                        </span>
-                        <Image
-                          className={styles.image}
-                          src={diary.poster?.url || posterDefaultUrl}
-                          alt="diary poster"
-                          preview={false}
-                        />
-                      </Flex>
-
-                      <div className={styles.description}>{diary.description} </div>
-
-                      <Flex gap={4} justify="center" vertical>
-                        {(diary.locations ?? []).map((location, index, array) => (
-                          <Flex align="center" justify="center" gap={4} key={location.id}>
-                            <span>
-                              {location.name}
-                              {index < array.length - 1 ? "," : ""}
+      <div className={styles.listSection}>
+        {!isLoading && (
+          <div className={styles.grid}>
+            {diaries?.map(diary => {
+              const displayTitle = diary.title?.trim() || "Без названия";
+              return (
+                <div className={styles.gridCell} key={diary.id}>
+                  <NavLink to={routes.diary(diary.id)} className={styles.cardLink}>
+                    <Card className={styles.diaryCard} variant="borderless" hoverable>
+                      <div className={styles.cardInner}>
+                        <div className={styles.thumbWrap}>
+                          <Image
+                            className={styles.thumb}
+                            src={diary.poster?.url || posterDefaultUrl}
+                            alt=""
+                            preview={false}
+                          />
+                        </div>
+                        <div className={styles.cardBody}>
+                          <Text strong className={styles.cardTitle} ellipsis={{ tooltip: displayTitle }}>
+                            {displayTitle}
+                          </Text>
+                          <div className={styles.metaRow}>
+                            <span className={styles.metaItem}>
+                              <CalendarOutlined className={styles.metaIcon} />
+                              {dayjs(diary.createdAt).format("D MMM YYYY")}
                             </span>
-                          </Flex>
-                        ))}
-                      </Flex>
-                    </div>
-                  </Card>
-                </NavLink>
-              </div>
-            );
-          })}
+                            <span className={styles.metaItem}>
+                              <TeamOutlined className={styles.metaIcon} />
+                              {formatPlantCountLabel(diary.plantCount)}
+                            </span>
+                          </div>
+                          <Paragraph type="secondary" className={styles.excerpt} ellipsis={{ rows: 2 }}>
+                            {diary.description?.trim() || "—"}
+                          </Paragraph>
+                          {(diary.locations ?? []).length > 0 ? (
+                            <div className={styles.tagsRow}>
+                              <EnvironmentOutlined className={styles.tagsIcon} />
+                              <Flex wrap="wrap" gap={6}>
+                                {(diary.locations ?? []).map(loc => (
+                                  <Tag key={loc.id} className={styles.locTag}>
+                                    {loc.name}
+                                  </Tag>
+                                ))}
+                              </Flex>
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+                    </Card>
+                  </NavLink>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
-        <Flex justify="end">
+        <Flex justify="end" className={styles.paginationRow}>
           <Pagination
             pageSize={pagination.pageSize}
             current={pagination.page}

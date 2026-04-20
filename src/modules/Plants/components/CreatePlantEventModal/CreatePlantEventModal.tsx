@@ -9,8 +9,12 @@ import {
   ThunderboltOutlined,
 } from "@ant-design/icons";
 import { Button, DatePicker, Divider, Form as AntdForm, Modal } from "antd";
-import { Field, Form, Formik } from "formik";
 import dayjs from "dayjs";
+import { Field, Form, Formik } from "formik";
+
+import styles from "./CreatePlantEventModal.module.scss";
+
+import type { EPlantEventType } from "@/interfaces";
 
 import { PLANT_EVENT_FORM_IDS, PLANT_EVENT_TYPES } from "@/core/constants";
 import {
@@ -21,9 +25,7 @@ import {
   TrainingEventForm,
   WateringEventForm,
 } from "@/modules/Plants/forms";
-import type { EPlantEventType } from "@/interfaces";
 
-import styles from "./CreatePlantEventModal.module.scss";
 
 const EVENT_TYPE_ICONS: Record<EPlantEventType, React.ReactNode> = {
   note: <FileTextOutlined />,

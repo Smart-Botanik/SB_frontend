@@ -1,8 +1,8 @@
 import React from "react";
 
+import humidityIconSrc from "@/assets/diarySetup/humidity.svg";
 import { SetupItem } from "@/core/components/molecules";
 
-import humidityIconSrc from "@/assets/diarySetup/humidity.svg";
 
 interface IHumidityProps {
   humidity: number;

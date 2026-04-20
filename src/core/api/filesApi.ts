@@ -1,8 +1,9 @@
-import { backendUrls } from "@/core/routing/routes";
 
 import { authTransport } from "./authTransport";
 
 import type { RcFile } from "antd/es/upload";
+
+import { backendUrls } from "@/core/routing/routes";
 
 interface IUploadedFile {
   id: number;

@@ -1,5 +1,7 @@
 import React from "react";
 
+import { InfoItem } from "../InfoItem";
+
 import type { IProduct } from "@/interfaces";
 
 import conditionerSvg from "@/assets/air_conditioner.svg";
@@ -8,7 +10,6 @@ import nutrientSvgMock from "@/assets/nutrientAvatars/Simplex.png";
 import seedSvgMock from "@/assets/seedBankAvatars/710 Genetics.png";
 import defaultSvg from "@/assets/seedBankAvatars/Seedism.png";
 import ventilationSvg from "@/assets/ventilation_fan.svg";
-import { InfoItem } from "../InfoItem";
 import { EProductCategory } from "@/core/enums";
 
 interface IProductLabelProps {

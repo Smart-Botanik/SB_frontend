@@ -2,10 +2,12 @@ import React, { useMemo } from "react";
 
 import { Image, Row, Col, Flex } from "antd";
 
-import type { IPhoto } from "@/interfaces";
+import { Separator } from "../../../atoms";
 
 import styles from "./Statistics.module.scss";
-import { Separator } from "../../../atoms";
+
+import type { IPhoto } from "@/interfaces";
+
 
 interface INotePhotosGridProps {
   photos?: IPhoto[];

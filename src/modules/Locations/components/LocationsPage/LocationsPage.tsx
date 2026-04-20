@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 
+import { useNavigate } from "react-router-dom";
+
 import { FileAddFilled, MoreOutlined } from "@ant-design/icons";
 import { Button, Card, Dropdown, Flex, Tag, Typography, message } from "antd";
-import { useNavigate } from "react-router-dom";
+
+import type { ILocation } from "@/interfaces";
+import type { ELocationStatus, ELocationType } from "@/interfaces";
 
 import { useReadLocationsQuery, useDeleteLocationMutation } from "@/core/api";
 import { routes } from "@/core/routing/routes";
-import type { ILocation } from "@/interfaces";
-import type { ELocationStatus, ELocationType } from "@/interfaces";
 
 const TYPE_LABELS: Record<ELocationType, string> = {
   indoor: "В помещении",
@@ -29,7 +31,7 @@ export const LocationsPage: React.FC = () => {
   const handleDelete = async (record: ILocation) => {
     try {
       setDeletingId(record.id);
-      await deleteLocation({ documentId: record.id }).unwrap();
+      await deleteLocation({ id: record.id }).unwrap();
       message.success("Локация удалена");
     } catch (err: unknown) {
       const msg =

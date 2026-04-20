@@ -1,6 +1,7 @@
 import React from "react";
 
 import type { TDynamicZoneBlockBase } from "@/interfaces/DynamicZone";
+
 import { getDynamicZoneBlockType } from "@/core/utils";
 
 export type DynamicZoneRenderMap<TBlock extends TDynamicZoneBlockBase> = Record<

@@ -2,5 +2,6 @@
   "extendedNoteFields": false,
   "extendedDiaryFields": false,
   "plantCalendar": true,
-  "nestPlantEventsMvp": true
+  "nestPlantEventsMvp": true,
+  "primitivesMstEnabled": false
 }

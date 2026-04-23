@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { type Event } from "@growing/contracts";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { Alert, Card, Input, Space, Table, Typography } from "antd";
+import { Alert, Card, Input, Space, Table, Tag, Typography } from "antd";
 import dayjs from "dayjs";
 
 import { CreateNestPlantEventForm } from "./CreateNestPlantEventForm";
@@ -10,10 +10,13 @@ import { PlantNestEventTagsCell } from "./PlantNestEventTagsCell";
 
 import type { ColumnsType } from "antd/es/table";
 
-import { useGetNestEventsPageQuery } from "@/core/api";
+import {
+  useGetNestEventsPageQuery,
+  useGetRegistryProfileQuery,
+} from "@/core/api";
 
 type NestPlantEventsMvpPanelProps = {
-  /** UUID растения в Nest (`Plant.id`). Пока URL дневника может содержать Strapi documentId — тогда подставьте Nest UUID вручную в родителе или синхронизируйте маршрут. */
+  /** UUID растения в Nest (`Plant.id`). В URL дневника может быть устаревший идентификатор — подставьте Nest UUID вручную или синхронизируйте маршрут. */
   nestPlantId: string;
 };
 
@@ -38,6 +41,9 @@ export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = (
         }
       : skipToken
   );
+  const { data: wateringProfile } = useGetRegistryProfileQuery({
+    key: "watering.event.v1",
+  });
 
   const columns: ColumnsType<Event> = [
     {
@@ -83,7 +89,7 @@ export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = (
         showIcon
         style={{ marginBottom: 16 }}
         message="Нужен Nest Plant.id"
-        description="Если список пуст или запрос падает, подставьте UUID из Nest в поле ниже (в URL дневника часто остаётся Strapi documentId)."
+        description="Если список пуст или запрос падает, подставьте UUID из Nest в поле ниже (в URL дневника может быть устаревший идентификатор растения)."
       />
 
       <Space direction="vertical" size="small" style={{ width: "100%", marginBottom: 16 }}>
@@ -96,6 +102,12 @@ export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = (
       </Space>
 
       <Typography.Title level={5}>Новое событие</Typography.Title>
+      <Space wrap style={{ marginBottom: 12 }}>
+        <Typography.Text type="secondary">Registry profile:</Typography.Text>
+        <Tag color={wateringProfile ? "green" : "default"}>
+          watering.event.v1 {wateringProfile ? `(${wateringProfile.fields.length} fields)` : "not loaded"}
+        </Tag>
+      </Space>
       <CreateNestPlantEventForm nestPlantId={trimmedId} />
 
       <Typography.Title level={5} style={{ marginTop: 24 }}>

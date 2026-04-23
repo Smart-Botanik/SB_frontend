@@ -3,31 +3,21 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import { PlusOutlined } from "@ant-design/icons";
-import {
-  Button,
-  Card,
-  Flex,
-  Form,
-  Input,
-  InputNumber,
-  Modal,
-  Select,
-  Space,
-  Typography,
-  message,
-} from "antd";
+import { Avatar, Button, Card, Collapse, Flex, Typography } from "antd";
 
-import type { IProduct } from "@/interfaces/IProduct";
-
-import { useCleanCreatePlantMutation, useReadPlantsQuery } from "@/core/api";
-import { EBrandCategory, EPlantPeriod, EPotType, EProductCategory } from "@/core/enums";
+import { useCleanDiariesQuery, useReadPlantsQuery } from "@/core/api";
 import { routes } from "@/core/routing/routes";
-import { ProductsModal } from "@/modules/Modals";
+import { NestPlantEventsMvpPanel } from "@/modules/Plants/components/NestPlantEventsMvp";
+
+import { CreateBatchModal } from "@/modules/Plants/components/CreateBatchModal";
 
 type TPlantListItem = {
   id: string;
   title?: string;
-  product?: { name?: string };
+  name?: string;
+  description?: string;
+  product?: { name?: string; avatar?: { url?: string } };
+  batch?: { title?: string; name?: string };
   current_location?: { name: string };
   diaryId?: string;
   current?: Record<string, unknown>;
@@ -65,52 +55,108 @@ const extractCurrentInfo = (
   return out;
 };
 
+const getPlantDescription = (plant: TPlantListItem): string => {
+  const current = plant.current;
+  if (current && typeof current.description === "string" && current.description.trim()) {
+    return current.description.trim();
+  }
+  if (current && typeof current.notes === "string" && current.notes.trim()) {
+    return current.notes.trim();
+  }
+  if (typeof plant.description === "string" && plant.description.trim()) {
+    return plant.description.trim();
+  }
+  return "Описание пока не заполнено";
+};
+
+const getPlantName = (plant: TPlantListItem): string =>
+  plant.title?.trim() || plant.name?.trim() || plant.product?.name?.trim() || "Растение";
+
+const PlantCard: React.FC<{ plant: TPlantListItem; onOpenPublicPage: (id: string) => void }> = ({
+  plant,
+  onOpenPublicPage,
+}) => {
+  const name = getPlantName(plant);
+  const description = getPlantDescription(plant);
+  const identifier = plant.id;
+  const currentInfo = extractCurrentInfo(plant.current);
+
+  return (
+    <Card bodyStyle={{ padding: "16px" }} style={{ width: "100%" }}>
+      <Flex align="start" gap={14}>
+        <Avatar size={56} src={plant.product?.avatar?.url}>
+          {name[0]?.toUpperCase() ?? "P"}
+        </Avatar>
+        <Flex vertical style={{ flex: 1 }} gap={8}>
+          <Flex justify="space-between" align="start" gap={12}>
+            <div>
+              <Typography.Text strong style={{ fontSize: 16 }}>
+                {name}
+              </Typography.Text>
+              <div>
+                <Typography.Text type="secondary">ID: {identifier}</Typography.Text>
+              </div>
+            </div>
+            <Button size="small" onClick={() => onOpenPublicPage(plant.id)}>
+              Открыть страницу
+            </Button>
+          </Flex>
+
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            {description}
+          </Typography.Paragraph>
+
+          {plant.batch ? (
+            <Typography.Text type="secondary">
+              Партия: {plant.batch.title ?? plant.batch.name ?? "—"}
+            </Typography.Text>
+          ) : null}
+          {plant.current_location ? (
+            <Typography.Text type="secondary">Место: {plant.current_location.name}</Typography.Text>
+          ) : null}
+          {currentInfo.length > 0 ? (
+            <Flex wrap gap={8}>
+              {currentInfo.map(info => (
+                <Typography.Text key={info.label} type="secondary">
+                  {info.label}: {info.value}
+                </Typography.Text>
+              ))}
+            </Flex>
+          ) : (
+            <Typography.Text type="secondary">
+              Статистика (potSize / potType) пока отсутствует
+            </Typography.Text>
+          )}
+        </Flex>
+      </Flex>
+
+      <Collapse
+        style={{ marginTop: 12 }}
+        items={[
+          {
+            key: "events",
+            label: "История событий и тест добавления события",
+            children: <NestPlantEventsMvpPanel nestPlantId={plant.id} />,
+          },
+        ]}
+      />
+    </Card>
+  );
+};
+
 export const PlantsPage: React.FC = () => {
   const navigate = useNavigate();
-  const [form] = Form.useForm<{
-    name: string;
-    productId?: string;
-    potSize?: number;
-    potType?: EPotType;
-    period?: EPlantPeriod;
-  }>();
   const [isCreateOpen, setIsCreateOpen] = React.useState(false);
-  const [isProductModalOpen, setIsProductModalOpen] = React.useState(false);
-  const [selectedProduct, setSelectedProduct] = React.useState<IProduct | null>(null);
-  const [createPlant, { isLoading: isCreating }] = useCleanCreatePlantMutation();
   const { data: plants = [], isLoading } = useReadPlantsQuery();
+  const { data: diaries = [] } = useCleanDiariesQuery({});
+
+  const diaryOptions = diaries.map(d => ({
+    value: d.id,
+    label: d.title?.trim() || `Дневник ${d.id.slice(0, 8)}…`,
+  }));
 
   const openCreateModal = () => setIsCreateOpen(true);
-  const closeCreateModal = () => {
-    setIsCreateOpen(false);
-    setIsProductModalOpen(false);
-    setSelectedProduct(null);
-    form.resetFields();
-  };
-
-  const handleCreatePlant = async () => {
-    try {
-      const values = await form.validateFields();
-      await createPlant({
-        input: {
-          name: values.name.trim(),
-        },
-      }).unwrap();
-      message.success("Растение добавлено");
-      closeCreateModal();
-    } catch (error) {
-      if (error && typeof error === "object" && "errorFields" in error) {
-        return;
-      }
-      message.error("Не удалось добавить растение");
-    }
-  };
-
-  const handleSelectProduct = (product: IProduct) => {
-    setSelectedProduct(product);
-    form.setFieldValue("productId", product.id);
-    setIsProductModalOpen(false);
-  };
+  const closeCreateModal = () => setIsCreateOpen(false);
 
   return (
     <div style={{ padding: 24 }}>
@@ -119,7 +165,7 @@ export const PlantsPage: React.FC = () => {
           Растения
         </Typography.Title>
         <Button type="primary" icon={<PlusOutlined />} onClick={openCreateModal}>
-          Добавить растение
+          Новая партия
         </Button>
       </Flex>
 
@@ -129,129 +175,25 @@ export const PlantsPage: React.FC = () => {
         <Typography.Text type="secondary">Растения не найдены</Typography.Text>
       ) : (
         <Flex vertical gap={18}>
-          {(plants as TPlantListItem[]).map(plant => (
-            <Card
-              key={plant.id}
-              bodyStyle={{ padding: "8px" }}
-              style={{ width: "100%", cursor: "pointer" }}
-              onClick={() => {
-                navigate(routes.plantPublic(plant.id));
-              }}
-            >
-              <Typography.Text strong>
-                {plant.title ?? plant.product?.name ?? "Растение"}
-              </Typography.Text>
-              {plant.current_location ? (
-                <div style={{ marginTop: 4 }}>
-                  <Typography.Text type="secondary">
-                    Место: {plant.current_location.name}
-                  </Typography.Text>
-                </div>
-              ) : null}
-              {extractCurrentInfo(plant.current).length > 0 ? (
-                <Flex wrap gap={8} style={{ marginTop: 8 }}>
-                  {extractCurrentInfo(plant.current).map(info => (
-                    <Typography.Text key={info.label} type="secondary">
-                      {info.label}: {info.value}
-                    </Typography.Text>
-                  ))}
-                </Flex>
-              ) : null}
-            </Card>
-          ))}
+          {(plants as TPlantListItem[]).map(plant => {
+            return (
+              <PlantCard
+                key={plant.id}
+                plant={plant}
+                onOpenPublicPage={(id: string) => navigate(routes.plantPublic(id))}
+              />
+            );
+          })}
         </Flex>
       )}
 
-      <Modal
-        title="Новое растение"
+      <CreateBatchModal
         open={isCreateOpen}
-        onCancel={closeCreateModal}
-        onOk={handleCreatePlant}
-        okText="Создать"
-        cancelText="Отмена"
-        confirmLoading={isCreating}
-      >
-        <Form form={form} layout="vertical">
-          <Form.Item
-            name="name"
-            label="Название"
-            rules={[
-              { required: true, message: "Введите название" },
-              { min: 2, message: "Минимум 2 символа" },
-            ]}
-          >
-            <Input placeholder="Например: OG Kush #1" maxLength={120} />
-          </Form.Item>
-
-          <Form.Item name="productId" label="Продукт (опционально)">
-            <Space direction="vertical" size={8} style={{ width: "100%" }}>
-              <Flex align="center" justify="space-between" gap={8}>
-                <Typography.Text type={selectedProduct ? undefined : "secondary"}>
-                  {selectedProduct ? selectedProduct.name : "Продукт не выбран"}
-                </Typography.Text>
-                <Space>
-                  {selectedProduct && (
-                    <Button
-                      onClick={() => {
-                        setSelectedProduct(null);
-                        form.setFieldValue("productId", undefined);
-                      }}
-                    >
-                      Очистить
-                    </Button>
-                  )}
-                  <Button onClick={() => setIsProductModalOpen(true)}>Выбрать продукт</Button>
-                </Space>
-              </Flex>
-            </Space>
-          </Form.Item>
-
-          <Form.Item name="potSize" label="Объем горшка, л (опционально)">
-            <InputNumber
-              style={{ width: "100%" }}
-              placeholder="Например: 11"
-              min={0}
-              step={0.1}
-            />
-          </Form.Item>
-
-          <Form.Item name="potType" label="Тип горшка (опционально)">
-            <Select
-              allowClear
-              placeholder="Выберите тип горшка"
-              options={[
-                { value: EPotType.GROW_BAG, label: "Grow Bag" },
-                { value: EPotType.AIR_POT, label: "Air Pot" },
-                { value: EPotType.STANDART, label: "Standart" },
-                { value: EPotType.PLASTIC, label: "Plastic" },
-              ]}
-            />
-          </Form.Item>
-
-          <Form.Item name="period" label="Период (опционально)">
-            <Select
-              allowClear
-              placeholder="Выберите период"
-              options={[
-                { value: EPlantPeriod.GERM, label: "germination" },
-                { value: EPlantPeriod.VEGA, label: "vega" },
-                { value: EPlantPeriod.BLOOM, label: "bloom" },
-              ]}
-            />
-          </Form.Item>
-        </Form>
-      </Modal>
-
-      {isProductModalOpen && (
-        <ProductsModal
-          title="Выбрать продукт"
-          productCategory={EProductCategory.SEED}
-          brandCategory={EBrandCategory.BREADER}
-          open={isProductModalOpen}
-          onSelect={handleSelectProduct}
-          onCancel={() => setIsProductModalOpen(false)}
-        />
-      )}
+        onClose={closeCreateModal}
+        mode="create"
+        diaryOptions={diaryOptions}
+        onMutationSuccess={() => navigate(routes.plantBatches(), { replace: true })}
+      />
     </div>
   );
 };

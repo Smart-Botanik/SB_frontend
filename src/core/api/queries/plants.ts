@@ -6,6 +6,11 @@ export const READ_PLANTS_QUERY = gql`
       id
       name
       diaryId
+      groupId
+      group {
+        id
+        name
+      }
       current
       location {
         id
@@ -16,67 +21,46 @@ export const READ_PLANTS_QUERY = gql`
 `;
 
 export const READ_DIARY_PLANTS_QUERY = gql`
-  query ReadDiaryPlantsQuery($diaryId: ID!) {
-    plants(filters: { diary: { documentId: { eq: $diaryId } } }) {
-      documentId
-      title
-      startedAt
-      birth_date
+  query ReadDiaryPlantsQuery {
+    plants {
+      id
+      name
+      diaryId
+      groupId
       createdAt
-      batch {
-        documentId
-        title
-        code
-      }
-      current_location {
-        documentId
+      updatedAt
+      group {
+        id
         name
       }
-      product {
-        documentId
+      location {
+        id
         name
       }
+      current
     }
   }
 `;
 
 export const READ_PLANT_QUERY = gql`
-  query ReadPlantQuery($documentId: ID!) {
-    plant(documentId: $documentId) {
-      documentId
-      title
-      description
-      startedAt
-      potType
-      potSize
-      period
-      periodDays
-      light_cycle
-      batch {
-        documentId
-        title
-        code
-      }
-      current_location {
-        documentId
+  query ReadPlantQuery($id: ID!) {
+    plant(id: $id) {
+      id
+      name
+      diaryId
+      groupId
+      locationId
+      createdAt
+      updatedAt
+      group {
+        id
         name
       }
-      product {
-        documentId
+      location {
+        id
         name
-        category
-        avatar {
-          url
-        }
-        brand {
-          documentId
-          name
-          avatar {
-            url
-          }
-          category
-        }
       }
+      current
     }
   }
 `;

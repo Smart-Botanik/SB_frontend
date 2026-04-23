@@ -1,5 +1,6 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
 import type { IMediaSrc } from "../IApi";
+import type { IPlant, ITemporaryPlant } from "../Plants/IPlant";
 import type { IProduct } from "../IProduct";
 import type { ILocation, ILocationDto } from "../Locations/ILocation";
 
@@ -32,6 +33,8 @@ export interface ICreateDiaryForm extends Partial<
   description?: string;
   substrates?: IProduct[];
   locations?: ILocation[];
+  /** Растения при создании/редактировании дневника (в т.ч. несохранённые). */
+  plants?: (IPlant | ITemporaryPlant)[];
 }
 
 // Diary - DTOs and requests

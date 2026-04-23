@@ -175,7 +175,7 @@ export function mapNestGqlLocationDetailToILocationDetail(raw: INestLocationDeta
   };
 }
 
-/** Форма (Strapi-совместимые блоки) → вложенные блоки Nest. */
+/** Форма (блоки прежнего контракта UI) → вложенные блоки Nest. */
 export function mapFormSpecsToNestSpecBlocks(
   specs: TLocationSpecsBlock[] | undefined,
 ): TNestSpecBlockInput[] {

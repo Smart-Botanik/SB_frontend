@@ -28,6 +28,18 @@
 
 .tabsWrapper {
   margin-bottom: 12px;
+
+  :global(.ant-tabs-nav-wrap) {
+    overflow: visible;
+  }
+
+  :global(.ant-tabs-nav-list) {
+    flex-wrap: wrap;
+  }
+
+  :global(.ant-tabs-nav-operations) {
+    display: none;
+  }
 }
 
 .tabsContent {

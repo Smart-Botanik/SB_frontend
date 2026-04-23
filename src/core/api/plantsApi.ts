@@ -1,9 +1,5 @@
 import { cleanUpObject } from "../utils";
-import {
-  mapPlantDtoToPlant,
-  mapPlantFormToDto,
-  mapPlantPreviewDtoToPlantPreview,
-} from "../utils/plantMappingUtils";
+import { mapPlantDtoToPlant, mapPlantFormToDto } from "../utils/plantMappingUtils";
 
 import { api } from "./api";
 import {
@@ -25,8 +21,6 @@ import type {
   IUpdatePlantRequestDto,
   TCreatePlantResponseDto,
   TDeletePlantResponseDto,
-  TReadPlantResponseDto,
-  TReadPlantsResponseDto,
   TUpdatePlantResponseDto,
 } from "@/interfaces";
 
@@ -36,9 +30,30 @@ type TNestPlantsListResponse = {
       id: string;
       name: string;
       diaryId?: string | null;
+      groupId?: string | null;
+      group?: { id: string; name: string } | null;
       current?: Record<string, unknown> | null;
       location?: { id: string; name: string } | null;
     }>;
+  };
+};
+
+type TNestPlant = {
+  id: string;
+  name: string;
+  diaryId?: string | null;
+  groupId?: string | null;
+  group?: { id: string; name: string } | null;
+  current?: Record<string, unknown> | null;
+  location?: { id: string; name: string } | null;
+  locationId?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+type TNestPlantResponse = {
+  data?: {
+    plant?: TNestPlant | null;
   };
 };
 
@@ -58,6 +73,10 @@ export const plantsApi = api.injectEndpoints({
           id: plant.id,
           title: plant.name,
           diaryId: plant.diaryId ?? undefined,
+          batchId: plant.groupId ?? undefined,
+          batch: plant.group
+            ? { id: plant.group.id, title: plant.group.name, code: undefined }
+            : undefined,
           current: plant.current ?? undefined,
           current_location: plant.location
             ? {
@@ -76,18 +95,38 @@ export const plantsApi = api.injectEndpoints({
           : [{ type: "Plant" as const, id: "LIST" }],
     }),
     readDiaryPlants: build.query<IPlantPreview[], { diaryId: string }>({
-      query: ({ diaryId }) => ({
+      query: () => ({
         url: "",
         method: "POST",
         body: {
           query: READ_DIARY_PLANTS_QUERY,
-          variables: {
-            diaryId,
-          },
+          variables: {},
         },
       }),
-      transformResponse: (response: TReadPlantsResponseDto): IPlantPreview[] =>
-        (response.data?.plants ?? []).map(mapPlantPreviewDtoToPlantPreview),
+      transformResponse: (
+        response: TNestPlantsListResponse,
+        _meta,
+        { diaryId }
+      ): IPlantPreview[] =>
+        (response.data?.plants ?? [])
+          .filter(plant => plant.diaryId === diaryId)
+          .map(plant => ({
+          id: plant.id,
+          title: plant.name,
+          diaryId: plant.diaryId ?? undefined,
+          batchId: plant.groupId ?? undefined,
+          batch: plant.group
+            ? { id: plant.group.id, title: plant.group.name, code: undefined }
+            : undefined,
+          current: plant.current ?? undefined,
+          current_location: plant.location
+            ? {
+                id: plant.location.id,
+                name: plant.location.name,
+                status: "active",
+              }
+            : undefined,
+          })),
       providesTags: result =>
         result
           ? [
@@ -103,12 +142,33 @@ export const plantsApi = api.injectEndpoints({
         body: {
           query: READ_PLANT_QUERY,
           variables: {
-            documentId: plantId,
+            id: plantId,
           },
         },
       }),
-      transformResponse: (response: TReadPlantResponseDto): IPlant =>
-        mapPlantDtoToPlant(response.data.plant),
+      transformResponse: (response: TNestPlantResponse): IPlant => {
+        const plant = response.data?.plant;
+        if (!plant) {
+          return {} as IPlant;
+        }
+
+        return {
+          id: plant.id,
+          title: plant.name,
+          createdAt: plant.createdAt ?? "",
+          batch: plant.group
+            ? { id: plant.group.id, title: plant.group.name, code: undefined }
+            : undefined,
+          current: plant.current ?? undefined,
+          current_location: plant.location
+            ? {
+                id: plant.location.id,
+                name: plant.location.name,
+                status: "active",
+              }
+            : undefined,
+        } as IPlant;
+      },
       providesTags: result => (result ? [{ type: "Plant", id: result.id }] : []),
     }),
     createPlant: build.mutation<TId, ICreatePlantRequestDto>({

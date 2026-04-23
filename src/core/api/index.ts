@@ -2,7 +2,6 @@ export * from "./api";
 export * from "./authTransport";
 
 export * from "./brandsApi";
-export * from "./diariesApi";
 export * from "./diariesCleanApi";
 export * from "./filesApi";
 export * from "./nestPlantEventsApi";

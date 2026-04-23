@@ -62,13 +62,28 @@
 
 .thumbWrap {
   flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .thumb {
-  width: 88px;
-  height: 88px;
-  object-fit: cover;
-  border-radius: 10px;
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  &:global(.ant-image) {
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.ant-image-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
 }
 
 .cardBody {
@@ -147,7 +162,7 @@
     grid-template-columns: 1fr;
   }
 
-  .thumb {
+  .thumbWrap {
     width: 72px;
     height: 72px;
   }

@@ -23,6 +23,7 @@ import {
 import {
   CreatePlantPage,
   EditPlantPage,
+  PlantBatchesPage,
   PlantsPage,
   PlantDayPage,
   PlantPage,
@@ -59,6 +60,7 @@ function App() {
                       <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
                       <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
                       <Route path={routePatterns.plants} element={<PlantsPage />} />
+                      <Route path={routePatterns.plantBatches} element={<PlantBatchesPage />} />
                       <Route path={routePatterns.plantPublic} element={<PlantNestPage />} />
                       <Route path={routePatterns.locations} element={<LocationsPage />} />
                       <Route path={routePatterns.location} element={<LocationPage />} />

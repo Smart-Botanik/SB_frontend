@@ -2,13 +2,14 @@ import React, { useState } from "react";
 
 import * as growingContracts from "@growing/contracts";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { App, Button, Input, Space, Tag, Typography } from "antd";
+import { App, Button, Input, Select, Space, Tag, Typography } from "antd";
 import { Field, Form, Formik, type FieldProps } from "formik";
 
 import { parseEventPayloadJson } from "./parseEventPayloadJson";
 
 import {
   normalizeActionPath,
+  useGetActionPathRegistriesQuery,
   useCreateNestPlantEventMutation,
   useGetActionPathRegistryQuery,
 } from "@/core/api";
@@ -67,6 +68,19 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
   const { message } = App.useApp();
   const [createEvent, { isLoading: isSaving }] = useCreateNestPlantEventMutation();
   const [previewPayload, setPreviewPayload] = useState<unknown | null>(null);
+  const { data: registryPage, isFetching: registryLoading } = useGetActionPathRegistriesQuery({
+    limit: 200,
+    offset: 0,
+    targetType: "Plant",
+  });
+  const readyActionPaths = React.useMemo(
+    () =>
+      (registryPage?.items ?? [])
+        .map(item => normalizeActionPath(item.actionPath))
+        .filter((path): path is string => Boolean(path))
+        .sort(),
+    [registryPage?.items]
+  );
 
   return (
     <Formik<FormValues>
@@ -109,13 +123,32 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
           <Space direction="vertical" size="middle" style={{ width: "100%" }}>
             <Field name="actionPath">
               {({ field }: FieldProps<string>) => (
-                <Input
-                  name={field.name}
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="plant.environment.reading"
-                  addonBefore="actionPath"
+                <Select
+                  showSearch
+                  allowClear
+                  loading={registryLoading}
+                  value={field.value || undefined}
+                  onChange={value => {
+                    const nextValue = value ?? "";
+                    field.onChange({
+                      target: { name: field.name, value: nextValue },
+                    });
+                  }}
+                  onBlur={() => {
+                    field.onBlur({
+                      target: { name: field.name },
+                    });
+                  }}
+                  placeholder="Выберите action path из реестра"
+                  options={readyActionPaths.map(path => ({ value: path, label: path }))}
+                  dropdownRender={menu => (
+                    <>
+                      {menu}
+                      <Typography.Text type="secondary" style={{ display: "block", padding: 8 }}>
+                        Готовые пути из Action Path Registry (Plant)
+                      </Typography.Text>
+                    </>
+                  )}
                 />
               )}
             </Field>

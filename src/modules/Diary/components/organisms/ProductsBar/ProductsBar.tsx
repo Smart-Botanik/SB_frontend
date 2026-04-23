@@ -2,6 +2,7 @@ import React, { useCallback } from "react";
 
 import { CloseOutlined } from "@ant-design/icons";
 import { Button, Flex, Tooltip } from "antd";
+import cn from "classnames";
 
 import styles from "./ProductsBar.module.scss";
 
@@ -30,6 +31,8 @@ interface IProductsBarProps {
 
 interface IProductsBarItemProps {
   item: IProduct;
+  /** Compact card for dense layouts (e.g. batch modal). Default keeps 160×90. */
+  variant?: "default" | "compact";
   statusIcon?: React.ReactNode;
   statusIconTooltip?: string;
   removeButtonId?: string;
@@ -72,7 +75,7 @@ export const ProductsBar = ({
           return (
             <div
               key={index}
-              className={styles.item}
+              className={styles.itemShell}
               id={itemId}
               onClick={e => {
                 const target = e.target as HTMLElement | null;
@@ -126,13 +129,14 @@ export const ProductsBar = ({
 
 const ProductsBarItem: React.FC<IProductsBarItemProps> = ({
   item,
+  variant = "default",
   onRemove,
   statusIcon,
   statusIconTooltip,
   removeButtonId,
 }) => {
   return (
-    <div className={styles.item}>
+    <div className={cn(styles.item, variant === "compact" && styles.itemCompact)}>
       <Button
         icon={<CloseOutlined />}
         id={removeButtonId || "remove-product-btn"}

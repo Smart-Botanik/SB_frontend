@@ -3,7 +3,7 @@ import type { UploadFile } from "antd";
 import type { RcFile } from "antd/es/upload";
 
 type UploadResponseItem = {
-  id?: number;
+  id?: string | number;
   documentId?: string;
   name?: string;
   url?: string;

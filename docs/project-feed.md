@@ -21,11 +21,11 @@
 
 ## Журнал
 
-### 2026-03-26 — Начат переход на Nest.js backend (Strapi -> Nest + Prisma)
+### 2026-03-26 — Начат переход на Nest.js backend (legacy → Nest + Prisma)
 
 #### Контекст
 
-Начали поэтапный переезд backend со Strapi на Nest.js. На время перехода Strapi продолжает работать параллельно и остаётся источником истины для не перенесённых доменов.
+Начали поэтапный переезд backend на Nest.js. На время перехода прежний сервис мог работать параллельно для не перенесённых доменов.
 
 #### Первый этап (MVP)
 
@@ -71,7 +71,7 @@ Location — это контейнер для растений.
 
 #### AI-NOTE: prompt для Cursor IDE (актуализирован)
 
-Task: Implement a dynamic hardware specification system for the Location entity in Strapi.
+Task: Implement a dynamic hardware specification system for the Location entity (прежний контракт / legacy).
 
 Step 1: Create Atom Components
 

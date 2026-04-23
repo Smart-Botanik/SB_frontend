@@ -10,6 +10,7 @@ export const api = createApi({
     "LastNote",
     "Diary",
     "DiaryPreview",
+    "PlantGroup",
     "Plant",
     "PlantEvent",
     "Tag",

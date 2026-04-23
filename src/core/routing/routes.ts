@@ -13,6 +13,7 @@ export const routePatterns = {
   diaryCreate: "/diaries/create",
 
   plants: "/plants",
+  plantBatches: "/plant-batches",
   plantPublic: "/plants/:plantId",
 
   locations: "/locations",
@@ -47,6 +48,7 @@ export const routes = {
   diaryCreate: () => routePatterns.diaryCreate,
 
   plants: () => routePatterns.plants,
+  plantBatches: () => routePatterns.plantBatches,
   plantPublic: (plantId: string) =>
     generatePath(routePatterns.plantPublic, { plantId }),
 
@@ -78,8 +80,8 @@ export const backendUrls = {
   apiPrefix: "/api",
 
   graphql: "/graphql",
-  graphqlStrapi: "/graphql-strapi",
-  upload: "/api/upload",
+  /** Nest `MediaController`: multipart поле `file`. */
+  upload: "/media/upload",
 
   auth: {
     signInByLogin: "/api/auth/signInByLogin",

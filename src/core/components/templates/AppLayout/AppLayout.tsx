@@ -25,6 +25,7 @@ export const AppLayout: React.FC = () => {
     goToDiariesPage,
     goToLocationsPage,
     goToPlantsPage,
+    goToPlantBatchesPage,
     goToAuth,
   } = useAppRouter();
   const { userData, isLoggedIn } = useUser();
@@ -179,9 +180,11 @@ export const AppLayout: React.FC = () => {
                 {(() => {
                   const activeKey = location.pathname.startsWith(routePatterns.locations)
                     ? "locations"
-                    : location.pathname.startsWith(routePatterns.plants)
-                      ? "plants"
-                      : "diaries";
+                    : location.pathname.startsWith(routePatterns.plantBatches)
+                      ? "plantBatches"
+                      : location.pathname.startsWith(routePatterns.plants)
+                        ? "plants"
+                        : "diaries";
 
                   return (
                     <Tabs
@@ -192,6 +195,8 @@ export const AppLayout: React.FC = () => {
                         }
                         if (key === "locations") {
                           goToLocationsPage();
+                        } else if (key === "plantBatches") {
+                          goToPlantBatchesPage();
                         } else if (key === "plants") {
                           goToPlantsPage();
                         } else {
@@ -201,6 +206,10 @@ export const AppLayout: React.FC = () => {
                       items={[
                         { key: "diaries", label: <span id="diaries-tab">Дневники</span> },
                         { key: "plants", label: <span id="plants-tab">Растения</span> },
+                        {
+                          key: "plantBatches",
+                          label: <span id="plant-batches-tab">Партии</span>,
+                        },
                         {
                           key: "locations",
                           label: <span id="locations-tab">Места выращивания</span>,

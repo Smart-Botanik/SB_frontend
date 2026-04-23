@@ -147,6 +147,10 @@ export const useAppRouter = () => {
     navigate(routes.plants());
   }, [navigate]);
 
+  const goToPlantBatchesPage = useCallback(() => {
+    navigate(routes.plantBatches());
+  }, [navigate]);
+
   return useMemo(() => {
     return {
       goToEditPlantPageViaParams,
@@ -172,6 +176,7 @@ export const useAppRouter = () => {
       goToCreateLocationPage,
       goToEditLocationPage,
       goToPlantsPage,
+      goToPlantBatchesPage,
       goToDiaryPage,
       goToViewNotePage,
       setAuthPage,
@@ -199,6 +204,7 @@ export const useAppRouter = () => {
     goToCreateLocationPage,
     goToEditLocationPage,
     goToPlantsPage,
+    goToPlantBatchesPage,
     goToDiaryPage,
     goToViewNotePage,
     setAuthPage,

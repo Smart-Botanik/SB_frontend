@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 
 import { api } from "./api";
+import { mapNutrientsFormToLegacyPlantEventInput } from "./adapters/wateringNutrientsAdapter";
 import {
   CREATE_PLANT_EVENT_MUTATION,
   READ_PLANT_EVENTS_QUERY,
@@ -14,14 +15,11 @@ import type {
   ITrainingComponent,
   IWateringComponent,
   INoteComponent,
-  INutrientItem,
   IMeasurementComponent,
   IHealthComponent,
   IPhaseDetailsComponent,
 } from "@/interfaces";
 import type { IDailyReport, IDailyReportNote } from "@/interfaces";
-
-import { ENutrientUnit } from "@/core/enums";
 
 interface IPlantEventNode {
   documentId: string;
@@ -320,25 +318,11 @@ const buildPayloadForCreate = (
   }
   if (type === "watering") {
     const watering = payload as IWateringComponent;
-    const nutrients = (watering.nutrients ?? []).map((item: INutrientItem) => {
-      const value =
-        typeof item.amount?.value === "string" ? parseFloat(item.amount.value) : item.amount?.value;
-      return {
-        nutrient_amount:
-          value != null && !Number.isNaN(value)
-            ? {
-                value,
-                unit: item.amount?.unit ?? ENutrientUnit.MLL,
-              }
-            : undefined,
-        product: item.product?.id ? item.product.id : undefined,
-      };
-    });
     return {
       ...base,
       solution: watering.solution ?? {},
       drainage: watering.drainage ?? {},
-      nutrients,
+      nutrients: mapNutrientsFormToLegacyPlantEventInput(watering.nutrients),
     };
   }
   type PayloadWithPhotos = { photos?: { documentId?: string; uid?: string }[] } & Record<

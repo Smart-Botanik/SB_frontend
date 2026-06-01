@@ -5,12 +5,12 @@ import { Form, Formik } from "formik";
 
 import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import { WateringField } from "../../Note/components/organisms/NoteForm/components/WateringField";
+import { WateringField } from "../../components/eventFormFields";
 
 import type { IWateringComponent, ISolution } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 
@@ -47,7 +47,7 @@ export const WateringEventForm: React.FC<WateringEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("watering");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("watering");
+  const { data: tagsByCategory = [] } = useTagsByCategory("watering");
   // const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<IWateringEventFormValues>(

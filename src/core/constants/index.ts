@@ -3,6 +3,7 @@ export * from "./common";
 export * from "./period";
 export * from "./phaseLabels";
 export * from "./plantEvents";
+export * from "./plantCreatedRegistry";
 export * from "./plantProductPlaceholder";
 export * from "./units";
 export * from "./validationRules";

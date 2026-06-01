@@ -1,22 +1,23 @@
 import React, { useMemo } from "react";
 
 import * as growingContracts from "@growing/contracts";
-import { skipToken } from "@reduxjs/toolkit/query";
+import { observer } from "mobx-react-lite";
 import { Tag, Typography } from "antd";
 
 import type { Event } from "@growing/contracts";
 
-import { useGetActionPathRegistryQuery } from "@/core/api";
+import { useActionPathRegistry } from "@/core/hooks";
 
 type PlantNestEventTagsCellProps = {
   event: Event;
 };
 
-export const PlantNestEventTagsCell: React.FC<PlantNestEventTagsCellProps> = ({
+export const PlantNestEventTagsCell = observer(function PlantNestEventTagsCell({
   event,
-}) => {
-  const { data: registry, isFetching, isError } = useGetActionPathRegistryQuery(
-    event.actionPath?.trim() ? event.actionPath.trim() : skipToken,
+}: PlantNestEventTagsCellProps) {
+  const actionPath = event.actionPath?.trim() ?? "";
+  const { data: registry, isFetching, isError } = useActionPathRegistry(
+    actionPath || undefined,
   );
 
   const tagIds = useMemo(
@@ -42,11 +43,11 @@ export const PlantNestEventTagsCell: React.FC<PlantNestEventTagsCellProps> = ({
 
   return (
     <>
-      {tagIds.map((id) => (
+      {tagIds.map(id => (
         <Tag key={id} style={{ marginBottom: 4 }}>
           {id}
         </Tag>
       ))}
     </>
   );
-};
+});

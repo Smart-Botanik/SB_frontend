@@ -4,14 +4,18 @@ import { omit } from "./omit";
 import type { IBrandDto } from "@/interfaces/IBrand";
 import type { IProduct, IProductDto } from "@/interfaces/IProduct";
 
+import type { PlantModelType } from "@growing/mst-models";
+
 import type {
   IBatchDto,
+  ICreatePlantForm,
   ICreatePlantRequestDto,
   IPlant,
   IPlantDto,
   IPlantPreview,
   IPlantPreviewDto,
 } from "@/interfaces";
+import type { MstCreatePlantInput, MstUpdatePlantInput } from "@growing/mst-models";
 
 export const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
   ...omit(brandDto, "documentId"),
@@ -78,3 +82,53 @@ export const mapPlantFormToDto = (
     light_cycle: plantForm.light_cycle,
   });
 };
+
+/** MST Plant model → preview для списков UI. */
+export const mapPlantModelToPreview = (plant: PlantModelType): IPlantPreview => ({
+  id: plant.id,
+  title: plant.name,
+  diaryId: plant.diaryId ?? undefined,
+  batchId: plant.groupId ?? undefined,
+  batch: plant.group
+    ? { id: plant.group.id, title: plant.group.name, code: undefined }
+    : undefined,
+  current: (plant.current as Record<string, unknown> | undefined) ?? undefined,
+  current_location: plant.location
+    ? { id: plant.location.id, name: plant.location.name, status: "active" }
+    : undefined,
+  createdAt: plant.createdAt ? String(plant.createdAt) : undefined,
+});
+
+/** MST Plant model → IPlant для diary-scoped страниц. */
+export const mapPlantModelToIPlant = (plant: PlantModelType): IPlant => ({
+  ...mapPlantModelToPreview(plant),
+});
+
+/** Форма создания → Nest CreatePlantInput. */
+export const mapPlantFormToMstCreateInput = (
+  plantForm: ICreatePlantForm,
+  diaryId?: string,
+): MstCreatePlantInput => {
+  const name = plantForm.title?.trim();
+  if (!name) {
+    throw new Error("Plant name is required");
+  }
+
+  return cleanUpObject({
+    name,
+    diaryId: diaryId || undefined,
+    locationId: plantForm.current_location?.id,
+    groupId: plantForm.batch?.id,
+  }) as MstCreatePlantInput;
+};
+
+/** Форма редактирования → Nest UpdatePlantInput. */
+export const mapPlantFormToMstUpdateInput = (
+  plantForm: ICreatePlantForm,
+  diaryId?: string,
+): MstUpdatePlantInput =>
+  cleanUpObject({
+    name: plantForm.title?.trim() ? plantForm.title.trim() : undefined,
+    diaryId: diaryId || undefined,
+    locationId: plantForm.current_location?.id ?? null,
+  }) as MstUpdatePlantInput;

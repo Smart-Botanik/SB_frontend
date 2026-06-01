@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import React, { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
@@ -8,7 +9,8 @@ import { Button, Card, Dropdown, Flex, Tag, Typography, message } from "antd";
 import type { ILocation } from "@/interfaces";
 import type { ELocationStatus, ELocationType } from "@/interfaces";
 
-import { useReadLocationsQuery, useDeleteLocationMutation } from "@/core/api";
+import { useLocations } from "@/core/hooks";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import { routes } from "@/core/routing/routes";
 
 const TYPE_LABELS: Record<ELocationType, string> = {
@@ -22,27 +24,28 @@ const STATUS_LABELS: Record<ELocationStatus, string> = {
   archived: "В архиве",
 };
 
-export const LocationsPage: React.FC = () => {
+export const LocationsPage = observer(() => {
   const navigate = useNavigate();
-  const { data: locations = [], isLoading } = useReadLocationsQuery();
-  const [deleteLocation, { isLoading: isDeleting }] = useDeleteLocationMutation();
+  const store = useRootMstStore();
+  const { locations, isLoading } = useLocations();
+  const [isDeleting, setIsDeleting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const handleDelete = async (record: ILocation) => {
     try {
       setDeletingId(record.id);
-      await deleteLocation({ id: record.id }).unwrap();
+      setIsDeleting(true);
+      await store.deleteLocation(record.id);
+      void store.fetchLocations();
       message.success("Локация удалена");
     } catch (err: unknown) {
       const msg =
-        err && typeof err === "object" && "data" in err
-          ? String(
-              (err as { data?: { error?: { message?: string } } }).data?.error?.message ??
-                "Ошибка удаления"
-            )
+        err && typeof err === "object" && "message" in err
+          ? String((err as { message?: string }).message ?? "Ошибка удаления")
           : "Нельзя удалить локацию: к ней привязаны растения";
       message.error(msg);
     } finally {
+      setIsDeleting(false);
       setDeletingId(null);
     }
   };
@@ -144,4 +147,4 @@ export const LocationsPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

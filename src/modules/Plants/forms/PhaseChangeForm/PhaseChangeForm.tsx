@@ -6,7 +6,7 @@ import { Form, Formik } from "formik";
 import type { IPhaseDetailsComponent, EPlantPhase } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useCreatePlantEventMutation } from "@/core/api";
+import { usePlantEventCreating } from "@/modules/Plants/hooks/usePlantEventCreating";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 const PHASE_OPTIONS: { value: EPlantPhase; label: string }[] = [
@@ -38,7 +38,7 @@ export const PhaseChangeForm: React.FC<PhaseChangeFormProps> = ({
   eventDate,
   onSuccess,
 }) => {
-  const [createPlantEvent, { isLoading }] = useCreatePlantEventMutation();
+  const { createPlantEvent, isLoading } = usePlantEventCreating("phase_change");
   const targetIds = batchPlantIds?.length ? batchPlantIds : [plantId];
 
   const initialValues = useMemo<IPhaseChangeFormValues>(
@@ -56,13 +56,12 @@ export const PhaseChangeForm: React.FC<PhaseChangeFormProps> = ({
         comment: values.comment.trim() || undefined,
       };
       await Promise.all(
-        targetIds.map((id) =>
+        targetIds.map(id =>
           createPlantEvent({
             plantId: id,
             eventDate: eventDate.toISOString(),
-            type: "phase_change",
             payload,
-          }).unwrap()
+          })
         )
       );
       onSuccess?.();

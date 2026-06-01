@@ -1,21 +1,21 @@
-import { useDispatch } from "react-redux";
+import { useCallback } from "react";
 
-import { EVolumeUnit } from "@/core/enums";
-import { useAppSelector } from "@/core/hooks";
-import { commonSlice } from "@/core/store";
+import type { EVolumeUnit } from "@/core/enums";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useNutritionVolumeUnit = () => {
-  const dispatch = useDispatch();
-  const nutritionVolumeUnit = useAppSelector(
-    (state) => state.common.nutrientVolumeUnit
+  const preferences = useRootMstStore().preferences;
+
+  const setNutritionVolumeUnit = useCallback(
+    (value: EVolumeUnit) => {
+      preferences.setNutritionVolumeUnit(value);
+    },
+    [preferences],
   );
-  const setNutritionVolumeUnit = (volume: EVolumeUnit) => {
-    dispatch(commonSlice.actions.setNutritionVolumeUnit(volume));
-  };
 
   return {
-    nutritionVolumeUnit,
+    nutritionVolumeUnit: preferences.nutrientVolumeUnit,
     setNutritionVolumeUnit,
   };
 };

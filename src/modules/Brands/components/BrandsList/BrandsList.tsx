@@ -1,6 +1,7 @@
 import React from "react";
 
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
+import { observer } from "mobx-react-lite";
 import { Avatar, List, Spin } from "antd";
 
 import styles from "./BrandsList.module.scss";
@@ -17,7 +18,11 @@ interface IBrandsListProps {
   onSelect: (brand: IBrand) => void;
 }
 
-export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSelect }) => {
+export const BrandsList: React.FC<IBrandsListProps> = observer(function BrandsList({
+  category,
+  query,
+  onSelect,
+}) {
   const { brands, isLoading, isLastPage, fetchNextPage } = useBrands(query, category);
 
   const { ref } = useIntersectionObserver<HTMLDivElement>({
@@ -62,4 +67,4 @@ export const BrandsList: React.FC<IBrandsListProps> = ({ category, query, onSele
       )}
     />
   );
-};
+});

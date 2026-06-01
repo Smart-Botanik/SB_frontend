@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config";
 
 const repoRoot = path.resolve(__dirname, "..");
 const growingUiSourceEntry = path.resolve(repoRoot, "packages/ui/src/index.ts");
+const mstGqlEntry = path.resolve(repoRoot, "packages/mst-models/node_modules/mst-gql");
 
 /**
  * Dev / Vitest: resolve `@growing/ui` to package source so edits in `packages/ui`
@@ -61,9 +62,10 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     resolve: {
-      dedupe: ["react", "react-dom"],
+      dedupe: ["react", "react-dom", "mobx", "mobx-state-tree", "mst-gql"],
       alias: {
         ...(uiFromSource ? { "@growing/ui": growingUiSourceEntry } : {}),
+        "mst-gql": mstGqlEntry,
         "@/atoms": path.resolve(__dirname, "./src/components/atoms"),
         "@/core": path.resolve(__dirname, "./src/core"),
         "@/core/urls": path.resolve(__dirname, "./src/core/urls.ts"),

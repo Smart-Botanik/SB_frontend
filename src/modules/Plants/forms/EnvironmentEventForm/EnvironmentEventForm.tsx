@@ -5,12 +5,12 @@ import { Field, Form, Formik } from "formik";
 
 import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import { Humidity, Schedule, Temperature } from "../../Note/components/organisms/NoteForm/components/Fields";
+import { Humidity, Schedule, Temperature } from "../../components/eventFormFields";
 
 import type { IEnvironmentComponent } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import { ETemperatureUnit } from "@/core/enums";
@@ -40,7 +40,7 @@ export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("environment");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("environment");
+  const { data: tagsByCategory = [] } = useTagsByCategory("environment");
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<IEnvironmentEventFormValues>(

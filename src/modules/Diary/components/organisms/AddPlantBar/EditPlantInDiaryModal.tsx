@@ -1,10 +1,14 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
 import { Modal, message } from "antd";
 
 import type { ICreatePlantForm, IPlant, ITemporaryPlant } from "@/interfaces";
 
-import { useUpdatePlantMutation } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
+import {
+  mapPlantFormToMstUpdateInput,
+  mapPlantModelToIPlant,
+} from "@/core/utils/plantMappingUtils";
 import { PlantForm as FullPlantForm } from "@/modules/Plants/forms/PlantForm/PlantForm";
 
 interface EditPlantInDiaryModalProps {
@@ -21,7 +25,8 @@ export const EditPlantInDiaryModal: React.FC<EditPlantInDiaryModalProps> = ({
   onClose,
   onUpdatedPlant,
 }) => {
-  const [updatePlant, { isLoading: isSaving }] = useUpdatePlantMutation();
+  const store = useRootMstStore();
+  const [isSaving, setIsSaving] = useState(false);
 
   const initialValues = useMemo<ICreatePlantForm>(() => {
     return {
@@ -52,29 +57,21 @@ export const EditPlantInDiaryModal: React.FC<EditPlantInDiaryModalProps> = ({
         return;
       }
 
-      try {
-        const updatedPlant = await updatePlant({
-          documentId: plant.id,
-          title: values.title,
-          description: values.description,
-          startedAt: values.startedAt,
-          potType: values.potType,
-          potSize: values.potSize,
-          period: values.period,
-          periodDays: values.periodDays,
-          product: values.product?.id,
-          current_location: values.current_location?.id,
-          light_cycle: values.light_cycle,
-        }).unwrap();
+      setIsSaving(true);
 
+      try {
+        await store.updatePlant(plant.id, mapPlantFormToMstUpdateInput(values, plant.diaryId));
+        const updatedModel = store.plants.get(plant.id);
         message.success("Растение обновлено");
-        onUpdatedPlant(updatedPlant);
+        onUpdatedPlant(updatedModel ? mapPlantModelToIPlant(updatedModel) : plant);
         onClose();
-      } catch (e) {
+      } catch {
         message.error("Не удалось обновить растение");
+      } finally {
+        setIsSaving(false);
       }
     },
-    [plant, onUpdatedPlant, onClose, updatePlant]
+    [plant, onUpdatedPlant, onClose, store],
   );
 
   return (

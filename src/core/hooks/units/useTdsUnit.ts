@@ -1,18 +1,21 @@
-import { useDispatch } from "react-redux";
+import { useCallback } from "react";
 
-import { ETdsUnit } from "@/core/enums";
-import { useAppSelector } from "@/core/hooks";
-import { commonSlice } from "@/core/store";
+import type { ETdsUnit } from "@/core/enums";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useTdsUnit = () => {
-  const dispatch = useDispatch();
-  const tdsUnit = useAppSelector((state) => state.common.tdsUnit);
-  const setTdsUnit = (tdsUnit: ETdsUnit) => {
-    dispatch(commonSlice.actions.setTdsUnit(tdsUnit));
-  };
+  const preferences = useRootMstStore().preferences;
+
+  const setTdsUnit = useCallback(
+    (value: ETdsUnit) => {
+      preferences.setTdsUnit(value);
+    },
+    [preferences],
+  );
 
   return {
-    tdsUnit,
+    tdsUnit: preferences.tdsUnit,
     setTdsUnit,
   };
 };

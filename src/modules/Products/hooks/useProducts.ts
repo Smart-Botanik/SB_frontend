@@ -1,19 +1,34 @@
+import { useEffect } from "react";
+
 import type { EProductCategory } from "@/core/enums";
+import type { IProduct } from "@/interfaces";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-import { useReadProductsInfiniteQuery } from "@/core/api";
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useProducts = (query: string, category: EProductCategory, brandId: string) => {
-  const { data, fetchNextPage, isLoading } = useReadProductsInfiniteQuery({
-    brandId,
-    category,
-    query,
-  });
+  const catalog = useRootMstStore().catalog;
 
-  const products = data?.pages.flatMap(page => page.products);
-  const pagination = data?.pages.at(-1)?.pagination;
-  const page = pagination?.page ?? 0;
-  const pageCount = pagination?.pageCount ?? 0;
-  const isLastPage = (data?.pages?.length ?? 0) > 0 && page >= pageCount;
+  useEffect(() => {
+    void catalog.fetchProductsPage(query, category, brandId, 1);
+  }, [catalog, query, category, brandId]);
 
-  return { products, isLoading, isLastPage, fetchNextPage };
+  const fetchNextPage = () => {
+    if (catalog.isProductsLastPage || catalog.productsUi.isLoading) {
+      return;
+    }
+
+    void catalog.fetchProductsPage(
+      query,
+      category,
+      brandId,
+      catalog.productsUi.page + 1,
+    );
+  };
+
+  return {
+    products: [...catalog.productsItems] as IProduct[],
+    isLoading: catalog.productsUi.isLoading,
+    isLastPage: catalog.isProductsLastPage,
+    fetchNextPage,
+  };
 };

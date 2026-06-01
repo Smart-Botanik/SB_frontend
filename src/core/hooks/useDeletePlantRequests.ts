@@ -1,17 +1,24 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import type { IDeletePlantRequestDto } from "@/interfaces";
 
-import { useDeletePlantMutation } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const useDeletePlantRequests = () => {
-  const [deletePlant, { isLoading: isDeletingPlant }] =
-    useDeletePlantMutation();
+  const store = useRootMstStore();
+  const [isDeletingPlant, setIsDeletingPlant] = useState(false);
+
   const handleDeletePlant = useCallback(
-    async ({ plantId, diaryId }: IDeletePlantRequestDto) => {
-      await deletePlant({ plantId, diaryId }).unwrap();
+    async ({ plantId }: IDeletePlantRequestDto) => {
+      setIsDeletingPlant(true);
+
+      try {
+        await store.deletePlant(plantId);
+      } finally {
+        setIsDeletingPlant(false);
+      }
     },
-    [deletePlant]
+    [store],
   );
 
   return {

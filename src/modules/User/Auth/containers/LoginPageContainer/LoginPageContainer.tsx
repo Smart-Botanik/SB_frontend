@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 
 import { EAuthForm } from "@/core/enums";
 import { useAppRouter, useRegistration, useLogin } from "@/core/hooks";
 import { LoginPage } from "@/modules/User/Auth";
 
-export const LoginPageContainer = () => {
+export const LoginPageContainer = observer(() => {
   const { loginErrorMessage, isLogging, isLoggedIn, login } = useLogin();
   const { isCreating, registrationErrorMessage, registration } = useRegistration();
   const { goToIndexPage, goToAuthorizationPage } = useAppRouter();
@@ -34,7 +35,7 @@ export const LoginPageContainer = () => {
       registrationErrorMessage={registrationErrorMessage || ""}
     />
   );
-};
+});
 
 
 

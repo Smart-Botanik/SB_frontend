@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import React, { useState } from "react";
 
 import { Button, Form as AntdForm, Input, InputNumber, Modal, Select } from "antd";
@@ -7,7 +8,7 @@ import type { ICreatePlantForm, IProduct } from "@/interfaces";
 import type { ILocation } from "@/interfaces";
 
 import PlantIcon from "@/assets/plant_icon.svg?react";
-import { useReadActiveLocationsQuery } from "@/core/api";
+import { useActiveLocations } from "@/core/hooks";
 import { EPlantPeriod, EPotType } from "@/core/enums";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
@@ -32,9 +33,9 @@ interface PlantFormProps {
   isLoading?: boolean;
 }
 
-export const PlantForm: React.FC<PlantFormProps> = ({ initialValues, onSubmit, isLoading }) => {
+export const PlantForm = observer(({ initialValues, onSubmit, isLoading }: PlantFormProps) => {
   const [removeProductModalOpen, setRemoveProductModalOpen] = useState(false);
-  const { data: activeLocations = [] } = useReadActiveLocationsQuery();
+  const { locations: activeLocations } = useActiveLocations();
   const locationOptions = activeLocations.map((loc: ILocation) => ({
     value: loc.id,
     label: loc.name,
@@ -204,4 +205,4 @@ export const PlantForm: React.FC<PlantFormProps> = ({ initialValues, onSubmit, i
       )}
     </Formik>
   );
-};
+});

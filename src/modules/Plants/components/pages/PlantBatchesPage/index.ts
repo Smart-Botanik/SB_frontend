@@ -1,1 +1,2 @@
-export * from "./PlantBatchesPage";
+/** @deprecated merged into PlantsPage tabs */
+export { PlantBatchesPage, PlantGroupsPage, PlantsPage } from "../PlantsPage";

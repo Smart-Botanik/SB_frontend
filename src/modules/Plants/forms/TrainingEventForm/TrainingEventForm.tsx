@@ -1,19 +1,16 @@
 import React, { useCallback, useMemo } from "react";
 
-import { Flex, Form as AntdForm, Image, Input, Select, Typography } from "antd";
+import { Form as AntdForm, Input, Select } from "antd";
 import { Field, Form, Formik } from "formik";
 
 import { EventFormTags } from "../../components/EventFormTags";
+import { trainingLabels } from "../../components/eventFormFields";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import {
-  trainingIconsMap,
-  trainingLabels,
-} from "../../Note/components/organisms/NoteForm/components/Fields/TechniquesRadio";
 
 import type { ITrainingComponent } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import { ETrainingType } from "@/core/enums";
 
@@ -39,7 +36,7 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("training");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("training");
+  const { data: tagsByCategory = [] } = useTagsByCategory("training");
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<ITrainingEventFormValues>(
@@ -121,17 +118,7 @@ export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
                   onChange={value => setFieldValue("technique", value)}
                   options={Object.values(ETrainingType).map(value => ({
                     value,
-                    label: (
-                      <Flex align="center" gap={8}>
-                        <Image
-                          src={trainingIconsMap[value]}
-                          width={20}
-                          height={20}
-                          preview={false}
-                        />
-                        <Typography.Text>{trainingLabels[value]}</Typography.Text>
-                      </Flex>
-                    ),
+                    label: trainingLabels[value],
                   }))}
                 />
               </AntdForm.Item>

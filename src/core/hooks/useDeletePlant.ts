@@ -1,22 +1,29 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { useParams } from "react-router-dom";
 
-import { useDeletePlantMutation } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const useDeletePlant = () => {
-  const { diaryId } = useParams<{ diaryId: string }>();
-  const [deletePlant, { isLoading, isError }] = useDeletePlantMutation();
+  const store = useRootMstStore();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   const handleDelete = useCallback(
     async (plantId: string) => {
+      setIsLoading(true);
+      setIsError(false);
+
       try {
-        await deletePlant({ diaryId: diaryId || "", plantId }).unwrap();
+        await store.deletePlant(plantId);
       } catch (error) {
+        setIsError(true);
         throw error;
+      } finally {
+        setIsLoading(false);
       }
     },
-    [deletePlant, diaryId]
+    [store],
   );
 
   return {

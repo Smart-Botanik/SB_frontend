@@ -1,10 +1,13 @@
 import React from "react";
 
+import { observer } from "mobx-react-lite";
 import { Divider, Flex, Tag } from "antd";
 
 import styles from "./EventFormTags.module.scss";
 
-import { useGetTagsByCategoryQuery, type TTagCategory } from "@/core/api";
+import { useTagsByCategory, type TTagCategory } from "@/core/hooks";
+
+import type { ITag } from "@/interfaces";
 
 
 export type TReactiveTagColor = "blue" | "purple";
@@ -44,16 +47,14 @@ interface IStaticTagsProps {
   showDivider?: boolean;
 }
 
-const StaticTags: React.FC<IStaticTagsProps> = ({
+const StaticTags: React.FC<IStaticTagsProps> = observer(function StaticTags({
   category,
   value,
   onChange,
   disabled,
   showDivider = false,
-}) => {
-  const { data: tags = [] } = useGetTagsByCategoryQuery(category, {
-    skip: !category,
-  });
+}) {
+  const { data: tags = [] as ITag[] } = useTagsByCategory(category);
 
   if (tags.length === 0) return null;
 
@@ -68,7 +69,7 @@ const StaticTags: React.FC<IStaticTagsProps> = ({
   return (
     <>
       {showDivider && <TagsDivider />}
-      {tags.map(tag => (
+      {tags.map((tag: ITag) => (
         <Tag
           key={tag.id}
           color={value.includes(tag.id) ? "blue" : "default"}
@@ -80,7 +81,7 @@ const StaticTags: React.FC<IStaticTagsProps> = ({
       ))}
     </>
   );
-};
+});
 
 interface IEventFormTagsProps {
   children: React.ReactNode;

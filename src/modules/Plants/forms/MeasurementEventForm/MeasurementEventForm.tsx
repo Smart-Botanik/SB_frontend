@@ -5,12 +5,11 @@ import { Field, Form, Formik } from "formik";
 
 import { EventFormTags } from "../../components/EventFormTags";
 import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import { Height } from "../../Note/components/molecules/Statistics/Height";
 
 import type { IMeasurementComponent } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 
@@ -35,7 +34,7 @@ export const MeasurementEventForm: React.FC<MeasurementEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("measurement");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("measurement");
+  const { data: tagsByCategory = [] } = useTagsByCategory("measurement");
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<IMeasurementEventFormValues>(
@@ -116,25 +115,19 @@ export const MeasurementEventForm: React.FC<MeasurementEventFormProps> = ({
               field: { value?: number | string };
               meta: { error?: string };
             }) => {
-              const heightNum =
-                field.value != null && field.value !== ""
-                  ? Number(field.value)
-                  : NaN;
-              const isValidHeight = !Number.isNaN(heightNum) && heightNum >= 0;
               return (
                 <AntdForm.Item
                   label="Высота"
                   validateStatus={meta.error ? "error" : undefined}
                   help={meta.error}
                 >
-                  {isValidHeight && <Height height={heightNum} />}
                   <InputNumber
                     value={field.value}
-                    placeholder="Высота"
+                    placeholder="Высота (см)"
                     min={0}
                     step={0.5}
                     size="small"
-                    style={{ width: "100%", marginTop: isValidHeight ? 8 : 0 }}
+                    style={{ width: "100%" }}
                     disabled={isLoading}
                     onChange={v => setFieldValue("height", v)}
                   />

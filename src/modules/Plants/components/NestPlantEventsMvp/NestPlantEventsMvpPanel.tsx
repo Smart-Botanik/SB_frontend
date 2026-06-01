@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
+import { observer } from "mobx-react-lite";
 import { type Event } from "@growing/contracts";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { Alert, Card, Input, Space, Table, Tag, Typography } from "antd";
 import dayjs from "dayjs";
 
@@ -10,19 +10,14 @@ import { PlantNestEventTagsCell } from "./PlantNestEventTagsCell";
 
 import type { ColumnsType } from "antd/es/table";
 
-import {
-  useGetNestEventsPageQuery,
-  useGetRegistryProfileQuery,
-} from "@/core/api";
+import { useNestPlantEvents, useRegistryProfile } from "@/core/hooks";
 
 type NestPlantEventsMvpPanelProps = {
   /** UUID растения в Nest (`Plant.id`). В URL дневника может быть устаревший идентификатор — подставьте Nest UUID вручную или синхронизируйте маршрут. */
   nestPlantId: string;
 };
 
-export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = ({
-  nestPlantId,
-}) => {
+export const NestPlantEventsMvpPanel = observer(({ nestPlantId }: NestPlantEventsMvpPanelProps) => {
   const [effectivePlantId, setEffectivePlantId] = useState(nestPlantId);
 
   useEffect(() => {
@@ -30,20 +25,8 @@ export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = (
   }, [nestPlantId]);
 
   const trimmedId = effectivePlantId.trim();
-
-  const { data, isFetching, isError, error } = useGetNestEventsPageQuery(
-    trimmedId
-      ? {
-          targetType: "Plant",
-          targetId: trimmedId,
-          limit: 50,
-          offset: 0,
-        }
-      : skipToken
-  );
-  const { data: wateringProfile } = useGetRegistryProfileQuery({
-    key: "watering.event.v1",
-  });
+  const { events, isLoading, error } = useNestPlantEvents(trimmedId || undefined);
+  const { data: wateringProfile } = useRegistryProfile("watering.event.v1");
 
   const columns: ColumnsType<Event> = [
     {
@@ -116,16 +99,14 @@ export const NestPlantEventsMvpPanel: React.FC<NestPlantEventsMvpPanelProps> = (
       <Table<Event>
         size="small"
         rowKey="id"
-        loading={isFetching}
-        dataSource={data?.items ?? []}
+        loading={isLoading}
+        dataSource={events}
         columns={columns}
         pagination={false}
         locale={{
-          emptyText: isError
-            ? `Ошибка загрузки: ${error && "data" in error ? String(error.data) : "сеть"}`
-            : "Нет событий",
+          emptyText: error ? `Ошибка загрузки: ${error}` : "Нет событий",
         }}
       />
     </Card>
   );
-};
+});

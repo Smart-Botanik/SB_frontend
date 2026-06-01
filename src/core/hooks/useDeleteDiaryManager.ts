@@ -1,33 +1,25 @@
 import { useCallback } from "react";
 
-import { useSelector } from "react-redux";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-import { useDispatch } from "./store";
-
-import type { IStoreState } from "@/interfaces/IStore";
-
-import { diariesSlice } from "@/core/store";
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useDeleteDiaryManager = () => {
-  const dispatch = useDispatch();
-  const deleteDiaryId = useSelector(
-    (state: IStoreState) => state.diaries.deleteDiaryId
-  );
+  const uiModals = useRootMstStore().uiModals;
 
   const setDeleteDiaryId = useCallback(
     (diaryId: string | null) => {
-      dispatch(diariesSlice.actions.setDeleteDiaryId(diaryId));
+      uiModals.setDeleteDiaryId(diaryId);
     },
-    [dispatch]
+    [uiModals],
   );
 
   const resetDeleteDiaryId = useCallback(() => {
-    setDeleteDiaryId(null);
-  }, [setDeleteDiaryId]);
+    uiModals.resetDeleteDiaryId();
+  }, [uiModals]);
 
   return {
-    deleteDiaryId,
-    isDeleteDiaryOpen: !!deleteDiaryId,
+    deleteDiaryId: uiModals.deleteDiaryId,
+    isDeleteDiaryOpen: uiModals.isDeleteDiaryOpen,
     resetDeleteDiaryId,
     setDeleteDiaryId,
   };

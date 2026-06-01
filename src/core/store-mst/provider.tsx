@@ -1,13 +1,14 @@
 import { createContext, useContext } from "react";
-import { createRootMstStore } from "./rootStore";
+
+import { createAppMstRootStore } from "./createAppMstRootStore";
 import type { TRootMstStore } from "./rootStore";
 
-export const rootMstStore = createRootMstStore();
+export const rootMstStore = createAppMstRootStore();
 
 const RootMstContext = createContext<TRootMstStore>(rootMstStore);
 
 export const RootMstProvider = RootMstContext.Provider;
 
-export function useRootMstStore() {
+export function useRootMstStore(): TRootMstStore {
   return useContext(RootMstContext);
 }

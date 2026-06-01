@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 
 import {
@@ -22,9 +23,8 @@ import type {
   INoteComponent,
 } from "@/interfaces";
 
-import { useReadPlantEventsByDayQuery } from "@/core/api";
 import { EPlantPeriod } from "@/core/enums";
-import { useAppRouter, usePlant } from "@/core/hooks";
+import { useAppRouter, usePlant, usePlantDayReport } from "@/core/hooks";
 import { DailyNutrientsTable } from "@/modules/Plants/components/DailyNutrientsTable";
 import { DayHealthAlert } from "@/modules/Plants/components/DayHealthAlert";
 import { E_TRAINING_LABELS } from "@/modules/Plants/components/PlantTimeline/constants";
@@ -98,7 +98,7 @@ function EventTimelineContent({ event }: { event: IPlantEvent }) {
   }
 }
 
-export const PlantDayPage: React.FC = () => {
+export const PlantDayPage = observer(function PlantDayPage() {
   const { diaryId, plantId, date } = useParams<{
     diaryId: string;
     plantId: string;
@@ -107,10 +107,7 @@ export const PlantDayPage: React.FC = () => {
   const { plant } = usePlant();
   const { goToPlantPage, goToPlantDay } = useAppRouter();
 
-  const { data: report, isLoading } = useReadPlantEventsByDayQuery(
-    { plantId: plantId ?? "", date: date ?? "" },
-    { skip: !plantId || !date }
-  );
+  const { data: report, isLoading, refetch } = usePlantDayReport(plantId, date);
 
   const dayOrder = useMemo(
     () => (date && plant?.startedAt ? getDayOrder(date, plant.startedAt) : null),
@@ -214,7 +211,7 @@ export const PlantDayPage: React.FC = () => {
 
       {report.healthEvents.length > 0 && (
         <div style={{ marginTop: 16 }}>
-          <DayHealthAlert healthEvents={report.healthEvents} plantId={plantId} />
+          <DayHealthAlert healthEvents={report.healthEvents} />
         </div>
       )}
 
@@ -316,4 +313,4 @@ export const PlantDayPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

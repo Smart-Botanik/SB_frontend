@@ -1,14 +1,22 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
-import { useCleanDeleteDiaryMutation } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const useDeleteDiaryRequests = () => {
-  const [deleteDiary, { isLoading: isDeletingDiary }] = useCleanDeleteDiaryMutation();
+  const store = useRootMstStore();
+  const [isDeletingDiary, setIsDeletingDiary] = useState(false);
+
   const handleDeleteDiary = useCallback(
     async (diaryId: string) => {
-      await deleteDiary({ id: diaryId }).unwrap();
+      setIsDeletingDiary(true);
+      try {
+        await store.deleteDiary(diaryId);
+        void store.fetchDiariesPage(store.diariesListUi.page);
+      } finally {
+        setIsDeletingDiary(false);
+      }
     },
-    [deleteDiary]
+    [store],
   );
 
   return {

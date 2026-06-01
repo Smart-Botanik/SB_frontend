@@ -9,8 +9,7 @@ import type {
   IHealthComponent,
 } from "@/interfaces";
 
-import { useCreatePlantEventMutation } from "@/core/api";
-
+import { useCreatePlantNestEventFromLegacyForm } from "@/core/hooks/useCreatePlantNestEventFromLegacyForm";
 
 type CreateParamsBase = {
   plantId: string;
@@ -19,7 +18,9 @@ type CreateParamsBase = {
 };
 
 export type UsePlantEventCreatingResult<T extends EPlantEventType> = {
-  createPlantEvent: (params: CreateParamsBase & { payload?: PayloadForType<T> }) => Promise<{ documentId: string }>;
+  createPlantEvent: (
+    params: CreateParamsBase & { payload?: PayloadForType<T> },
+  ) => Promise<{ documentId: string }>;
   isLoading: boolean;
 };
 
@@ -34,29 +35,29 @@ type PayloadForType<T extends EPlantEventType> = T extends "watering"
         : IPlantEvent["payload"];
 
 /**
- * Фабрика хуков для создания событий растения.
- * Каждая форма вызывает хук со своим eventType и получает типобезопасный createPlantEvent.
+ * Typed plant event forms → Nest `createPlantEvent` (actionPath + payload JSON).
  */
 export function usePlantEventCreating<T extends EPlantEventType>(
-  eventType: T
+  eventType: T,
 ): UsePlantEventCreatingResult<T> {
-  const [createMutation, { isLoading }] = useCreatePlantEventMutation();
+  const { createPlantNestEventFromLegacyForm, isCreating } =
+    useCreatePlantNestEventFromLegacyForm();
 
   const createPlantEvent = useCallback(
     async (params: CreateParamsBase & { payload?: PayloadForType<T> }) => {
-      return createMutation({
+      return createPlantNestEventFromLegacyForm({
         plantId: params.plantId,
         eventDate: params.eventDate,
         type: eventType,
         payload: params.payload,
         tagIds: params.tagIds,
-      }).unwrap();
+      });
     },
-    [eventType, createMutation]
+    [eventType, createPlantNestEventFromLegacyForm],
   );
 
   return {
     createPlantEvent,
-    isLoading,
+    isLoading: isCreating,
   };
 }

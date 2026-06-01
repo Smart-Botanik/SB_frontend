@@ -9,7 +9,7 @@ import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
 import type { INoteComponent } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 
@@ -34,7 +34,7 @@ export const NoteEventForm: React.FC<NoteEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("note");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("note");
+  const { data: tagsByCategory = [] } = useTagsByCategory("note");
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<INoteEventFormValues>(

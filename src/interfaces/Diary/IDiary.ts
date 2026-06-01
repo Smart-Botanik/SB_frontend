@@ -9,6 +9,7 @@ export interface IDiary {
   title: string;
   createdAt: string;
   description: string;
+  current?: Record<string, unknown> | null;
   poster: IMediaSrc;
   locations: ILocation[];
   substrates?: IProduct[];
@@ -22,6 +23,7 @@ export interface IDiaryPreview extends Pick<
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
   locations: ILocation[];
+  current?: Record<string, unknown> | null;
   /** Число растений в дневнике (Nest `plants` в списке). */
   plantCount: number;
 }

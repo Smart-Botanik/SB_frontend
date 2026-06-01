@@ -15,7 +15,7 @@ import {
 import type { EHealthAffectedParts, EHealthIssueCategory, IHealthComponent } from "@/interfaces";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
+import { useTagsByCategory } from "@/core/hooks";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 import { EHealthSeverity } from "@/interfaces";
@@ -50,7 +50,7 @@ export const HealthEventForm: React.FC<HealthEventFormProps> = ({
   onSuccess,
 }) => {
   const { createPlantEvent, isLoading } = usePlantEventCreating("health");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("health");
+  const { data: tagsByCategory = [] } = useTagsByCategory("health");
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
   const initialValues = useMemo<IHealthEventFormValues>(

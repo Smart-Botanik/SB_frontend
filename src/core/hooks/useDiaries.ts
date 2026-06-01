@@ -1,53 +1,84 @@
-import { useState } from "react";
+import { useCallback, useEffect } from "react";
+
+import type { Location } from "@growing/contracts";
+import type { DiaryModelType } from "@growing/mst-models";
 
 import type { IPagination } from "@/interfaces";
-import type { Diary } from "@growing/contracts";
+import type { IDiaryPreview } from "@/interfaces/Diary/IDiary";
 
-import { useCleanDiariesQuery } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import { mapNestDiaryToPreview } from "@/core/utils/diaryMappingUtils";
 
-const PAGE_SIZE = 5;
 const DEFAULT_PAGE = 1;
-/** Запрашиваем на одну запись больше, чтобы понять, есть ли следующая страница (API без total). */
-const FETCH_LIMIT = PAGE_SIZE + 1;
+const DEFAULT_PAGE_SIZE = 5;
 
 const DEFAULT_PAGINATION: IPagination = {
   page: DEFAULT_PAGE,
-  pageSize: PAGE_SIZE,
+  pageSize: DEFAULT_PAGE_SIZE,
   total: 0,
   pageCount: 0,
 };
 
-export const useDiaries = () => {
-  const [page, setPage] = useState(DEFAULT_PAGE);
-  const offset = (page - 1) * PAGE_SIZE;
-  const { data, isLoading, isSuccess } = useCleanDiariesQuery({
-    limit: FETCH_LIMIT,
-    offset,
+function mapDiaryModelToPreview(diary: DiaryModelType): IDiaryPreview {
+  return mapNestDiaryToPreview({
+    id: diary.id,
+    title: diary.title,
+    body: diary.body ?? "",
+    current: (diary.current as Record<string, unknown> | null | undefined) ?? null,
+    createdAt: String(diary.createdAt),
+    plants: diary.plants?.map(p => ({ id: p.id })) ?? null,
+    locations:
+      diary.locations?.map(loc => ({
+        id: loc.id,
+        name: loc.name,
+        status: loc.status as Location["status"],
+      })) ?? null,
   });
+}
 
-  const raw: Diary[] = data ?? [];
-  const hasNextPage = raw.length > PAGE_SIZE;
-  const pageSlice = hasNextPage ? raw.slice(0, PAGE_SIZE) : raw;
-  const diaries = pageSlice.map(mapNestDiaryToPreview);
+/**
+ * Diaries list via mst-gql (`@growing/mst-models`).
+ * Consumer component should be wrapped in `observer()` from `mobx-react-lite`.
+ */
+export const useDiaries = () => {
+  const store = useRootMstStore();
+  const ui = store.diariesListUi;
 
-  const total = hasNextPage
-    ? page * PAGE_SIZE + 1
-    : (page - 1) * PAGE_SIZE + pageSlice.length;
-  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  useEffect(() => {
+    void store.fetchDiariesPage(ui.page);
+  }, [store, ui.page]);
 
-  const pagination: IPagination = {
-    page,
-    pageSize: PAGE_SIZE,
-    total,
-    pageCount,
-  };
+  const setPage = useCallback(
+    (page: number) => {
+      void store.fetchDiariesPage(page);
+    },
+    [store],
+  );
+
+  const pageSize = ui.pageSize;
+  const pageModels = store.diariesForCurrentPage;
+  const diaries: IDiaryPreview[] = pageModels.map(mapDiaryModelToPreview);
+
+  const total = ui.hasNextPage
+    ? ui.page * pageSize + 1
+    : (ui.page - 1) * pageSize + pageModels.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+
+  const pagination: IPagination = ui.isLoaded
+    ? {
+        page: ui.page,
+        pageSize,
+        total,
+        pageCount,
+      }
+    : DEFAULT_PAGINATION;
 
   return {
     diaries,
-    isLoaded: isSuccess,
-    isLoading,
-    pagination: data !== undefined ? pagination : DEFAULT_PAGINATION,
+    isLoaded: ui.isLoaded,
+    isLoading: ui.isLoading,
+    pagination,
     setPage,
+    error: ui.error,
   };
 };

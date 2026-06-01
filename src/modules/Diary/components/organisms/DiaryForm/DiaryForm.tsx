@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import React from "react";
 
 import { Button, Divider, Input as AntdInput, Alert, Form as AntdForm, Select } from "antd";
@@ -12,7 +13,7 @@ import styles from "./DiaryForm.module.scss";
 
 import type { ICreateDiaryForm, IDiary, ILocation } from "@/interfaces";
 
-import { useReadActiveLocationsQuery } from "@/core/api";
+import { useActiveLocations } from "@/core/hooks";
 import { Input } from "@/core/components";
 import { mapDiaryToFormValues } from "@/core/utils";
 
@@ -38,9 +39,9 @@ const validateDiaryForm = (values: ICreateDiaryForm) => {
   return errors;
 };
 
-export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading, onSubmit }) => {
+export const DiaryForm = observer(({ diary, isFailed, isLoading, onSubmit }: DiaryFormProps) => {
   const initialValues = diary ? mapDiaryToFormValues(diary) : getDefaultValues();
-  const { data: activeLocations = [] } = useReadActiveLocationsQuery();
+  const { locations: activeLocations } = useActiveLocations();
   const locationOptions = activeLocations.map((loc: ILocation) => ({
     value: loc.id,
     label: loc.name,
@@ -163,4 +164,4 @@ export const DiaryForm: React.FC<DiaryFormProps> = ({ diary, isFailed, isLoading
       }}
     </Formik>
   );
-};
+});

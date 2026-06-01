@@ -1,6 +1,7 @@
 import React from "react";
 
 import { useIntersectionObserver } from "@siberiacancode/reactuse";
+import { observer } from "mobx-react-lite";
 import { Avatar, List, Spin } from "antd";
 
 import { useProducts } from "../../../hooks";
@@ -19,13 +20,13 @@ interface IProductsListProps {
   onSelect: (product: IProduct) => void;
 }
 
-export const ProductsList: React.FC<IProductsListProps> = ({
+export const ProductsList: React.FC<IProductsListProps> = observer(function ProductsList({
   category,
   brandId,
   query,
 
   onSelect,
-}) => {
+}) {
   const { products, isLoading, isLastPage, fetchNextPage } = useProducts(query, category, brandId);
   const { ref } = useIntersectionObserver<HTMLDivElement>({
     threshold: 1,
@@ -69,4 +70,4 @@ export const ProductsList: React.FC<IProductsListProps> = ({
       )}
     />
   );
-};
+});

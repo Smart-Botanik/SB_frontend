@@ -1,3 +1,5 @@
+import type { LocationModelType, MstCreateLocationInput, MstUpdateLocationInput } from "@growing/mst-models";
+
 import type { EWateringType } from "@/core/enums";
 import type {
   IEquipmentLamp,
@@ -175,6 +177,76 @@ export function mapNestGqlLocationDetailToILocationDetail(raw: INestLocationDeta
   };
 }
 
+function mapLocationSpecBlockModelToNest(
+  block: NonNullable<LocationModelType["specBlocks"]>[number],
+): INestSpecBlockGql {
+  return {
+    id: block.id,
+    position: block.position ?? 0,
+    kind: String(block.kind ?? ""),
+    lighting: block.lighting
+      ? {
+          vegetationLamps: block.lighting.vegetationLamps,
+          bloomLamps: block.lighting.bloomLamps,
+        }
+      : null,
+    enclosure: block.enclosure
+      ? {
+          product: block.enclosure.product
+            ? { id: block.enclosure.product.id, name: block.enclosure.product.name }
+            : null,
+          width: block.enclosure.width ?? null,
+          height: block.enclosure.height ?? null,
+          depth: block.enclosure.depth ?? null,
+        }
+      : null,
+    space: block.space
+      ? {
+          width: block.space.width ?? null,
+          height: block.space.height ?? null,
+          depth: block.space.depth ?? null,
+        }
+      : null,
+    area: block.area
+      ? {
+          width: block.area.width ?? null,
+          depth: block.area.depth ?? null,
+        }
+      : null,
+  };
+}
+
+export function mapLocationModelToILocation(model: LocationModelType): ILocation {
+  return mapNestGqlLocationToILocation({
+    id: model.id,
+    name: model.name ?? "",
+    status: String(model.status ?? "active"),
+    type: model.type ?? null,
+    subType: model.subType ?? null,
+    wateringType: model.wateringType ?? null,
+    description: model.description ?? null,
+    capacity: model.capacity ?? null,
+    occupiedSlots: model.occupiedSlots ?? null,
+  });
+}
+
+export function mapLocationModelToILocationDetail(model: LocationModelType): ILocationDetail {
+  return mapNestGqlLocationDetailToILocationDetail({
+    id: model.id,
+    name: model.name ?? "",
+    status: String(model.status ?? "active"),
+    type: model.type ?? null,
+    subType: model.subType ?? null,
+    wateringType: model.wateringType ?? null,
+    description: model.description ?? null,
+    capacity: model.capacity ?? null,
+    occupiedSlots: model.occupiedSlots ?? null,
+    specBlocks: model.specBlocks?.map(mapLocationSpecBlockModelToNest) ?? null,
+    plants: model.plants?.map(p => ({ id: p.id, name: p.name ?? "" })) ?? null,
+    diaries: model.diaries?.map(d => ({ id: d.id, title: d.title })) ?? null,
+  });
+}
+
 /** Форма (блоки прежнего контракта UI) → вложенные блоки Nest. */
 export function mapFormSpecsToNestSpecBlocks(
   specs: TLocationSpecsBlock[] | undefined,
@@ -242,4 +314,56 @@ export function mapFormSpecsToNestSpecBlocks(
   });
 
   return out;
+}
+
+/** Значения формы локации → вход MST `createLocation`. */
+export function mapLocationFormToMstCreateInput(values: {
+  name: string;
+  status: ELocationStatus;
+  locationType?: ELocationType;
+  environment?: ELocationSubType;
+  wateringType?: EWateringType;
+  description?: string;
+  capacity?: number;
+  occupiedSlots?: number;
+  specs?: TLocationSpecsBlock[];
+}): MstCreateLocationInput {
+  const specBlocks = mapFormSpecsToNestSpecBlocks(values.specs);
+
+  return {
+    name: values.name,
+    status: values.status,
+    type: values.locationType ?? undefined,
+    subType: values.environment ?? undefined,
+    wateringType: values.wateringType ?? undefined,
+    description: values.description?.trim() ? values.description.trim() : undefined,
+    capacity: values.capacity ?? undefined,
+    occupiedSlots: values.occupiedSlots ?? undefined,
+    specBlocks: specBlocks.length ? specBlocks : undefined,
+  };
+}
+
+/** Значения формы локации → вход MST `updateLocation`. */
+export function mapLocationFormToMstUpdateInput(values: {
+  name: string;
+  status: ELocationStatus;
+  locationType?: ELocationType;
+  environment?: ELocationSubType;
+  wateringType?: EWateringType;
+  description?: string;
+  capacity?: number;
+  occupiedSlots?: number;
+  specs?: TLocationSpecsBlock[];
+}): MstUpdateLocationInput {
+  return {
+    name: values.name,
+    status: values.status,
+    type: values.locationType ?? null,
+    subType: values.environment ?? null,
+    wateringType: values.wateringType ?? null,
+    description: values.description?.trim() ? values.description.trim() : null,
+    capacity: values.capacity ?? null,
+    occupiedSlots: values.occupiedSlots ?? null,
+    specBlocks: mapFormSpecsToNestSpecBlocks(values.specs),
+  };
 }

@@ -1,20 +1,21 @@
-import { useDispatch } from "react-redux";
+import { useCallback } from "react";
 
-import { ETemperatureUnit } from "@/core/enums";
-import { useAppSelector } from "@/core/hooks";
-import { commonSlice } from "@/core/store";
+import type { ETemperatureUnit } from "@/core/enums";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useTemperatureUnit = () => {
-  const dispatch = useDispatch();
-  const temperatureUnit = useAppSelector(
-    (state) => state.common.temperatureUnit
+  const preferences = useRootMstStore().preferences;
+
+  const setTemperatureUnit = useCallback(
+    (value: ETemperatureUnit) => {
+      preferences.setTemperatureUnit(value);
+    },
+    [preferences],
   );
-  const setTemperatureUnit = (volume: ETemperatureUnit) => {
-    dispatch(commonSlice.actions.setTemperatureUnit(volume));
-  };
 
   return {
-    temperatureUnit,
+    temperatureUnit: preferences.temperatureUnit,
     setTemperatureUnit,
   };
 };

@@ -1,3 +1,4 @@
+import { observer } from "mobx-react-lite";
 import React from "react";
 
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -13,7 +14,7 @@ import type {
   ILocationSpecsLighting,
 } from "@/interfaces";
 
-import { useReadLocationQuery } from "@/core/api";
+import { useLocation } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
 import { findDynamicZoneBlock } from "@/core/utils";
 
@@ -67,13 +68,10 @@ const groupLampsByType = (
   }, {});
 };
 
-export const LocationPage: React.FC = () => {
+export const LocationPage = observer(() => {
   const { locationId } = useParams();
   const navigate = useNavigate();
-  const { data: location, isLoading } = useReadLocationQuery(
-    { id: locationId ?? "" },
-    { skip: !locationId }
-  );
+  const { data: location, isLoading } = useLocation(locationId);
 
   if (isLoading) {
     return (
@@ -242,4 +240,4 @@ export const LocationPage: React.FC = () => {
       </Flex>
     </div>
   );
-};
+});

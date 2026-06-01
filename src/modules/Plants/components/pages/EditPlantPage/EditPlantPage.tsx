@@ -1,12 +1,14 @@
 import React, { useCallback, useMemo } from "react";
 
+import { observer } from "mobx-react-lite";
+
 import { PlantForm } from "../../../forms/PlantForm/PlantForm";
 
 import type { ICreatePlantForm } from "@/interfaces";
 
 import { useEditPlant } from "@/core/hooks";
 
-export const EditPlantPage: React.FC = () => {
+export const EditPlantPage: React.FC = observer(() => {
   const { plant, editPlant, isLoading, isSaving } = useEditPlant();
 
   const initialValues = useMemo<ICreatePlantForm>(
@@ -50,4 +52,4 @@ export const EditPlantPage: React.FC = () => {
       <PlantForm initialValues={initialValues} onSubmit={handleSubmit} isLoading={isSaving} />
     </div>
   );
-};
+});

@@ -1,40 +1,37 @@
 import React, { useCallback } from "react";
 
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 
-import { useAppSelector, useDispatch } from "@/core/hooks";
-import { diariesSlice, plantsSlice } from "@/core/store";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import { DeleteDiaryModal } from "@/modules/Diary/components/organisms";
 import { DeletePlantModal } from "@/modules/Plants/components/organisms";
 
-export const ModalsManager: React.FC = () => {
+export const ModalsManager: React.FC = observer(function ModalsManager() {
   const { diaryId } = useParams();
-  const dispatch = useDispatch();
-
-  const deletePlantId = useAppSelector(state => state.plants.deletePlantId);
-  const deleteDiaryId = useAppSelector(state => state.diaries.deleteDiaryId);
+  const uiModals = useRootMstStore().uiModals;
 
   const handleCloseDeletePlantModal = useCallback(() => {
-    dispatch(plantsSlice.actions.setDeletePlantId(null));
-  }, [dispatch]);
+    uiModals.resetDeletePlantId();
+  }, [uiModals]);
 
   const handleCloseDeleteDiaryModal = useCallback(() => {
-    dispatch(diariesSlice.actions.setDeleteDiaryId(null));
-  }, [dispatch]);
+    uiModals.resetDeleteDiaryId();
+  }, [uiModals]);
 
   return (
     <>
       <DeletePlantModal
-        open={!!deletePlantId}
+        open={uiModals.isDeletePlantOpen}
         onClose={handleCloseDeletePlantModal}
         diaryId={diaryId ?? ""}
-        plantId={deletePlantId ?? ""}
+        plantId={uiModals.deletePlantId ?? ""}
       />
       <DeleteDiaryModal
-        open={!!deleteDiaryId}
+        open={uiModals.isDeleteDiaryOpen}
         diaryId={diaryId ?? ""}
         onClose={handleCloseDeleteDiaryModal}
       />
     </>
   );
-};
+});

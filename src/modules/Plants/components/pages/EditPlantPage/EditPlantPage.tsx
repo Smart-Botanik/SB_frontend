@@ -15,7 +15,7 @@ export const EditPlantPage: React.FC = observer(() => {
     () =>
       plant
         ? {
-            title: plant.title,
+            name: plant.title,
             description: plant.description,
             startedAt: plant.startedAt,
             potType: plant.potType,
@@ -27,7 +27,7 @@ export const EditPlantPage: React.FC = observer(() => {
             light_cycle: plant.light_cycle,
           }
         : {
-            title: "",
+            name: "",
             description: undefined,
             startedAt: undefined,
             potType: undefined,

@@ -29,7 +29,7 @@ export const useCreatePlant = (diaryId?: string) => {
             store.createPlant(
               mapPlantFormToMstCreateInput(
                 {
-                  title: plant.title,
+                  name: plant.title,
                   current_location: plant.current_location,
                   batch: plant.batch,
                 },

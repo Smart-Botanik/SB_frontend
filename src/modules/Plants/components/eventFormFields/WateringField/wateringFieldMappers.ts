@@ -1,11 +1,15 @@
 import type { UxWateringFormValue, UxWateringNutrientRow } from "@growing/ui";
 
 import type { INutrientItem, ISolution } from "@/interfaces";
-import type { IWateringEventFormValues } from "@/modules/Plants/forms/WateringEventForm/WateringEventForm";
 
+import { mapNutrientsFormToWateringPayload } from "@/core/api/adapters/wateringNutrientsAdapter";
 import { ENutrientUnit, EBrandCategory, EProductCategory, ETdsUnit, EVolumeUnit } from "@/core/enums";
 
-type WateringFormItem = IWateringEventFormValues["watering"][number];
+type WateringFormItem = {
+  solution?: ISolution;
+  drainage?: ISolution;
+  nutrients?: INutrientItem[];
+};
 
 const toNumber = (value: unknown): number | undefined => {
   if (value == null || value === "") return undefined;
@@ -109,6 +113,13 @@ export const mapUxToWateringItem = (
     .filter(row => row.productId || row.productName || row.amount != null)
     .map(mapUxNutrientToForm),
 });
+
+export const mapUxNutrientsToWateringPayload = (nutrients: UxWateringNutrientRow[]) =>
+  mapNutrientsFormToWateringPayload(
+    nutrients
+      .filter(row => row.productId || row.productName || row.amount != null)
+      .map(mapUxNutrientToForm),
+  );
 
 export const WATERING_FORM_LABELS = {
   solutionTitle: "Раствор",

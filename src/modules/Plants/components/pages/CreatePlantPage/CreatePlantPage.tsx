@@ -16,7 +16,7 @@ export const CreatePlantPage: React.FC = observer(() => {
   const { createPlant, isCreating } = useCreatePlant(diaryId);
 
   const initialValues: ICreatePlantForm = {
-    title: "",
+    name: "",
     description: undefined,
     startedAt: undefined,
     potType: undefined,

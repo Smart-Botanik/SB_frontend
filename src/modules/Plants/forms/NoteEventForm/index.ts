@@ -1,1 +1,1 @@
-export { NoteEventForm, type INoteEventFormValues } from "./NoteEventForm";
+export { NoteEventForm } from "./NoteEventForm";

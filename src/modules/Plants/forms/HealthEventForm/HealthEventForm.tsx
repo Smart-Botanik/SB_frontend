@@ -1,10 +1,13 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { Form as AntdForm, Input, Select, Switch } from "antd";
-import { Field, Form, Formik } from "formik";
+import { observer } from "mobx-react-lite";
+
+import { Form as AntdForm, Input, Select, Switch, message } from "antd";
+import type { Dayjs } from "dayjs";
 
 import { EventFormTags } from "../../components/EventFormTags";
-import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
+import { PlantEventRegistryFields } from "../../components/PlantEventRegistryFields";
+import { usePlantEventFormSubmit } from "../../hooks/usePlantEventFormSubmit";
 
 import {
   HEALTH_AFFECTED_PARTS_OPTIONS,
@@ -12,26 +15,17 @@ import {
   HEALTH_SEVERITY_OPTIONS,
 } from "./constants";
 
-import type { EHealthAffectedParts, EHealthIssueCategory, IHealthComponent } from "@/interfaces";
-import type { Dayjs } from "dayjs";
+import type {
+  EHealthAffectedParts,
+  EHealthIssueCategory,
+  IHealthComponent,
+} from "@/interfaces";
+import { EHealthSeverity } from "@/interfaces";
 
 import { useTagsByCategory } from "@/core/hooks";
 import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+import { HEALTH_TREATMENT_PROFILE_KEY } from "@/core/constants/plantEventRegistry";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import { EHealthSeverity } from "@/interfaces";
-
-
-
-export interface IHealthEventFormValues {
-  issueCategory?: EHealthIssueCategory;
-  severity: EHealthSeverity;
-  affectedParts?: EHealthAffectedParts;
-  symptoms: string;
-  treatment?: string;
-  isResolved: boolean;
-  photos?: IHealthComponent["photos"];
-  tagIds: string[];
-}
 
 interface HealthEventFormProps {
   plantId: string;
@@ -40,210 +34,226 @@ interface HealthEventFormProps {
   onSuccess?: () => void;
 }
 
-const DEFAULT_SEVERITY: EHealthSeverity = EHealthSeverity.Medium;
-
-/** Форма добавления события здоровья (PlantEvent type=health). */
-export const HealthEventForm: React.FC<HealthEventFormProps> = ({
+/** Здоровье: registry treatment.* + severity/parts/photos в _legacy. */
+export const HealthEventForm: React.FC<HealthEventFormProps> = observer(function HealthEventForm({
   plantId,
   eventDate,
   tagIds: initialTagIds,
   onSuccess,
-}) => {
-  const { createPlantEvent, isLoading } = usePlantEventCreating("health");
+}) {
   const { data: tagsByCategory = [] } = useTagsByCategory("health");
+  const [tagIds, setTagIds] = useState<string[]>(initialTagIds ?? []);
+  const [issueCategory, setIssueCategory] = useState<EHealthIssueCategory | undefined>();
+  const [severity, setSeverity] = useState<EHealthSeverity>(EHealthSeverity.Medium);
+  const [affectedParts, setAffectedParts] = useState<EHealthAffectedParts | undefined>();
+  const [symptoms, setSymptoms] = useState("");
+  const [treatment, setTreatment] = useState("");
+  const [isResolved, setIsResolved] = useState(false);
+  const [photos, setPhotos] = useState<IHealthComponent["photos"]>([]);
+
+  const {
+    formFields,
+    fieldInputs,
+    fieldErrors,
+    setFieldValue,
+    isRegistryReady,
+    isRegistryLoading,
+    submitEvent,
+    isSubmitting,
+  } = usePlantEventFormSubmit({
+    eventType: "health",
+    plantId,
+    eventDate,
+  });
+
+  useEffect(() => {
+    setTagIds(initialTagIds ?? []);
+  }, [initialTagIds]);
+
+  useEffect(() => {
+    if (!isRegistryReady) {
+      return;
+    }
+    if (issueCategory) {
+      setFieldValue("plant.treatment.product", { value: issueCategory });
+    }
+    setFieldValue("plant.treatment.method", { value: treatment.trim() });
+    const notes = [
+      symptoms.trim(),
+      `severity: ${severity}`,
+      affectedParts ? `parts: ${affectedParts}` : "",
+      isResolved ? "resolved" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    setFieldValue("plant.treatment.notes", { value: notes });
+  }, [
+    affectedParts,
+    isRegistryReady,
+    isResolved,
+    issueCategory,
+    setFieldValue,
+    severity,
+    symptoms,
+    treatment,
+  ]);
+
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
-  const initialValues = useMemo<IHealthEventFormValues>(
-    () => ({
-      issueCategory: undefined,
-      severity: DEFAULT_SEVERITY,
-      affectedParts: undefined,
-      symptoms: "",
-      treatment: "",
-      isResolved: false,
-      photos: [],
-      tagIds: initialTagIds ?? [],
-    }),
-    [initialTagIds]
-  );
-
   const handleSubmit = useCallback(
-    async (values: IHealthEventFormValues) => {
-      if (!values.issueCategory || !values.symptoms?.trim()) return;
-      const payload: IHealthComponent = {
-        issueCategory: values.issueCategory,
-        severity: values.severity,
-        affectedParts: values.affectedParts,
-        symptoms: values.symptoms.trim(),
-        treatment: values.treatment?.trim() || undefined,
-        isResolved: values.isResolved,
-        photos: values.photos?.length ? values.photos : undefined,
+    async (event: React.FormEvent) => {
+      event.preventDefault();
+
+      if (!issueCategory || !symptoms.trim()) {
+        message.error("Укажите категорию и симптомы");
+        return;
+      }
+
+      const legacyPayload: IHealthComponent = {
+        issueCategory,
+        severity,
+        affectedParts,
+        symptoms: symptoms.trim(),
+        treatment: treatment.trim() || undefined,
+        isResolved,
+        photos: photos?.length ? photos : undefined,
       };
-      await createPlantEvent({
-        plantId,
-        eventDate: eventDate.toISOString(),
-        payload,
-        tagIds: values.tagIds,
-      });
-      onSuccess?.();
+
+      try {
+        const ok = await submitEvent({ tagIds, legacyPayload });
+        if (!ok) {
+          message.error("Проверьте значения полей");
+          return;
+        }
+        onSuccess?.();
+      } catch (error) {
+        console.error(error);
+        message.error("Не удалось сохранить событие здоровья");
+      }
     },
-    [plantId, createPlantEvent, eventDate, onSuccess]
+    [
+      affectedParts,
+      issueCategory,
+      isResolved,
+      onSuccess,
+      photos,
+      severity,
+      submitEvent,
+      symptoms,
+      tagIds,
+      treatment,
+    ],
   );
 
   return (
-    <Formik<IHealthEventFormValues>
-      initialValues={initialValues}
-      onSubmit={handleSubmit}
-      enableReinitialize
-      validate={values => {
-        const errors: Partial<Record<keyof IHealthEventFormValues, string>> = {};
-        if (!values.issueCategory) {
-          errors.issueCategory = "Выберите категорию проблемы";
-        }
-        if (!values.symptoms?.trim()) {
-          errors.symptoms = "Опишите симптомы";
-        }
-        return errors;
-      }}
-    >
-      {({ values, handleSubmit, setFieldValue }) => (
-        <Form
-          id={PLANT_EVENT_FORM_IDS.health}
-          onSubmit={(e: React.FormEvent) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-        >
-          {showTags && (
-            <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
-              <EventFormTags>
-                <EventFormTags.Static
-                  category="health"
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                  disabled={isLoading}
-                />
-              </EventFormTags>
-            </AntdForm.Item>
-          )}
+    <form id={PLANT_EVENT_FORM_IDS.health} onSubmit={handleSubmit}>
+      {showTags ? (
+        <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
+          <EventFormTags>
+            <EventFormTags.Static
+              category="health"
+              value={tagIds}
+              onChange={setTagIds}
+              disabled={isSubmitting}
+            />
+          </EventFormTags>
+        </AntdForm.Item>
+      ) : null}
 
-          <Field name="issueCategory">
-            {({
-              field,
-              meta,
-            }: {
-              field: { value?: EHealthIssueCategory };
-              meta: { error?: string };
-            }) => (
-              <AntdForm.Item
-                label="Категория проблемы"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <Select
-                  value={field.value}
-                  placeholder="Выберите категорию"
-                  size="small"
-                  style={{ width: "100%" }}
-                  disabled={isLoading}
-                  onChange={v => setFieldValue("issueCategory", v)}
-                  options={HEALTH_ISSUE_CATEGORY_OPTIONS}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
+      {isRegistryReady ? (
+        <PlantEventRegistryFields
+          profileKey={HEALTH_TREATMENT_PROFILE_KEY}
+          formFields={formFields}
+          fieldInputs={fieldInputs}
+          fieldErrors={fieldErrors}
+          disabled={isSubmitting}
+          isLoading={isRegistryLoading}
+          isReady={isRegistryReady}
+          onChange={setFieldValue}
+        />
+      ) : null}
 
-          <Field name="severity">
-            {({ field }: { field: { value: EHealthSeverity } }) => (
-              <AntdForm.Item label="Степень серьёзности">
-                <Select
-                  value={field.value}
-                  size="small"
-                  style={{ width: "100%" }}
-                  disabled={isLoading}
-                  onChange={v => setFieldValue("severity", v)}
-                  options={HEALTH_SEVERITY_OPTIONS}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
+      <AntdForm.Item label="Категория проблемы" required style={{ marginTop: isRegistryReady ? 16 : 0 }}>
+        <Select
+          value={issueCategory}
+          placeholder="Выберите категорию"
+          disabled={isSubmitting}
+          style={{ width: "100%" }}
+          options={HEALTH_ISSUE_CATEGORY_OPTIONS}
+          onChange={setIssueCategory}
+        />
+      </AntdForm.Item>
 
-          <Field name="affectedParts">
-            {({ field }: { field: { value?: EHealthAffectedParts } }) => (
-              <AntdForm.Item label="Затронутые части">
-                <Select
-                  value={field.value}
-                  placeholder="Не указано"
-                  allowClear
-                  size="small"
-                  style={{ width: "100%" }}
-                  disabled={isLoading}
-                  onChange={v => setFieldValue("affectedParts", v)}
-                  options={HEALTH_AFFECTED_PARTS_OPTIONS}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
+      <AntdForm.Item label="Степень серьёзности">
+        <Select
+          value={severity}
+          disabled={isSubmitting}
+          style={{ width: "100%" }}
+          options={HEALTH_SEVERITY_OPTIONS}
+          onChange={setSeverity}
+        />
+      </AntdForm.Item>
 
-          <Field name="symptoms">
-            {({
-              field,
-              meta,
-            }: {
-              field: { value?: string; name: string };
-              meta: { error?: string };
-            }) => (
-              <AntdForm.Item
-                label="Симптомы"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <Input.TextArea
-                  {...field}
-                  value={field.value ?? ""}
-                  placeholder="Опишите симптомы"
-                  autoSize={{ minRows: 2, maxRows: 5 }}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
+      <AntdForm.Item label="Затронутые части">
+        <Select
+          value={affectedParts}
+          allowClear
+          placeholder="Не указано"
+          disabled={isSubmitting}
+          style={{ width: "100%" }}
+          options={HEALTH_AFFECTED_PARTS_OPTIONS}
+          onChange={setAffectedParts}
+        />
+      </AntdForm.Item>
 
-          <Field name="treatment">
-            {({ field }: { field: { value?: string; name: string } }) => (
-              <AntdForm.Item label="Лечение">
-                <Input.TextArea
-                  {...field}
-                  value={field.value ?? ""}
-                  placeholder="Что делали / планируете"
-                  autoSize={{ minRows: 2, maxRows: 4 }}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-
-          <Field name="isResolved">
-            {({ field }: { field: { value: boolean } }) => (
-              <AntdForm.Item label="Проблема решена">
-                <Switch
-                  checked={field.value}
-                  disabled={isLoading}
-                  onChange={v => setFieldValue("isResolved", v)}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-
-          <AntdForm.Item label="Фото">
-            <PhotoController
-              photos={values.photos ?? []}
-              disabled={isLoading}
-              onChange={photos => setFieldValue("photos", photos)}
+      {!isRegistryReady ? (
+        <>
+          <AntdForm.Item label="Симптомы" required>
+            <Input.TextArea
+              value={symptoms}
+              disabled={isSubmitting}
+              autoSize={{ minRows: 2, maxRows: 5 }}
+              onChange={event => setSymptoms(event.target.value)}
             />
           </AntdForm.Item>
-        </Form>
+          <AntdForm.Item label="Лечение">
+            <Input.TextArea
+              value={treatment}
+              disabled={isSubmitting}
+              autoSize={{ minRows: 2, maxRows: 4 }}
+              onChange={event => setTreatment(event.target.value)}
+            />
+          </AntdForm.Item>
+        </>
+      ) : (
+        <AntdForm.Item label="Симптомы (кратко)" required>
+          <Input.TextArea
+            value={symptoms}
+            disabled={isSubmitting}
+            autoSize={{ minRows: 2, maxRows: 3 }}
+            onChange={event => setSymptoms(event.target.value)}
+          />
+        </AntdForm.Item>
       )}
-    </Formik>
+
+      {isRegistryReady ? (
+        <AntdForm.Item label="Лечение (метод)">
+          <Input.TextArea
+            value={treatment}
+            disabled={isSubmitting}
+            autoSize={{ minRows: 2, maxRows: 3 }}
+            onChange={event => setTreatment(event.target.value)}
+          />
+        </AntdForm.Item>
+      ) : null}
+
+      <AntdForm.Item label="Проблема решена">
+        <Switch checked={isResolved} disabled={isSubmitting} onChange={setIsResolved} />
+      </AntdForm.Item>
+
+      <AntdForm.Item label="Фото">
+        <PhotoController photos={photos ?? []} disabled={isSubmitting} onChange={setPhotos} />
+      </AntdForm.Item>
+    </form>
   );
-};
+});

@@ -5,6 +5,8 @@ import { useParams } from "react-router-dom";
 
 import { Badge, Card, Flex, List, Typography } from "antd";
 
+import { DiarySetupConfigForm } from "@/modules/Diary/forms";
+
 import styles from "./DiaryPage.module.scss";
 
 import { useAppRouter, useDiaryPlants } from "@/core/hooks";
@@ -43,6 +45,13 @@ export const DiaryPage: React.FC = observer(() => {
   const handleDropToPool = async (plantId: string) => {
     await store.updatePlant(plantId, { locationId: null });
   };
+
+  const handleDiarySetupSaved = useCallback(() => {
+    if (diaryId) {
+      void store.fetchDiary(diaryId);
+    }
+    void store.fetchDiariesPage(store.diariesListUi.page);
+  }, [diaryId, store]);
 
   useEffect(() => {
     if (activeLocationId) return;
@@ -103,6 +112,16 @@ export const DiaryPage: React.FC = observer(() => {
         </div>
 
         <div style={{ flex: 1, minWidth: 320 }}>
+          {diaryId ? (
+            <Card
+              size="small"
+              title={<Typography.Text strong>Настройки дневника</Typography.Text>}
+              style={{ marginBottom: 12 }}
+            >
+              <DiarySetupConfigForm diaryId={diaryId} onSuccess={handleDiarySetupSaved} />
+            </Card>
+          ) : null}
+
           {diaryPage?.description && (
             <Typography.Paragraph className={styles.description}>
               {diaryPage?.description}

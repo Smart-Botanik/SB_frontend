@@ -52,6 +52,17 @@ export const PRODUCTS_PAGE_QUERY = gql`
         avatar {
           url
         }
+        taxonomyTags {
+          id
+          key
+          namespace
+          label
+          sortOrder
+          parentId
+          cropKind
+          variantAxis
+          status
+        }
         brand {
           id
           name
@@ -97,6 +108,17 @@ export type TMstProductsPageQuery = {
       name?: string;
       category?: string;
       avatar?: { url?: string | null } | null;
+      taxonomyTags?: Array<{
+        id: string;
+        key?: string;
+        namespace?: string;
+        label?: string;
+        sortOrder?: number;
+        parentId?: string | null;
+        cropKind?: string | null;
+        variantAxis?: string | null;
+        status?: string | null;
+      }>;
       brand?: {
         id: string;
         name?: string;

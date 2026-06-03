@@ -8,6 +8,7 @@ import {
 } from "./rootStore";
 
 import { authTransport } from "@/core/api/authTransport";
+import { readStoredAccessToken } from "@/core/api/authTokenStorage";
 import { getGraphqlUrl } from "@/core/routing/routes";
 
 function createGraphqlClient(): GraphQLClient {
@@ -17,11 +18,11 @@ function createGraphqlClient(): GraphQLClient {
 }
 
 function buildAuthHeaders(): Record<string, string> {
-  const token = authTransport.getToken();
-  if (!token?.accessToken) {
+  const accessToken = authTransport.getToken().accessToken.trim() || readStoredAccessToken();
+  if (!accessToken) {
     return {};
   }
-  return { authorization: `Bearer ${token.accessToken}` };
+  return { authorization: `Bearer ${accessToken}` };
 }
 
 export function createAppMstRootStore(): TRootMstStore {

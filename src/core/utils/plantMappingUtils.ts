@@ -109,7 +109,7 @@ export const mapPlantFormToMstCreateInput = (
   plantForm: ICreatePlantForm,
   diaryId?: string,
 ): MstCreatePlantInput => {
-  const name = plantForm.title?.trim();
+  const name = (plantForm.name ?? plantForm.title)?.trim();
   if (!name) {
     throw new Error("Plant name is required");
   }
@@ -128,7 +128,9 @@ export const mapPlantFormToMstUpdateInput = (
   diaryId?: string,
 ): MstUpdatePlantInput =>
   cleanUpObject({
-    name: plantForm.title?.trim() ? plantForm.title.trim() : undefined,
+    name: (plantForm.name ?? plantForm.title)?.trim()
+      ? (plantForm.name ?? plantForm.title)!.trim()
+      : undefined,
     diaryId: diaryId || undefined,
     locationId: plantForm.current_location?.id ?? null,
   }) as MstUpdatePlantInput;

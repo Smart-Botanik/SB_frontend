@@ -37,9 +37,26 @@ export const mapBrandToUxOption = (brand: IBrand): UxBrandOption => ({
   avatarUrl: brand.avatar?.url,
 });
 
-export const mapProductToUxOption = (product: IProduct): UxProductOption => ({
-  id: product.id,
-  name: product.name,
-  subtitle: toReadableLabel(String(product.category)),
-  avatarUrl: product.avatar?.url,
-});
+export const mapProductToUxOption = (product: IProduct): UxProductOption => {
+  const labelLine = formatPlantProductContentLabels(product).join(" · ");
+  return {
+    id: product.id,
+    name: product.name,
+    subtitle: labelLine || toReadableLabel(String(product.category)),
+    avatarUrl: product.avatar?.url,
+  };
+};
+
+/** Подзаголовок карточки выбранного сорта: бренд (метки — отдельными чипами). */
+export const formatPlantProductSelectionSubtitle = (product: IProduct): string => {
+  const brandName = product.brand?.name?.trim();
+  if (brandName) {
+    return brandName;
+  }
+  return toReadableLabel(String(product.category));
+};
+
+export const formatPlantProductContentLabels = (product: IProduct): string[] =>
+  (product.taxonomyTags ?? [])
+    .map(tag => tag.label.trim())
+    .filter(Boolean);

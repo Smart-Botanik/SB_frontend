@@ -4,6 +4,8 @@ export * from "./period";
 export * from "./phaseLabels";
 export * from "./plantEvents";
 export * from "./plantCreatedRegistry";
+export * from "./plantEventRegistry";
+export * from "./diarySetupRegistry";
 export * from "./plantProductPlaceholder";
 export * from "./units";
 export * from "./validationRules";

@@ -8,6 +8,7 @@ export type * from "./ILoading";
 export type * from "./Notes";
 export type * from "./IPhoto";
 export type * from "./Plants";
+export type * from "./ITaxonomyTag";
 export type * from "./IProduct";
 export type * from "./IStore";
 export type * from "./ITag";

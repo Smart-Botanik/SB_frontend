@@ -1,11 +1,20 @@
 import type { EBrandCategory, EProductCategory } from "@/core/enums";
-import type { IBrand, IProduct, ITag } from "@/interfaces";
+import type {
+  IBrand,
+  ITaxonomyTag,
+  IProduct,
+  ITag,
+  TTaxonomyTagNamespace,
+  TTaxonomyTagStatus,
+  TCropKind,
+} from "@/interfaces";
 
 import type {
   TMstBrandsPageQuery,
   TMstProductsPageQuery,
   TMstTagsListQuery,
 } from "./catalogQueries";
+import type { TMstTaxonomyTagsListQuery } from "./taxonomyTagsQueries";
 
 function mapMedia(url?: string | null) {
   return { url: url ?? "" };
@@ -26,6 +35,28 @@ export function mapNestTag(item: TNestTagItem): ITag {
 
 export function mapNestTags(result?: TMstTagsListQuery): ITag[] {
   return (result?.tags?.items ?? []).map(mapNestTag);
+}
+
+type TNestTaxonomyTagItem = NonNullable<
+  NonNullable<TMstTaxonomyTagsListQuery["taxonomyTags"]>["items"]
+>[number];
+
+export function mapNestTaxonomyTag(item: TNestTaxonomyTagItem): ITaxonomyTag {
+  return {
+    id: item.id,
+    key: item.key ?? "",
+    label: item.label ?? "",
+    namespace: item.namespace as TTaxonomyTagNamespace | undefined,
+    sortOrder: item.sortOrder ?? undefined,
+    parentId: item.parentId,
+    cropKind: item.cropKind as TCropKind | null | undefined,
+    variantAxis: item.variantAxis,
+    status: item.status as TTaxonomyTagStatus | undefined,
+  };
+}
+
+export function mapNestTaxonomyTags(result?: TMstTaxonomyTagsListQuery): ITaxonomyTag[] {
+  return (result?.taxonomyTags?.items ?? []).map(mapNestTaxonomyTag);
 }
 
 export function mapNestBrand(item: TNestBrandItem): IBrand {
@@ -53,5 +84,18 @@ export function mapNestProduct(item: TNestProductItem): IProduct {
     category: (item.category as EProductCategory) ?? ("" as EProductCategory),
     avatar: mapMedia(item.avatar?.url),
     brand,
+    taxonomyTags: (item.taxonomyTags ?? []).map(
+      (tag): ITaxonomyTag => ({
+        id: tag.id,
+        key: tag.key ?? "",
+        label: tag.label ?? "",
+        namespace: tag.namespace as TTaxonomyTagNamespace | undefined,
+        sortOrder: tag.sortOrder,
+        parentId: tag.parentId,
+        cropKind: tag.cropKind as TCropKind | null | undefined,
+        variantAxis: tag.variantAxis,
+        status: tag.status as TTaxonomyTagStatus | undefined,
+      }),
+    ),
   };
 }

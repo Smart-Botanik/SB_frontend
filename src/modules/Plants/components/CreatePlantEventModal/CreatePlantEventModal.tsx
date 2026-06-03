@@ -175,6 +175,7 @@ export const CreatePlantEventModal: React.FC<CreatePlantEventModalProps> = ({
                           size="small"
                           icon={EVENT_TYPE_ICONS[value]}
                           className={styles.eventTypeTag}
+                          data-testid={`plant-event-type-${value}`}
                           onClick={() => setFieldValue("type", value)}
                         >
                           {label}

@@ -8,17 +8,29 @@ import {
 } from "@growing/contracts";
 import {
   UxProductsModalPresentation,
-  UxRegistryProfileValuesForm,
   UxSelectedProductCard,
 } from "@growing/ui";
-import { Alert, Button, Divider, Flex, Form, Modal, Select, Typography, message } from "antd";
+import { Alert, Button, Card, Flex, Form, Input, Modal, Select, Typography, message } from "antd";
 
 import {
   PLANT_CREATED_ACTION_PATH,
+  PLANT_CREATED_NAME_FIELD_ID,
+  PLANT_CREATED_PRODUCT_FIELD_ID,
   PLANT_CREATED_PROFILE_KEY,
 } from "@/core/constants/plantCreatedRegistry";
+import { PLANT_VARIETY_PICKER_LABELS } from "@/core/constants/plantVarietyPickerLabels";
+import {
+  formatPlantProductContentLabels,
+  formatPlantProductSelectionSubtitle,
+} from "@/modules/Modals/organisms/loaders";
 import { useDiaryPickerOptions, usePlantGroups, useRegistryProfileForm } from "@/core/hooks";
 import { useRootMstStore } from "@/core/store-mst/provider";
+import {
+  PlantCreatedDatePeriodFields,
+  PlantCreatedGroupCard,
+  PlantCreatedPlacementFields,
+  PlantCreatedPotBedFields,
+} from "@/modules/Plants/components/PlantCreatedSetupFields";
 import { usePlantCatalogPicker } from "@/modules/Plants/hooks/usePlantCatalogPicker";
 
 export type CreateSinglePlantModalProps = {
@@ -34,6 +46,7 @@ type TEntityForm = {
   productLabel: string;
   productAvatarUrl: string;
   productSubtitle: string;
+  productContentLabels: string[];
 };
 
 const emptyEntityForm = (): TEntityForm => ({
@@ -43,24 +56,45 @@ const emptyEntityForm = (): TEntityForm => ({
   productLabel: "",
   productAvatarUrl: "",
   productSubtitle: "",
+  productContentLabels: [],
 });
+
+const PLANT_NAME_FIELD_ID = PLANT_CREATED_NAME_FIELD_ID;
+const COMPACT_FORM_ITEM_STYLE = { marginBottom: 8 };
+const FORM_CARD_STYLE = {
+  boxShadow: "0 4px 14px rgba(15, 23, 42, 0.08)",
+  borderColor: "#eef2f7",
+};
 
 export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = observer(
   ({ open, onClose, onSuccess }) => {
     const store = useRootMstStore();
     const [entityForm, setEntityForm] = useState<TEntityForm>(emptyEntityForm);
+    const [plantName, setPlantName] = useState("");
     const [loading, setLoading] = useState(false);
     const [pickerOpen, setPickerOpen] = useState(false);
     const { options: diaryOptions } = useDiaryPickerOptions();
     const { plantGroups } = usePlantGroups();
-    const { productsModalConfig, productCardLabels } = usePlantCatalogPicker(open);
+    const {
+      productsModalConfig,
+      productCardLabels,
+      catalogProducts,
+      taxonomyCropKind,
+      setTaxonomyCropKind,
+      taxonomyVariantIds,
+      setTaxonomyVariantIds,
+      taxonomyCropOptions,
+      taxonomyVariantOptions,
+    } = usePlantCatalogPicker(open);
 
     const {
       profile,
       formFields,
       fieldInputs,
+      fieldErrors,
       setFieldValue,
       buildPreviewPayload,
+      applyValidationErrors,
       isLoading: isProfileLoading,
       isReady: isProfileReady,
     } = useRegistryProfileForm({
@@ -71,15 +105,24 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
     useEffect(() => {
       if (!open) {
         setEntityForm(emptyEntityForm());
+        setPlantName("");
         setPickerOpen(false);
       }
     }, [open]);
 
     useEffect(() => {
+      const trimmed = plantName.trim();
+      if (!trimmed) {
+        return;
+      }
+      setFieldValue(PLANT_NAME_FIELD_ID, { value: trimmed });
+    }, [plantName, setFieldValue]);
+
+    useEffect(() => {
       if (!entityForm.productId) {
         return;
       }
-      setFieldValue("plant.created.product_id", {
+      setFieldValue(PLANT_CREATED_PRODUCT_FIELD_ID, {
         value: entityForm.productId,
       });
     }, [entityForm.productId, setFieldValue]);
@@ -88,8 +131,7 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
       setEntityForm(prev => ({ ...prev, ...patch }));
 
     const handleSubmit = async () => {
-      const nameInput = fieldInputs["plant.created.name"]?.value;
-      const name = typeof nameInput === "string" ? nameInput.trim() : String(nameInput ?? "").trim();
+      const name = plantName.trim();
 
       if (name.length < 2) {
         message.error("Укажите название растения (минимум 2 символа).");
@@ -110,6 +152,21 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
         if (isProfileReady) {
           const preview = await buildPreviewPayload();
           previewErrors = preview.errors;
+          if (preview.errors.length > 0) {
+            applyValidationErrors(
+              preview.errors.flatMap(error =>
+                error.fieldId
+                  ? [
+                      {
+                        fieldId: error.fieldId,
+                        code: error.code as import("@growing/contracts").RegistryValuesBuildError["code"],
+                        message: error.message,
+                      },
+                    ]
+                  : [],
+              ),
+            );
+          }
           if (preview.errors.length === 0) {
             payload = preview.payload;
           }
@@ -152,9 +209,9 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
           }
         }
 
-        void store.fetchPlants();
+        await store.fetchPlants(undefined, undefined, true);
         if (entityForm.groupId.trim()) {
-          void store.fetchPlantGroups();
+          await store.fetchPlantGroups();
         }
         onSuccess?.();
         onClose();
@@ -185,6 +242,8 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
           width={640}
           centered
           destroyOnClose
+          keyboard={!pickerOpen}
+          maskClosable={!loading && !pickerOpen}
           footer={
             <Flex justify="end" gap={8}>
               <Button onClick={onClose} disabled={loading}>
@@ -210,71 +269,122 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
             />
           ) : null}
 
-          <Form layout="vertical" style={{ marginTop: 8 }}>
-            {isProfileReady ? (
-              <UxRegistryProfileValuesForm
-                fields={formFields}
-                values={fieldInputs}
-                disabled={loading}
-                onChange={(fieldId, next: RegistryFieldInputValue) => setFieldValue(fieldId, next)}
+          <Form layout="vertical" size="small" style={{ marginTop: 6 }}>
+            <Card
+              size="small"
+              title="Параметры растения"
+              styles={{ body: { padding: 12 } }}
+              style={{ ...FORM_CARD_STYLE, marginBottom: 12 }}
+            >
+              <Form.Item label="Название" required style={COMPACT_FORM_ITEM_STYLE}>
+                <Input
+                  size="small"
+                  id="plant-name-input"
+                  name="name"
+                  value={plantName}
+                  placeholder="Название растения"
+                  disabled={loading}
+                  onChange={event => setPlantName(event.target.value)}
+                />
+              </Form.Item>
+
+              <Typography.Text strong style={{ display: "block", marginTop: 2, marginBottom: 4 }}>
+                {PLANT_VARIETY_PICKER_LABELS.sectionTitle}
+              </Typography.Text>
+              <Form.Item label="Культура" style={COMPACT_FORM_ITEM_STYLE}>
+                <Select
+                  allowClear
+                  size="small"
+                  placeholder="Сначала культура"
+                  value={taxonomyCropKind ?? undefined}
+                  options={taxonomyCropOptions}
+                  onChange={value => {
+                    setTaxonomyCropKind(value ?? null);
+                    setTaxonomyVariantIds([]);
+                  }}
+                />
+              </Form.Item>
+              <Form.Item label="Подвид / тип" style={COMPACT_FORM_ITEM_STYLE}>
+                <Select
+                  mode="multiple"
+                  allowClear
+                  size="small"
+                  disabled={!taxonomyCropKind}
+                  placeholder="Затем подтег"
+                  value={taxonomyVariantIds}
+                  options={taxonomyVariantOptions}
+                  onChange={setTaxonomyVariantIds}
+                />
+              </Form.Item>
+              <Form.Item style={COMPACT_FORM_ITEM_STYLE}>
+                <UxSelectedProductCard
+                  labels={productCardLabels}
+                  name={entityForm.productLabel}
+                  subtitle={entityForm.productSubtitle || undefined}
+                  contentLabels={
+                    entityForm.productContentLabels.length > 0
+                      ? entityForm.productContentLabels
+                      : undefined
+                  }
+                  avatarUrl={entityForm.productAvatarUrl || undefined}
+                  disabled={loading}
+                  size="compact"
+                  onChoose={() => setPickerOpen(true)}
+                  onClear={() =>
+                    patchEntity({
+                      productId: "",
+                      productLabel: "",
+                      productAvatarUrl: "",
+                      productSubtitle: "",
+                      productContentLabels: [],
+                    })
+                  }
+                />
+              </Form.Item>
+
+            </Card>
+
+            <PlantCreatedGroupCard title="Дата посадки">
+              <PlantCreatedDatePeriodFields
+                formFields={formFields}
+                fieldInputs={fieldInputs}
+                fieldErrors={fieldErrors}
+                disabled={loading || isProfileLoading}
+                onChange={(fieldId, next) => setFieldValue(fieldId, next)}
               />
-            ) : null}
+            </PlantCreatedGroupCard>
 
-            <Divider style={{ margin: "12px 0" }} />
-
-            <Typography.Text strong>Продукт (каталог)</Typography.Text>
-            <Form.Item style={{ marginTop: 8 }}>
-              <UxSelectedProductCard
-                labels={productCardLabels}
-                name={entityForm.productLabel}
-                subtitle={entityForm.productSubtitle || undefined}
-                avatarUrl={entityForm.productAvatarUrl || undefined}
-                disabled={loading}
-                size="compact"
-                onChoose={() => setPickerOpen(true)}
-                onClear={() =>
-                  patchEntity({
-                    productId: "",
-                    productLabel: "",
-                    productAvatarUrl: "",
-                    productSubtitle: "",
-                  })
-                }
+            <PlantCreatedGroupCard title="Горшок и грядка">
+              <PlantCreatedPotBedFields
+                formFields={formFields}
+                fieldInputs={fieldInputs}
+                fieldErrors={fieldErrors}
+                disabled={loading || isProfileLoading}
+                onChange={(fieldId, next) => setFieldValue(fieldId, next)}
               />
-            </Form.Item>
+            </PlantCreatedGroupCard>
 
-            <Form.Item label="Дневник">
-              <Select
-                allowClear
-                placeholder="Без дневника"
-                value={entityForm.diaryId || undefined}
-                disabled={loading}
-                options={diaryOptions}
-                onChange={v => patchEntity({ diaryId: v ?? "" })}
-                style={{ width: "100%" }}
-              />
-            </Form.Item>
-
-            <Form.Item label="Группа">
-              <Select
-                allowClear
-                placeholder="Без группы"
-                value={entityForm.groupId || undefined}
-                disabled={loading}
-                options={plantGroups.map(g => ({
+            <PlantCreatedGroupCard title="Дневник или группа">
+              <PlantCreatedPlacementFields
+                diaryId={entityForm.diaryId}
+                groupId={entityForm.groupId}
+                diaryOptions={diaryOptions}
+                groupOptions={plantGroups.map(g => ({
                   value: g.id,
                   label: g.name ?? g.id,
                 }))}
-                onChange={v => patchEntity({ groupId: v ?? "" })}
-                style={{ width: "100%" }}
+                disabled={loading}
+                onDiaryChange={diaryId => patchEntity({ diaryId })}
+                onGroupChange={groupId => patchEntity({ groupId })}
+                onClear={() => patchEntity({ diaryId: "", groupId: "" })}
               />
-            </Form.Item>
+            </PlantCreatedGroupCard>
           </Form>
         </Modal>
 
         <UxProductsModalPresentation
           open={pickerOpen}
-          title={productsModalConfig.title ?? "Выбрать продукт"}
+          title={productsModalConfig.title ?? PLANT_VARIETY_PICKER_LABELS.modalTitle}
           brands={productsModalConfig.brands}
           products={productsModalConfig.products}
           isBrandsLoading={productsModalConfig.isBrandsLoading}
@@ -287,15 +397,16 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
           onSelectBrand={productsModalConfig.onSelectBrand}
           onClose={() => setPickerOpen(false)}
           onSelectProduct={productId => {
-            const product = productsModalConfig.products.find(p => p.id === productId);
+            const product = catalogProducts.find(p => p.id === productId);
             if (!product) {
               return;
             }
             patchEntity({
               productId: product.id,
               productLabel: product.name,
-              productAvatarUrl: product.avatarUrl ?? "",
-              productSubtitle: product.subtitle ?? "",
+              productAvatarUrl: product.avatar?.url ?? "",
+              productSubtitle: formatPlantProductSelectionSubtitle(product),
+              productContentLabels: formatPlantProductContentLabels(product),
             });
             setPickerOpen(false);
           }}

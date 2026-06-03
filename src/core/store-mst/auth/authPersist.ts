@@ -7,9 +7,20 @@ export function loadPersistedUser(): ILoggedUser | null {
   try {
     const legacyRaw = localStorage.getItem(LEGACY_REDUX_PERSIST_KEY);
     if (legacyRaw) {
-      const legacy = JSON.parse(legacyRaw) as { userData?: ILoggedUser | null };
-      if (legacy?.userData?.id) {
-        return legacy.userData;
+      const legacy = JSON.parse(legacyRaw) as { userData?: ILoggedUser | string | null };
+      let userData: ILoggedUser | null = null;
+      const rawUser = legacy?.userData;
+      if (typeof rawUser === "string") {
+        try {
+          userData = JSON.parse(rawUser) as ILoggedUser;
+        } catch {
+          userData = null;
+        }
+      } else if (rawUser && typeof rawUser === "object") {
+        userData = rawUser;
+      }
+      if (userData?.id) {
+        return userData;
       }
     }
 

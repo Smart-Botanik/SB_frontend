@@ -51,12 +51,14 @@ export const PlantForm = observer(({ initialValues, onSubmit, isLoading }: Plant
           }}
         >
           <AntdForm layout="vertical" style={{ maxWidth: 500 }}>
-            <AntdForm.Item label="Название">
-              <Field name="title">
+            <AntdForm.Item label="Название" required>
+              <Field name="name">
                 {({ field }: { field: { value: string } }) => (
                   <Input
+                    id="plant-name-input"
+                    name="name"
                     value={field.value}
-                    onChange={e => setFieldValue("title", e.target.value)}
+                    onChange={e => setFieldValue("name", e.target.value)}
                     placeholder="Название растения"
                     disabled={isLoading}
                   />

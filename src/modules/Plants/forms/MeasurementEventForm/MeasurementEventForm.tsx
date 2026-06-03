@@ -1,23 +1,19 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { Form as AntdForm, Input, InputNumber } from "antd";
-import { Field, Form, Formik } from "formik";
+import { observer } from "mobx-react-lite";
 
-import { EventFormTags } from "../../components/EventFormTags";
-import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-
-import type { IMeasurementComponent } from "@/interfaces";
+import { Form as AntdForm, Input, message } from "antd";
 import type { Dayjs } from "dayjs";
 
+import { EventFormTags } from "../../components/EventFormTags";
+import { PlantEventRegistryFields } from "../../components/PlantEventRegistryFields";
+import { usePlantEventFormSubmit } from "../../hooks/usePlantEventFormSubmit";
+
 import { useTagsByCategory } from "@/core/hooks";
+import { SIZE_OBSERVATION_PROFILE_KEY } from "@/core/constants/plantEventRegistry";
 import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
-
-export interface IMeasurementEventFormValues {
-  height?: number | string;
-  description?: string;
-  tagIds: string[];
-}
+const HEIGHT_FIELD_ID = "plant.observation.height_mm";
 
 interface MeasurementEventFormProps {
   plantId: string;
@@ -26,140 +22,131 @@ interface MeasurementEventFormProps {
   onSuccess?: () => void;
 }
 
-/** Форма добавления события замеров (PlantEvent type=measurement). */
-export const MeasurementEventForm: React.FC<MeasurementEventFormProps> = ({
-  plantId,
-  eventDate,
-  tagIds: initialTagIds,
-  onSuccess,
-}) => {
-  const { createPlantEvent, isLoading } = usePlantEventCreating("measurement");
-  const { data: tagsByCategory = [] } = useTagsByCategory("measurement");
-  const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
+/** Замеры: registry size.observation.event.v1 (рост мм); без seed — legacy height (см). */
+export const MeasurementEventForm: React.FC<MeasurementEventFormProps> = observer(
+  function MeasurementEventForm({ plantId, eventDate, tagIds: initialTagIds, onSuccess }) {
+    const { data: tagsByCategory = [] } = useTagsByCategory("measurement");
+    const [tagIds, setTagIds] = useState<string[]>(initialTagIds ?? []);
+    const [description, setDescription] = useState("");
+    const [heightCm, setHeightCm] = useState<number | null>(null);
 
-  const initialValues = useMemo<IMeasurementEventFormValues>(
-    () => ({
-      height: undefined,
-      description: "",
-      tagIds: initialTagIds ?? [],
-    }),
-    [initialTagIds]
-  );
+    const {
+      formFields,
+      fieldInputs,
+      fieldErrors,
+      setFieldValue,
+      isRegistryReady,
+      isRegistryLoading,
+      submitEvent,
+      isSubmitting,
+    } = usePlantEventFormSubmit({
+      eventType: "measurement",
+      plantId,
+      eventDate,
+    });
 
-  const handleSubmit = useCallback(
-    async (values: IMeasurementEventFormValues) => {
-      const heightNum =
-        values.height != null && values.height !== ""
-          ? Number(values.height)
-          : undefined;
-      if (heightNum == null || Number.isNaN(heightNum)) {
+    useEffect(() => {
+      setTagIds(initialTagIds ?? []);
+    }, [initialTagIds]);
+
+    useEffect(() => {
+      if (!isRegistryReady) {
         return;
       }
-      const payload: IMeasurementComponent = {
-        height: heightNum,
-        description: values.description?.trim() || undefined,
-      };
-      await createPlantEvent({
-        plantId,
-        eventDate: eventDate.toISOString(),
-        payload,
-        tagIds: values.tagIds,
-      });
-      onSuccess?.();
-    },
-    [plantId, createPlantEvent, eventDate, onSuccess]
-  );
+      const notesField = formFields.find(field => field.fieldId === "plant.observation.notes");
+      if (notesField) {
+        setFieldValue(notesField.fieldId, { value: description });
+      }
+    }, [description, formFields, isRegistryReady, setFieldValue]);
 
-  return (
-    <Formik<IMeasurementEventFormValues>
-      initialValues={initialValues}
-      onSubmit={handleSubmit}
-      enableReinitialize
-      validate={values => {
-        const errors: Partial<Record<keyof IMeasurementEventFormValues, string>> = {};
-        const h = values.height;
-        if (h == null || h === "" || Number.isNaN(Number(h))) {
-          errors.height = "Укажите высоту";
+    const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
+
+    const handleSubmit = useCallback(
+      async (event: React.FormEvent) => {
+        event.preventDefault();
+
+        if (!isRegistryReady && (heightCm == null || Number.isNaN(heightCm))) {
+          message.error("Укажите рост в см");
+          return;
         }
-        return errors;
-      }}
-    >
-      {({ values, handleSubmit, setFieldValue }) => (
-        <Form
-          id={PLANT_EVENT_FORM_IDS.measurement}
-          onSubmit={(e: React.FormEvent) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-        >
-          {showTags && (
-            <AntdForm.Item
-              label="Теги"
-              style={{ marginBottom: 24 }}
-            >
-              <EventFormTags>
-                <EventFormTags.Static
-                  category="measurement"
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                  disabled={isLoading}
-                />
-              </EventFormTags>
+
+        try {
+          const legacyPayload = !isRegistryReady
+            ? {
+                height: heightCm ?? undefined,
+                description: description.trim() || undefined,
+              }
+            : { description: description.trim() || undefined };
+
+          const ok = await submitEvent({
+            tagIds,
+            legacyPayload,
+          });
+          if (!ok) {
+            message.error("Проверьте значения полей");
+            return;
+          }
+          onSuccess?.();
+        } catch (error) {
+          console.error(error);
+          message.error("Не удалось сохранить замер");
+        }
+      },
+      [description, heightCm, isRegistryReady, onSuccess, submitEvent, tagIds],
+    );
+
+    return (
+      <form id={PLANT_EVENT_FORM_IDS.measurement} onSubmit={handleSubmit}>
+        {showTags ? (
+          <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
+            <EventFormTags>
+              <EventFormTags.Static
+                category="measurement"
+                value={tagIds}
+                onChange={setTagIds}
+                disabled={isSubmitting}
+              />
+            </EventFormTags>
+          </AntdForm.Item>
+        ) : null}
+
+        <PlantEventRegistryFields
+          profileKey={SIZE_OBSERVATION_PROFILE_KEY}
+          formFields={formFields}
+          fieldInputs={fieldInputs}
+          fieldErrors={fieldErrors}
+          disabled={isSubmitting}
+          isLoading={isRegistryLoading}
+          isReady={isRegistryReady}
+          onChange={setFieldValue}
+        />
+
+        {!isRegistryReady ? (
+          <>
+            <AntdForm.Item label="Рост (см)" required style={{ marginTop: 16 }}>
+              <Input
+                type="number"
+                min={0}
+                step={0.1}
+                value={heightCm ?? ""}
+                disabled={isSubmitting}
+                onChange={event => {
+                  const raw = event.target.value;
+                  setHeightCm(raw === "" ? null : Number(raw));
+                }}
+              />
             </AntdForm.Item>
-          )}
-          <Field name="height">
-            {({
-              field,
-              meta,
-            }: {
-              field: { value?: number | string };
-              meta: { error?: string };
-            }) => {
-              return (
-                <AntdForm.Item
-                  label="Высота"
-                  validateStatus={meta.error ? "error" : undefined}
-                  help={meta.error}
-                >
-                  <InputNumber
-                    value={field.value}
-                    placeholder="Высота (см)"
-                    min={0}
-                    step={0.5}
-                    size="small"
-                    style={{ width: "100%" }}
-                    disabled={isLoading}
-                    onChange={v => setFieldValue("height", v)}
-                  />
-                </AntdForm.Item>
-              );
-            }}
-          </Field>
-          <Field name="description">
-            {({
-              field,
-              meta,
-            }: {
-              field: { value?: string; name: string };
-              meta: { error?: string };
-            }) => (
-              <AntdForm.Item
-                label="Описание"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <Input.TextArea
-                  {...field}
-                  value={field.value ?? ""}
-                  placeholder="Описание замеров"
-                  autoSize={{ minRows: 2, maxRows: 4 }}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-        </Form>
-      )}
-    </Formik>
-  );
-};
+            <AntdForm.Item label="Описание">
+              <Input.TextArea
+                value={description}
+                disabled={isSubmitting}
+                autoSize={{ minRows: 2, maxRows: 4 }}
+                onChange={event => setDescription(event.target.value)}
+              />
+            </AntdForm.Item>
+          </>
+        ) : null}
+      </form>
+    );
+  },
+);

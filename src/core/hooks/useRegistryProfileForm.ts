@@ -1,19 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
-import {
-  buildNormalizedValuesJson,
-  createDefaultFieldInput,
-  type RegistryFieldInputValue,
-} from "@growing/contracts";
+import type { RegistryFieldInputValue, RegistryValuesBuildError } from "@growing/contracts";
+import { registryProfileFormSessionKey } from "@growing/mst-models";
 
 import type { UxRegistryProfileFieldRow } from "@growing/ui";
 
-import {
-  buildRegistryPreview,
-  fetchRegistryFieldSpecs,
-  type RegistryFieldSpecRow,
-} from "@/core/api/registryProfilesApi";
-import { useRegistryProfile } from "@/core/hooks/useRegistryProfile";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 type UseRegistryProfileFormOptions = {
   profileKey: string;
@@ -21,153 +13,74 @@ type UseRegistryProfileFormOptions = {
   enabled?: boolean;
 };
 
+/** Registry profile form state in MST + normalized preview before mutation. Consumer: `observer()`. */
 export const useRegistryProfileForm = ({
   profileKey,
   entity = "Plant",
   enabled = true,
 }: UseRegistryProfileFormOptions) => {
-  const { data: profile, isFetching: isProfileLoading } = useRegistryProfile(
-    enabled ? profileKey : undefined,
+  const store = useRootMstStore();
+  const sessionKey = registryProfileFormSessionKey(entity, profileKey);
+
+  useEffect(() => {
+    if (!enabled || !profileKey.trim()) {
+      return;
+    }
+
+    void (async () => {
+      await store.auth.ensureSession();
+      await store.initRegistryProfileFormSession({ entity, profileKey });
+    })();
+  }, [enabled, entity, profileKey, store]);
+
+  const view = store.registryProfileFormView(sessionKey);
+
+  const formFields = useMemo(
+    (): UxRegistryProfileFieldRow[] => view.formFields,
+    [view.formFields],
   );
-  const [fieldSpecs, setFieldSpecs] = useState<RegistryFieldSpecRow[]>([]);
-  const [isSpecsLoading, setIsSpecsLoading] = useState(false);
-  const [fieldInputs, setFieldInputs] = useState<Record<string, RegistryFieldInputValue>>({});
 
-  useEffect(() => {
-    if (!enabled || !profileKey) {
-      return;
-    }
+  const applyValidationErrors = useCallback(
+    (errors: RegistryValuesBuildError[]) => {
+      store.applyRegistryProfileFormFieldErrors(sessionKey, errors);
+    },
+    [sessionKey, store],
+  );
 
-    let cancelled = false;
-    setIsSpecsLoading(true);
-    void fetchRegistryFieldSpecs(entity)
-      .then(rows => {
-        if (!cancelled) {
-          setFieldSpecs(rows);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setFieldSpecs([]);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setIsSpecsLoading(false);
-        }
-      });
+  const clearFieldErrors = useCallback(() => {
+    store.clearRegistryProfileFormFieldErrors(sessionKey);
+  }, [sessionKey, store]);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled, entity, profileKey]);
+  const setFieldValue = useCallback(
+    (fieldId: string, next: RegistryFieldInputValue) => {
+      store.setRegistryProfileFormFieldInput(sessionKey, fieldId, next);
+    },
+    [sessionKey, store],
+  );
 
-  const fieldMap = useMemo(() => {
-    const map = new Map<string, RegistryFieldSpecRow>();
-    for (const field of fieldSpecs) {
-      map.set(field.fieldId, field);
-    }
-    return map;
-  }, [fieldSpecs]);
-
-  const profileFieldIds = useMemo(() => {
-    if (!profile?.fields?.length) {
-      return [];
-    }
-    return [...profile.fields]
-      .sort((a, b) => a.position - b.position)
-      .map(f => f.fieldId);
-  }, [profile]);
-
-  useEffect(() => {
-    if (!profileFieldIds.length) {
-      return;
-    }
-
-    setFieldInputs(prev => {
-      const next: Record<string, RegistryFieldInputValue> = {};
-      for (const fieldId of profileFieldIds) {
-        if (prev[fieldId]) {
-          next[fieldId] = prev[fieldId];
-          continue;
-        }
-        const field = fieldMap.get(fieldId);
-        next[fieldId] = createDefaultFieldInput({
-          fieldId,
-          valueType: field?.valueType ?? "string",
-          unit: field?.unit,
-          fieldPatternKey: field?.fieldPatternKey,
-        });
-      }
-      return next;
-    });
-  }, [fieldMap, profileFieldIds]);
-
-  const formFields = useMemo((): UxRegistryProfileFieldRow[] => {
-    return profileFieldIds.flatMap(fieldId => {
-      const field = fieldMap.get(fieldId);
-      if (!field) {
-        return [];
-      }
-      const profileField = profile?.fields?.find(f => f.fieldId === fieldId);
-      return [
-        {
-          fieldId: field.fieldId,
-          label: field.label,
-          valueType: field.valueType,
-          semanticKind: field.semanticKind,
-          unit: field.unit,
-          fieldPatternKey: field.fieldPatternKey,
-          formatJson: field.formatJson,
-          constraintsJson: field.constraintsJson,
-          required: profileField?.required ?? field.required ?? false,
-          pattern: null,
-        },
-      ];
-    });
-  }, [fieldMap, profile?.fields, profileFieldIds]);
-
-  const setFieldValue = (fieldId: string, next: RegistryFieldInputValue) => {
-    setFieldInputs(prev => ({ ...prev, [fieldId]: next }));
-  };
-
-  const buildPreviewPayload = async (): Promise<{
+  const buildPreviewPayload = useCallback(async (): Promise<{
     payload: Record<string, unknown>;
     errors: Array<{ fieldId?: string | null; code: string; message: string }>;
   }> => {
-    const normalized = buildNormalizedValuesJson(
-      formFields.map(field => ({
-        field: {
-          fieldId: field.fieldId,
-          valueType: field.valueType,
-          unit: field.unit,
-          fieldPatternKey: field.fieldPatternKey,
-          formatJson: field.formatJson,
-          constraintsJson: field.constraintsJson,
-        },
-        pattern: field.pattern,
-        input: fieldInputs[field.fieldId] ?? createDefaultFieldInput(field),
-        required: field.required,
-      })),
-    );
-
-    if (normalized.errors.length > 0) {
-      return { payload: {}, errors: normalized.errors };
-    }
-
-    return buildRegistryPreview({
-      profileKey,
-      valuesJson: normalized.valuesJson,
-    });
-  };
+    const preview = await store.buildRegistryProfileFormPreview(sessionKey);
+    return {
+      payload: preview.payload ?? {},
+      errors: preview.errors ?? [],
+    };
+  }, [sessionKey, store]);
 
   return {
-    profile,
+    profile: view.profile,
     formFields,
-    fieldInputs,
+    numericFields: view.numericFields,
+    fieldInputs: view.fieldInputs,
+    fieldErrors: view.fieldErrors,
     setFieldValue,
+    applyValidationErrors,
+    clearFieldErrors,
     buildPreviewPayload,
-    isLoading: isProfileLoading || isSpecsLoading,
-    isReady: Boolean(profile && formFields.length > 0),
+    isLoading: view.isLoading,
+    isReady: view.isReady,
+    isPreviewLoading: view.session?.isPreviewLoading ?? false,
   };
 };

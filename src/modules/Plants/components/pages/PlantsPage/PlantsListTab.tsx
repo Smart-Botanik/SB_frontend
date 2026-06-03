@@ -70,10 +70,13 @@ export const PlantsListTab: React.FC<PlantsListTabProps> = observer(({ onCreateP
 
         <Flex justify="end">
 
-          <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
-
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            data-testid="plants-create-open-btn"
+            onClick={openCreate}
+          >
             Новое растение
-
           </Button>
 
         </Flex>

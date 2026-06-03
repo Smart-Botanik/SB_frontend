@@ -42,6 +42,7 @@ export const PlantEventsView: React.FC<PlantEventsViewProps> = ({ diaryId, plant
         <>
           <Button
             type="primary"
+            data-testid="plant-add-event-btn"
             onClick={() => {
               setDefaultEventDate(dayjs());
               setCreateModalOpen(true);

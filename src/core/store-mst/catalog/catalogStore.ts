@@ -2,9 +2,14 @@ import { cast, flow, getRoot, types } from "mobx-state-tree";
 import type { Instance } from "mobx-state-tree";
 
 import type { EBrandCategory, EProductCategory } from "@/core/enums";
-import type { IBrand, IProduct, ITag } from "@/interfaces";
+import type { IBrand, ITaxonomyTag, IProduct, ITag } from "@/interfaces";
 
-import { mapNestBrand, mapNestProduct, mapNestTags } from "./catalogMappers";
+import {
+  mapNestBrand,
+  mapNestTaxonomyTags,
+  mapNestProduct,
+  mapNestTags,
+} from "./catalogMappers";
 import {
   BRANDS_PAGE_QUERY,
   PRODUCTS_PAGE_QUERY,
@@ -13,6 +18,10 @@ import {
   type TMstProductsPageQuery,
   type TMstTagsListQuery,
 } from "./catalogQueries";
+import {
+  TAXONOMY_TAGS_LIST_QUERY,
+  type TMstTaxonomyTagsListQuery,
+} from "./taxonomyTagsQueries";
 import type { TTagCategory } from "./catalogTypes";
 
 const PAGE_SIZE = 30;
@@ -61,6 +70,8 @@ export const CatalogStore = types
     brandsUi: types.optional(CatalogListUiModel, {}),
     productsItems: types.array(types.frozen<IProduct>()),
     productsUi: types.optional(CatalogListUiModel, {}),
+    taxonomyTagsItems: types.array(types.frozen<ITaxonomyTag>()),
+    taxonomyTagsUi: types.optional(TagsCategoryUiModel, {}),
   })
   .views(self => ({
     tagsForCategory(category: TTagCategory): ITag[] {
@@ -169,6 +180,30 @@ export const CatalogStore = types
           self.brandsUi.isLoaded = false;
         } finally {
           self.brandsUi.isLoading = false;
+        }
+      }),
+
+      fetchTaxonomyTags: flow(function* fetchTaxonomyTags(): Generator<
+        Promise<TMstTaxonomyTagsListQuery>,
+        void,
+        TMstTaxonomyTagsListQuery
+      > {
+        self.taxonomyTagsUi.isLoading = true;
+        self.taxonomyTagsUi.error = null;
+
+        try {
+          const store = getStore(self);
+          const result = yield store.query<TMstTaxonomyTagsListQuery>(TAXONOMY_TAGS_LIST_QUERY, {
+            limit: 300,
+            status: "ACTIVE",
+          });
+          self.taxonomyTagsItems = cast(mapNestTaxonomyTags(result));
+          self.taxonomyTagsUi.isLoaded = true;
+        } catch (error) {
+          self.taxonomyTagsUi.error = error instanceof Error ? error.message : String(error);
+          self.taxonomyTagsUi.isLoaded = false;
+        } finally {
+          self.taxonomyTagsUi.isLoading = false;
         }
       }),
 

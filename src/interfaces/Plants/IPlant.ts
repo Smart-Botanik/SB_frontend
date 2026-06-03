@@ -5,6 +5,9 @@ import type { IProduct, IProductDto } from "../IProduct";
 import type { EPlantPeriod, EPotType } from "@/core/enums";
 
 export interface ICreatePlantForm {
+  /** Nest `CreatePlantInput.name` */
+  name?: string;
+  /** @deprecated используйте `name` */
   title?: string;
   description?: string;
   product?: IProduct;

@@ -1,7 +1,10 @@
 import { GraphQLClient } from "graphql-request";
 
 import { authTransport } from "@/core/api/authTransport";
+import { readStoredAccessToken } from "@/core/api/authTokenStorage";
 import { getGraphqlUrl } from "@/core/routing/routes";
+
+import type { RegistryPatternRuntimeSpec } from "@growing/contracts";
 
 export type RegistryFieldSpecRow = {
   fieldId: string;
@@ -17,6 +20,13 @@ export type RegistryFieldSpecRow = {
   required?: boolean | null;
 };
 
+export type RegistryFieldPatternRow = RegistryPatternRuntimeSpec & {
+  key: string;
+  title?: string;
+  valueType?: string;
+  semanticKind?: string | null;
+};
+
 export type RegistryBuildPreviewError = {
   fieldId?: string | null;
   code: string;
@@ -29,10 +39,10 @@ export type RegistryBuildPreviewResult = {
 };
 
 function createClient(): GraphQLClient {
-  const token = authTransport.getToken();
+  const accessToken = authTransport.getToken().accessToken.trim() || readStoredAccessToken();
   const headers: Record<string, string> = {};
-  if (token?.accessToken) {
-    headers.authorization = `Bearer ${token.accessToken}`;
+  if (accessToken) {
+    headers.authorization = `Bearer ${accessToken}`;
   }
   return new GraphQLClient(getGraphqlUrl(), { credentials: "include", headers });
 }
@@ -61,6 +71,29 @@ export async function fetchRegistryFieldSpecs(entity: string): Promise<RegistryF
     entity,
   });
   return resp.registryFieldSpecs ?? [];
+}
+
+export async function fetchRegistryFieldPatterns(): Promise<RegistryFieldPatternRow[]> {
+  const query = `
+    query RegistryFieldPatterns($isActive: Boolean) {
+      registryFieldPatterns(isActive: $isActive) {
+        key
+        title
+        valueType
+        semanticKind
+        canonicalUnit
+        allowedUnits
+        defaultInputUnit
+        conversionProfile
+      }
+    }
+  `;
+
+  const client = createClient();
+  const resp = await client.request<{ registryFieldPatterns: RegistryFieldPatternRow[] }>(query, {
+    isActive: true,
+  });
+  return resp.registryFieldPatterns ?? [];
 }
 
 export async function buildRegistryPreview(params: {

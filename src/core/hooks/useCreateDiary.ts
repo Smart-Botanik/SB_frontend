@@ -28,6 +28,9 @@ export const useCreateDiary = () => {
           body,
         });
 
+        await store.fetchDiariesPage(1, true);
+        await store.fetchDiariesForPicker(true);
+
         goToDiaryPage(diaryData.id);
       } catch (error) {
         console.error("Failed to create diary or plants:", error);

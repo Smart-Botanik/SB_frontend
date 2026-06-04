@@ -1,1 +1,1 @@
-export { HealthEventForm, type IHealthEventFormValues } from "./HealthEventForm";
+export { HealthEventForm } from "./HealthEventForm";

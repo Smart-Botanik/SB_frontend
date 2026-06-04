@@ -1,53 +1,35 @@
-
 import { authTransport } from "./authTransport";
 
 import type { RcFile } from "antd/es/upload";
 
 import { backendUrls } from "@/core/routing/routes";
 
-interface IUploadedFile {
-  id: number;
+export interface IUploadedFile {
+  id: string;
   documentId?: string;
-  name: string;
+  name?: string;
   url: string;
-  mime: string;
-  size: number;
+  mime?: string;
+  size?: number;
+  width?: number | null;
+  height?: number | null;
+  key?: string;
+  createdAt?: string;
   [key: string]: unknown;
 }
 
 /**
- * Загружает файл в Strapi через REST endpoint `/api/files/images`
- * Используется, когда GraphQL недоступен или не требуется
+ * Загрузка файла через Nest (`POST /media/upload`, поле multipart `file`).
  */
 export const uploadFileViaRest = async (file: RcFile | File): Promise<IUploadedFile> => {
   const formData = new FormData();
-  formData.append("files", file);
+  formData.append("file", file);
 
-  authTransport
-    .post(backendUrls.upload, formData)
-    .then(response => {
-      return response.data;
-    })
-    .catch(error => {
-      throw new Error(error.message || "Ошибка загрузки файла");
-    });
+  const result = await authTransport.post<IUploadedFile, FormData>(backendUrls.upload, formData);
 
-  const response = await authTransport.post(backendUrls.upload, formData);
-
-  if (response.status !== 200) {
-    throw new Error("Ошибка загрузки файла");
+  if (!result?.url) {
+    throw new Error("Неожиданный формат ответа от сервера");
   }
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || "Ошибка загрузки файла");
-  }
-
-  const result = (await response.json()) as IUploadedFile;
-
-  if (result?.url) {
-    return result;
-  }
-
-  throw new Error("Неожиданный формат ответа от сервера");
+  return result;
 };

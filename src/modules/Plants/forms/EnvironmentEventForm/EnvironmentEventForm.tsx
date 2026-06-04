@@ -1,27 +1,22 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { Flex, Form as AntdForm, Input } from "antd";
-import { Field, Form, Formik } from "formik";
+import { observer } from "mobx-react-lite";
 
-import { EventFormTags } from "../../components/EventFormTags";
-import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import { Humidity, Schedule, Temperature } from "../../Note/components/organisms/NoteForm/components/Fields";
-
-import type { IEnvironmentComponent } from "@/interfaces";
+import { Form as AntdForm, message } from "antd";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
-import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
-import { ETemperatureUnit } from "@/core/enums";
+import { EventFormTags } from "../../components/EventFormTags";
+import { PlantEventRegistryFields } from "../../components/PlantEventRegistryFields";
+import { usePlantEventFormSubmit } from "../../hooks/usePlantEventFormSubmit";
 
+import type { IEnvironmentComponent } from "@/interfaces";
+
+import { useTagsByCategory } from "@/core/hooks";
+import { PhotoController } from "@/core/components/molecules/PhotoController/PhotoController";
+import { CLIMATE_OBSERVATION_PROFILE_KEY } from "@/core/constants/plantEventRegistry";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
 export interface IEnvironmentEventFormValues {
-  humidity?: number | string;
-  lightSchedule?: number | string;
-  temperature?: number | string;
-  description?: string;
-  photos?: IEnvironmentComponent["photos"];
   tagIds: string[];
 }
 
@@ -32,127 +27,91 @@ interface EnvironmentEventFormProps {
   onSuccess?: () => void;
 }
 
-/** Форма добавления события среды (PlantEvent type=environment). */
-export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = ({
-  plantId,
-  eventDate,
-  tagIds: initialTagIds,
-  onSuccess,
-}) => {
-  const { createPlantEvent, isLoading } = usePlantEventCreating("environment");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("environment");
-  const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
+/** Событие среды: registry climate.observation.event.v1 + фото в _legacy. */
+export const EnvironmentEventForm: React.FC<EnvironmentEventFormProps> = observer(
+  function EnvironmentEventForm({ plantId, eventDate, tagIds: initialTagIds, onSuccess }) {
+    const { data: tagsByCategory = [] } = useTagsByCategory("environment");
+    const [tagIds, setTagIds] = useState<string[]>(initialTagIds ?? []);
+    const [photos, setPhotos] = useState<IEnvironmentComponent["photos"]>([]);
 
-  const initialValues = useMemo<IEnvironmentEventFormValues>(
-    () => ({
-      humidity: undefined,
-      lightSchedule: undefined,
-      temperature: undefined,
-      description: "",
-      photos: [],
-      tagIds: initialTagIds ?? [],
-    }),
-    [initialTagIds]
-  );
+    const {
+      formFields,
+      fieldInputs,
+      fieldErrors,
+      setFieldValue,
+      isRegistryReady,
+      isRegistryLoading,
+      submitEvent,
+      isSubmitting,
+    } = usePlantEventFormSubmit({
+      eventType: "environment",
+      plantId,
+      eventDate,
+    });
 
-  const handleSubmit = useCallback(
-    async (values: IEnvironmentEventFormValues) => {
-      const numTemp =
-        values.temperature != null && values.temperature !== ""
-          ? Number(values.temperature)
-          : undefined;
-      const numHumidity =
-        values.humidity != null && values.humidity !== ""
-          ? Number(values.humidity)
-          : undefined;
-      const numSchedule =
-        values.lightSchedule != null && values.lightSchedule !== ""
-          ? Number(values.lightSchedule)
-          : undefined;
-      const payload: IEnvironmentComponent = {
-        humidity: numHumidity,
-        lightSchedule: numSchedule,
-        temperature:
-          numTemp != null ? { value: numTemp, unit: ETemperatureUnit.C } : undefined,
-        description: values.description?.trim() || undefined,
-        photos: values.photos?.length ? values.photos : undefined,
-      };
-      await createPlantEvent({
-        plantId,
-        eventDate: eventDate.toISOString(),
-        payload,
-        tagIds: values.tagIds,
-      });
-      onSuccess?.();
-    },
-    [plantId, createPlantEvent, eventDate, onSuccess]
-  );
+    useEffect(() => {
+      setTagIds(initialTagIds ?? []);
+    }, [initialTagIds]);
 
-  return (
-    <Formik<IEnvironmentEventFormValues>
-      initialValues={initialValues}
-      onSubmit={handleSubmit}
-      enableReinitialize
-    >
-      {({ values, handleSubmit, setFieldValue }) => (
-        <Form
-          id={PLANT_EVENT_FORM_IDS.environment}
-          onSubmit={(e: React.FormEvent) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-        >
-          {showTags && (
-            <AntdForm.Item
-              label="Теги"
-              style={{ marginBottom: 24 }}
-            >
-              <EventFormTags>
-                <EventFormTags.Static
-                  category="environment"
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                  disabled={isLoading}
-                />
-              </EventFormTags>
-            </AntdForm.Item>
-          )}
-          <AntdForm.Item
-            label="Характеристики"
-            style={{ marginBottom: 0 }}
-          >
-            <Flex vertical gap={8}>
-              <Temperature fieldName="temperature" disabled={isLoading} />
-              <Humidity fieldName="humidity" disabled={isLoading} />
-              <Schedule fieldName="lightSchedule" disabled={isLoading} />
-            </Flex>
+    const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
+
+    const handleSubmit = useCallback(
+      async (event: React.FormEvent) => {
+        event.preventDefault();
+
+        const legacyPayload: IEnvironmentComponent = {
+          photos: photos?.length ? photos : undefined,
+        };
+
+        try {
+          const ok = await submitEvent({ tagIds, legacyPayload });
+          if (!ok) {
+            message.error("Проверьте значения полей");
+            return;
+          }
+          onSuccess?.();
+        } catch (error) {
+          console.error(error);
+          message.error("Не удалось сохранить событие среды");
+        }
+      },
+      [onSuccess, photos, submitEvent, tagIds],
+    );
+
+    return (
+      <form id={PLANT_EVENT_FORM_IDS.environment} onSubmit={handleSubmit}>
+        {showTags ? (
+          <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
+            <EventFormTags>
+              <EventFormTags.Static
+                category="environment"
+                value={tagIds}
+                onChange={setTagIds}
+                disabled={isSubmitting}
+              />
+            </EventFormTags>
           </AntdForm.Item>
-          <Field name="description">
-            {({
-              field,
-            }: {
-              field: { value?: string; name: string };
-            }) => (
-              <AntdForm.Item label="Описание">
-                <Input.TextArea
-                  {...field}
-                  value={field.value ?? ""}
-                  placeholder="Описание условий среды"
-                  autoSize={{ minRows: 2, maxRows: 4 }}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-          <AntdForm.Item label="Фото">
-            <PhotoController
-              photos={values.photos ?? []}
-              disabled={isLoading}
-              onChange={photos => setFieldValue("photos", photos)}
-            />
-          </AntdForm.Item>
-        </Form>
-      )}
-    </Formik>
-  );
-};
+        ) : null}
+
+        <PlantEventRegistryFields
+          profileKey={CLIMATE_OBSERVATION_PROFILE_KEY}
+          formFields={formFields}
+          fieldInputs={fieldInputs}
+          fieldErrors={fieldErrors}
+          disabled={isSubmitting}
+          isLoading={isRegistryLoading}
+          isReady={isRegistryReady}
+          onChange={setFieldValue}
+        />
+
+        <AntdForm.Item label="Фото" style={{ marginTop: 16 }}>
+          <PhotoController
+            photos={photos ?? []}
+            disabled={isSubmitting}
+            onChange={setPhotos}
+          />
+        </AntdForm.Item>
+      </form>
+    );
+  },
+);

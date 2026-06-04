@@ -1,1 +1,1 @@
-export { TrainingEventForm, type ITrainingEventFormValues } from "./TrainingEventForm";
+export { TrainingEventForm } from "./TrainingEventForm";

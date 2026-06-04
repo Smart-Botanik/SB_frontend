@@ -1,28 +1,23 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { Flex, Form as AntdForm, Image, Input, Select, Typography } from "antd";
-import { Field, Form, Formik } from "formik";
+import { observer } from "mobx-react-lite";
 
-import { EventFormTags } from "../../components/EventFormTags";
-import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import {
-  trainingIconsMap,
-  trainingLabels,
-} from "../../Note/components/organisms/NoteForm/components/Fields/TechniquesRadio";
-
-import type { ITrainingComponent } from "@/interfaces";
+import { Form as AntdForm, Input, Select, message } from "antd";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import { EventFormTags } from "../../components/EventFormTags";
+import { trainingLabels } from "../../components/eventFormFields";
+import { PlantEventRegistryFields } from "../../components/PlantEventRegistryFields";
+import { usePlantEventFormSubmit } from "../../hooks/usePlantEventFormSubmit";
+
+import type { ITrainingComponent } from "@/interfaces";
+
+import { useTagsByCategory } from "@/core/hooks";
 import { ETrainingType } from "@/core/enums";
+import { CLIMATE_OBSERVATION_PROFILE_KEY } from "@/core/constants/plantEventRegistry";
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
 
-
-export interface ITrainingEventFormValues {
-  technique?: ETrainingType;
-  description?: string;
-  tagIds: string[];
-}
+const TRAINING_NOTE_FIELD_IDS = ["plant.climate.notes"];
 
 interface TrainingEventFormProps {
   plantId: string;
@@ -31,138 +26,127 @@ interface TrainingEventFormProps {
   onSuccess?: () => void;
 }
 
-/** Форма добавления события тренировки (PlantEvent type=training). */
-export const TrainingEventForm: React.FC<TrainingEventFormProps> = ({
+/** Тренировка: climate.notes (registry) + техника в legacy. */
+export const TrainingEventForm: React.FC<TrainingEventFormProps> = observer(function TrainingEventForm({
   plantId,
   eventDate,
   tagIds: initialTagIds,
   onSuccess,
-}) => {
-  const { createPlantEvent, isLoading } = usePlantEventCreating("training");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("training");
+}) {
+  const { data: tagsByCategory = [] } = useTagsByCategory("training");
+  const [tagIds, setTagIds] = useState<string[]>(initialTagIds ?? []);
+  const [technique, setTechnique] = useState<ETrainingType | undefined>();
+  const [description, setDescription] = useState("");
+
+  const {
+    formFields,
+    fieldInputs,
+    fieldErrors,
+    setFieldValue,
+    isRegistryReady,
+    isRegistryLoading,
+    submitEvent,
+    isSubmitting,
+  } = usePlantEventFormSubmit({
+    eventType: "training",
+    plantId,
+    eventDate,
+    registryFieldIds: TRAINING_NOTE_FIELD_IDS,
+  });
+
+  useEffect(() => {
+    setTagIds(initialTagIds ?? []);
+  }, [initialTagIds]);
+
+  useEffect(() => {
+    if (!isRegistryReady || !technique) {
+      return;
+    }
+    const notes = [trainingLabels[technique], description.trim()].filter(Boolean).join(" — ");
+    setFieldValue("plant.climate.notes", { value: `Training: ${notes}` });
+  }, [description, isRegistryReady, setFieldValue, technique]);
+
   const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
 
-  const initialValues = useMemo<ITrainingEventFormValues>(
-    () => ({
-      technique: undefined,
-      description: "",
-      tagIds: initialTagIds ?? [],
-    }),
-    [initialTagIds]
-  );
-
   const handleSubmit = useCallback(
-    async (values: ITrainingEventFormValues) => {
-      const payload: ITrainingComponent = {
-        technique: values.technique as ETrainingType,
-        description: values.description?.trim() || undefined,
+    async (event: React.FormEvent) => {
+      event.preventDefault();
+
+      if (!technique) {
+        message.error("Выберите технику");
+        return;
+      }
+
+      const legacyPayload: ITrainingComponent = {
+        technique,
+        description: description.trim() || undefined,
       };
-      await createPlantEvent({
-        plantId,
-        eventDate: eventDate.toISOString(),
-        payload,
-        tagIds: values.tagIds,
-      });
-      onSuccess?.();
+
+      try {
+        const ok = await submitEvent({ tagIds, legacyPayload });
+        if (!ok) {
+          message.error("Проверьте значения полей");
+          return;
+        }
+        onSuccess?.();
+      } catch (error) {
+        console.error(error);
+        message.error("Не удалось сохранить тренировку");
+      }
     },
-    [plantId, createPlantEvent, eventDate, onSuccess]
+    [description, onSuccess, submitEvent, tagIds, technique],
   );
 
   return (
-    <Formik<ITrainingEventFormValues>
-      initialValues={initialValues}
-      onSubmit={handleSubmit}
-      enableReinitialize
-      validate={values => {
-        const errors: Partial<Record<keyof ITrainingEventFormValues, string>> = {};
-        if (!values.technique) {
-          errors.technique = "Выберите технику";
-        }
-        return errors;
-      }}
-    >
-      {({ values, handleSubmit, setFieldValue }) => (
-        <Form
-          id={PLANT_EVENT_FORM_IDS.training}
-          onSubmit={(e: React.FormEvent) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-        >
-          {showTags && (
-            <AntdForm.Item
-              label="Теги"
-              style={{ marginBottom: 24 }}
-            >
-              <EventFormTags>
-                <EventFormTags.Static
-                  category="training"
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                  disabled={isLoading}
-                />
-              </EventFormTags>
-            </AntdForm.Item>
-          )}
-          <Field name="technique">
-            {({ field, meta }: { field: { value?: ETrainingType }; meta: { error?: string } }) => (
-              <AntdForm.Item
-                label="Техника"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <Select
-                  className="techinques-select"
-                  value={field.value}
-                  placeholder="Выберите технику"
-                  size="small"
-                  disabled={isLoading}
-                  optionLabelProp="label"
-                  onChange={value => setFieldValue("technique", value)}
-                  options={Object.values(ETrainingType).map(value => ({
-                    value,
-                    label: (
-                      <Flex align="center" gap={8}>
-                        <Image
-                          src={trainingIconsMap[value]}
-                          width={20}
-                          height={20}
-                          preview={false}
-                        />
-                        <Typography.Text>{trainingLabels[value]}</Typography.Text>
-                      </Flex>
-                    ),
-                  }))}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
+    <form id={PLANT_EVENT_FORM_IDS.training} onSubmit={handleSubmit}>
+      {showTags ? (
+        <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
+          <EventFormTags>
+            <EventFormTags.Static
+              category="training"
+              value={tagIds}
+              onChange={setTagIds}
+              disabled={isSubmitting}
+            />
+          </EventFormTags>
+        </AntdForm.Item>
+      ) : null}
 
-          <Field name="description">
-            {({
-              field,
-              meta,
-            }: {
-              field: { value?: string; name: string };
-              meta: { error?: string };
-            }) => (
-              <AntdForm.Item
-                label="Описание"
-                validateStatus={meta.error ? "error" : undefined}
-                help={meta.error}
-              >
-                <Input.TextArea
-                  {...field}
-                  value={field.value ?? ""}
-                  placeholder="Введите описание"
-                  autoSize={{ minRows: 3, maxRows: 6 }}
-                  disabled={isLoading}
-                />
-              </AntdForm.Item>
-            )}
-          </Field>
-        </Form>
-      )}
-    </Formik>
+      <AntdForm.Item label="Техника" required>
+        <Select
+          value={technique}
+          placeholder="Выберите технику"
+          disabled={isSubmitting}
+          style={{ width: "100%" }}
+          options={Object.entries(trainingLabels).map(([value, label]) => ({
+            value,
+            label,
+          }))}
+          onChange={value => setTechnique(value as ETrainingType)}
+        />
+      </AntdForm.Item>
+
+      <AntdForm.Item label="Описание">
+        <Input.TextArea
+          value={description}
+          disabled={isSubmitting}
+          autoSize={{ minRows: 2, maxRows: 4 }}
+          onChange={event => setDescription(event.target.value)}
+        />
+      </AntdForm.Item>
+
+      {isRegistryReady ? (
+        <PlantEventRegistryFields
+          profileKey={CLIMATE_OBSERVATION_PROFILE_KEY}
+          formFields={formFields}
+          fieldInputs={fieldInputs}
+          fieldErrors={fieldErrors}
+          disabled={isSubmitting}
+          isLoading={isRegistryLoading}
+          isReady={isRegistryReady}
+          onChange={setFieldValue}
+        />
+      ) : null}
+    </form>
   );
-};
+});

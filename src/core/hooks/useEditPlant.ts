@@ -1,43 +1,47 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { useParams } from "react-router-dom";
 
 import type { ICreatePlantForm } from "@/interfaces";
 
-import { useUpdatePlantMutation } from "@/core/api";
-import { useAppRouter, usePlant } from "@/core/hooks";
+import { useAppRouter } from "./ui";
+import { usePlant } from "./usePlant";
+import { useRootMstStore } from "@/core/store-mst/provider";
+import { mapPlantFormToMstUpdateInput } from "@/core/utils/plantMappingUtils";
 
-export const useEditPlant = (plantId?: string) => {
-  const { diaryId } = useParams();
+export const useEditPlant = () => {
+  const { diaryId, plantId } = useParams();
+  const store = useRootMstStore();
   const { plant, isLoading } = usePlant();
-  const [updatePlant, { isLoading: isSaving, isError: isFailed }] = useUpdatePlantMutation();
+  const [isSaving, setIsSaving] = useState(false);
+  const [isFailed, setIsFailed] = useState(false);
   const { goToPlantPage } = useAppRouter();
 
   const editPlant = useCallback(
-    (plantForm: ICreatePlantForm) => {
-      console.log(plantForm);
+    async (plantForm: ICreatePlantForm) => {
       if (!plantId) {
         return;
       }
 
-      updatePlant({
-        documentId: plantId,
-        title: plantForm.title,
-        product: plantForm.product?.id,
-        current_location: plantForm.current_location?.id,
-        light_cycle: plantForm.light_cycle,
-        startedAt: plantForm.startedAt,
-        potType: plantForm.potType,
-        potSize: plantForm.potSize,
-        period: plantForm.period,
-        periodDays: plantForm.periodDays,
-      }).then(() => {
-        if (diaryId && plantId) {
+      setIsSaving(true);
+      setIsFailed(false);
+
+      try {
+        await store.updatePlant(plantId, mapPlantFormToMstUpdateInput(plantForm, diaryId));
+        void store.fetchPlant(plantId);
+
+        if (diaryId) {
           goToPlantPage(diaryId, plantId);
         }
-      });
+      } catch (error) {
+        console.error("Failed to update plant:", error);
+        setIsFailed(true);
+        throw error;
+      } finally {
+        setIsSaving(false);
+      }
     },
-    [plantId, diaryId, updatePlant, goToPlantPage]
+    [plantId, diaryId, store, goToPlantPage],
   );
 
   return {

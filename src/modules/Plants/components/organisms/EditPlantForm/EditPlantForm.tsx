@@ -8,7 +8,7 @@ import { useAppRouter, useEditPlant } from "@/core/hooks";
 
 export const EditPlantForm: React.FC = () => {
   const { diaryId, plantId } = useParams();
-  const { plant, editPlant, isFailed, isLoading, isSaving } = useEditPlant(plantId);
+  const { plant, editPlant, isFailed, isLoading, isSaving } = useEditPlant();
   const { goToPlantPage } = useAppRouter();
 
   const handleCancel = () => {

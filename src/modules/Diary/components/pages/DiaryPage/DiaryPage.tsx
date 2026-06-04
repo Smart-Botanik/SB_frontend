@@ -1,32 +1,31 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 
 import { Badge, Card, Flex, List, Typography } from "antd";
 
+import { DiarySetupConfigForm } from "@/modules/Diary/forms";
+
 import styles from "./DiaryPage.module.scss";
 
-import { useReadDiaryPlantsQuery, useUpdatePlantMutation } from "@/core/api";
-import { useAppRouter } from "@/core/hooks";
+import { useAppRouter, useDiaryPlants } from "@/core/hooks";
 import { useGetDiaryPage } from "@/core/hooks";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import { AddPlantItem, LocationCard, StagingArea } from "@/modules/Diary/components";
 
-export const DiaryPage: React.FC = () => {
+export const DiaryPage: React.FC = observer(() => {
   const { diaryId } = useParams();
+  const store = useRootMstStore();
   const { diaryPage } = useGetDiaryPage();
   const { goToDiariesPage } = useAppRouter();
   const [activeLocationId, setActiveLocationId] = useState<string | null>(null);
 
-  const { data: plants = [] } = useReadDiaryPlantsQuery(
-    { diaryId: diaryId ?? "" },
-    { skip: !diaryId }
-  );
-
-  const [updatePlant] = useUpdatePlantMutation();
+  const { data: plants = [] } = useDiaryPlants(diaryId);
 
   const plantsByLocationId = useMemo(() => {
     const acc: Record<string, typeof plants> = {};
-    for (const plant of plants ?? []) {
+    for (const plant of plants) {
       const locId = plant.current_location?.id;
       if (!locId) continue;
       (acc[locId] ||= []).push(plant);
@@ -34,17 +33,25 @@ export const DiaryPage: React.FC = () => {
     return acc;
   }, [plants]);
 
-  const unassignedPlants = useMemo(() => (plants ?? []).filter(p => !p.current_location), [plants]);
-
-  const unassignedCount = unassignedPlants.length;
+  const unassignedPlants = useMemo(
+    () => plants.filter(plant => !plant.current_location),
+    [plants],
+  );
 
   const handleDropToLocation = async (plantId: string, locationId: string) => {
-    await updatePlant({ documentId: plantId, current_location: locationId });
+    await store.updatePlant(plantId, { locationId });
   };
 
   const handleDropToPool = async (plantId: string) => {
-    await updatePlant({ documentId: plantId, current_location: null });
+    await store.updatePlant(plantId, { locationId: null });
   };
+
+  const handleDiarySetupSaved = useCallback(() => {
+    if (diaryId) {
+      void store.fetchDiary(diaryId);
+    }
+    void store.fetchDiariesPage(store.diariesListUi.page);
+  }, [diaryId, store]);
 
   useEffect(() => {
     if (activeLocationId) return;
@@ -105,6 +112,16 @@ export const DiaryPage: React.FC = () => {
         </div>
 
         <div style={{ flex: 1, minWidth: 320 }}>
+          {diaryId ? (
+            <Card
+              size="small"
+              title={<Typography.Text strong>Настройки дневника</Typography.Text>}
+              style={{ marginBottom: 12 }}
+            >
+              <DiarySetupConfigForm diaryId={diaryId} onSuccess={handleDiarySetupSaved} />
+            </Card>
+          ) : null}
+
           {diaryPage?.description && (
             <Typography.Paragraph className={styles.description}>
               {diaryPage?.description}
@@ -128,4 +145,4 @@ export const DiaryPage: React.FC = () => {
       </Flex>
     </div>
   );
-};
+});

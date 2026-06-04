@@ -14,9 +14,8 @@ import { PeriodTag } from "@/core/components/atoms";
 import { DashedButton } from "@/core/components/molecules";
 import { periodTranslations } from "@/core/constants";
 import { EPeriod, EPotType } from "@/core/enums";
-import { useAppRouter, useDispatch } from "@/core/hooks";
+import { useAppRouter, useDeletePlantManager } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
-import { plantsSlice } from "@/core/store";
 import { PlantItem } from "@/modules/Diary/components";
 
 interface IPlantStatisticsProps {
@@ -42,7 +41,7 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
   const normalizedDiaryId = diaryId || "";
   const normalizedPlantId = plantId || "";
   const { goToEditPlantPage, goToPlantPageViaParams } = useAppRouter();
-  const dispatch = useDispatch();
+  const { setDeletePlantId } = useDeletePlantManager();
   const [isStatisticsVisible, setIsStatisticsVisible] = useState(false);
 
   const handleAddStatistics = () => {
@@ -53,7 +52,7 @@ export const PlantStatistics: React.FC<IPlantStatisticsProps> = ({ plant }) => {
 
   const handleDeletePlant = () => {
     if (normalizedPlantId) {
-      dispatch(plantsSlice.actions.setDeletePlantId(normalizedPlantId));
+      setDeletePlantId(normalizedPlantId);
     }
   };
 

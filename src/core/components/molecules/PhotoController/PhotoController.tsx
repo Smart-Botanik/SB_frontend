@@ -56,7 +56,7 @@ export const PhotoController: React.FC<IPhotoControllerProps> = ({
 
     try {
       const formData = new FormData();
-      formData.append("files", file as RcFile);
+      formData.append("file", file as RcFile);
 
       const uploadResponse = await authTransport.post(backendUrls.upload, formData);
       const uploaded = normalizeUploadResponse(uploadResponse);

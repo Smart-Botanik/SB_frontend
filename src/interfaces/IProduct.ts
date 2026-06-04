@@ -1,6 +1,7 @@
 import type { IPagination, IGraphQLResponse } from "./IApi";
 import type { IMediaSrc } from "./IApi";
 import type { IBrand, IBrandDto } from "./IBrand";
+import type { ITaxonomyTag } from "./ITaxonomyTag";
 import type { EProductCategory } from "@/core/enums";
 
 export interface IProduct {
@@ -9,6 +10,7 @@ export interface IProduct {
   avatar: IMediaSrc;
   category: EProductCategory;
   brand: IBrand;
+  taxonomyTags?: ITaxonomyTag[];
 }
 
 export interface IProductDto extends Omit<IProduct, "id" | "brand"> {

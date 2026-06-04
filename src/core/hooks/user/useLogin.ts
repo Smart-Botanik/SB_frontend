@@ -1,30 +1,24 @@
 import { useCallback } from "react";
 
-import { useAppSelector, useDispatch } from "../store";
-
 import type { ILoginForm } from "@/interfaces";
 
-import { authTransport, useLoginMutation } from "@/core/api";
-import { userSlice } from "@/core/store/userSlice";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const useLogin = () => {
-  const dispatch = useDispatch();
-  const [userLogin, { isLoading }] = useLoginMutation();
-  const loginErrorMessage = useAppSelector(state => state.user.logging.errorMessage);
-  const isLoggedIn = useAppSelector(state => !!state.user.userData?.id);
-  // const isLogging = useAppSelector(state => state.user.logging.status === ELoadingState.PENDING);
+  const store = useRootMstStore();
+  const auth = store.auth;
 
   const login = useCallback(
-    (payload: ILoginForm) => {
-      userLogin(payload).then(({ data }) => {
-        if (data) {
-          authTransport.setTokens({ accessToken: data?.jwt || "", refreshToken: "" });
-          dispatch(userSlice.actions.setUser(data.user));
-        }
-      });
+    async (payload: ILoginForm) => {
+      await auth.login(payload);
     },
-    [dispatch, userLogin]
+    [auth],
   );
 
-  return { loginErrorMessage, isLogging: isLoading, isLoggedIn, login };
+  return {
+    loginErrorMessage: auth.logging.errorMessage,
+    isLogging: auth.logging.status === "pending",
+    isLoggedIn: auth.isLoggedIn,
+    login,
+  };
 };

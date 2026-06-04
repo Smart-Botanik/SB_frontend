@@ -33,7 +33,7 @@ interface PlantFormProps {
 }
 
 const getDefaultValues = (): ICreatePlantForm => ({
-  title: "",
+  name: "",
   description: "",
   product: undefined,
   startedAt: undefined,
@@ -53,7 +53,7 @@ const mapPlantToFormValues = ({
   period,
   periodDays,
 }: Partial<IPlant>): ICreatePlantForm => ({
-  title,
+  name: title,
   description,
   product,
   startedAt,
@@ -86,18 +86,19 @@ export const PlantForm: React.FC<PlantFormProps> = ({
         <Form onSubmit={handleSubmit}>
           <div className={styles.form}>
             <div className={styles.formFieldWrapper}>
-              <AntdForm.Item label="Заголовок: " layout="vertical">
-                <Field name="title">
+              <AntdForm.Item label="Название: " layout="vertical" required>
+                <Field name="name">
                   {({ field }: FieldProps) => (
                     <Input
-                      id="plant-title-input"
+                      id="plant-name-input"
+                      name="name"
                       color="green"
-                      placeholder="Введите заголовок"
+                      placeholder="Название растения"
                       size="small"
                       disabled={isLoading}
                       error={isFailed}
                       value={field.value}
-                      onChange={({ target: { value } }) => setFieldValue("title", value)}
+                      onChange={({ target: { value } }) => setFieldValue("name", value)}
                     />
                   )}
                 </Field>

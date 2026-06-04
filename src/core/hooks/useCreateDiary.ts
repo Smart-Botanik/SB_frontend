@@ -1,14 +1,15 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { useAppRouter } from "./ui";
 
 import type { ICreateDiaryForm } from "@/interfaces";
 
-import { useCleanCreateDiaryMutation } from "@/core/api";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const useCreateDiary = () => {
-  const [createDiary, { isLoading: isCreatingDiary, isError: isDiaryError }] =
-    useCleanCreateDiaryMutation();
+  const store = useRootMstStore();
+  const [isCreating, setIsCreating] = useState(false);
+  const [isCreatingFailed, setIsCreatingFailed] = useState(false);
   const { goToDiaryPage } = useAppRouter();
 
   const handleCreateDiary = useCallback(
@@ -18,25 +19,32 @@ export const useCreateDiary = () => {
         return;
       }
 
-      try {
-        const diaryData = await createDiary({
-          input: {
-            title: diaryForm.title?.trim() ? diaryForm.title.trim() : undefined,
-            body,
-          },
-        }).unwrap();
+      setIsCreating(true);
+      setIsCreatingFailed(false);
 
-        goToDiaryPage(diaryData?.id);
+      try {
+        const diaryData = await store.createDiary({
+          title: diaryForm.title?.trim() ? diaryForm.title.trim() : undefined,
+          body,
+        });
+
+        await store.fetchDiariesPage(1, true);
+        await store.fetchDiariesForPicker(true);
+
+        goToDiaryPage(diaryData.id);
       } catch (error) {
         console.error("Failed to create diary or plants:", error);
+        setIsCreatingFailed(true);
+      } finally {
+        setIsCreating(false);
       }
     },
-    [createDiary, goToDiaryPage]
+    [store, goToDiaryPage],
   );
 
   return {
     createDiary: handleCreateDiary,
-    isCreating: isCreatingDiary,
-    isCreatingFailed: isDiaryError,
+    isCreating,
+    isCreatingFailed,
   };
 };

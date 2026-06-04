@@ -9,9 +9,8 @@ import dayjs from "dayjs";
 import styles from "./DiaryPageLayout.module.scss";
 
 import { DashedButton, InfoItem } from "@/core/components/molecules";
-import { useAppRouter, useDispatch } from "@/core/hooks";
+import { useAppRouter, useDeleteDiaryManager } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
-import { diariesSlice } from "@/core/store";
 import { DiaryBreadcrumbs } from "@/modules/Diary/components";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
@@ -19,11 +18,11 @@ export const DiaryPageLayout: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
   const { diaryId } = useParams();
   const { goToEditDiaryPage } = useAppRouter();
-  const dispatch = useDispatch();
+  const { setDeleteDiaryId } = useDeleteDiaryManager();
   const handleEditMode = () => goToEditDiaryPage(diaryPage?.id || "");
   const handleDeleteDiary = () => {
     if (normalizedDiaryId) {
-      dispatch(diariesSlice.actions.setDeleteDiaryId(normalizedDiaryId));
+      setDeleteDiaryId(normalizedDiaryId);
     }
   };
   const normalizedDiaryId = diaryPage?.id || diaryId || "";

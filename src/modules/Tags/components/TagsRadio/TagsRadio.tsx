@@ -2,6 +2,7 @@ import React from "react";
 
 import SVG from "react-inlinesvg";
 
+import { observer } from "mobx-react-lite";
 import { Button, Flex, Skeleton } from "antd";
 import { useField, useFormikContext } from "formik";
 
@@ -13,7 +14,7 @@ interface ITagsRadioProps {
   fieldName: string;
 }
 
-export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
+export const TagsRadio: React.FC<ITagsRadioProps> = observer(function TagsRadio({ fieldName }) {
   const { setFieldValue, isSubmitting } = useFormikContext();
   const [field] = useField<ITag[]>(fieldName);
   const { tags, isLoading: tagsLoading, isSuccess: tagsLoaded } = useTags();
@@ -66,4 +67,4 @@ export const TagsRadio: React.FC<ITagsRadioProps> = ({ fieldName }) => {
       )}
     </Flex>
   );
-};
+});

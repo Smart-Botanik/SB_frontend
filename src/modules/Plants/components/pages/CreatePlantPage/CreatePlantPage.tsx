@@ -1,5 +1,6 @@
 import React, { useCallback } from "react";
 
+import { observer } from "mobx-react-lite";
 import { useParams, useNavigate } from "react-router-dom";
 
 import { PlantForm } from "../../../forms/PlantForm/PlantForm";
@@ -9,13 +10,13 @@ import type { ICreatePlantForm } from "@/interfaces";
 import { useCreatePlant } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
 
-export const CreatePlantPage: React.FC = () => {
+export const CreatePlantPage: React.FC = observer(() => {
   const { diaryId } = useParams();
   const navigate = useNavigate();
   const { createPlant, isCreating } = useCreatePlant(diaryId);
 
   const initialValues: ICreatePlantForm = {
-    title: "",
+    name: "",
     description: undefined,
     startedAt: undefined,
     potType: undefined,
@@ -47,4 +48,4 @@ export const CreatePlantPage: React.FC = () => {
       <PlantForm initialValues={initialValues} onSubmit={handleSubmit} isLoading={isCreating} />
     </div>
   );
-};
+});

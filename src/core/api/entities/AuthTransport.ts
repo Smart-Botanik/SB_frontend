@@ -7,6 +7,7 @@ import type {
 import type { ITokens, ILoginForm, ILoggedUser } from "@/interfaces";
 import type { InternalAxiosRequestConfig } from "axios";
 
+import { readStoredTokens } from "@/core/api/authTokenStorage";
 import { REFRESH_TOKEN_LOCAL_STORAGE_KEY } from "@/core/constants";
 import { backendUrls } from "@/core/routing/routes";
 
@@ -28,10 +29,11 @@ export class AuthTransport implements IAuthTransport {
     this.client = httpTransport;
     this.window = window;
 
-    this.token = token || null;
-    this.refreshToken = refreshToken || null;
+    const stored = readStoredTokens();
+    this.token = token || stored.accessToken || null;
+    this.refreshToken = refreshToken || stored.refreshToken || null;
 
-    this.onInit();
+    void this.onInit();
   }
 
   getToken(): ITokens {
@@ -124,10 +126,8 @@ export class AuthTransport implements IAuthTransport {
     this.addAuthRequestMiddleware();
     this.addAuthResponseMiddleware();
 
-    const keyString = this.window.localStorage.getItem(REFRESH_TOKEN_LOCAL_STORAGE_KEY);
-    const tokens = keyString && JSON.parse(keyString);
-
-    if (keyString && tokens.accessToken) {
+    const tokens = readStoredTokens();
+    if (tokens.accessToken) {
       this.setToken(tokens);
     }
   }

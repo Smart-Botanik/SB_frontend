@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 
-import { useDispatch } from "react-redux";
+import { observer } from "mobx-react-lite";
 import { Link, Outlet, matchPath, useLocation } from "react-router-dom";
 
 import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
@@ -10,13 +10,13 @@ import styles from "./AppLayout.module.scss";
 
 import type { MenuProps } from "antd";
 
-import { api, authTransport } from "@/core/api";
+import { authTransport } from "@/core/api";
 import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
 import { routePatterns, routes } from "@/core/routing/routes";
-import { userSlice } from "@/core/store";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-export const AppLayout: React.FC = () => {
+export const AppLayout = observer(() => {
   const {
     goToIndexPage,
     goToProfile,
@@ -28,7 +28,7 @@ export const AppLayout: React.FC = () => {
     goToAuth,
   } = useAppRouter();
   const { userData, isLoggedIn } = useUser();
-  const dispatch = useDispatch();
+  const store = useRootMstStore();
   const location = useLocation();
 
   const shouldBlockUnload = useMemo(() => {
@@ -36,8 +36,6 @@ export const AppLayout: React.FC = () => {
     const editRoutes = [
       routePatterns.diaryCreate,
       routePatterns.diaryEdit,
-      routePatterns.noteCreate,
-      routePatterns.noteEdit,
       routePatterns.locationCreate,
       routePatterns.locationEdit,
     ];
@@ -108,8 +106,7 @@ export const AppLayout: React.FC = () => {
         break;
       case "logout":
         authTransport.logout();
-        dispatch(api.util.resetApiState());
-        dispatch(userSlice.actions.clearUser());
+        store.auth.clearUser();
         goToIndexPage();
         break;
       default:
@@ -220,4 +217,4 @@ export const AppLayout: React.FC = () => {
       </Layout>
     </Layout>
   );
-};
+});

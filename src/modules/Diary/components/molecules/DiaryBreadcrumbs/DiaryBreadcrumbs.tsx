@@ -6,27 +6,19 @@ import { Breadcrumb, Skeleton } from "antd";
 
 import styles from "./DiaryBreadcrumbs.module.scss";
 
-import { useAppRouter, useEditNote, usePlant } from "@/core/hooks";
-import { matchNoteCreate, matchNoteEdit } from "@/core/routing/urlUtils";
+import { useAppRouter, usePlant } from "@/core/hooks";
 import { useGetDiaryPage } from "@/modules/Diary/hooks";
 
 export const DiaryBreadcrumbs: React.FC = () => {
   const { diaryPage, isLoading } = useGetDiaryPage();
-  const { diaryId, plantId, noteId } = useParams();
+  const { diaryId, plantId } = useParams();
   const location = useLocation();
-  const { goToDiaryPage, goToDiariesPage, goToPlantPage, goToViewNotePage } = useAppRouter();
+  const { goToDiaryPage, goToDiariesPage, goToPlantPage } = useAppRouter();
   const { plant, isLoading: isPlantLoading } = usePlant();
   const normalizedDiaryId = diaryPage?.id || diaryId || "";
-  const isCreatingNote = matchNoteCreate(location.pathname);
-  const isEditingNote = matchNoteEdit(location.pathname);
   const isCreatingPlant = location.pathname.includes("/plant/create");
   const isEditingPlant =
     plantId && location.pathname.includes("/plant") && location.pathname.includes("/edit");
-  const { note, isLoading: isNoteLoading } = useEditNote(
-    normalizedDiaryId,
-    plantId && !isCreatingNote ? plantId : "",
-    noteId && !isCreatingNote ? noteId : ""
-  );
 
   const breadcrumbItems = useMemo(() => {
     const items: Array<{
@@ -62,7 +54,6 @@ export const DiaryBreadcrumbs: React.FC = () => {
       },
     ];
 
-    // Добавляем растение в breadcrumbs, если мы на странице растения или заметки
     if (plantId) {
       const plantTitle = plant?.title || plant?.product?.name || "Растение";
       items.push({
@@ -86,37 +77,8 @@ export const DiaryBreadcrumbs: React.FC = () => {
         href: "",
       });
     } else if (isCreatingPlant) {
-      // Если создаем растение, но plantId еще нет
       items.push({
         title: "Создание растения",
-      });
-    }
-
-    // Добавляем заметку в breadcrumbs, если мы на странице заметки
-    if (noteId || isCreatingNote || isEditingNote) {
-      const noteTitle = isCreatingNote
-        ? "Создание заметки"
-        : isEditingNote
-          ? "Редактирование заметки"
-          : note?.title || "Заметка";
-
-      items.push({
-        title: (
-          <div>
-            {isNoteLoading && !isCreatingNote ? (
-              <Skeleton.Node active style={{ width: 120, height: 18 }} />
-            ) : (
-              noteTitle
-            )}
-          </div>
-        ),
-        onClick: e => {
-          e.preventDefault();
-          if (normalizedDiaryId && plantId && noteId && !isCreatingNote && !isEditingNote) {
-            goToViewNotePage(normalizedDiaryId, plantId, noteId);
-          }
-        },
-        href: "",
       });
     }
 
@@ -129,18 +91,12 @@ export const DiaryBreadcrumbs: React.FC = () => {
     plant?.title,
     plant?.product?.name,
     isPlantLoading,
-    noteId,
-    note?.title,
-    isNoteLoading,
     normalizedDiaryId,
-    isCreatingNote,
-    isEditingNote,
     isCreatingPlant,
     isEditingPlant,
     goToDiariesPage,
     goToDiaryPage,
     goToPlantPage,
-    goToViewNotePage,
   ]);
 
   return <Breadcrumb className={styles.breadcrumbs} items={breadcrumbItems} />;

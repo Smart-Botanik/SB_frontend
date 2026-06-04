@@ -1,11 +1,21 @@
-import { useGetTagsQuery } from "@/core/api";
+import { useEffect } from "react";
 
+import type { ITag } from "@/interfaces";
+import { useRootMstStore } from "@/core/store-mst/provider";
+
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useTags = () => {
-  const { data: tags, isLoading, isSuccess } = useGetTagsQuery();
+  const catalog = useRootMstStore().catalog;
+
+  useEffect(() => {
+    if (!catalog.tagsAllUi.isLoaded && !catalog.tagsAllUi.isLoading) {
+      void catalog.fetchTags();
+    }
+  }, [catalog]);
 
   return {
-    tags: tags ?? [],
-    isLoading,
-    isSuccess,
+    tags: [...catalog.tagsAll] as ITag[],
+    isLoading: catalog.tagsAllUi.isLoading,
+    isSuccess: catalog.tagsAllUi.isLoaded,
   };
 };

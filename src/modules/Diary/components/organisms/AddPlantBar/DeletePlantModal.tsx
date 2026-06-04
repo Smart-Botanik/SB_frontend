@@ -6,7 +6,7 @@ import { Modal } from "antd";
 
 import type { IPlant } from "@/interfaces";
 
-import { useDeletePlantMutation } from "@/core/api";
+import { useDeletePlant } from "@/core/hooks";
 
 interface IDeletePlantModalProps {
   open: boolean;
@@ -19,21 +19,22 @@ interface IDeletePlantModalProps {
 
 export const DeletePlantModal: React.FC<IDeletePlantModalProps> = ({
   open,
-  //   isLoading = false,
   plant,
   onConfirm,
   onClose,
 }) => {
   const { diaryId } = useParams();
-  const [deletePlant, { isLoading, isError }] = useDeletePlantMutation();
+  const { deletePlant, isLoading, isError } = useDeletePlant();
   const plantName = plant?.title ? ` "${plant?.title}"` : `"${plant?.product?.name}"`;
 
   const handleConfirmDelete = useCallback(() => {
     if (plant && diaryId) {
-      deletePlant({ diaryId, plantId: plant.id })
-        .unwrap()
+      void deletePlant(plant.id)
         .then(() => {
           onConfirm();
+        })
+        .catch(() => {
+          /* isError surfaced via hook */
         });
     }
   }, [deletePlant, diaryId, onConfirm, plant]);
@@ -50,6 +51,9 @@ export const DeletePlantModal: React.FC<IDeletePlantModalProps> = ({
       okButtonProps={{ danger: true }}
     >
       <p>Вы уверены, что хотите удалить растение{plantName}? Это действие нельзя отменить.</p>
+      {isError && (
+        <p style={{ color: "var(--ant-color-error)" }}>Не удалось удалить растение. Попробуйте снова.</p>
+      )}
     </Modal>
   );
 };

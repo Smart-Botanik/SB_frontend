@@ -1,25 +1,29 @@
+import { useEffect } from "react";
+
 import type { EBrandCategory } from "@/core/enums";
 import type { IBrand } from "@/interfaces";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-import { useReadBrandsInfiniteQuery } from "@/core/api";
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useBrands = (query: string, category: EBrandCategory) => {
-  const { data, isLoading, fetchNextPage } = useReadBrandsInfiniteQuery({
-    query,
-    category,
-  });
+  const catalog = useRootMstStore().catalog;
 
-  const brands = data?.pages.reduce((acc, cur) => [...acc, ...cur.brands], [] as IBrand[]);
-  const pagination = data?.pages.at(-1)?.pagination;
-  const page = pagination?.page ?? 0;
-  const pageCount = pagination?.pageCount ?? 0;
+  useEffect(() => {
+    void catalog.fetchBrandsPage(query, category, 1);
+  }, [catalog, query, category]);
 
-  const isLastPage = (data?.pages?.length ?? 0) > 0 && page >= pageCount;
+  const fetchNextPage = () => {
+    if (catalog.isBrandsLastPage || catalog.brandsUi.isLoading) {
+      return;
+    }
+
+    void catalog.fetchBrandsPage(query, category, catalog.brandsUi.page + 1);
+  };
 
   return {
-    isLoading,
-    brands,
-    isLastPage,
+    isLoading: catalog.brandsUi.isLoading,
+    brands: [...catalog.brandsItems] as IBrand[],
+    isLastPage: catalog.isBrandsLastPage,
     fetchNextPage,
   };
 };

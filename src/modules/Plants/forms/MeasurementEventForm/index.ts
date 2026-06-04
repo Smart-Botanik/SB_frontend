@@ -1,1 +1,1 @@
-export { MeasurementEventForm, type IMeasurementEventFormValues } from "./MeasurementEventForm";
+export { MeasurementEventForm } from "./MeasurementEventForm";

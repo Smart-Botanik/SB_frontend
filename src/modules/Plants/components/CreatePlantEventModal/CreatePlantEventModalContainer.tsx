@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 
 import { CreatePlantEventModal, type ICreatePlantEventFormValues } from "./CreatePlantEventModal";
 
-import { useCreatePlantEventMutation } from "@/core/api";
+import { useCreatePlantNestEventFromLegacyForm } from "@/core/hooks/useCreatePlantNestEventFromLegacyForm";
 
 interface CreatePlantEventModalContainerProps {
   open: boolean;
@@ -21,14 +21,15 @@ export const CreatePlantEventModalContainer: React.FC<CreatePlantEventModalConta
   onClose,
   onSuccess,
 }) => {
-  const [createPlantEvent, { isLoading }] = useCreatePlantEventMutation();
+  const { createPlantNestEventFromLegacyForm, isCreating } =
+    useCreatePlantNestEventFromLegacyForm();
 
   const handleSubmit = async (values: ICreatePlantEventFormValues) => {
-    await createPlantEvent({
+    await createPlantNestEventFromLegacyForm({
       plantId,
       eventDate: values.eventDate.toISOString(),
       type: values.type,
-    }).unwrap();
+    });
 
     onSuccess?.();
   };
@@ -41,7 +42,7 @@ export const CreatePlantEventModalContainer: React.FC<CreatePlantEventModalConta
       onClose={onClose}
       onSubmit={handleSubmit}
       onSuccess={onSuccess}
-      isLoading={isLoading}
+      isLoading={isCreating}
     />
   );
 };

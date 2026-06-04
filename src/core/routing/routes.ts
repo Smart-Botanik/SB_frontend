@@ -13,6 +13,9 @@ export const routePatterns = {
   diaryCreate: "/diaries/create",
 
   plants: "/plants",
+  /** @deprecated groups live on /plants?tab=groups */
+  plantGroups: "/plants",
+  plantBatches: "/plants",
   plantPublic: "/plants/:plantId",
 
   locations: "/locations",
@@ -27,10 +30,6 @@ export const routePatterns = {
   plant: "/diary/:diaryId/plant/:plantId",
   plantDay: "/diary/:diaryId/plant/:plantId/day/:date",
   plantEdit: "/diary/:diaryId/plant/:plantId/edit",
-
-  noteCreate: "/diary/:diaryId/plant/:plantId/note/create",
-  note: "/diary/:diaryId/plant/:plantId/note/:noteId",
-  noteEdit: "/diary/:diaryId/plant/:plantId/note/:noteId/edit",
 } as const;
 
 export const routes = {
@@ -46,7 +45,12 @@ export const routes = {
   diaries: () => routePatterns.diaries,
   diaryCreate: () => routePatterns.diaryCreate,
 
-  plants: () => routePatterns.plants,
+  plants: (tab?: "plants" | "groups") =>
+    tab === "groups" ? `${routePatterns.plants}?tab=groups` : routePatterns.plants,
+  /** @deprecated use plants('groups') */
+  plantGroups: () => `${routePatterns.plants}?tab=groups`,
+  /** @deprecated alias */
+  plantBatches: () => `${routePatterns.plants}?tab=groups`,
   plantPublic: (plantId: string) =>
     generatePath(routePatterns.plantPublic, { plantId }),
 
@@ -65,21 +69,14 @@ export const routes = {
     generatePath(routePatterns.plantDay, { diaryId, plantId, date }),
   plantEdit: (diaryId: string, plantId: string) =>
     generatePath(routePatterns.plantEdit, { diaryId, plantId }),
-
-  noteCreate: (diaryId: string, plantId: string) =>
-    generatePath(routePatterns.noteCreate, { diaryId, plantId }),
-  note: (diaryId: string, plantId: string, noteId: string) =>
-    generatePath(routePatterns.note, { diaryId, plantId, noteId }),
-  noteEdit: (diaryId: string, plantId: string, noteId: string) =>
-    generatePath(routePatterns.noteEdit, { diaryId, plantId, noteId }),
 } as const;
 
 export const backendUrls = {
   apiPrefix: "/api",
 
   graphql: "/graphql",
-  graphqlStrapi: "/graphql-strapi",
-  upload: "/api/upload",
+  /** Nest `MediaController`: multipart поле `file`. */
+  upload: "/media/upload",
 
   auth: {
     signInByLogin: "/api/auth/signInByLogin",
@@ -88,3 +85,16 @@ export const backendUrls = {
     refreshToken: "/api/auth/refreshToken",
   },
 } as const;
+
+/** Absolute URL for clients that require it (e.g. graphql-request GraphQLClient). */
+export function resolveBackendUrl(path: string): string {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+  if (typeof window !== "undefined") {
+    return new URL(path, window.location.origin).href;
+  }
+  return path;
+}
+
+export const getGraphqlUrl = (): string => resolveBackendUrl(backendUrls.graphql);

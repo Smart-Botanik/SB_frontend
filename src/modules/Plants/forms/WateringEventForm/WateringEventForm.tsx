@@ -1,36 +1,31 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-import { Form as AntdForm } from "antd";
-import { Form, Formik } from "formik";
+import { observer } from "mobx-react-lite";
 
-import { EventFormTags } from "../../components/EventFormTags";
-import { usePlantEventCreating } from "../../hooks/usePlantEventCreating";
-import { WateringField } from "../../Note/components/organisms/NoteForm/components/WateringField";
-
-import type { IWateringComponent, ISolution } from "@/interfaces";
+import { UxRegistryProfileValuesForm, UxWateringFormPresentation } from "@growing/ui";
+import type { UxWateringFormValue } from "@growing/ui";
+import { Alert, Form as AntdForm, message } from "antd";
 import type { Dayjs } from "dayjs";
 
-import { useGetTagsByCategoryQuery } from "@/core/api";
-import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import { EventFormTags } from "../../components/EventFormTags";
+import {
+  mapUxNutrientsToWateringPayload,
+  NUTRIENT_UNIT_OPTIONS,
+  WATERING_FORM_LABELS,
+} from "../../components/eventFormFields/WateringField/wateringFieldMappers";
+import { useWateringCatalogPicker } from "../../hooks/useWateringCatalogPicker";
 
+import { PLANT_EVENT_FORM_IDS } from "@/core/constants";
+import {
+  WATERING_EVENT_ACTION_PATH,
+  WATERING_EVENT_PROFILE_KEY,
+  WATERING_NUTRIENTS_FIELD_ID,
+} from "@/core/constants/plantWateringRegistry";
+import { useCreateNestPlantEvent, useRegistryProfileForm } from "@/core/hooks";
 
 export interface IWateringEventFormValues {
-  watering: Array<{
-    solution?: ISolution;
-    drainage?: ISolution;
-    nutrients?: IWateringComponent["nutrients"];
-  }>;
   tagIds: string[];
 }
-
-const mapSolution = (s?: ISolution): ISolution | undefined => {
-  if (!s) return undefined;
-  const result: ISolution = {};
-  if (s.ph?.value != null) result.ph = { ...s.ph, value: +s.ph.value };
-  if (s.tds?.value != null) result.tds = { ...s.tds, value: +s.tds.value };
-  if (s.volume?.value != null) result.volume = { ...s.volume, value: +s.volume.value };
-  return Object.keys(result).length > 0 ? result : undefined;
-};
 
 interface WateringEventFormProps {
   plantId: string;
@@ -39,87 +34,154 @@ interface WateringEventFormProps {
   onSuccess?: () => void;
 }
 
-/** Форма добавления события полива (PlantEvent type=watering). Адаптирована под модалку. */
-export const WateringEventForm: React.FC<WateringEventFormProps> = ({
+const emptyNutrientsValue = (): UxWateringFormValue => ({
+  solution: {},
+  drainage: {},
+  nutrients: [],
+});
+
+/** Форма полива: registry semantic controllers (pH/ppm) + nutrients picker. */
+export const WateringEventForm: React.FC<WateringEventFormProps> = observer(function WateringEventForm({
   plantId,
   eventDate,
   tagIds: initialTagIds,
   onSuccess,
-}) => {
-  const { createPlantEvent, isLoading } = usePlantEventCreating("watering");
-  const { data: tagsByCategory = [] } = useGetTagsByCategoryQuery("watering");
-  // const showTags = tagsByCategory.length > 0 || (initialTagIds != null && initialTagIds.length > 0);
+}: WateringEventFormProps) {
+  const { createNestPlantEvent, isCreating } = useCreateNestPlantEvent();
+  const { productsModalConfig, productCardLabels } = useWateringCatalogPicker(true);
+  const [tagIds, setTagIds] = useState<string[]>(initialTagIds ?? []);
+  const [nutrientsValue, setNutrientsValue] = useState<UxWateringFormValue>(emptyNutrientsValue);
 
-  const initialValues = useMemo<IWateringEventFormValues>(
-    () => ({
-      watering: [{ solution: {}, drainage: {}, nutrients: [] }],
-      tagIds: initialTagIds ?? [],
-    }),
-    [initialTagIds]
-  );
+  const {
+    numericFields,
+    fieldInputs,
+    fieldErrors,
+    setFieldValue,
+    buildPreviewPayload,
+    isLoading: isProfileLoading,
+    isReady: isProfileReady,
+  } = useRegistryProfileForm({
+    profileKey: WATERING_EVENT_PROFILE_KEY,
+    enabled: true,
+  });
+
+  useEffect(() => {
+    setTagIds(initialTagIds ?? []);
+  }, [initialTagIds]);
+
+  useEffect(() => {
+    setFieldValue(WATERING_NUTRIENTS_FIELD_ID, {
+      value: mapUxNutrientsToWateringPayload(nutrientsValue.nutrients),
+    });
+  }, [nutrientsValue.nutrients, setFieldValue]);
+
+  const hasNutrients = nutrientsValue.nutrients.length > 0;
 
   const handleSubmit = useCallback(
-    async (values: IWateringEventFormValues) => {
-      const w = values.watering?.[0];
-      const payload: IWateringComponent = {
-        solution: mapSolution(w?.solution) ?? {},
-        drainage: mapSolution(w?.drainage) ?? {},
-        nutrients: (w?.nutrients ?? []) as IWateringComponent["nutrients"],
-      };
-      await createPlantEvent({
-        plantId,
-        eventDate: eventDate.toISOString(),
-        payload,
-        tagIds: values.tagIds,
-      });
-      onSuccess?.();
+    async (event: React.FormEvent) => {
+      event.preventDefault();
+
+      if (!isProfileReady) {
+        message.error("Профиль watering.event.v1 недоступен. Запустите seed registry.");
+        return;
+      }
+
+      try {
+        const preview = await buildPreviewPayload();
+        if (preview.errors.length > 0) {
+          message.error("Проверьте значения полей");
+          return;
+        }
+
+        await createNestPlantEvent({
+          plantId,
+          actionPath: WATERING_EVENT_ACTION_PATH,
+          payloadJson: JSON.stringify({
+            ...preview.payload,
+            timestamp: eventDate.toISOString(),
+            ...(tagIds.length ? { tagIds } : {}),
+          }),
+        });
+        onSuccess?.();
+      } catch (error) {
+        console.error(error);
+        message.error("Не удалось сохранить событие полива");
+      }
     },
-    [plantId, createPlantEvent, eventDate, onSuccess]
+    [
+      buildPreviewPayload,
+      createNestPlantEvent,
+      eventDate,
+      isProfileReady,
+      onSuccess,
+      plantId,
+      tagIds,
+    ],
   );
+
+  const profileHint = useMemo(() => {
+    if (isProfileLoading) {
+      return "Загрузка профиля полей…";
+    }
+    if (!isProfileReady) {
+      return "Профиль watering.event.v1 недоступен — выполните seed registry в backend_nest.";
+    }
+    return null;
+  }, [isProfileLoading, isProfileReady]);
 
   return (
-    <Formik<IWateringEventFormValues>
-      initialValues={initialValues}
-      onSubmit={handleSubmit}
-      enableReinitialize
-    >
-      {({ values, handleSubmit, setFieldValue }) => {
-        const nutrients = values.watering?.[0]?.nutrients ?? [];
-        const hasNutrients = nutrients.length > 0;
+    <form id={PLANT_EVENT_FORM_IDS.watering} onSubmit={handleSubmit}>
+      <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
+        <EventFormTags>
+          <EventFormTags.ReactiveTag label="Полив" active={!hasNutrients} activeColor="blue" />
+          <EventFormTags.ReactiveTag
+            label="Удобрения"
+            active={hasNutrients}
+            activeColor="purple"
+          />
+          <EventFormTags.Static
+            category="watering"
+            value={tagIds}
+            onChange={setTagIds}
+            disabled={isCreating}
+            showDivider
+          />
+        </EventFormTags>
+      </AntdForm.Item>
 
-        return (
-          <Form
-            id={PLANT_EVENT_FORM_IDS.watering}
-            onSubmit={(e: React.FormEvent) => {
-              e.preventDefault();
-              handleSubmit();
-            }}
-          >
-            <AntdForm.Item label="Теги" style={{ marginBottom: 24 }}>
-              <EventFormTags>
-                <EventFormTags.ReactiveTag
-                  label="Полив"
-                  active={!hasNutrients}
-                  activeColor="blue"
-                />
-                <EventFormTags.ReactiveTag
-                  label="Удобрения"
-                  active={hasNutrients}
-                  activeColor="purple"
-                />
-                <EventFormTags.Static
-                  category="watering"
-                  value={values.tagIds}
-                  onChange={ids => setFieldValue("tagIds", ids)}
-                  disabled={isLoading}
-                  showDivider
-                />
-              </EventFormTags>
-            </AntdForm.Item>
-            <WateringField name="watering" singleWatering disabled={isLoading} />
-          </Form>
-        );
-      }}
-    </Formik>
+      {profileHint ? (
+        <Alert
+          type={isProfileReady ? "info" : "warning"}
+          showIcon
+          style={{ marginBottom: 16 }}
+          message={profileHint}
+        />
+      ) : null}
+
+      {isProfileReady ? (
+        <UxRegistryProfileValuesForm
+          fields={numericFields}
+          values={fieldInputs}
+          fieldErrors={fieldErrors}
+          disabled={isCreating}
+          showFieldMetaTags={false}
+          showFieldIds={false}
+          onChange={(fieldId, next) => setFieldValue(fieldId, next)}
+        />
+      ) : null}
+
+      <div style={{ marginTop: 16 }}>
+        <UxWateringFormPresentation
+          value={nutrientsValue}
+          onChange={setNutrientsValue}
+          disabled={isCreating}
+          labels={WATERING_FORM_LABELS}
+          nutrientUnitOptions={NUTRIENT_UNIT_OPTIONS}
+          productCardLabels={productCardLabels}
+          productsModal={productsModalConfig}
+          visibleSections={{ solution: false, drainage: false, nutrients: true }}
+        />
+      </div>
+    </form>
   );
-};
+});

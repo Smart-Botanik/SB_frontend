@@ -1,19 +1,21 @@
-import { useDispatch } from "react-redux";
+import { useCallback } from "react";
 
-import { commonSlice } from "../../store/commonSlice";
+import type { ELengthUnit } from "@/core/enums";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-import { ELengthUnit } from "@/core/enums";
-import { useAppSelector } from "@/core/hooks";
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useLengthUnit = () => {
-  const dispatch = useDispatch();
-  const lengthUnit = useAppSelector((state) => state.common.lengthUnit);
-  const setLengthUnit = (volume: ELengthUnit) => {
-    dispatch(commonSlice.actions.setLengthUnit(volume));
-  };
+  const preferences = useRootMstStore().preferences;
+
+  const setLengthUnit = useCallback(
+    (value: ELengthUnit) => {
+      preferences.setLengthUnit(value);
+    },
+    [preferences],
+  );
 
   return {
-    lengthUnit,
+    lengthUnit: preferences.lengthUnit,
     setLengthUnit,
   };
 };

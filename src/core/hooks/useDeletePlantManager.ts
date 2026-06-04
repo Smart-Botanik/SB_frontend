@@ -1,33 +1,25 @@
 import { useCallback } from "react";
 
-import { useSelector } from "react-redux";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
-import { useDispatch } from "./store";
-
-import type { IStoreState } from "@/interfaces/IStore";
-
-import { plantsSlice } from "@/core/store";
-
+/** Wrap consumer in `observer()` for reactive updates. */
 export const useDeletePlantManager = () => {
-  const dispatch = useDispatch();
-  const deletePlantId = useSelector(
-    (state: IStoreState) => state.plants.deletePlantId
-  );
+  const uiModals = useRootMstStore().uiModals;
 
   const setDeletePlantId = useCallback(
     (plantId: string | null) => {
-      dispatch(plantsSlice.actions.setDeletePlantId(plantId));
+      uiModals.setDeletePlantId(plantId);
     },
-    [dispatch]
+    [uiModals],
   );
 
   const resetDeletePlantId = useCallback(() => {
-    setDeletePlantId(null);
-  }, [setDeletePlantId]);
+    uiModals.resetDeletePlantId();
+  }, [uiModals]);
 
   return {
-    deletePlantId,
-    isDeletePlantOpen: !!deletePlantId,
+    deletePlantId: uiModals.deletePlantId,
+    isDeletePlantOpen: uiModals.isDeletePlantOpen,
     resetDeletePlantId,
     setDeletePlantId,
   };

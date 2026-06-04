@@ -1,7 +1,7 @@
 import { collectMatchingAutoTagIds } from "@growing/contracts";
 import { describe, expect, it } from "vitest";
 
-import { normalizeActionPath } from "./registryPathUtils";
+import { normalizeActionPath } from "@/core/utils/registryPathUtils";
 
 describe("Phase A: autoTagRules eval + registry path utils", () => {
   it("normalizeActionPath trims whitespace", () => {

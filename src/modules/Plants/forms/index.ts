@@ -3,8 +3,8 @@ export {
   EnvironmentEventForm,
   type IEnvironmentEventFormValues,
 } from "./EnvironmentEventForm";
-export { NoteEventForm, type INoteEventFormValues } from "./NoteEventForm";
-export { TrainingEventForm, type ITrainingEventFormValues } from "./TrainingEventForm";
-export { MeasurementEventForm, type IMeasurementEventFormValues } from "./MeasurementEventForm";
-export { HealthEventForm, type IHealthEventFormValues } from "./HealthEventForm";
+export { NoteEventForm } from "./NoteEventForm";
+export { TrainingEventForm } from "./TrainingEventForm";
+export { MeasurementEventForm } from "./MeasurementEventForm";
+export { HealthEventForm } from "./HealthEventForm";
 export { PlantForm } from "./PlantForm/PlantForm";

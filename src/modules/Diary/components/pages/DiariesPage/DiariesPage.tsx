@@ -1,8 +1,9 @@
+import { observer } from "mobx-react-lite";
 import React from "react";
 
 import { NavLink } from "react-router-dom";
 
-import { CalendarOutlined, EnvironmentOutlined, FileAddFilled, TeamOutlined } from "@ant-design/icons";
+import { CalendarOutlined, EnvironmentOutlined, FileAddFilled, SettingOutlined, TeamOutlined } from "@ant-design/icons";
 import { Button, Card, Skeleton, Image, Flex, Pagination, Tag, Typography } from "antd";
 import classNames from "classnames";
 import dayjs from "dayjs";
@@ -25,6 +26,23 @@ function formatPlantCountLabel(count: number): string {
   return `${count} растений`;
 }
 
+function diaryCurrentTags(current: Record<string, unknown> | null | undefined) {
+  if (!current) return [];
+
+  const labels: Record<string, string> = {
+    watering_type: "Полив",
+    room_type: "Помещение",
+  };
+
+  return Object.entries(current)
+    .filter(([key]) => key !== "provenance")
+    .slice(0, 3)
+    .map(([key, value]) => ({
+      key,
+      label: `${labels[key] ?? key}: ${String(value)}`,
+    }));
+}
+
 const DiariesLoading: React.FC = () => {
   const items = new Array(3).fill(null);
 
@@ -44,7 +62,7 @@ const DiariesLoading: React.FC = () => {
   );
 };
 
-export const DiariesPage = () => {
+export const DiariesPage = observer(() => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
   const { goToCreateDiaryPage } = useAppRouter();
 
@@ -67,6 +85,7 @@ export const DiariesPage = () => {
           <div className={styles.grid}>
             {diaries?.map(diary => {
               const displayTitle = diary.title?.trim() || "Без названия";
+              const currentTags = diaryCurrentTags(diary.current);
               return (
                 <div className={styles.gridCell} key={diary.id}>
                   <NavLink to={routes.diary(diary.id)} className={styles.cardLink}>
@@ -97,6 +116,18 @@ export const DiariesPage = () => {
                           <Paragraph type="secondary" className={styles.excerpt} ellipsis={{ rows: 2 }}>
                             {diary.description?.trim() || "—"}
                           </Paragraph>
+                          {currentTags.length > 0 ? (
+                            <div className={styles.currentRow}>
+                              <SettingOutlined className={styles.tagsIcon} />
+                              <Flex wrap="wrap" gap={6}>
+                                {currentTags.map(item => (
+                                  <Tag key={item.key} className={styles.currentTag}>
+                                    {item.label}
+                                  </Tag>
+                                ))}
+                              </Flex>
+                            </div>
+                          ) : null}
                           {(diary.locations ?? []).length > 0 ? (
                             <div className={styles.tagsRow}>
                               <EnvironmentOutlined className={styles.tagsIcon} />
@@ -132,4 +163,4 @@ export const DiariesPage = () => {
       </div>
     </div>
   );
-};
+});

@@ -1,17 +1,18 @@
 import React, { useState } from "react";
 
 import * as growingContracts from "@growing/contracts";
-import { skipToken } from "@reduxjs/toolkit/query";
-import { App, Button, Input, Space, Tag, Typography } from "antd";
+import { observer } from "mobx-react-lite";
+import { App, Button, Input, Select, Space, Tag, Typography } from "antd";
 import { Field, Form, Formik, type FieldProps } from "formik";
 
 import { parseEventPayloadJson } from "./parseEventPayloadJson";
 
 import {
-  normalizeActionPath,
-  useCreateNestPlantEventMutation,
-  useGetActionPathRegistryQuery,
-} from "@/core/api";
+  useActionPathRegistries,
+  useActionPathRegistry,
+  useCreateNestPlantEvent,
+} from "@/core/hooks";
+import { normalizeActionPath } from "@/core/utils/registryPathUtils";
 
 const { TextArea } = Input;
 
@@ -22,14 +23,18 @@ type FormValues = {
 
 type CreateNestPlantEventFormProps = {
   nestPlantId: string;
+  onCreated?: () => void;
 };
 
-const RegistryTagPreview: React.FC<{
+const RegistryTagPreview = observer(function RegistryTagPreview({
+  actionPath,
+  payload,
+}: {
   actionPath: string;
   payload: unknown | null;
-}> = ({ actionPath, payload }) => {
+}) {
   const path = normalizeActionPath(actionPath);
-  const { data: registry, isFetching } = useGetActionPathRegistryQuery(path ? path : skipToken);
+  const { data: registry, isFetching } = useActionPathRegistry(path || undefined);
 
   if (!path) {
     return <Typography.Text type="secondary">Укажите action path</Typography.Text>;
@@ -59,14 +64,28 @@ const RegistryTagPreview: React.FC<{
       ))}
     </Space>
   );
-};
+});
 
-export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> = ({
+export const CreateNestPlantEventForm = observer(function CreateNestPlantEventForm({
   nestPlantId,
-}) => {
+  onCreated,
+}: CreateNestPlantEventFormProps) {
   const { message } = App.useApp();
-  const [createEvent, { isLoading: isSaving }] = useCreateNestPlantEventMutation();
+  const { createNestPlantEvent, isCreating } = useCreateNestPlantEvent();
   const [previewPayload, setPreviewPayload] = useState<unknown | null>(null);
+  const { data: registryPage, isFetching: registryLoading } = useActionPathRegistries({
+    limit: 200,
+    offset: 0,
+    targetType: "Plant",
+  });
+  const readyActionPaths = React.useMemo(
+    () =>
+      (registryPage?.items ?? [])
+        .map(item => normalizeActionPath(item.actionPath))
+        .filter((path): path is string => Boolean(path))
+        .sort(),
+    [registryPage?.items]
+  );
 
   return (
     <Formik<FormValues>
@@ -90,13 +109,14 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
           return;
         }
         try {
-          await createEvent({
+          await createNestPlantEvent({
             plantId: nestPlantId.trim(),
             actionPath: path,
             payloadJson: JSON.stringify(parsed.value),
-          }).unwrap();
+          });
           message.success("Событие создано");
           setPreviewPayload(null);
+          onCreated?.();
         } catch (e) {
           message.error(e instanceof Error ? e.message : "Ошибка создания события");
         } finally {
@@ -109,13 +129,32 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
           <Space direction="vertical" size="middle" style={{ width: "100%" }}>
             <Field name="actionPath">
               {({ field }: FieldProps<string>) => (
-                <Input
-                  name={field.name}
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="plant.environment.reading"
-                  addonBefore="actionPath"
+                <Select
+                  showSearch
+                  allowClear
+                  loading={registryLoading}
+                  value={field.value || undefined}
+                  onChange={value => {
+                    const nextValue = value ?? "";
+                    field.onChange({
+                      target: { name: field.name, value: nextValue },
+                    });
+                  }}
+                  onBlur={() => {
+                    field.onBlur({
+                      target: { name: field.name },
+                    });
+                  }}
+                  placeholder="Выберите action path из реестра"
+                  options={readyActionPaths.map(path => ({ value: path, label: path }))}
+                  dropdownRender={menu => (
+                    <>
+                      {menu}
+                      <Typography.Text type="secondary" style={{ display: "block", padding: 8 }}>
+                        Готовые пути из Action Path Registry (Plant)
+                      </Typography.Text>
+                    </>
+                  )}
                 />
               )}
             </Field>
@@ -150,7 +189,7 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
               >
                 Предпросмотр тегов
               </Button>
-              <Button type="primary" htmlType="submit" loading={isSubmitting || isSaving}>
+              <Button type="primary" htmlType="submit" loading={isSubmitting || isCreating}>
                 Отправить событие
               </Button>
             </Space>
@@ -163,4 +202,4 @@ export const CreateNestPlantEventForm: React.FC<CreateNestPlantEventFormProps> =
       )}
     </Formik>
   );
-};
+});

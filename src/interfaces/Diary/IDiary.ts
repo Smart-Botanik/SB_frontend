@@ -1,5 +1,6 @@
 import type { TGraphQLCollectionResponse, IGraphQLResponse, IPagination } from "../IApi";
 import type { IMediaSrc } from "../IApi";
+import type { IPlant, ITemporaryPlant } from "../Plants/IPlant";
 import type { IProduct } from "../IProduct";
 import type { ILocation, ILocationDto } from "../Locations/ILocation";
 
@@ -8,6 +9,7 @@ export interface IDiary {
   title: string;
   createdAt: string;
   description: string;
+  current?: Record<string, unknown> | null;
   poster: IMediaSrc;
   locations: ILocation[];
   substrates?: IProduct[];
@@ -21,6 +23,7 @@ export interface IDiaryPreview extends Pick<
   "id" | "title" | "description" | "createdAt" | "poster"
 > {
   locations: ILocation[];
+  current?: Record<string, unknown> | null;
   /** Число растений в дневнике (Nest `plants` в списке). */
   plantCount: number;
 }
@@ -32,6 +35,8 @@ export interface ICreateDiaryForm extends Partial<
   description?: string;
   substrates?: IProduct[];
   locations?: ILocation[];
+  /** Растения при создании/редактировании дневника (в т.ч. несохранённые). */
+  plants?: (IPlant | ITemporaryPlant)[];
 }
 
 // Diary - DTOs and requests

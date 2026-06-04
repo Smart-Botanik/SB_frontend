@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 
+import { observer } from "mobx-react-lite";
 import {
   Button,
   Card,
@@ -22,10 +23,7 @@ import styles from "./ProfilePage.module.scss";
 import type { UploadFile } from "antd/es/upload/interface";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
-import { useCleanDiariesQuery } from "@/core/api";
-import { useUserEdit, useUser, useAppRouter } from "@/core/hooks";
-
-const PAGE_SIZE = 6;
+import { useDiaries, useUserEdit, useUser, useAppRouter } from "@/core/hooks";
 
 interface IProfileForm {
   username: string;
@@ -51,18 +49,17 @@ const DiariesLoading: React.FC = () => {
   );
 };
 
-export const ProfilePage: React.FC = () => {
+export const ProfilePage: React.FC = observer(function ProfilePage() {
   const { userData } = useUser();
   const { isEditing, onSubmit } = useUserEdit();
   const { goToDiaryPage } = useAppRouter();
 
-  const [page, setPage] = React.useState(1);
-  const limit = PAGE_SIZE;
-  const offset = (page - 1) * PAGE_SIZE;
-  const { data: diariesData, isLoading: isDiariesLoading } = useCleanDiariesQuery({
-    limit,
-    offset,
-  });
+  const {
+    diaries: diariesData,
+    isLoading: isDiariesLoading,
+    pagination,
+    setPage,
+  } = useDiaries();
 
   const initialValues = useMemo<IProfileForm>(
     () => ({
@@ -258,12 +255,12 @@ export const ProfilePage: React.FC = () => {
               ))}
             </div>
 
-            {diariesData.length > PAGE_SIZE && (
+            {pagination.total > pagination.pageSize && (
               <Flex justify="center" style={{ marginTop: 24 }}>
                 <Pagination
-                  current={page}
-                  pageSize={PAGE_SIZE}
-                  total={diariesData.length}
+                  current={pagination.page}
+                  pageSize={pagination.pageSize}
+                  total={pagination.total}
                   onChange={setPage}
                   showSizeChanger={false}
                 />
@@ -278,4 +275,4 @@ export const ProfilePage: React.FC = () => {
       </div>
     </div>
   );
-};
+});

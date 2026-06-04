@@ -1,11 +1,12 @@
 import React from "react";
 
+import { observer } from "mobx-react-lite";
 import { Navigate, type RouteProps, Outlet } from "react-router-dom";
 
 import { useUser } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
 
-export const PrivateRoute: React.FC<RouteProps> = () => {
+export const PrivateRoute = observer(() => {
   const { isLoggedIn } = useUser();
 
   if (!isLoggedIn) {
@@ -13,4 +14,4 @@ export const PrivateRoute: React.FC<RouteProps> = () => {
   }
 
   return <Outlet />;
-};
+});

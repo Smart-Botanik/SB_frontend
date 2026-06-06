@@ -36,6 +36,8 @@ export interface IPlantPreview {
   batch?: IBatch;
   current?: Record<string, unknown>;
   current_location?: Pick<ILocation, "id" | "name" | "status">;
+  cultivationUnitId?: string;
+  cultivationUnitNudgeDismissed?: boolean;
   /** Дата «рождения» / посадки (если приходит с API). */
   birth_date?: string;
   startedAt?: string;

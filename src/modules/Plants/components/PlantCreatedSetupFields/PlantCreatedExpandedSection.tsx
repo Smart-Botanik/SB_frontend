@@ -1,8 +1,11 @@
 import React from "react";
 
+/** Размер antd-контролов внутри раскрытых секций (выше compact-полей карточки «Параметры»). */
+export const PLANT_CREATED_SECTION_CONTROL_SIZE = "middle" as const;
+
 /** Равные отступы сверху/снизу у полей внутри раскрытой секции. */
-export const PLANT_CREATED_SECTION_FIELD_GAP_PX = 8;
-export const PLANT_CREATED_SECTION_VERTICAL_PADDING_PX = 12;
+export const PLANT_CREATED_SECTION_FIELD_GAP_PX = 10;
+export const PLANT_CREATED_SECTION_VERTICAL_PADDING_PX = 14;
 
 const EXPANDED_SECTION_STYLE: React.CSSProperties = {
   display: "flex",

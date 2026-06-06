@@ -1,3 +1,5 @@
+import type { UxRegistryProfileFieldRow } from "@growing/ui";
+
 /** Registry profile for starter plant event payload assembly. */
 export const PLANT_CREATED_PROFILE_KEY = "plant.created.v1";
 
@@ -85,5 +87,108 @@ export const PLANT_PERIOD_LABELS: Record<string, string> = {
   flushing: "Промывка",
   drying: "Сушка",
   dormancy: "Покой",
+};
+
+const lengthPattern = {
+  key: "length.cm.decimal.v1",
+  canonicalUnit: "cm",
+  allowedUnits: ["cm"],
+  defaultInputUnit: "cm",
+};
+
+const volumePattern = {
+  key: "volume.l_g.decimal.v1",
+  canonicalUnit: "L",
+  allowedUnits: ["L", "G"],
+  defaultInputUnit: "L",
+};
+
+/** Fallback rows when registry catalog is still loading or profile is not seeded yet. */
+export const PLANT_CREATED_FALLBACK_FIELD_ROWS: Record<
+  PlantCreatedModalRegistryFieldId,
+  UxRegistryProfileFieldRow
+> = {
+  "plant.created.planting.date": {
+    fieldId: "plant.created.planting.date",
+    label: "Дата посадки",
+    valueType: "date",
+    semanticKind: "generic",
+    required: false,
+    pattern: null,
+  },
+  "plant.created.period": {
+    fieldId: "plant.created.period",
+    label: "Период",
+    valueType: "string",
+    semanticKind: "generic",
+    required: false,
+    pattern: null,
+    formatJson: {
+      mode: "select",
+      options: ["germination", "vegetation", "bloom", "preharvest", "harvest"],
+    },
+  },
+  "plant.created.pot_type": {
+    fieldId: "plant.created.pot_type",
+    label: "Тип горшка",
+    valueType: "string",
+    semanticKind: "generic",
+    required: false,
+    pattern: null,
+    formatJson: {
+      mode: "select",
+      options: ["growBag", "airPot", "standart", "plastic"],
+    },
+  },
+  "plant.created.pot_size": {
+    fieldId: "plant.created.pot_size",
+    label: "Объём горшка",
+    valueType: "number",
+    semanticKind: "generic",
+    fieldPatternKey: volumePattern.key,
+    unit: "L",
+    required: false,
+    pattern: volumePattern,
+  },
+  "plant.created.pot.width": {
+    fieldId: "plant.created.pot.width",
+    label: "Ширина горшка",
+    valueType: "number",
+    semanticKind: "length",
+    fieldPatternKey: lengthPattern.key,
+    unit: "cm",
+    required: false,
+    pattern: lengthPattern,
+  },
+  "plant.created.pot.height": {
+    fieldId: "plant.created.pot.height",
+    label: "Длина горшка",
+    valueType: "number",
+    semanticKind: "length",
+    fieldPatternKey: lengthPattern.key,
+    unit: "cm",
+    required: false,
+    pattern: lengthPattern,
+  },
+  "plant.created.bed.width": {
+    fieldId: "plant.created.bed.width",
+    label: "Ширина места",
+    valueType: "number",
+    semanticKind: "length",
+    fieldPatternKey: lengthPattern.key,
+    unit: "cm",
+    required: false,
+    pattern: lengthPattern,
+  },
+  "plant.created.bed.height": {
+    fieldId: "plant.created.bed.height",
+    label: "Длина места",
+    valueType: "number",
+    semanticKind: "length",
+    fieldPatternKey: lengthPattern.key,
+    unit: "cm",
+    required: false,
+    pattern: lengthPattern,
+  },
 };
 

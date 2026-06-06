@@ -44,6 +44,7 @@ type TNestTaxonomyTagItem = NonNullable<
 export function mapNestTaxonomyTag(item: TNestTaxonomyTagItem): ITaxonomyTag {
   return {
     id: item.id,
+    scopeKey: item.scopeKey ?? undefined,
     key: item.key ?? "",
     label: item.label ?? "",
     namespace: item.namespace as TTaxonomyTagNamespace | undefined,

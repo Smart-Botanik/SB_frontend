@@ -1,6 +1,8 @@
 import React, { useMemo } from "react";
 
-import { Field, type FieldProps } from "formik";
+import { Field, type FieldProps, useFormikContext } from "formik";
+
+import { useFeatureFlag } from "@/core/hooks";
 
 import { HorizontalSelect } from "../HorizontalSelect";
 
@@ -41,10 +43,18 @@ export const EnvironmentTypeSelect: React.FC<EnvironmentTypeSelectProps> = ({
   disabled,
   onChange,
 }) => {
+  const adminExtraRulesEnabled = useFeatureFlag("adminExtraRules");
+  const { values } = useFormikContext<Record<string, ELocationSubType | undefined>>();
+  const currentSubType = values[fieldName];
+
   const options = useMemo(() => {
     if (!locationType) return [];
-    return optionsByLocationType[locationType] ?? [];
-  }, [locationType]);
+    const base = optionsByLocationType[locationType] ?? [];
+    if (adminExtraRulesEnabled) return base;
+    return base.filter(
+      option => option.value !== "indoor_pc_case" || option.value === currentSubType,
+    );
+  }, [locationType, adminExtraRulesEnabled, currentSubType]);
 
   if (!locationType) return null;
 

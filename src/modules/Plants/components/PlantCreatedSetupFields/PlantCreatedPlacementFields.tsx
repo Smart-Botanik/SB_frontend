@@ -5,9 +5,14 @@ import { Form, Select } from "antd";
 
 import {
   PlantCreatedExpandedSection,
+  PLANT_CREATED_SECTION_CONTROL_SIZE,
   PLANT_CREATED_SECTION_FORM_ITEM_STYLE,
 } from "./PlantCreatedExpandedSection";
-import { PlantCreatedSectionToggleButton } from "./PlantCreatedSectionToggleButton";
+import {
+  PLANT_CREATED_SECTION_ICON_COLORS,
+  PlantCreatedPlacementMinusIcon,
+  PlantCreatedSectionToggleButton,
+} from "./PlantCreatedSectionToggleButton";
 
 const COMPACT_FORM_ITEM_STYLE = PLANT_CREATED_SECTION_FORM_ITEM_STYLE;
 
@@ -56,14 +61,17 @@ export const PlantCreatedPlacementFields: React.FC<PlantCreatedPlacementFieldsPr
         removeLabel="Удалить размещение"
         accent="placement"
         disabled={disabled}
-        icon={<BookOutlined style={{ fontSize: 18, color: "#0958d9" }} />}
+        icon={<BookOutlined style={{ fontSize: 18, color: PLANT_CREATED_SECTION_ICON_COLORS.placement }} />}
+        removeIcon={
+          <PlantCreatedPlacementMinusIcon color={PLANT_CREATED_SECTION_ICON_COLORS.placement} />
+        }
       />
 
       {showPlacement ? (
         <PlantCreatedExpandedSection>
           <Form.Item label="Дневник" style={COMPACT_FORM_ITEM_STYLE}>
             <Select
-              size="small"
+              size={PLANT_CREATED_SECTION_CONTROL_SIZE}
               allowClear
               placeholder="Без дневника"
               value={diaryId || undefined}
@@ -76,7 +84,7 @@ export const PlantCreatedPlacementFields: React.FC<PlantCreatedPlacementFieldsPr
 
           <Form.Item label="Группа" style={COMPACT_FORM_ITEM_STYLE}>
             <Select
-              size="small"
+              size={PLANT_CREATED_SECTION_CONTROL_SIZE}
               allowClear
               placeholder="Без группы"
               value={groupId || undefined}

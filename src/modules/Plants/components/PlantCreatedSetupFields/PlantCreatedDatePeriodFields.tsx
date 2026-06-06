@@ -2,69 +2,75 @@ import React, { useState } from "react";
 
 import { createDefaultFieldInput } from "@growing/contracts";
 import { CalendarOutlined } from "@ant-design/icons";
+import { observer } from "mobx-react-lite";
 
 import { PLANT_CREATED_DATE_PERIOD_FIELD_IDS } from "@/core/constants/plantCreatedRegistry";
 
 import { PlantCreatedExpandedSection } from "./PlantCreatedExpandedSection";
 import {
-  isRegistryFieldFilled,
-  resolveRegistryFields,
   createPlantCreatedFieldRenderer,
-  useRegistryFieldsById,
-  type PlantCreatedRegistryFieldsProps,
+  isRegistryFieldFilled,
+  usePlantCreatedRegistrySection,
+  type PlantCreatedRegistrySectionProps,
 } from "./plantCreatedRegistryFieldRender";
-import { PlantCreatedSectionToggleButton } from "./PlantCreatedSectionToggleButton";
+import {
+  PlantCreatedCalendarMinusIcon,
+  PLANT_CREATED_SECTION_ICON_COLORS,
+  PlantCreatedSectionToggleButton,
+} from "./PlantCreatedSectionToggleButton";
 
-export type PlantCreatedDatePeriodFieldsProps = PlantCreatedRegistryFieldsProps;
+export type PlantCreatedDatePeriodFieldsProps = PlantCreatedRegistrySectionProps;
 
-export const PlantCreatedDatePeriodFields: React.FC<PlantCreatedDatePeriodFieldsProps> = ({
-  formFields,
-  fieldInputs,
-  fieldErrors,
-  disabled = false,
-  onChange,
-}) => {
-  const fieldsById = useRegistryFieldsById(formFields);
-  const datePeriodFields = resolveRegistryFields(fieldsById, PLANT_CREATED_DATE_PERIOD_FIELD_IDS);
-  const renderField = createPlantCreatedFieldRenderer({ fieldInputs, fieldErrors, disabled, onChange });
+export const PlantCreatedDatePeriodFields: React.FC<PlantCreatedDatePeriodFieldsProps> = observer(
+  ({ enabled = true, disabled = false, sessionScope }) => {
+    const { sectionFields, fieldInputs, fieldErrors, setFieldValue, isLoading } =
+      usePlantCreatedRegistrySection(enabled, PLANT_CREATED_DATE_PERIOD_FIELD_IDS, sessionScope);
+    const renderField = createPlantCreatedFieldRenderer({
+      fieldInputs,
+      fieldErrors,
+      disabled: disabled || isLoading,
+      onChange: setFieldValue,
+    });
 
-  const [showDatePeriod, setShowDatePeriod] = useState(() =>
-    PLANT_CREATED_DATE_PERIOD_FIELD_IDS.some(id => isRegistryFieldFilled(fieldInputs, id)),
-  );
+    const [showDatePeriod, setShowDatePeriod] = useState(() =>
+      PLANT_CREATED_DATE_PERIOD_FIELD_IDS.some(id => isRegistryFieldFilled(fieldInputs, id)),
+    );
 
-  const clearFields = () => {
-    for (const fieldId of PLANT_CREATED_DATE_PERIOD_FIELD_IDS) {
-      const field = fieldsById.get(fieldId);
-      if (!field) {
-        continue;
+    const toggleDatePeriod = () => {
+      if (showDatePeriod) {
+        for (const field of sectionFields) {
+          setFieldValue(field.fieldId, createDefaultFieldInput(field));
+        }
+        setShowDatePeriod(false);
+        return;
       }
-      onChange(fieldId, createDefaultFieldInput(field));
-    }
-  };
+      setShowDatePeriod(true);
+    };
 
-  const toggleDatePeriod = () => {
-    if (showDatePeriod) {
-      clearFields();
-      setShowDatePeriod(false);
-      return;
-    }
-    setShowDatePeriod(true);
-  };
-
-  return (
-    <>
-      <PlantCreatedSectionToggleButton
-        expanded={showDatePeriod}
-        onClick={toggleDatePeriod}
-        addLabel="Добавить дату и период"
-        removeLabel="Удалить дату и период"
-        accent="datePeriod"
-        disabled={disabled}
-        icon={<CalendarOutlined style={{ fontSize: 18, color: "#531dab" }} />}
-      />
-      {showDatePeriod ? (
-        <PlantCreatedExpandedSection>{datePeriodFields.map(renderField)}</PlantCreatedExpandedSection>
-      ) : null}
-    </>
-  );
-};
+    return (
+      <>
+        <PlantCreatedSectionToggleButton
+          expanded={showDatePeriod}
+          onClick={toggleDatePeriod}
+          addLabel="Добавить дату и период"
+          removeLabel="Удалить дату и период"
+          accent="datePeriod"
+          disabled={disabled || isLoading}
+          icon={
+            <CalendarOutlined
+              style={{ fontSize: 18, color: PLANT_CREATED_SECTION_ICON_COLORS.datePeriod }}
+            />
+          }
+          removeIcon={
+            <PlantCreatedCalendarMinusIcon color={PLANT_CREATED_SECTION_ICON_COLORS.datePeriod} />
+          }
+        />
+        {showDatePeriod ? (
+          <PlantCreatedExpandedSection>
+            {sectionFields.map(renderField)}
+          </PlantCreatedExpandedSection>
+        ) : null}
+      </>
+    );
+  },
+);

@@ -20,5 +20,6 @@ export type * from "./IDs";
 export type * from "./PlantEvents";
 export { EHealthAffectedParts, EHealthIssueCategory, EHealthSeverity } from "./PlantEvents";
 export * from "./Locations";
+export * from "./CultivationUnits";
 export * from "./Equipment";
 export * from "./DynamicZone";

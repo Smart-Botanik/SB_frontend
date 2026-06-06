@@ -1,6 +1,8 @@
 import { cast, flow, getRoot, types } from "mobx-state-tree";
 import type { Instance } from "mobx-state-tree";
 
+import { TAXONOMY_SCOPE_CROP } from "@growing/contracts";
+
 import type { EBrandCategory, EProductCategory } from "@/core/enums";
 import type { IBrand, ITaxonomyTag, IProduct, ITag } from "@/interfaces";
 
@@ -194,7 +196,8 @@ export const CatalogStore = types
         try {
           const store = getStore(self);
           const result = yield store.query<TMstTaxonomyTagsListQuery>(TAXONOMY_TAGS_LIST_QUERY, {
-            limit: 300,
+            scopeKey: TAXONOMY_SCOPE_CROP,
+            limit: 500,
             status: "ACTIVE",
           });
           self.taxonomyTagsItems = cast(mapNestTaxonomyTags(result));

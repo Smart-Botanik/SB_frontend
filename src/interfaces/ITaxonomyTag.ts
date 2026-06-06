@@ -6,6 +6,7 @@ export type TCropKind = "TOMATO" | "ZUCCHINI" | "EGGPLANT" | "CUCUMBER";
 
 export interface ITaxonomyTag {
   id: string;
+  scopeKey?: string;
   key: string;
   label: string;
   namespace?: TTaxonomyTagNamespace;

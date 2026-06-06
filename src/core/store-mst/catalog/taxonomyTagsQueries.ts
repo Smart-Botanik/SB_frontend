@@ -1,10 +1,23 @@
 import { gql } from "graphql-request";
 
 export const TAXONOMY_TAGS_LIST_QUERY = gql`
-  query MstTaxonomyTagsList($limit: Int, $status: TaxonomyTagStatus) {
-    taxonomyTags(limit: $limit, status: $status) {
+  query MstTaxonomyTagsList(
+    $limit: Int
+    $status: TaxonomyTagStatus
+    $scopeKey: String
+    $namespace: TaxonomyTagNamespace
+    $parentId: ID
+  ) {
+    taxonomyTags(
+      limit: $limit
+      status: $status
+      scopeKey: $scopeKey
+      namespace: $namespace
+      parentId: $parentId
+    ) {
       items {
         id
+        scopeKey
         key
         namespace
         label
@@ -23,6 +36,7 @@ export type TMstTaxonomyTagsListQuery = {
   taxonomyTags?: {
     items?: Array<{
       id: string;
+      scopeKey?: string | null;
       key?: string | null;
       namespace?: string | null;
       label?: string | null;

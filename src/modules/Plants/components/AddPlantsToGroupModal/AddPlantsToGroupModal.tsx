@@ -4,9 +4,12 @@ import type { UxCreateBatchSubmitPayload } from "@growing/ui";
 import { UxCreateBatchModal } from "@growing/ui";
 import { message } from "antd";
 
+import { formatPlantProductSelectionSubtitle } from "@/modules/Modals/organisms/loaders";
 import { useRootMstStore } from "@/core/store-mst/provider";
+import { PlantCreatedBatchItemEditor } from "@/modules/Plants/components/PlantCreatedBatchItemEditor";
 import { usePlantCatalogPicker } from "@/modules/Plants/hooks/usePlantCatalogPicker";
 import { mapPlantToUxGroupInitialItem } from "@/modules/Plants/utils/plantGroupRead";
+import { createPlantWithCreatedEvent } from "@/modules/Plants/utils/plantCreatedSubmit";
 
 export type AddPlantsToGroupDiaryOption = { value: string; label: string };
 
@@ -42,7 +45,7 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
 }) => {
   const store = useRootMstStore();
   const [loading, setLoading] = useState(false);
-  const { productsModalConfig, productCardLabels } = usePlantCatalogPicker(open);
+  const { productsModalConfig, productCardLabels, catalogProducts } = usePlantCatalogPicker(open);
 
   const formResetKey =
     mode === "edit" && editingGroup
@@ -65,6 +68,33 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
         }
       : undefined;
 
+  const createPlantsInGroup = async (
+    items: UxCreateBatchSubmitPayload["items"],
+    groupId: string,
+    diaryForGroup: string | null,
+  ) => {
+    let eventWarnings = 0;
+
+    for (const item of items) {
+      const result = await createPlantWithCreatedEvent(store, {
+        name: item.name.trim(),
+        groupId,
+        diaryId: diaryForGroup ?? undefined,
+        sessionScope: `batch-item:${item.draftId}`,
+      });
+
+      if (!result.eventRecorded) {
+        eventWarnings += 1;
+      }
+    }
+
+    if (eventWarnings > 0) {
+      message.warning(
+        `Группа сохранена, но у ${eventWarnings} растений не записано стартовое событие`,
+      );
+    }
+  };
+
   const handleSubmit = async (payload: UxCreateBatchSubmitPayload) => {
     const diaryForGroup = payload.diaryId?.trim() ? payload.diaryId.trim() : null;
 
@@ -76,13 +106,7 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
           diaryId: diaryForGroup ?? undefined,
         });
 
-        for (const item of payload.items) {
-          await store.createPlant({
-            name: item.name.trim(),
-            groupId: group.id,
-            diaryId: diaryForGroup ?? undefined,
-          });
-        }
+        await createPlantsInGroup(payload.items, group.id, diaryForGroup);
         message.success("Группа создана");
         void store.fetchPlantGroups();
         void store.fetchPlants();
@@ -111,19 +135,18 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
         }
       }
 
-      for (const item of payload.items) {
-        if (item.sourcePlantId) {
-          await store.updatePlant(item.sourcePlantId, {
-            name: item.name.trim(),
-            diaryId: diaryForGroup,
-          });
-        } else {
-          await store.createPlant({
-            name: item.name.trim(),
-            groupId: editingGroup.id,
-            diaryId: diaryForGroup ?? undefined,
-          });
-        }
+      const newItems = payload.items.filter(item => !item.sourcePlantId);
+      const existingItems = payload.items.filter(item => item.sourcePlantId);
+
+      for (const item of existingItems) {
+        await store.updatePlant(item.sourcePlantId!, {
+          name: item.name.trim(),
+          diaryId: diaryForGroup,
+        });
+      }
+
+      if (newItems.length > 0) {
+        await createPlantsInGroup(newItems, editingGroup.id, diaryForGroup);
       }
 
       message.success("Группа обновлена");
@@ -143,21 +166,23 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
     mode === "create"
       ? {
           modalSubtitleTable: "Укажите название группы и добавьте растения.",
-          modalSubtitleEditor: "Заполните поля растения и вернитесь к списку.",
+          modalSubtitleEditor:
+            "Заполните поля растения (как при одиночном создании) и вернитесь к списку.",
           tableStepFooterHint: "Проверьте растения и нажмите «Создать группу».",
           groupEditorFooterHint: "Сохраните растение и вернитесь к списку.",
           groupEditorBackButtonLabel: "К списку растений",
           submitButtonLabel: "Создать группу",
           groupsTableEmpty: {
             title: "Растений пока нет",
-            description: "Добавьте первое растение: продукт, горшок, период.",
+            description: "Добавьте первое растение: сорт, дату, горшок, период.",
             addButton: "Добавить",
             submitErrorWhenEmpty: "Добавьте хотя бы одно растение с названием.",
           },
         }
       : {
           modalSubtitleTable: "Измените название группы и состав растений.",
-          modalSubtitleEditor: "Измените поля растения и вернитесь к списку группы.",
+          modalSubtitleEditor:
+            "Заполните поля растения (как при одиночном создании) и вернитесь к списку группы.",
           tableStepFooterHint: "Проверьте растения и нажмите «Сохранить».",
           groupEditorFooterHint: "Сохраните растение и вернитесь к списку группы.",
           groupEditorBackButtonLabel: "Готово",
@@ -171,8 +196,7 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
         };
 
   const resolvedTitle =
-    title ??
-    (mode === "edit" ? "Редактирование группы" : "Новая группа");
+    title ?? (mode === "edit" ? "Редактирование группы" : "Новая группа");
 
   return (
     <UxCreateBatchModal
@@ -206,8 +230,21 @@ export const AddPlantsToGroupModal: React.FC<AddPlantsToGroupModalProps> = ({
         colActions: "Действия",
       }}
       diarySelect={diarySelect}
-      productsModal={productsModalConfig}
+      productsModal={{
+        ...productsModalConfig,
+        products: productsModalConfig.products.map(product => {
+          const catalogProduct = catalogProducts.find(p => p.id === product.id);
+          if (!catalogProduct) {
+            return product;
+          }
+          return {
+            ...product,
+            subtitle: formatPlantProductSelectionSubtitle(catalogProduct),
+          };
+        }),
+      }}
       productCardLabels={productCardLabels}
+      renderPlantEditor={args => <PlantCreatedBatchItemEditor {...args} />}
     />
   );
 };

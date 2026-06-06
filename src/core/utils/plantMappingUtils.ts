@@ -94,8 +94,10 @@ export const mapPlantModelToPreview = (plant: PlantModelType): IPlantPreview => 
     : undefined,
   current: (plant.current as Record<string, unknown> | undefined) ?? undefined,
   current_location: plant.location
-    ? { id: plant.location.id, name: plant.location.name, status: "active" }
+    ? { id: plant.location.id, name: plant.location.name ?? "", status: "active" }
     : undefined,
+  cultivationUnitId: plant.cultivationUnitId ?? undefined,
+  cultivationUnitNudgeDismissed: plant.cultivationUnitNudgeDismissed ?? false,
   createdAt: plant.createdAt ? String(plant.createdAt) : undefined,
 });
 

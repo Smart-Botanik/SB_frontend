@@ -3,5 +3,6 @@
   "extendedDiaryFields": false,
   "plantCalendar": true,
   "nestPlantEventsMvp": false,
-  "primitivesMstEnabled": false
+  "primitivesMstEnabled": false,
+  "adminExtraRules": false
 }

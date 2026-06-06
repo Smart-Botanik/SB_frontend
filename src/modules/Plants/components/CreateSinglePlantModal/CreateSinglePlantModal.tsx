@@ -1,19 +1,10 @@
 import { observer } from "mobx-react-lite";
 import React, { useEffect, useState } from "react";
 
-import {
-  buildNormalizedValuesJson,
-  createDefaultFieldInput,
-  type RegistryFieldInputValue,
-} from "@growing/contracts";
-import {
-  UxProductsModalPresentation,
-  UxSelectedProductCard,
-} from "@growing/ui";
-import { Alert, Button, Card, Flex, Form, Input, Modal, Select, Typography, message } from "antd";
+import { UxProductsModalPresentation } from "@growing/ui";
+import { Alert, Button, Flex, Form, Modal, Typography, message } from "antd";
 
 import {
-  PLANT_CREATED_ACTION_PATH,
   PLANT_CREATED_NAME_FIELD_ID,
   PLANT_CREATED_PRODUCT_FIELD_ID,
   PLANT_CREATED_PROFILE_KEY,
@@ -25,13 +16,16 @@ import {
 } from "@/modules/Modals/organisms/loaders";
 import { useDiaryPickerOptions, usePlantGroups, useRegistryProfileForm } from "@/core/hooks";
 import { useRootMstStore } from "@/core/store-mst/provider";
+import { PlantCreatedPlantFields } from "@/modules/Plants/components/PlantCreatedPlantFields";
 import {
-  PlantCreatedDatePeriodFields,
   PlantCreatedGroupCard,
   PlantCreatedPlacementFields,
-  PlantCreatedPotBedFields,
 } from "@/modules/Plants/components/PlantCreatedSetupFields";
 import { usePlantCatalogPicker } from "@/modules/Plants/hooks/usePlantCatalogPicker";
+import {
+  createPlantWithCreatedEvent,
+  mapPreviewErrorsToRegistryErrors,
+} from "@/modules/Plants/utils/plantCreatedSubmit";
 
 export type CreateSinglePlantModalProps = {
   open: boolean;
@@ -60,11 +54,19 @@ const emptyEntityForm = (): TEntityForm => ({
 });
 
 const PLANT_NAME_FIELD_ID = PLANT_CREATED_NAME_FIELD_ID;
-const COMPACT_FORM_ITEM_STYLE = { marginBottom: 8 };
-const FORM_CARD_STYLE = {
-  boxShadow: "0 4px 14px rgba(15, 23, 42, 0.08)",
-  borderColor: "#eef2f7",
-};
+
+function describePlantCreatedProfileError(error: string | null | undefined): string {
+  if (!error) {
+    return "Запустите seed registry в backend_nest и убедитесь, что backend на :3001 доступен. Форма работает в fallback-режиме.";
+  }
+  if (/Unauthorized|UNAUTHENTICATED|Сессия истекла/i.test(error)) {
+    return "Сессия истекла или токен недействителен — выйдите и войдите снова, затем откройте модалку. Форма в fallback-режиме.";
+  }
+  if (/not found/i.test(error)) {
+    return "Профиль не найден в БД — выполните npm run db:seed:registry:fieldspec в backend_nest. Форма в fallback-режиме.";
+  }
+  return `${error} Форма в fallback-режиме.`;
+}
 
 export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = observer(
   ({ open, onClose, onSuccess }) => {
@@ -75,28 +77,15 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
     const [pickerOpen, setPickerOpen] = useState(false);
     const { options: diaryOptions } = useDiaryPickerOptions();
     const { plantGroups } = usePlantGroups();
-    const {
-      productsModalConfig,
-      productCardLabels,
-      catalogProducts,
-      taxonomyCropKind,
-      setTaxonomyCropKind,
-      taxonomyVariantIds,
-      setTaxonomyVariantIds,
-      taxonomyCropOptions,
-      taxonomyVariantOptions,
-    } = usePlantCatalogPicker(open);
+    const { productsModalConfig, productCardLabels, catalogProducts } = usePlantCatalogPicker(open);
 
     const {
       profile,
-      formFields,
-      fieldInputs,
-      fieldErrors,
       setFieldValue,
-      buildPreviewPayload,
       applyValidationErrors,
       isLoading: isProfileLoading,
       isReady: isProfileReady,
+      profileError,
     } = useRegistryProfileForm({
       profileKey: PLANT_CREATED_PROFILE_KEY,
       enabled: open,
@@ -140,73 +129,24 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
 
       setLoading(true);
       try {
-        const created = await store.createPlant({
+        const result = await createPlantWithCreatedEvent(store, {
           name,
           diaryId: entityForm.diaryId.trim() || undefined,
           groupId: entityForm.groupId.trim() || undefined,
         });
 
-        let payload: Record<string, unknown> = { name };
-        let previewErrors: Array<{ message: string }> = [];
-
-        if (isProfileReady) {
-          const preview = await buildPreviewPayload();
-          previewErrors = preview.errors;
-          if (preview.errors.length > 0) {
-            applyValidationErrors(
-              preview.errors.flatMap(error =>
-                error.fieldId
-                  ? [
-                      {
-                        fieldId: error.fieldId,
-                        code: error.code as import("@growing/contracts").RegistryValuesBuildError["code"],
-                        message: error.message,
-                      },
-                    ]
-                  : [],
-              ),
-            );
-          }
-          if (preview.errors.length === 0) {
-            payload = preview.payload;
-          }
-        } else if (formFields.length > 0) {
-          const fallback = buildNormalizedValuesJson(
-            formFields.map(field => ({
-              field: {
-                fieldId: field.fieldId,
-                valueType: field.valueType,
-                unit: field.unit,
-                fieldPatternKey: field.fieldPatternKey,
-                formatJson: field.formatJson,
-                constraintsJson: field.constraintsJson,
-              },
-              pattern: field.pattern,
-              input: fieldInputs[field.fieldId] ?? createDefaultFieldInput(field),
-              required: field.required,
-            })),
+        if (result.previewErrors.length > 0) {
+          applyValidationErrors(mapPreviewErrorsToRegistryErrors(result.previewErrors));
+          message.warning(
+            `Проверьте поля формы: ${result.previewErrors[0]?.message ?? "ошибка валидации"}`,
           );
-          payload = Object.fromEntries(
-            Object.entries(fallback.valuesJson).filter(([, v]) => v != null && v !== ""),
-          );
+          return;
         }
 
-        if (previewErrors.length > 0) {
-          message.warning(
-            `Растение создано, но payload не прошёл preview: ${previewErrors[0]?.message ?? "ошибка"}`,
-          );
+        if (!result.eventRecorded) {
+          message.warning("Растение создано, но стартовое событие не записано");
         } else {
-          try {
-            await store.createNestPlantEvent({
-              plantId: created.id,
-              actionPath: PLANT_CREATED_ACTION_PATH,
-              payloadJson: JSON.stringify(payload),
-            });
-            message.success("Растение создано, стартовое событие записано");
-          } catch (eventError) {
-            console.error(eventError);
-            message.warning("Растение создано, но стартовое событие не записано");
-          }
+          message.success("Растение создано, стартовое событие записано");
         }
 
         await store.fetchPlants(undefined, undefined, true);
@@ -265,104 +205,32 @@ export const CreateSinglePlantModal: React.FC<CreateSinglePlantModalProps> = obs
               showIcon
               style={{ marginBottom: 12 }}
               message="Профиль plant.created.v1 недоступен"
-              description="Запустите seed registry в backend_nest. Форма работает в fallback-режиме."
+              description={describePlantCreatedProfileError(profileError)}
             />
           ) : null}
 
           <Form layout="vertical" size="small" style={{ marginTop: 6 }}>
-            <Card
-              size="small"
-              title="Параметры растения"
-              styles={{ body: { padding: 12 } }}
-              style={{ ...FORM_CARD_STYLE, marginBottom: 12 }}
-            >
-              <Form.Item label="Название" required style={COMPACT_FORM_ITEM_STYLE}>
-                <Input
-                  size="small"
-                  id="plant-name-input"
-                  name="name"
-                  value={plantName}
-                  placeholder="Название растения"
-                  disabled={loading}
-                  onChange={event => setPlantName(event.target.value)}
-                />
-              </Form.Item>
-
-              <Typography.Text strong style={{ display: "block", marginTop: 2, marginBottom: 4 }}>
-                {PLANT_VARIETY_PICKER_LABELS.sectionTitle}
-              </Typography.Text>
-              <Form.Item label="Культура" style={COMPACT_FORM_ITEM_STYLE}>
-                <Select
-                  allowClear
-                  size="small"
-                  placeholder="Сначала культура"
-                  value={taxonomyCropKind ?? undefined}
-                  options={taxonomyCropOptions}
-                  onChange={value => {
-                    setTaxonomyCropKind(value ?? null);
-                    setTaxonomyVariantIds([]);
-                  }}
-                />
-              </Form.Item>
-              <Form.Item label="Подвид / тип" style={COMPACT_FORM_ITEM_STYLE}>
-                <Select
-                  mode="multiple"
-                  allowClear
-                  size="small"
-                  disabled={!taxonomyCropKind}
-                  placeholder="Затем подтег"
-                  value={taxonomyVariantIds}
-                  options={taxonomyVariantOptions}
-                  onChange={setTaxonomyVariantIds}
-                />
-              </Form.Item>
-              <Form.Item style={COMPACT_FORM_ITEM_STYLE}>
-                <UxSelectedProductCard
-                  labels={productCardLabels}
-                  name={entityForm.productLabel}
-                  subtitle={entityForm.productSubtitle || undefined}
-                  contentLabels={
-                    entityForm.productContentLabels.length > 0
-                      ? entityForm.productContentLabels
-                      : undefined
-                  }
-                  avatarUrl={entityForm.productAvatarUrl || undefined}
-                  disabled={loading}
-                  size="compact"
-                  onChoose={() => setPickerOpen(true)}
-                  onClear={() =>
-                    patchEntity({
-                      productId: "",
-                      productLabel: "",
-                      productAvatarUrl: "",
-                      productSubtitle: "",
-                      productContentLabels: [],
-                    })
-                  }
-                />
-              </Form.Item>
-
-            </Card>
-
-            <PlantCreatedGroupCard title="Дата посадки">
-              <PlantCreatedDatePeriodFields
-                formFields={formFields}
-                fieldInputs={fieldInputs}
-                fieldErrors={fieldErrors}
-                disabled={loading || isProfileLoading}
-                onChange={(fieldId, next) => setFieldValue(fieldId, next)}
-              />
-            </PlantCreatedGroupCard>
-
-            <PlantCreatedGroupCard title="Горшок и грядка">
-              <PlantCreatedPotBedFields
-                formFields={formFields}
-                fieldInputs={fieldInputs}
-                fieldErrors={fieldErrors}
-                disabled={loading || isProfileLoading}
-                onChange={(fieldId, next) => setFieldValue(fieldId, next)}
-              />
-            </PlantCreatedGroupCard>
+            <PlantCreatedPlantFields
+              enabled={open}
+              disabled={loading}
+              plantName={plantName}
+              onPlantNameChange={setPlantName}
+              productLabel={entityForm.productLabel}
+              productAvatarUrl={entityForm.productAvatarUrl}
+              productSubtitle={entityForm.productSubtitle}
+              productContentLabels={entityForm.productContentLabels}
+              productCardLabels={productCardLabels}
+              onChooseProduct={() => setPickerOpen(true)}
+              onClearProduct={() =>
+                patchEntity({
+                  productId: "",
+                  productLabel: "",
+                  productAvatarUrl: "",
+                  productSubtitle: "",
+                  productContentLabels: [],
+                })
+              }
+            />
 
             <PlantCreatedGroupCard title="Дневник или группа">
               <PlantCreatedPlacementFields

@@ -99,6 +99,7 @@ export const AuthStore = types
           const user: ILoggedUser = yield authTransport.get<ILoggedUser>("/auth/me");
           applyUser(user);
         } catch {
+          authTransport.setTokens(null);
           applyUser(null);
         } finally {
           self.isHydrating = false;
@@ -108,11 +109,8 @@ export const AuthStore = types
       ensureSession: flow(function* ensureSession() {
         const tokens = authTransport.getToken();
         if (!tokens.accessToken) {
+          authTransport.setTokens(null);
           applyUser(null);
-          return;
-        }
-
-        if (self.userData) {
           return;
         }
 
@@ -121,6 +119,7 @@ export const AuthStore = types
           const user: ILoggedUser = yield authTransport.get<ILoggedUser>("/auth/me");
           applyUser(user);
         } catch {
+          authTransport.setTokens(null);
           applyUser(null);
         } finally {
           self.isHydrating = false;

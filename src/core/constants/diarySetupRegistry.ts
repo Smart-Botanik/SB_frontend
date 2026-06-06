@@ -4,7 +4,9 @@ export {
   DIARY_SETUP_CONFIG_PROFILE_KEY,
 } from "@growing/contracts";
 
+/** Метод полива — только у Location; поле скрыто в UI настройки дневника. */
+export const DIARY_SETUP_WATERING_FIELD_ID = "diary.setup.watering_type";
+
 export const DIARY_CURRENT_FIELD_LABELS: Record<string, string> = {
-  watering_type: "Тип полива",
   room_type: "Тип помещения",
 };

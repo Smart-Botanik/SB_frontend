@@ -8,6 +8,7 @@ import { Alert, Button, Form as AntdForm, message } from "antd";
 import {
   DIARY_SETUP_CONFIG_ACTION_PATH,
   DIARY_SETUP_CONFIG_PROFILE_KEY,
+  DIARY_SETUP_WATERING_FIELD_ID,
 } from "@/core/constants/diarySetupRegistry";
 import { useCreateDiaryEvent, useRegistryProfileForm } from "@/core/hooks";
 
@@ -37,6 +38,11 @@ export const DiarySetupConfigForm: React.FC<DiarySetupConfigFormProps> = observe
     enabled: Boolean(diaryId),
   });
 
+  const setupFields = useMemo(
+    () => formFields.filter(field => field.fieldId !== DIARY_SETUP_WATERING_FIELD_ID),
+    [formFields],
+  );
+
   const profileHint = useMemo(() => {
     if (isProfileLoading) {
       return "Загрузка профиля полей…";
@@ -60,10 +66,15 @@ export const DiarySetupConfigForm: React.FC<DiarySetupConfigFormProps> = observe
         return;
       }
 
+      const payload = { ...preview.payload };
+      if (payload.diary && typeof payload.diary === "object") {
+        delete (payload.diary as Record<string, unknown>).wateringType;
+      }
+
       await createDiaryEvent({
         diaryId,
         actionPath: DIARY_SETUP_CONFIG_ACTION_PATH,
-        payloadJson: JSON.stringify(preview.payload),
+        payloadJson: JSON.stringify(payload),
       });
       message.success("Настройки дневника сохранены");
       onSuccess?.();
@@ -86,7 +97,7 @@ export const DiarySetupConfigForm: React.FC<DiarySetupConfigFormProps> = observe
 
       {isProfileReady ? (
         <UxRegistryProfileValuesForm
-          fields={formFields}
+          fields={setupFields}
           values={fieldInputs}
           fieldErrors={fieldErrors}
           disabled={isCreating}

@@ -18,11 +18,12 @@ export const mapDiaryToFormValues = ({
 });
 
 export const nestLocationToILocation = (
-  loc: Pick<Location, "id" | "name" | "status">
+  loc: Pick<Location, "id" | "name" | "status"> & { wateringType?: Location["wateringType"] | null },
 ): ILocation => ({
   id: loc.id,
   name: loc.name,
   status: loc.status === "archived" ? ELocationStatus.archived : ELocationStatus.active,
+  ...(loc.wateringType != null && { wateringType: loc.wateringType as ILocation["wateringType"] }),
 });
 
 /** Дневник из Nest GraphQL (`@growing/contracts` / `Diary`) → доменная модель UI. */
@@ -32,7 +33,9 @@ export const mapNestDiaryToIDiary = (diary: {
   body: string;
   current?: Record<string, unknown> | null;
   createdAt: string;
-  locations?: Array<Pick<Location, "id" | "name" | "status">> | null;
+  locations?: Array<
+    Pick<Location, "id" | "name" | "status"> & { wateringType?: Location["wateringType"] | null }
+  > | null;
 }): IDiary => ({
   id: diary.id,
   title: diary.title ?? "",
@@ -50,7 +53,9 @@ export const mapNestDiaryToPreview = (diary: {
   current?: Record<string, unknown> | null;
   createdAt: string;
   plants?: { id: string }[] | null;
-  locations?: Array<Pick<Location, "id" | "name" | "status">> | null;
+  locations?: Array<
+    Pick<Location, "id" | "name" | "status"> & { wateringType?: Location["wateringType"] | null }
+  > | null;
 }): IDiaryPreview => ({
   ...mapNestDiaryToIDiary(diary),
   plantCount: diary.plants?.length ?? 0,
@@ -67,7 +72,8 @@ export const mapDiaryModelToIDiary = (diary: DiaryModelType): IDiary =>
     locations:
       diary.locations?.map(loc => ({
         id: loc.id,
-        name: loc.name,
+        name: loc.name ?? "",
         status: loc.status as Location["status"],
+        ...(loc.wateringType != null && { wateringType: loc.wateringType }),
       })) ?? null,
   });

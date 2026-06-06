@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import React from "react";
+import React, { useState } from "react";
 
 import { NavLink } from "react-router-dom";
 
@@ -11,9 +11,10 @@ import dayjs from "dayjs";
 import styles from "./DiariesPage.module.scss";
 
 import posterDefaultUrl from "@/assets/diary_default.png";
-import { useAppRouter } from "@/core/hooks";
+import { formatWateringTypeLabel } from "@/core/constants/wateringTypeLabels";
 import { useDiaries } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
+import { CreateDiaryModal } from "@/modules/Diary/components/organisms/CreateDiaryModal";
 
 const { Text, Paragraph } = Typography;
 
@@ -30,17 +31,21 @@ function diaryCurrentTags(current: Record<string, unknown> | null | undefined) {
   if (!current) return [];
 
   const labels: Record<string, string> = {
-    watering_type: "Полив",
     room_type: "Помещение",
   };
 
   return Object.entries(current)
-    .filter(([key]) => key !== "provenance")
+    .filter(([key]) => key !== "provenance" && key !== "watering_type")
     .slice(0, 3)
     .map(([key, value]) => ({
       key,
       label: `${labels[key] ?? key}: ${String(value)}`,
     }));
+}
+
+function formatLocationTagLabel(name: string, wateringType?: string | null): string {
+  const wateringLabel = formatWateringTypeLabel(wateringType);
+  return wateringLabel ? `${name} · ${wateringLabel}` : name;
 }
 
 const DiariesLoading: React.FC = () => {
@@ -64,7 +69,7 @@ const DiariesLoading: React.FC = () => {
 
 export const DiariesPage = observer(() => {
   const { diaries, isLoading, pagination, setPage } = useDiaries();
-  const { goToCreateDiaryPage } = useAppRouter();
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   return (
     <div className={styles.pageRoot}>
@@ -74,11 +79,12 @@ export const DiariesPage = observer(() => {
           variant="solid"
           id="add-diary-btn"
           icon={<FileAddFilled />}
-          onClick={goToCreateDiaryPage}
+          onClick={() => setCreateModalOpen(true)}
         >
           Добавить дневник
         </Button>
       </div>
+      <CreateDiaryModal open={createModalOpen} onClose={() => setCreateModalOpen(false)} />
       {isLoading && <DiariesLoading />}
       <div className={styles.listSection}>
         {!isLoading && (
@@ -134,7 +140,7 @@ export const DiariesPage = observer(() => {
                               <Flex wrap="wrap" gap={6}>
                                 {(diary.locations ?? []).map(loc => (
                                   <Tag key={loc.id} className={styles.locTag}>
-                                    {loc.name}
+                                    {formatLocationTagLabel(loc.name, loc.wateringType)}
                                   </Tag>
                                 ))}
                               </Flex>

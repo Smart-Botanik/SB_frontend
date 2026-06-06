@@ -4,8 +4,12 @@ import { DiaryForm } from "../DiaryForm";
 
 import { useCreateDiary } from "@/core/hooks";
 
-export const CreateDiaryForm: React.FC = () => {
-  const { isCreating, isCreatingFailed, createDiary } = useCreateDiary();
+export type CreateDiaryFormProps = {
+  onSuccess?: (diaryId: string) => void;
+};
+
+export const CreateDiaryForm: React.FC<CreateDiaryFormProps> = ({ onSuccess }) => {
+  const { isCreating, isCreatingFailed, createDiary } = useCreateDiary({ onSuccess });
 
   return <DiaryForm isFailed={isCreatingFailed} isLoading={isCreating} onSubmit={createDiary} />;
 };

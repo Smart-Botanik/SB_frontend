@@ -230,6 +230,56 @@ export const useAppRouter = () => {
 
 
 
+  const goToCultivationUnitsPage = useCallback(() => {
+
+    navigate(routes.cultivationUnits());
+
+  }, [navigate]);
+
+
+
+  const goToCultivationUnitPage = useCallback(
+
+    (cultivationUnitId: string) => {
+
+      navigate(routes.cultivationUnit(cultivationUnitId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
+  const goToCreateCultivationUnitPage = useCallback(
+
+    (primaryLocationId?: string) => {
+
+      navigate(routes.cultivationUnitCreate(primaryLocationId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
+  const goToEditCultivationUnitPage = useCallback(
+
+    (cultivationUnitId: string) => {
+
+      navigate(routes.cultivationUnitEdit(cultivationUnitId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
   const goToPlantsPage = useCallback(() => {
 
     navigate(routes.plants());
@@ -288,6 +338,14 @@ export const useAppRouter = () => {
 
       goToEditLocationPage,
 
+      goToCultivationUnitsPage,
+
+      goToCultivationUnitPage,
+
+      goToCreateCultivationUnitPage,
+
+      goToEditCultivationUnitPage,
+
       goToPlantsPage,
 
       goToPlantBatchesPage,
@@ -337,6 +395,14 @@ export const useAppRouter = () => {
     goToCreateLocationPage,
 
     goToEditLocationPage,
+
+    goToCultivationUnitsPage,
+
+    goToCultivationUnitPage,
+
+    goToCreateCultivationUnitPage,
+
+    goToEditCultivationUnitPage,
 
     goToPlantsPage,
 

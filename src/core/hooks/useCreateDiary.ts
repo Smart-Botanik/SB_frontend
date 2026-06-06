@@ -6,11 +6,16 @@ import type { ICreateDiaryForm } from "@/interfaces";
 
 import { useRootMstStore } from "@/core/store-mst/provider";
 
-export const useCreateDiary = () => {
+export type UseCreateDiaryOptions = {
+  onSuccess?: (diaryId: string) => void;
+};
+
+export const useCreateDiary = (options?: UseCreateDiaryOptions) => {
   const store = useRootMstStore();
   const [isCreating, setIsCreating] = useState(false);
   const [isCreatingFailed, setIsCreatingFailed] = useState(false);
   const { goToDiaryPage } = useAppRouter();
+  const onSuccess = options?.onSuccess;
 
   const handleCreateDiary = useCallback(
     async (diaryForm: ICreateDiaryForm) => {
@@ -31,7 +36,11 @@ export const useCreateDiary = () => {
         await store.fetchDiariesPage(1, true);
         await store.fetchDiariesForPicker(true);
 
-        goToDiaryPage(diaryData.id);
+        if (onSuccess) {
+          onSuccess(diaryData.id);
+        } else {
+          goToDiaryPage(diaryData.id);
+        }
       } catch (error) {
         console.error("Failed to create diary or plants:", error);
         setIsCreatingFailed(true);
@@ -39,7 +48,7 @@ export const useCreateDiary = () => {
         setIsCreating(false);
       }
     },
-    [store, goToDiaryPage],
+    [store, goToDiaryPage, onSuccess],
   );
 
   return {

@@ -30,8 +30,9 @@ function mapDiaryModelToPreview(diary: DiaryModelType): IDiaryPreview {
     locations:
       diary.locations?.map(loc => ({
         id: loc.id,
-        name: loc.name,
+        name: loc.name ?? "",
         status: loc.status as Location["status"],
+        ...(loc.wateringType != null && { wateringType: loc.wateringType }),
       })) ?? null,
   });
 }

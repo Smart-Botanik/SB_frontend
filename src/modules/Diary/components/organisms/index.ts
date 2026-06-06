@@ -7,6 +7,7 @@ export * from "./AddVentilationBar";
 export * from "./LocationCard";
 export * from "./StagingArea";
 export * from "./CreateDiaryForm";
+export * from "./CreateDiaryModal";
 export * from "./DiaryCommonInfo";
 export * from "./DeleteDiaryModal";
 export * from "./EditDiaryForm";

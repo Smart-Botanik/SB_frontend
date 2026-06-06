@@ -80,6 +80,18 @@ export interface INestLocationDetailGql extends INestLocationGql {
   specBlocks?: INestSpecBlockGql[] | null;
   plants?: { id: string; name: string }[] | null;
   diaries?: { id: string; title?: string | null }[] | null;
+  cultivationUnitPlacements?: Array<{
+    id: string;
+    role: string;
+    cultivationUnit?: {
+      id: string;
+      name: string;
+      type?: string | null;
+      subType?: string | null;
+      capacity?: number | null;
+      occupiedSlots?: number | null;
+    } | null;
+  }> | null;
 }
 
 function asLampArray(v: unknown): IEquipmentLamp[] | undefined {
@@ -231,6 +243,7 @@ export function mapLocationModelToILocation(model: LocationModelType): ILocation
 }
 
 export function mapLocationModelToILocationDetail(model: LocationModelType): ILocationDetail {
+  const rawPlacements = (model as { cultivationUnitPlacements?: unknown }).cultivationUnitPlacements;
   return mapNestGqlLocationDetailToILocationDetail({
     id: model.id,
     name: model.name ?? "",
@@ -244,6 +257,9 @@ export function mapLocationModelToILocationDetail(model: LocationModelType): ILo
     specBlocks: model.specBlocks?.map(mapLocationSpecBlockModelToNest) ?? null,
     plants: model.plants?.map(p => ({ id: p.id, name: p.name ?? "" })) ?? null,
     diaries: model.diaries?.map(d => ({ id: d.id, title: d.title })) ?? null,
+    cultivationUnitPlacements: Array.isArray(rawPlacements)
+      ? (rawPlacements as INestLocationDetailGql["cultivationUnitPlacements"])
+      : null,
   });
 }
 
@@ -320,26 +336,14 @@ export function mapFormSpecsToNestSpecBlocks(
 export function mapLocationFormToMstCreateInput(values: {
   name: string;
   status: ELocationStatus;
-  locationType?: ELocationType;
-  environment?: ELocationSubType;
   wateringType?: EWateringType;
   description?: string;
-  capacity?: number;
-  occupiedSlots?: number;
-  specs?: TLocationSpecsBlock[];
 }): MstCreateLocationInput {
-  const specBlocks = mapFormSpecsToNestSpecBlocks(values.specs);
-
   return {
     name: values.name,
     status: values.status,
-    type: values.locationType ?? undefined,
-    subType: values.environment ?? undefined,
     wateringType: values.wateringType ?? undefined,
     description: values.description?.trim() ? values.description.trim() : undefined,
-    capacity: values.capacity ?? undefined,
-    occupiedSlots: values.occupiedSlots ?? undefined,
-    specBlocks: specBlocks.length ? specBlocks : undefined,
   };
 }
 
@@ -347,23 +351,13 @@ export function mapLocationFormToMstCreateInput(values: {
 export function mapLocationFormToMstUpdateInput(values: {
   name: string;
   status: ELocationStatus;
-  locationType?: ELocationType;
-  environment?: ELocationSubType;
   wateringType?: EWateringType;
   description?: string;
-  capacity?: number;
-  occupiedSlots?: number;
-  specs?: TLocationSpecsBlock[];
 }): MstUpdateLocationInput {
   return {
     name: values.name,
     status: values.status,
-    type: values.locationType ?? null,
-    subType: values.environment ?? null,
     wateringType: values.wateringType ?? null,
     description: values.description?.trim() ? values.description.trim() : null,
-    capacity: values.capacity ?? null,
-    occupiedSlots: values.occupiedSlots ?? null,
-    specBlocks: mapFormSpecsToNestSpecBlocks(values.specs),
   };
 }

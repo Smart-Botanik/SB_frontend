@@ -23,6 +23,11 @@ export const routePatterns = {
   locationCreate: "/locations/create",
   locationEdit: "/locations/:locationId/edit",
 
+  cultivationUnits: "/cultivation-units",
+  cultivationUnit: "/cultivation-units/:cultivationUnitId",
+  cultivationUnitCreate: "/cultivation-units/create",
+  cultivationUnitEdit: "/cultivation-units/:cultivationUnitId/edit",
+
   diary: "/diary/:diaryId",
   diaryEdit: "/diary/:diaryId/edit",
 
@@ -58,6 +63,16 @@ export const routes = {
   location: (locationId: string) => generatePath(routePatterns.location, { locationId }),
   locationCreate: () => routePatterns.locationCreate,
   locationEdit: (locationId: string) => generatePath(routePatterns.locationEdit, { locationId }),
+
+  cultivationUnits: () => routePatterns.cultivationUnits,
+  cultivationUnit: (cultivationUnitId: string) =>
+    generatePath(routePatterns.cultivationUnit, { cultivationUnitId }),
+  cultivationUnitCreate: (primaryLocationId?: string) =>
+    primaryLocationId
+      ? `${routePatterns.cultivationUnitCreate}?primaryLocationId=${encodeURIComponent(primaryLocationId)}`
+      : routePatterns.cultivationUnitCreate,
+  cultivationUnitEdit: (cultivationUnitId: string) =>
+    generatePath(routePatterns.cultivationUnitEdit, { cultivationUnitId }),
 
   diary: (diaryId: string) => generatePath(routePatterns.diary, { diaryId }),
   diaryEdit: (diaryId: string) => generatePath(routePatterns.diaryEdit, { diaryId }),

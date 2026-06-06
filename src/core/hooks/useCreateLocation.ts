@@ -9,7 +9,13 @@ import type { ILocationFormValues } from "@/modules/Locations/components/Locatio
 import { useRootMstStore } from "@/core/store-mst/provider";
 import { mapLocationFormToMstCreateInput } from "@/core/utils/locationMappingUtils";
 
-export const useCreateLocation = () => {
+export type UseCreateLocationOptions = {
+  /** Redirect to `/locations/:id` after successful create (default: true). */
+  navigateToDetail?: boolean;
+};
+
+export const useCreateLocation = (options: UseCreateLocationOptions = {}) => {
+  const { navigateToDetail = true } = options;
   const store = useRootMstStore();
   const [isCreating, setIsCreating] = useState(false);
   const [isCreatingFailed, setIsCreatingFailed] = useState(false);
@@ -18,7 +24,7 @@ export const useCreateLocation = () => {
   const createLocation = useCallback(
     async (values: ILocationFormValues) => {
       if (!values.name?.trim()) {
-        return;
+        return null;
       }
 
       setIsCreating(true);
@@ -27,7 +33,10 @@ export const useCreateLocation = () => {
       try {
         const created = await store.createLocation(mapLocationFormToMstCreateInput(values));
         message.success("Локация создана");
-        goToLocationPage(created.id);
+        if (navigateToDetail) {
+          goToLocationPage(created.id);
+        }
+        return created;
       } catch (error) {
         console.error("Failed to create location:", error);
         setIsCreatingFailed(true);
@@ -37,7 +46,7 @@ export const useCreateLocation = () => {
         setIsCreating(false);
       }
     },
-    [goToLocationPage, store],
+    [goToLocationPage, navigateToDetail, store],
   );
 
   return {

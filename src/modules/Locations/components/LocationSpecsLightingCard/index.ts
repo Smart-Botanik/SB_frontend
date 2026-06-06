@@ -1,0 +1,1 @@
+export { LocationSpecsLightingCard } from "./LocationSpecsLightingCard";

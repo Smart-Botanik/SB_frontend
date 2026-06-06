@@ -6,72 +6,28 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { EditOutlined, LeftOutlined } from "@ant-design/icons";
 import { Button, Card, Flex, Tag, Typography } from "antd";
 
-import type {
-  ELocationStatus,
-  ELocationType,
-  ELampType,
-  IEquipmentLamp,
-  ILocationSpecsLighting,
-} from "@/interfaces";
+import type { ELocationStatus } from "@/interfaces";
 
+import {
+  LOCATION_STATUS_LABELS,
+  LOCATION_TYPE_LABELS,
+} from "@/core/constants/locationDisplayLabels";
 import { useLocation } from "@/core/hooks";
 import { routes } from "@/core/routing/routes";
-import { findDynamicZoneBlock } from "@/core/utils";
-
-const TYPE_LABELS: Record<ELocationType, string> = {
-  indoor: "В помещении",
-  outdoor: "На улице",
-  greenhouse: "Теплица",
-};
-
-const STATUS_LABELS: Record<ELocationStatus, string> = {
-  active: "Активна",
-  archived: "В архиве",
-};
-
-const LAMP_TYPE_LABELS: Record<ELampType, string> = {
-  LED: "LED",
-  HPS: "HPS",
-  MH: "MH",
-  CFL: "CFL",
-  Mixed: "Mixed",
-};
-
-const calcTotalWattage = (lamps: IEquipmentLamp[] | undefined): number => {
-  if (!lamps?.length) return 0;
-  return lamps.reduce((sum, l) => {
-    const w = l.wattage != null ? Number(l.wattage) : 0;
-    const c = l.count != null ? Number(l.count) : 1;
-    return sum + w * c;
-  }, 0);
-};
-
-const calcTotalFootprintArea = (lamps: IEquipmentLamp[] | undefined): number => {
-  if (!lamps?.length) return 0;
-  return lamps.reduce((sum, l) => {
-    const width = l.width != null ? Number(l.width) : 0;
-    const length = l.length != null ? Number(l.length) : 0;
-    const c = l.count != null ? Number(l.count) : 1;
-    return sum + width * length * c;
-  }, 0);
-};
-
-const groupLampsByType = (
-  lamps: IEquipmentLamp[] | undefined
-): Record<string, IEquipmentLamp[]> => {
-  const base = lamps ?? [];
-  return base.reduce<Record<string, IEquipmentLamp[]>>((acc, l) => {
-    const key = l.type ? (LAMP_TYPE_LABELS[l.type as ELampType] ?? String(l.type)) : "Без типа";
-    acc[key] = acc[key] ?? [];
-    acc[key].push(l);
-    return acc;
-  }, {});
-};
+import { mapLocationDetailPlacementsToSummaries } from "@/core/utils/cultivationUnitMappingUtils";
+import { useRootMstStore } from "@/core/store-mst/provider";
 
 export const LocationPage = observer(() => {
   const { locationId } = useParams();
   const navigate = useNavigate();
+  const store = useRootMstStore();
   const { data: location, isLoading } = useLocation(locationId);
+
+  const linkedUnits = locationId
+    ? mapLocationDetailPlacementsToSummaries(
+        store.locations.get(locationId)?.cultivationUnitPlacements as never,
+      )
+    : [];
 
   if (isLoading) {
     return (
@@ -96,19 +52,7 @@ export const LocationPage = observer(() => {
     );
   }
 
-  const lightingBlock = findDynamicZoneBlock<ILocationSpecsLighting>(
-    location.specs,
-    "ComponentLocationSpecsLighting"
-  );
-
-  const vegetationTotal = calcTotalWattage(lightingBlock?.vegetation_lamps);
-  const bloomTotal = calcTotalWattage(lightingBlock?.bloom_lamps);
-
-  const vegetationArea = calcTotalFootprintArea(lightingBlock?.vegetation_lamps);
-  const bloomArea = calcTotalFootprintArea(lightingBlock?.bloom_lamps);
-
-  const vegetationGrouped = groupLampsByType(lightingBlock?.vegetation_lamps);
-  const bloomGrouped = groupLampsByType(lightingBlock?.bloom_lamps);
+  const status = location.status as ELocationStatus;
 
   return (
     <div style={{ padding: 24 }}>
@@ -133,12 +77,9 @@ export const LocationPage = observer(() => {
               {location.name}
             </Typography.Title>
 
-            <Flex gap={8} wrap>
-              {location.type ? <Tag>{TYPE_LABELS[location.type] ?? location.type}</Tag> : null}
-              <Tag color={location.status === "active" ? "green" : "default"}>
-                {STATUS_LABELS[location.status] ?? location.status}
-              </Tag>
-            </Flex>
+            <Tag color={status === "active" ? "green" : "default"}>
+              {LOCATION_STATUS_LABELS[status] ?? status}
+            </Tag>
 
             {location.description ? (
               <Typography.Paragraph style={{ marginBottom: 0 }}>
@@ -148,18 +89,46 @@ export const LocationPage = observer(() => {
               <Typography.Text type="secondary">Без описания</Typography.Text>
             )}
 
-            <Flex vertical gap={4} style={{ marginTop: 8 }}>
-              {location.wateringType ? (
-                <Typography.Text type="secondary">Полив: {location.wateringType}</Typography.Text>
-              ) : null}
-              {location.capacity != null ? (
-                <Typography.Text type="secondary">
-                  Вместимость: {location.capacity}
-                  {location.occupied_slots != null ? ` (занято: ${location.occupied_slots})` : ""}
-                </Typography.Text>
-              ) : null}
-            </Flex>
+            {location.wateringType ? (
+              <Typography.Text type="secondary">Полив: {location.wateringType}</Typography.Text>
+            ) : null}
           </Flex>
+        </Card>
+
+        <Card
+          title="Окружения"
+          extra={
+            <Button
+              size="small"
+              type="link"
+              onClick={() => navigate(routes.cultivationUnitCreate(location.id))}
+            >
+              Добавить
+            </Button>
+          }
+        >
+          {linkedUnits.length ? (
+            <Flex vertical gap={8}>
+              {linkedUnits.map(unit => (
+                <Flex key={unit.id} vertical gap={2}>
+                  <Button
+                    type="link"
+                    style={{ padding: 0, height: "auto" }}
+                    onClick={() => navigate(routes.cultivationUnit(unit.id))}
+                  >
+                    {unit.name}
+                  </Button>
+                  {unit.type ? (
+                    <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                      {LOCATION_TYPE_LABELS[unit.type] ?? unit.type}
+                    </Typography.Text>
+                  ) : null}
+                </Flex>
+              ))}
+            </Flex>
+          ) : (
+            <Typography.Text type="secondary">Нет привязанных окружений</Typography.Text>
+          )}
         </Card>
 
         {location.plantsInLocation?.length ? (
@@ -180,60 +149,6 @@ export const LocationPage = observer(() => {
                   <Link to={routes.diary(d.id)}>{d.title?.trim() || "Без названия"}</Link>
                 </Typography.Text>
               ))}
-            </Flex>
-          </Card>
-        ) : null}
-
-        {lightingBlock ? (
-          <Card title="Спецификации" style={{ width: "100%" }}>
-            <Flex vertical gap={12}>
-              <Typography.Text strong>Освещение</Typography.Text>
-
-              <Flex vertical gap={6}>
-                <Typography.Text>Вега: {vegetationTotal} Вт</Typography.Text>
-                <Typography.Text type="secondary">
-                  Площадь ламп: {vegetationArea} мм²
-                </Typography.Text>
-                {(lightingBlock.vegetation_lamps ?? []).length ? (
-                  <Flex vertical gap={4}>
-                    {Object.entries(vegetationGrouped).map(([type, lamps]) => (
-                      <Flex key={`veg_group_${type}`} vertical gap={4}>
-                        <Typography.Text strong>{type}</Typography.Text>
-                        {lamps.map((l, idx) => (
-                          <Typography.Text key={`veg_${type}_${idx}`} type="secondary">
-                            {l.product?.name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт x{" "}
-                            {Number(l.count ?? 1)}
-                          </Typography.Text>
-                        ))}
-                      </Flex>
-                    ))}
-                  </Flex>
-                ) : (
-                  <Typography.Text type="secondary">Ламп не указано</Typography.Text>
-                )}
-              </Flex>
-
-              <Flex vertical gap={6}>
-                <Typography.Text>Цвет: {bloomTotal} Вт</Typography.Text>
-                <Typography.Text type="secondary">Площадь ламп: {bloomArea} мм²</Typography.Text>
-                {(lightingBlock.bloom_lamps ?? []).length ? (
-                  <Flex vertical gap={4}>
-                    {Object.entries(bloomGrouped).map(([type, lamps]) => (
-                      <Flex key={`bloom_group_${type}`} vertical gap={4}>
-                        <Typography.Text strong>{type}</Typography.Text>
-                        {lamps.map((l, idx) => (
-                          <Typography.Text key={`bloom_${type}_${idx}`} type="secondary">
-                            {l.product?.name ?? "Лампа"} — {Number(l.wattage ?? 0)} Вт x{" "}
-                            {Number(l.count ?? 1)}
-                          </Typography.Text>
-                        ))}
-                      </Flex>
-                    ))}
-                  </Flex>
-                ) : (
-                  <Typography.Text type="secondary">Ламп не указано</Typography.Text>
-                )}
-              </Flex>
             </Flex>
           </Card>
         ) : null}

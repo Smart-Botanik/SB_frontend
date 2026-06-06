@@ -134,7 +134,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
 
             <Row gutter={8}>
               <Col span={8}>
-                <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
+                <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
                   <InputNumber
                     value={enclosureBlock.width}
                     disabled={isLoading}
@@ -150,7 +150,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                 </AntdForm.Item>
               </Col>
               <Col span={8}>
-                <AntdForm.Item label="Высота" style={{ marginBottom: 0 }}>
+                <AntdForm.Item label="Высота, см" style={{ marginBottom: 0 }}>
                   <InputNumber
                     value={enclosureBlock.height}
                     disabled={isLoading}
@@ -166,7 +166,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                 </AntdForm.Item>
               </Col>
               <Col span={8}>
-                <AntdForm.Item label="Глубина" style={{ marginBottom: 0 }}>
+                <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
                   <InputNumber
                     value={enclosureBlock.depth}
                     disabled={isLoading}
@@ -213,7 +213,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
             {showSpaceDimensions || hasSpaceDimensions ? (
               <Row gutter={8}>
                 <Col span={8}>
-                  <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
+                  <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
                     <InputNumber
                       value={spaceBlock.width}
                       disabled={isLoading}
@@ -229,7 +229,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                   </AntdForm.Item>
                 </Col>
                 <Col span={8}>
-                  <AntdForm.Item label="Высота" style={{ marginBottom: 0 }}>
+                  <AntdForm.Item label="Высота, см" style={{ marginBottom: 0 }}>
                     <InputNumber
                       value={spaceBlock.height}
                       disabled={isLoading}
@@ -245,7 +245,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                   </AntdForm.Item>
                 </Col>
                 <Col span={8}>
-                  <AntdForm.Item label="Глубина" style={{ marginBottom: 0 }}>
+                  <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
                     <InputNumber
                       value={spaceBlock.depth}
                       disabled={isLoading}
@@ -272,14 +272,27 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
     );
   }
 
-  if (subType === "outdoor_bed" || subType === "outdoor_soil") {
+  if (
+    subType === "outdoor_bed" ||
+    subType === "outdoor_soil" ||
+    subType === "outdoor_pot" ||
+    subType === "greenhouse_classic" ||
+    subType === "greenhouse_tunnel"
+  ) {
+    const areaTitleBySubType: Partial<Record<ELocationSubType, string>> = {
+      outdoor_pot: "Площадь размещения",
+      greenhouse_classic: "Площадь теплицы",
+      greenhouse_tunnel: "Площадь туннеля",
+    };
+    const areaTitle = (subType && areaTitleBySubType[subType]) ?? "Площадь";
+
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
           <Typography.Text strong>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
               <BorderOuterOutlined />
-              Площадь
+              {areaTitle}
             </span>
           </Typography.Text>
           <Button danger type="link" disabled={isLoading} onClick={() => setAreaBlock(null)}>
@@ -295,7 +308,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
           <>
             <Row gutter={8}>
               <Col span={12}>
-                <AntdForm.Item label="Ширина" style={{ marginBottom: 0 }}>
+                <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
                   <InputNumber
                     value={areaBlock.width}
                     disabled={isLoading}
@@ -311,7 +324,7 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                 </AntdForm.Item>
               </Col>
               <Col span={12}>
-                <AntdForm.Item label="Глубина" style={{ marginBottom: 0 }}>
+                <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
                   <InputNumber
                     value={areaBlock.depth}
                     disabled={isLoading}

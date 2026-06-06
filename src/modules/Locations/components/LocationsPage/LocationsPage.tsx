@@ -7,22 +7,14 @@ import { FileAddFilled, MoreOutlined } from "@ant-design/icons";
 import { Button, Card, Dropdown, Flex, Tag, Typography, message } from "antd";
 
 import type { ILocation } from "@/interfaces";
-import type { ELocationStatus, ELocationType } from "@/interfaces";
+import type { ELocationStatus } from "@/interfaces";
 
+import {
+  LOCATION_STATUS_LABELS,
+} from "@/core/constants/locationDisplayLabels";
 import { useLocations } from "@/core/hooks";
 import { useRootMstStore } from "@/core/store-mst/provider";
 import { routes } from "@/core/routing/routes";
-
-const TYPE_LABELS: Record<ELocationType, string> = {
-  indoor: "В помещении",
-  outdoor: "На улице",
-  greenhouse: "Теплица",
-};
-
-const STATUS_LABELS: Record<ELocationStatus, string> = {
-  active: "Активна",
-  archived: "В архиве",
-};
 
 export const LocationsPage = observer(() => {
   const navigate = useNavigate();
@@ -52,7 +44,7 @@ export const LocationsPage = observer(() => {
 
   return (
     <div style={{ padding: 24 }}>
-      <div style={{ display: "flex", justifyContent: "start", marginBottom: 16 }}>
+      <div style={{ display: "flex", justifyContent: "start", gap: 12, marginBottom: 16 }}>
         <Button
           color="green"
           variant="solid"
@@ -60,8 +52,9 @@ export const LocationsPage = observer(() => {
           icon={<FileAddFilled />}
           onClick={() => navigate(routes.locationCreate())}
         >
-          Добавить
+          Локация
         </Button>
+        <Button onClick={() => navigate(routes.cultivationUnits())}>Окружения</Button>
       </div>
 
       {isLoading ? (
@@ -89,9 +82,8 @@ export const LocationsPage = observer(() => {
                     {loc.name}
                   </Typography.Text>
                   <Flex gap={8} wrap>
-                    {loc.type ? <Tag>{TYPE_LABELS[loc.type] ?? loc.type}</Tag> : null}
                     <Tag color={loc.status === "active" ? "green" : "default"}>
-                      {STATUS_LABELS[loc.status] ?? loc.status}
+                      {LOCATION_STATUS_LABELS[loc.status as ELocationStatus] ?? loc.status}
                     </Tag>
                   </Flex>
                 </Flex>

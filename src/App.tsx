@@ -6,7 +6,6 @@ import { AppLayout, NavigateToDiariesPage, PrivateRoute, UserProvider } from "@/
 import { routePatterns, routes } from "@/core/routing/routes";
 import { RootMstProvider, rootMstStore } from "@/core/store-mst/provider";
 import {
-  CreateDiaryForm,
   DiaryPage,
   DiaryPageLayout,
   DiariesPage,
@@ -18,6 +17,12 @@ import {
   LocationPage,
   LocationsPage,
 } from "@/modules/Locations";
+import {
+  CreateCultivationUnitFormPage,
+  CultivationUnitPage,
+  CultivationUnitsPage,
+  EditCultivationUnitFormPage,
+} from "@/modules/CultivationUnits";
 import {
   CreatePlantPage,
   EditPlantPage,
@@ -52,7 +57,10 @@ function App() {
                     <Route path={routePatterns.account + "/*"} element={<ProfilePage />} />
                     <Route path={routePatterns.search} element={<SearchPage />} />
                     <Route path={routePatterns.diaries} element={<DiariesPage />} />
-                    <Route path={routePatterns.diaryCreate} element={<CreateDiaryForm />} />
+                    <Route
+                      path={routePatterns.diaryCreate}
+                      element={<Navigate to={routes.diaries()} replace />}
+                    />
                     <Route path={routePatterns.diaryEdit} element={<EditDiaryForm />} />
                     <Route path={routePatterns.plants} element={<PlantsPage />} />
                     <Route
@@ -71,6 +79,16 @@ function App() {
                       element={<CreateLocationFormPage />}
                     />
                     <Route path={routePatterns.locationEdit} element={<EditLocationFormPage />} />
+                    <Route path={routePatterns.cultivationUnits} element={<CultivationUnitsPage />} />
+                    <Route path={routePatterns.cultivationUnit} element={<CultivationUnitPage />} />
+                    <Route
+                      path={routePatterns.cultivationUnitCreate}
+                      element={<CreateCultivationUnitFormPage />}
+                    />
+                    <Route
+                      path={routePatterns.cultivationUnitEdit}
+                      element={<EditCultivationUnitFormPage />}
+                    />
                     <Route element={<DiaryPageLayout />}>
                       <Route path={routePatterns.diary + "/*"} element={<DiaryPage />} />
                       <Route path={routePatterns.plantCreate} element={<CreatePlantPage />} />

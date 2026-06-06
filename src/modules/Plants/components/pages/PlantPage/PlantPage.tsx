@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 
 import { Flex } from "antd";
 
+import { PlantCultivationUnitNudge } from "@/modules/Plants/components/PlantCultivationUnitNudge";
 import { PlantEventsView } from "@/modules/Plants/components/PlantEventsView";
 
 export const PlantPage: React.FC = () => {
@@ -15,6 +16,7 @@ export const PlantPage: React.FC = () => {
 
   return (
     <Flex vertical gap={24}>
+      <PlantCultivationUnitNudge />
       <PlantEventsView diaryId={diaryId} plantId={plantId} />
     </Flex>
   );

@@ -15,6 +15,7 @@ import type {
   IPlantPreview,
   IPlantPreviewDto,
 } from "@/interfaces";
+import type { EPlantPlacementStage } from "@/interfaces/Plants/PlantEnums";
 import type { MstCreatePlantInput, MstUpdatePlantInput } from "@growing/mst-models";
 
 export const mapBrandDtoToBrand = (brandDto: IBrandDto) => ({
@@ -84,22 +85,51 @@ export const mapPlantFormToDto = (
 };
 
 /** MST Plant model → preview для списков UI. */
-export const mapPlantModelToPreview = (plant: PlantModelType): IPlantPreview => ({
-  id: plant.id,
-  title: plant.name,
-  diaryId: plant.diaryId ?? undefined,
-  batchId: plant.groupId ?? undefined,
-  batch: plant.group
-    ? { id: plant.group.id, title: plant.group.name, code: undefined }
-    : undefined,
-  current: (plant.current as Record<string, unknown> | undefined) ?? undefined,
-  current_location: plant.location
-    ? { id: plant.location.id, name: plant.location.name ?? "", status: "active" }
-    : undefined,
-  cultivationUnitId: plant.cultivationUnitId ?? undefined,
-  cultivationUnitNudgeDismissed: plant.cultivationUnitNudgeDismissed ?? false,
-  createdAt: plant.createdAt ? String(plant.createdAt) : undefined,
-});
+export const mapPlantModelToPreview = (plant: PlantModelType): IPlantPreview => {
+  const placementStage = (plant.placementStage as EPlantPlacementStage | undefined) ?? undefined;
+  const plannedLocation = plant.plannedLocation
+    ? { id: plant.plannedLocation.id, name: plant.plannedLocation.name ?? "" }
+    : undefined;
+  const currentSeat = plant.currentSeat
+    ? {
+        id: plant.currentSeat.id,
+        label: plant.currentSeat.label ?? "",
+        locationId: plant.currentSeat.locationId ?? "",
+      }
+    : undefined;
+
+  const currentLocation =
+    placementStage === "seated" && plant.location
+      ? { id: plant.location.id, name: plant.location.name ?? "" }
+      : plannedLocation ??
+        (plant.location
+          ? { id: plant.location.id, name: plant.location.name ?? "" }
+          : undefined);
+
+  return {
+    id: plant.id,
+    title: plant.name,
+    diaryId: plant.diaryId ?? undefined,
+    batchId: plant.groupId ?? undefined,
+    batch: plant.group
+      ? { id: plant.group.id, title: plant.group.name, code: undefined }
+      : undefined,
+    current: (plant.current as Record<string, unknown> | undefined) ?? undefined,
+    current_location: plant.location
+      ? { id: plant.location.id, name: plant.location.name ?? "", status: "active" }
+      : undefined,
+    cultivationUnitId: plant.cultivationUnitId ?? undefined,
+    cultivationUnitNudgeDismissed: plant.cultivationUnitNudgeDismissed ?? false,
+    placementStage,
+    plannedLocationId: plant.plannedLocationId ?? undefined,
+    currentSeatId: plant.currentSeatId ?? undefined,
+    currentLocationId: plant.currentLocationId ?? undefined,
+    plannedLocation,
+    currentSeat,
+    currentLocation,
+    createdAt: plant.createdAt ? String(plant.createdAt) : undefined,
+  };
+};
 
 /** MST Plant model → IPlant для diary-scoped страниц. */
 export const mapPlantModelToIPlant = (plant: PlantModelType): IPlant => ({

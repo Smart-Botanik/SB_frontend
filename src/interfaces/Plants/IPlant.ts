@@ -1,8 +1,10 @@
 import type { IGraphQLResponse } from "../IApi";
 import type { IBatch, IBatchDto } from "../Batch/IBatch";
 import type { ILocation } from "../Locations/ILocation";
+import type { ISeat } from "../Locations/ISeat";
 import type { IProduct, IProductDto } from "../IProduct";
 import type { EPlantPeriod, EPotType } from "@/core/enums";
+import type { EPlantPlacementStage } from "./PlantEnums";
 
 export interface ICreatePlantForm {
   /** Nest `CreatePlantInput.name` */
@@ -35,9 +37,20 @@ export interface IPlantPreview {
   batchId?: string;
   batch?: IBatch;
   current?: Record<string, unknown>;
+  /** @deprecated REW-06 — используйте `currentLocation` / placement fields */
   current_location?: Pick<ILocation, "id" | "name" | "status">;
+  /** @deprecated REW-03 — используйте placementStage + currentLocationId */
   cultivationUnitId?: string;
   cultivationUnitNudgeDismissed?: boolean;
+  placementStage?: EPlantPlacementStage;
+  plannedLocationId?: string;
+  currentSeatId?: string;
+  /** Derived: Seat.location при seated, иначе plannedLocationId */
+  currentLocationId?: string;
+  plannedLocation?: Pick<ILocation, "id" | "name">;
+  currentSeat?: Pick<ISeat, "id" | "label" | "locationId">;
+  /** Каноническое отображение Location для Metrics/UI (без legacy current_location). */
+  currentLocation?: Pick<ILocation, "id" | "name">;
   /** Дата «рождения» / посадки (если приходит с API). */
   birth_date?: string;
   startedAt?: string;

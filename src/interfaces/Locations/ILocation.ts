@@ -6,6 +6,7 @@ import type {
   ELocationType,
   ESeatLayoutMode,
 } from "./LocationEnums";
+import type { ISeat, ISeatPosition } from "./ISeat";
 import type { EWateringType } from "@/core/enums";
 
 export interface ILocationSpecsLighting {
@@ -106,6 +107,7 @@ export interface ILocation {
 export interface ILocationDetail extends ILocation {
   plantsInLocation?: { id: string; name: string }[];
   diariesInLocation?: { id: string; title?: string | null }[];
+  seats?: ISeat[];
 }
 
 export interface ILocationDto extends Omit<ILocation, "id"> {

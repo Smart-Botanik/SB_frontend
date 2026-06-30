@@ -11,6 +11,8 @@ import type {
   ILocationSpecsEnclosure,
   ILocationSpecsLighting,
   ILocationSpecsSpace,
+  ISeat,
+  ISeatPosition,
   TLocationSpecsBlock,
 } from "@/interfaces";
 import type {
@@ -90,10 +92,24 @@ export interface INestSpecBlockGql {
   } | null;
 }
 
+export interface INestSeatGql {
+  id: string;
+  locationId: string;
+  label: string;
+  width?: number | null;
+  depth?: number | null;
+  height?: number | null;
+  position?: ISeatPosition | null;
+  taxonomyTagIds?: string[] | null;
+  status: string;
+  plantId?: string | null;
+}
+
 export interface INestLocationDetailGql extends INestLocationGql {
   specBlocks?: INestSpecBlockGql[] | null;
   plants?: { id: string; name: string }[] | null;
   diaries?: { id: string; title?: string | null }[] | null;
+  seats?: INestSeatGql[] | null;
   cultivationUnitPlacements?: Array<{
     id: string;
     role: string;
@@ -220,6 +236,21 @@ export function mapNestSpecBlocksToLegacySpecs(
   return out.length ? out : undefined;
 }
 
+function mapNestSeatToISeat(raw: INestSeatGql): ISeat {
+  return {
+    id: raw.id,
+    locationId: raw.locationId,
+    label: raw.label,
+    width: raw.width ?? undefined,
+    depth: raw.depth ?? undefined,
+    height: raw.height ?? undefined,
+    position: raw.position ?? undefined,
+    taxonomyTagIds: raw.taxonomyTagIds?.length ? [...raw.taxonomyTagIds] : undefined,
+    status: raw.status as ISeat["status"],
+    plantId: raw.plantId ?? undefined,
+  };
+}
+
 export function mapNestGqlLocationToILocation(raw: INestLocationGql): ILocation {
   return {
     id: raw.id,
@@ -248,6 +279,7 @@ export function mapNestGqlLocationDetailToILocationDetail(raw: INestLocationDeta
     specs: mapNestSpecBlocksToLegacySpecs(raw.specBlocks),
     plantsInLocation: raw.plants ?? undefined,
     diariesInLocation: raw.diaries ?? undefined,
+    seats: raw.seats?.map(mapNestSeatToISeat),
   };
 }
 
@@ -322,6 +354,21 @@ export function mapLocationModelToILocationDetail(model: LocationModelType): ILo
     specBlocks: model.specBlocks?.map(mapLocationSpecBlockModelToNest) ?? null,
     plants: model.plants?.map(p => ({ id: p.id, name: p.name ?? "" })) ?? null,
     diaries: model.diaries?.map(d => ({ id: d.id, title: d.title })) ?? null,
+    seats:
+      model.seats?.map(seat => ({
+        id: seat.id,
+        locationId: seat.locationId ?? model.id,
+        label: seat.label ?? "",
+        width: seat.width ?? null,
+        depth: seat.depth ?? null,
+        height: seat.height ?? null,
+        position: seat.position
+          ? { row: seat.position.row ?? 0, col: seat.position.col ?? 0 }
+          : null,
+        taxonomyTagIds: seat.taxonomyTagIds?.slice() ?? null,
+        status: String(seat.status ?? "active"),
+        plantId: seat.plantId ?? null,
+      })) ?? null,
     cultivationUnitPlacements: Array.isArray(rawPlacements)
       ? (rawPlacements as INestLocationDetailGql["cultivationUnitPlacements"])
       : null,

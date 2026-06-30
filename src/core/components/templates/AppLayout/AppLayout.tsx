@@ -3,7 +3,7 @@ import React, { useEffect, useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { Link, Outlet, matchPath, useLocation } from "react-router-dom";
 
-import { HomeOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
+import { HomeOutlined, PlusOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
 import { Layout, Row, Col, Typography, Tooltip, Dropdown, Avatar, Flex, Button, Tabs } from "antd";
 
 import styles from "./AppLayout.module.scss";
@@ -14,7 +14,16 @@ import { authTransport } from "@/core/api";
 import { ModalsManager } from "@/core/components/organisms";
 import { useAppRouter, useUser } from "@/core/hooks";
 import { routePatterns, routes } from "@/core/routing/routes";
+import {
+  LOCATIONS_AREA_TAB_LABELS,
+  LOCATIONS_AREA_TABS,
+  isLocationsSectionPath,
+  isOnLocationsAreaRoot,
+  resolveLocationsMainNavKey,
+  type LocationsAreaTab,
+} from "@/core/routing/locationsAreaTabs";
 import { useRootMstStore } from "@/core/store-mst/provider";
+import cn from "classnames";
 
 export const AppLayout = observer(() => {
   const {
@@ -38,6 +47,8 @@ export const AppLayout = observer(() => {
       routePatterns.diaryEdit,
       routePatterns.locationCreate,
       routePatterns.locationEdit,
+      routePatterns.cultivationUnitCreate,
+      routePatterns.cultivationUnitEdit,
     ];
 
     return editRoutes.some(pattern => !!matchPath({ path: pattern, end: true }, path));
@@ -174,33 +185,118 @@ export const AppLayout = observer(() => {
             <Col className={styles.contentCol} xs={24}>
               <div className={styles.tabsWrapper}>
                 {(() => {
-                  const activeKey = location.pathname.startsWith(routePatterns.locations)
-                    ? "locations"
+                  const searchParams = new URLSearchParams(location.search);
+                  const locationsSearchTab = searchParams.get("tab");
+                  const activeKey = isLocationsSectionPath(location.pathname)
+                    ? resolveLocationsMainNavKey(
+                        location.pathname,
+                        locationsSearchTab,
+                        searchParams
+                      )
                     : location.pathname.startsWith(routePatterns.plants)
                       ? "plants"
                       : "diaries";
+
+                  const shouldGoToLocationsArea = (key: string, targetTab: LocationsAreaTab) =>
+                    key !== activeKey ||
+                    !isOnLocationsAreaRoot(location.pathname, locationsSearchTab, targetTab);
+
+                  const goToLocationsAreaIfNeeded = (key: string, targetTab: LocationsAreaTab) => {
+                    if (shouldGoToLocationsArea(key, targetTab)) {
+                      goToLocationsPage(targetTab);
+                    }
+                  };
+
+                  const goToLocationsListFromTabLabel = () => {
+                    if (
+                      !isOnLocationsAreaRoot(
+                        location.pathname,
+                        locationsSearchTab,
+                        LOCATIONS_AREA_TABS.general
+                      )
+                    ) {
+                      goToLocationsPage(LOCATIONS_AREA_TABS.general);
+                    }
+                  };
 
                   return (
                     <Tabs
                       activeKey={activeKey}
                       onChange={key => {
-                        if (key === activeKey) {
-                          return;
-                        }
-                        if (key === "locations") {
-                          goToLocationsPage();
-                        } else if (key === "plants") {
-                          goToPlantsPage();
-                        } else {
-                          goToDiariesPage();
+                        switch (key) {
+                          case "locations-general":
+                            goToLocationsAreaIfNeeded(key, LOCATIONS_AREA_TABS.general);
+                            break;
+                          case "locations-placement":
+                            goToLocationsAreaIfNeeded(key, LOCATIONS_AREA_TABS.placement);
+                            break;
+                          case "locations-beds":
+                            goToLocationsAreaIfNeeded(key, LOCATIONS_AREA_TABS.beds);
+                            break;
+                          case "locations-equipment":
+                            goToLocationsAreaIfNeeded(key, LOCATIONS_AREA_TABS.equipment);
+                            break;
+                          case "plants":
+                            if (key !== activeKey) {
+                              goToPlantsPage();
+                            }
+                            break;
+                          default:
+                            if (key !== activeKey) {
+                              goToDiariesPage();
+                            }
+                            break;
                         }
                       }}
                       items={[
                         { key: "diaries", label: <span id="diaries-tab">Дневники</span> },
                         { key: "plants", label: <span id="plants-tab">Растения</span> },
                         {
-                          key: "locations",
-                          label: <span id="locations-tab">Места выращивания</span>,
+                          key: "locations-general",
+                          label: (
+                            <Flex id="locations-tab" align="center" gap={4}>
+                              <span onClick={goToLocationsListFromTabLabel}>Локации</span>
+                              <Tooltip title="Добавить локацию">
+                                <Button
+                                  id="add-location-btn"
+                                  className={cn(styles.addLocationBtn, "add-locaion-btn")}
+                                  type="primary"
+                                  size="small"
+                                  shape="square"
+                                  icon={<PlusOutlined />}
+                                  aria-label="Добавить локацию"
+                                  onClick={event => {
+                                    event.stopPropagation();
+                                    store.uiModals.openCreateLocation();
+                                  }}
+                                />
+                              </Tooltip>
+                            </Flex>
+                          ),
+                        },
+                        {
+                          key: "locations-placement",
+                          label: (
+                            <span id="locations-main-tab-placement">
+                              {LOCATIONS_AREA_TAB_LABELS.placement}
+                            </span>
+                          ),
+                        },
+                        {
+                          key: "locations-beds",
+                          label: (
+                            <span id="locations-main-tab-beds">
+                              {LOCATIONS_AREA_TAB_LABELS.beds}
+                            </span>
+                          ),
+                        },
+                        {
+                          key: "locations-equipment",
+                          label: (
+                            <span id="locations-main-tab-equipment">
+                              {LOCATIONS_AREA_TAB_LABELS.equipment}
+                            </span>
+                          ),
                         },
                       ]}
                     />

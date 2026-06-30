@@ -1,5 +1,12 @@
 import { generatePath } from "react-router-dom";
 
+import type { ELocationSubType, ELocationType } from "@/interfaces";
+
+import {
+  LOCATIONS_AREA_TABS,
+  type LocationsAreaTab,
+} from "./locationsAreaTabs";
+
 export const routePatterns = {
   index: "/",
 
@@ -59,7 +66,12 @@ export const routes = {
   plantPublic: (plantId: string) =>
     generatePath(routePatterns.plantPublic, { plantId }),
 
-  locations: () => routePatterns.locations,
+  locations: (tab?: LocationsAreaTab) => {
+    if (!tab || tab === LOCATIONS_AREA_TABS.general) {
+      return routePatterns.locations;
+    }
+    return `${routePatterns.locations}?tab=${tab}`;
+  },
   location: (locationId: string) => generatePath(routePatterns.location, { locationId }),
   locationCreate: () => routePatterns.locationCreate,
   locationEdit: (locationId: string) => generatePath(routePatterns.locationEdit, { locationId }),
@@ -67,10 +79,24 @@ export const routes = {
   cultivationUnits: () => routePatterns.cultivationUnits,
   cultivationUnit: (cultivationUnitId: string) =>
     generatePath(routePatterns.cultivationUnit, { cultivationUnitId }),
-  cultivationUnitCreate: (primaryLocationId?: string) =>
-    primaryLocationId
-      ? `${routePatterns.cultivationUnitCreate}?primaryLocationId=${encodeURIComponent(primaryLocationId)}`
-      : routePatterns.cultivationUnitCreate,
+  cultivationUnitCreate: (params?: {
+    primaryLocationId?: string;
+    locationType?: ELocationType;
+    environment?: ELocationSubType;
+  }) => {
+    const search = new URLSearchParams();
+    if (params?.primaryLocationId) {
+      search.set("primaryLocationId", params.primaryLocationId);
+    }
+    if (params?.locationType) {
+      search.set("locationType", params.locationType);
+    }
+    if (params?.environment) {
+      search.set("environment", params.environment);
+    }
+    const qs = search.toString();
+    return qs ? `${routePatterns.cultivationUnitCreate}?${qs}` : routePatterns.cultivationUnitCreate;
+  },
   cultivationUnitEdit: (cultivationUnitId: string) =>
     generatePath(routePatterns.cultivationUnitEdit, { cultivationUnitId }),
 

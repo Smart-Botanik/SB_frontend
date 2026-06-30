@@ -10,6 +10,8 @@ import { EAuthForm } from "@/core/enums";
 
 import { routes } from "@/core/routing/routes";
 
+import type { LocationsAreaTab } from "@/core/routing/locationsAreaTabs";
+
 
 
 export const useAppRouter = () => {
@@ -186,11 +188,12 @@ export const useAppRouter = () => {
 
 
 
-  const goToLocationsPage = useCallback(() => {
-
-    navigate(routes.locations());
-
-  }, [navigate]);
+  const goToLocationsPage = useCallback(
+    (tab?: LocationsAreaTab) => {
+      navigate(routes.locations(tab));
+    },
+    [navigate],
+  );
 
 
 
@@ -232,7 +235,7 @@ export const useAppRouter = () => {
 
   const goToCultivationUnitsPage = useCallback(() => {
 
-    navigate(routes.cultivationUnits());
+    navigate(routes.locations("placement"));
 
   }, [navigate]);
 
@@ -256,7 +259,11 @@ export const useAppRouter = () => {
 
     (primaryLocationId?: string) => {
 
-      navigate(routes.cultivationUnitCreate(primaryLocationId));
+      navigate(
+        routes.cultivationUnitCreate(
+          primaryLocationId ? { primaryLocationId } : undefined,
+        ),
+      );
 
     },
 

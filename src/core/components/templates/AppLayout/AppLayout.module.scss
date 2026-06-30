@@ -26,6 +26,17 @@
   padding: 16px 50px 14px;
 }
 
+.addLocationBtn {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  padding: 0;
+
+  :global(.anticon) {
+    font-size: 11px;
+  }
+}
+
 .tabsWrapper {
   margin-bottom: 12px;
 

@@ -13,6 +13,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Select, Typography } from "antd";
 import { Field, Form, Formik, useFormikContext } from "formik";
+import { Link } from "react-router-dom";
 
 import { LampFormModal } from "@/modules/Locations/components/LocationForm/LampFormModal";
 import { LocationSpecsEnsureBlocks } from "@/modules/Locations/components/LocationForm/LocationSpecsEnsureBlocks";
@@ -37,11 +38,12 @@ import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { findDynamicZoneBlock, getDynamicZoneBlockType } from "@/core/utils";
 import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 import { useLocations } from "@/core/hooks";
+import { routes } from "@/core/routing/routes";
 
 
 export interface ICultivationUnitFormValues {
   name: string;
-  primaryLocationId: string;
+  primaryLocationId?: string;
   locationType?: ELocationType;
   environment?: ELocationSubType;
   status: ELocationStatus;
@@ -74,9 +76,54 @@ const RoomTypeSubTypeSync: React.FC = () => {
   return null;
 };
 
+function validateCultivationUnitForm(
+  values: ICultivationUnitFormValues,
+): Partial<Record<keyof ICultivationUnitFormValues, string>> {
+  const errors: Partial<Record<keyof ICultivationUnitFormValues, string>> = {};
+  if (!values.name?.trim()) {
+    errors.name = "Укажите название";
+  }
+  return errors;
+}
+
+interface PrimaryLocationIdSyncProps {
+  defaultPrimaryLocationId?: string;
+  locations: Array<{ id: string }>;
+  isEditMode: boolean;
+}
+
+const PrimaryLocationIdSync: React.FC<PrimaryLocationIdSyncProps> = ({
+  defaultPrimaryLocationId,
+  locations,
+  isEditMode,
+}) => {
+  const { values, setFieldValue } = useFormikContext<ICultivationUnitFormValues>();
+
+  useEffect(() => {
+    if (isEditMode || values.primaryLocationId) return;
+
+    if (
+      defaultPrimaryLocationId &&
+      locations.some(location => location.id === defaultPrimaryLocationId)
+    ) {
+      setFieldValue("primaryLocationId", defaultPrimaryLocationId);
+    }
+  }, [
+    defaultPrimaryLocationId,
+    isEditMode,
+    locations,
+    setFieldValue,
+    values.primaryLocationId,
+  ]);
+
+  return null;
+};
+
 interface CultivationUnitFormProps {
   unit?: ICultivationUnit | null;
   defaultPrimaryLocationId?: string;
+  defaultLocationType?: ELocationType;
+  defaultEnvironment?: ELocationSubType;
   isLoading?: boolean;
   onSubmit: (values: ICultivationUnitFormValues) => void | Promise<void>;
 }
@@ -84,6 +131,8 @@ interface CultivationUnitFormProps {
 export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
   unit,
   defaultPrimaryLocationId,
+  defaultLocationType,
+  defaultEnvironment,
   isLoading,
   onSubmit,
 }) => {
@@ -92,8 +141,8 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
   const initialValues: ICultivationUnitFormValues = {
     name: unit?.name ?? "",
     primaryLocationId: unit?.primaryLocationId ?? defaultPrimaryLocationId ?? "",
-    locationType: unit?.type,
-    environment: unit?.environment,
+    locationType: unit?.type ?? defaultLocationType,
+    environment: unit?.environment ?? defaultEnvironment,
     status: unit?.status ?? "active",
     specs: unit?.specs ?? [],
     capacity: unit?.capacity,
@@ -108,10 +157,11 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
   return (
     <Formik<ICultivationUnitFormValues>
       initialValues={initialValues}
+      validate={validateCultivationUnitForm}
       onSubmit={onSubmit}
       enableReinitialize
     >
-      {({ values, handleSubmit, setFieldValue }) => (
+      {({ values, handleSubmit, setFieldValue, errors, touched, submitCount }) => (
         <Form
           onSubmit={e => {
             e.preventDefault();
@@ -119,6 +169,11 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
           }}
         >
           <RoomTypeSubTypeSync />
+          <PrimaryLocationIdSync
+            defaultPrimaryLocationId={defaultPrimaryLocationId}
+            locations={locations}
+            isEditMode={Boolean(unit)}
+          />
           {(() => {
             const specs = values.specs ?? [];
             const lightingBlock =
@@ -260,7 +315,12 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
 
             return (
               <AntdForm layout="vertical" style={{ maxWidth: 400 }} component={false}>
-                <AntdForm.Item label="Название" required>
+                <AntdForm.Item
+                  label="Название"
+                  required
+                  validateStatus={errors.name && (touched.name || submitCount > 0) ? "error" : undefined}
+                  help={errors.name && (touched.name || submitCount > 0) ? errors.name : undefined}
+                >
                   <Field name="name">
                     {({
                       field,
@@ -280,16 +340,24 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
                     )}
                   </Field>
                 </AntdForm.Item>
-                <AntdForm.Item label="Локация" required>
-                  <Select
-                    showSearch
-                    optionFilterProp="label"
-                    placeholder="Выберите локацию"
-                    disabled={isLoading || Boolean(unit)}
-                    value={values.primaryLocationId || undefined}
-                    onChange={v => setFieldValue("primaryLocationId", v)}
-                    options={locations.map(loc => ({ value: loc.id, label: loc.name }))}
-                  />
+                <AntdForm.Item label="Локация">
+                  {!unit && !locations.length ? (
+                    <Typography.Text type="secondary">
+                      Локаций пока нет — окружение можно создать без привязки.{" "}
+                      <Link to={routes.locationCreate()}>Создать локацию</Link>
+                    </Typography.Text>
+                  ) : (
+                    <Select
+                      allowClear
+                      showSearch
+                      optionFilterProp="label"
+                      placeholder="Не выбрано"
+                      disabled={isLoading || Boolean(unit)}
+                      value={values.primaryLocationId || undefined}
+                      onChange={v => setFieldValue("primaryLocationId", v ?? "")}
+                      options={locations.map(loc => ({ value: loc.id, label: loc.name }))}
+                    />
+                  )}
                 </AntdForm.Item>
                 <AntdForm.Item label="Тип среды">
                   <RoomTypeSelect fieldName="locationType" disabled={isLoading} />
@@ -478,7 +546,11 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
                   </AntdForm.Item>
                 ) : null}
                 <AntdForm.Item>
-                  <Button type="primary" htmlType="submit" loading={isLoading}>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    loading={isLoading}
+                  >
                     {unit ? "Сохранить" : "Создать"}
                   </Button>
                 </AntdForm.Item>

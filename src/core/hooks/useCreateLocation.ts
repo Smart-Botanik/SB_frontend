@@ -10,20 +10,23 @@ import { useRootMstStore } from "@/core/store-mst/provider";
 import { mapLocationFormToMstCreateInput } from "@/core/utils/locationMappingUtils";
 
 export type UseCreateLocationOptions = {
-  /** Redirect to `/locations/:id` after successful create (default: true). */
+  /** Redirect to `/locations/:id` after successful create (default: false — список локаций). */
   navigateToDetail?: boolean;
+  /** Вызывается после успешного создания; при наличии навигация не выполняется. */
+  onSuccess?: (locationId: string) => void;
 };
 
 export const useCreateLocation = (options: UseCreateLocationOptions = {}) => {
-  const { navigateToDetail = true } = options;
+  const { navigateToDetail = false, onSuccess } = options;
   const store = useRootMstStore();
   const [isCreating, setIsCreating] = useState(false);
   const [isCreatingFailed, setIsCreatingFailed] = useState(false);
-  const { goToLocationPage } = useAppRouter();
+  const { goToLocationPage, goToLocationsPage } = useAppRouter();
 
   const createLocation = useCallback(
     async (values: ILocationFormValues) => {
       if (!values.name?.trim()) {
+        message.error("Укажите название локации");
         return null;
       }
 
@@ -33,8 +36,12 @@ export const useCreateLocation = (options: UseCreateLocationOptions = {}) => {
       try {
         const created = await store.createLocation(mapLocationFormToMstCreateInput(values));
         message.success("Локация создана");
-        if (navigateToDetail) {
+        if (onSuccess) {
+          onSuccess(created.id);
+        } else if (navigateToDetail) {
           goToLocationPage(created.id);
+        } else {
+          goToLocationsPage();
         }
         return created;
       } catch (error) {
@@ -46,7 +53,7 @@ export const useCreateLocation = (options: UseCreateLocationOptions = {}) => {
         setIsCreating(false);
       }
     },
-    [goToLocationPage, navigateToDetail, store],
+    [goToLocationPage, goToLocationsPage, navigateToDetail, onSuccess, store],
   );
 
   return {

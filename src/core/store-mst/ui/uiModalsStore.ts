@@ -5,6 +5,7 @@ export const UiModalsStore = types
   .model("UiModalsStore", {
     deleteDiaryId: types.maybeNull(types.string),
     deletePlantId: types.maybeNull(types.string),
+    isCreateLocationOpen: types.optional(types.boolean, false),
   })
   .views(self => ({
     get isDeleteDiaryOpen() {
@@ -26,6 +27,12 @@ export const UiModalsStore = types
     },
     resetDeletePlantId() {
       self.deletePlantId = null;
+    },
+    openCreateLocation() {
+      self.isCreateLocationOpen = true;
+    },
+    closeCreateLocation() {
+      self.isCreateLocationOpen = false;
     },
   }));
 

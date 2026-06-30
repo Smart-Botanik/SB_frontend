@@ -9,7 +9,13 @@ import { CultivationUnitForm } from "../CultivationUnitForm";
 import { useCreateCultivationUnit } from "@/core/hooks";
 
 export const CreateCultivationUnitFormPage = observer(() => {
-  const { createCultivationUnit, isCreating, defaultPrimaryLocationId } = useCreateCultivationUnit();
+  const {
+    createCultivationUnit,
+    isCreating,
+    defaultPrimaryLocationId,
+    defaultLocationType,
+    defaultEnvironment,
+  } = useCreateCultivationUnit();
 
   return (
     <div style={{ padding: 24 }}>
@@ -21,6 +27,8 @@ export const CreateCultivationUnitFormPage = observer(() => {
       </Typography.Paragraph>
       <CultivationUnitForm
         defaultPrimaryLocationId={defaultPrimaryLocationId}
+        defaultLocationType={defaultLocationType}
+        defaultEnvironment={defaultEnvironment}
         isLoading={isCreating}
         onSubmit={createCultivationUnit}
       />

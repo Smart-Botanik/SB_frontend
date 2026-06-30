@@ -30,13 +30,22 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
     description: location?.description ?? "",
   };
 
+  const validate = (values: ILocationFormValues) => {
+    const errors: Partial<Record<keyof ILocationFormValues, string>> = {};
+    if (!values.name?.trim()) {
+      errors.name = "Укажите название";
+    }
+    return errors;
+  };
+
   return (
     <Formik<ILocationFormValues>
       initialValues={initialValues}
+      validate={validate}
       onSubmit={onSubmit}
       enableReinitialize
     >
-      {({ handleSubmit, setFieldValue, values }) => (
+      {({ handleSubmit, setFieldValue, values, errors, touched, submitCount }) => (
         <Form
           onSubmit={e => {
             e.preventDefault();
@@ -44,7 +53,12 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
           }}
         >
           <AntdForm layout="vertical" style={{ maxWidth: 400 }} component={false}>
-            <AntdForm.Item label="Название" required>
+            <AntdForm.Item
+              label="Название"
+              required
+              validateStatus={errors.name && (touched.name || submitCount > 0) ? "error" : undefined}
+              help={errors.name && (touched.name || submitCount > 0) ? errors.name : undefined}
+            >
               <Field name="name">
                 {({ field }: { field: { value: string } }) => (
                   <Input

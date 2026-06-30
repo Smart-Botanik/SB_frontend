@@ -101,7 +101,9 @@ export const LocationPage = observer(() => {
             <Button
               size="small"
               type="link"
-              onClick={() => navigate(routes.cultivationUnitCreate(location.id))}
+              onClick={() =>
+                navigate(routes.cultivationUnitCreate({ primaryLocationId: location.id }))
+              }
             >
               Добавить
             </Button>

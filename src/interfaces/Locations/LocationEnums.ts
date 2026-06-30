@@ -27,3 +27,12 @@ export const ELocationSubType = {
 } as const;
 
 export type ELocationSubType = (typeof ELocationSubType)[keyof typeof ELocationSubType];
+
+/** ADR-0013 — режим посадочных мест на Location. */
+export const ESeatLayoutMode = {
+  fixed_grid: "fixed_grid",
+  unlimited: "unlimited",
+  simple_counter: "simple_counter",
+} as const;
+
+export type ESeatLayoutMode = (typeof ESeatLayoutMode)[keyof typeof ESeatLayoutMode];

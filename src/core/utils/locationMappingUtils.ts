@@ -5,13 +5,20 @@ import type {
   IEquipmentLamp,
   ILocation,
   ILocationDetail,
+  ILocationDimensions,
+  ILocationLayoutMeta,
   ILocationSpecsArea,
   ILocationSpecsEnclosure,
   ILocationSpecsLighting,
   ILocationSpecsSpace,
   TLocationSpecsBlock,
 } from "@/interfaces";
-import type { ELocationStatus, ELocationSubType, ELocationType } from "@/interfaces/Locations/LocationEnums";
+import type {
+  ELocationStatus,
+  ELocationSubType,
+  ELocationType,
+  ESeatLayoutMode,
+} from "@/interfaces/Locations/LocationEnums";
 
 /** Вход мутаций Nest (фрагмент для RTK). */
 export type TNestSpecBlockInput = {
@@ -43,6 +50,13 @@ export interface INestLocationGql {
   id: string;
   name: string;
   status: string;
+  environmentTagId?: string | null;
+  environmentGroupSlug?: string | null;
+  dimensions?: ILocationDimensions | null;
+  seatLayoutMode?: ESeatLayoutMode | string | null;
+  layoutMeta?: ILocationLayoutMeta | null;
+  occupiedCount?: number | null;
+  taxonomyTagIds?: string[] | null;
   type?: string | null;
   subType?: string | null;
   wateringType?: string | null;
@@ -104,8 +118,49 @@ function enclosureProductId(
   product: ILocationSpecsEnclosure["product"],
 ): string | undefined {
   if (!product) return undefined;
-  if (typeof product === "string") return product;
-  return product.documentId;
+  if (typeof product === "string") {
+    const trimmed = product.trim();
+    return trimmed || undefined;
+  }
+  const id = product.documentId?.trim();
+  return id || undefined;
+}
+
+function parseDimensions(raw: unknown): ILocationDimensions | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const d = raw as Record<string, unknown>;
+  const out: ILocationDimensions = {};
+  if (typeof d.width === "number") out.width = d.width;
+  if (typeof d.depth === "number") out.depth = d.depth;
+  if (typeof d.height === "number") out.height = d.height;
+  if (typeof d.unit === "string") out.unit = d.unit;
+  return Object.keys(out).length ? out : undefined;
+}
+
+function parseLayoutMeta(raw: unknown): ILocationLayoutMeta | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const m = raw as Record<string, unknown>;
+  const out: ILocationLayoutMeta = {};
+  if (typeof m.gridCols === "number") out.gridCols = m.gridCols;
+  if (typeof m.gridRows === "number") out.gridRows = m.gridRows;
+  if (typeof m.cellWidthCm === "number") out.cellWidthCm = m.cellWidthCm;
+  if (typeof m.cellDepthCm === "number") out.cellDepthCm = m.cellDepthCm;
+  return Object.keys(out).length ? out : undefined;
+}
+
+function resolveLegacyType(raw: INestLocationGql): ELocationType | undefined {
+  if (raw.type) return raw.type as ELocationType;
+  const slug = raw.environmentGroupSlug?.trim();
+  if (slug === "indoor" || slug === "outdoor" || slug === "greenhouse") {
+    return slug;
+  }
+  return undefined;
+}
+
+function resolveOccupiedSlots(raw: INestLocationGql): number | undefined {
+  if (raw.occupiedSlots != null) return raw.occupiedSlots;
+  if (raw.occupiedCount != null) return raw.occupiedCount;
+  return undefined;
 }
 
 export function mapNestSpecBlocksToLegacySpecs(
@@ -170,12 +225,19 @@ export function mapNestGqlLocationToILocation(raw: INestLocationGql): ILocation 
     id: raw.id,
     name: raw.name,
     status: raw.status as ELocationStatus,
-    type: (raw.type ?? undefined) as ELocationType | undefined,
+    environmentTagId: raw.environmentTagId ?? undefined,
+    environmentGroupSlug: raw.environmentGroupSlug ?? undefined,
+    dimensions: parseDimensions(raw.dimensions),
+    seatLayoutMode: (raw.seatLayoutMode ?? undefined) as ESeatLayoutMode | undefined,
+    layoutMeta: parseLayoutMeta(raw.layoutMeta),
+    occupiedCount: raw.occupiedCount ?? undefined,
+    taxonomyTagIds: raw.taxonomyTagIds?.length ? [...raw.taxonomyTagIds] : undefined,
+    type: resolveLegacyType(raw),
     environment: (raw.subType ?? undefined) as ELocationSubType | undefined,
     wateringType: (raw.wateringType ?? undefined) as EWateringType | undefined,
     description: raw.description ?? undefined,
     capacity: raw.capacity ?? undefined,
-    occupied_slots: raw.occupiedSlots ?? undefined,
+    occupied_slots: resolveOccupiedSlots(raw),
     specs: undefined,
   };
 }
@@ -228,32 +290,35 @@ function mapLocationSpecBlockModelToNest(
   };
 }
 
-export function mapLocationModelToILocation(model: LocationModelType): ILocation {
-  return mapNestGqlLocationToILocation({
+function mapLocationModelToNestGql(model: LocationModelType): INestLocationGql {
+  return {
     id: model.id,
     name: model.name ?? "",
     status: String(model.status ?? "active"),
+    environmentTagId: model.environmentTagId ?? null,
+    environmentGroupSlug: model.environmentGroupSlug ?? null,
+    dimensions: parseDimensions(model.dimensions),
+    seatLayoutMode: model.seatLayoutMode ?? null,
+    layoutMeta: parseLayoutMeta(model.layoutMeta),
+    occupiedCount: model.occupiedCount ?? null,
+    taxonomyTagIds: model.taxonomyTagIds?.slice() ?? null,
     type: model.type ?? null,
     subType: model.subType ?? null,
     wateringType: model.wateringType ?? null,
     description: model.description ?? null,
     capacity: model.capacity ?? null,
     occupiedSlots: model.occupiedSlots ?? null,
-  });
+  };
+}
+
+export function mapLocationModelToILocation(model: LocationModelType): ILocation {
+  return mapNestGqlLocationToILocation(mapLocationModelToNestGql(model));
 }
 
 export function mapLocationModelToILocationDetail(model: LocationModelType): ILocationDetail {
   const rawPlacements = (model as { cultivationUnitPlacements?: unknown }).cultivationUnitPlacements;
   return mapNestGqlLocationDetailToILocationDetail({
-    id: model.id,
-    name: model.name ?? "",
-    status: String(model.status ?? "active"),
-    type: model.type ?? null,
-    subType: model.subType ?? null,
-    wateringType: model.wateringType ?? null,
-    description: model.description ?? null,
-    capacity: model.capacity ?? null,
-    occupiedSlots: model.occupiedSlots ?? null,
+    ...mapLocationModelToNestGql(model),
     specBlocks: model.specBlocks?.map(mapLocationSpecBlockModelToNest) ?? null,
     plants: model.plants?.map(p => ({ id: p.id, name: p.name ?? "" })) ?? null,
     diaries: model.diaries?.map(d => ({ id: d.id, title: d.title })) ?? null,

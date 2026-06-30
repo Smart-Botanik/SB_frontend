@@ -1,6 +1,11 @@
 import type { TDynamicZone } from "../DynamicZone";
 import type { IEquipmentLamp } from "../Equipment";
-import type { ELocationStatus, ELocationSubType, ELocationType } from "./LocationEnums";
+import type {
+  ELocationStatus,
+  ELocationSubType,
+  ELocationType,
+  ESeatLayoutMode,
+} from "./LocationEnums";
 import type { EWateringType } from "@/core/enums";
 
 export interface ILocationSpecsLighting {
@@ -56,16 +61,44 @@ export type TLocationSpecsBlock =
   | ILocationSpecsArea
   | ILocationSpecsAirFilter;
 
+export interface ILocationDimensions {
+  width?: number;
+  depth?: number;
+  height?: number;
+  unit?: string;
+}
+
+export interface ILocationLayoutMeta {
+  gridCols?: number;
+  gridRows?: number;
+  cellWidthCm?: number;
+  cellDepthCm?: number;
+}
+
 export interface ILocation {
   id: string;
   name: string;
   status: ELocationStatus;
+  /** Taxonomy ENVIRONMENT_VARIANT tag id (ADR-0013 SoT). */
+  environmentTagId?: string;
+  /** Denormalized indoor | outdoor | greenhouse. */
+  environmentGroupSlug?: string;
+  dimensions?: ILocationDimensions;
+  seatLayoutMode?: ESeatLayoutMode;
+  layoutMeta?: ILocationLayoutMeta;
+  /** Derived aggregate (target); legacy UI may still read occupied_slots. */
+  occupiedCount?: number;
+  /** Feature tags (soil, shade) — not environment variant. */
+  taxonomyTagIds?: string[];
+  /** Legacy bridge until REW-03 backfill. */
   type?: ELocationType;
   environment?: ELocationSubType;
   specs?: TDynamicZone<TLocationSpecsBlock>;
   wateringType?: EWateringType;
   description?: string;
+  /** @deprecated use seatLayoutMode + Seat */
   capacity?: number;
+  /** @deprecated use occupiedCount */
   occupied_slots?: number;
 }
 

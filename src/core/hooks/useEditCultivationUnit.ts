@@ -9,10 +9,14 @@ import type { ICultivationUnitFormValues } from "@/modules/CultivationUnits/comp
 
 import { useRootMstStore } from "@/core/store-mst/provider";
 import { mapCultivationUnitFormToMstUpdateInput } from "@/core/utils/cultivationUnitMappingUtils";
+import {
+  CULTIVATION_UNIT_READS_FROM_LOCATION,
+  mapCultivationUnitFormToLocationUpdateInput,
+} from "@/core/utils/locationCultivationUnitAdapter";
 
 export const useEditCultivationUnit = (cultivationUnitId?: string) => {
   const store = useRootMstStore();
-  const { data, isLoading } = useCultivationUnit(cultivationUnitId);
+  const { data, isLoading, dataSource } = useCultivationUnit(cultivationUnitId);
   const [isSaving, setIsSaving] = useState(false);
   const { goToCultivationUnitPage } = useAppRouter();
 
@@ -22,10 +26,20 @@ export const useEditCultivationUnit = (cultivationUnitId?: string) => {
 
       setIsSaving(true);
       try {
-        await store.updateCultivationUnit(
-          cultivationUnitId,
-          mapCultivationUnitFormToMstUpdateInput(values),
-        );
+        const useLocationApi =
+          CULTIVATION_UNIT_READS_FROM_LOCATION && dataSource !== "legacy-cultivation-unit";
+
+        if (useLocationApi) {
+          await store.updateLocation(
+            cultivationUnitId,
+            mapCultivationUnitFormToLocationUpdateInput(values),
+          );
+        } else {
+          await store.updateCultivationUnit(
+            cultivationUnitId,
+            mapCultivationUnitFormToMstUpdateInput(values),
+          );
+        }
         message.success("Окружение сохранено");
         goToCultivationUnitPage(cultivationUnitId);
       } catch (error) {
@@ -36,7 +50,7 @@ export const useEditCultivationUnit = (cultivationUnitId?: string) => {
         setIsSaving(false);
       }
     },
-    [cultivationUnitId, goToCultivationUnitPage, store],
+    [cultivationUnitId, dataSource, goToCultivationUnitPage, store],
   );
 
   return { data, editCultivationUnit, isLoading, isSaving };

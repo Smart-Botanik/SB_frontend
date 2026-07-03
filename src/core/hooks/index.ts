@@ -42,6 +42,7 @@ export * from "./useEditPlant";
 export * from "./usePlant";
 export * from "./usePlantPlacement";
 export * from "./useMetrics";
+export * from "./useMetricActivityFeed";
 export * from "./useDeletePlant";
 export * from "./useDeletePlantManager";
 export * from "./useDeletePlantRequests";

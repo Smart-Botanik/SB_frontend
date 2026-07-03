@@ -7,6 +7,7 @@ import { useRootMstStore } from "@/core/store-mst/provider";
 import { DeleteDiaryModal } from "@/modules/Diary/components/organisms";
 import { CreateLocationModal } from "@/modules/Locations/components/CreateLocationModal";
 import { DeletePlantModal } from "@/modules/Plants/components/organisms";
+import { CreateMetricModal, CreateObservationModal } from "@/modules/Grow/components";
 
 export const ModalsManager: React.FC = observer(function ModalsManager() {
   const { diaryId } = useParams();
@@ -24,11 +25,27 @@ export const ModalsManager: React.FC = observer(function ModalsManager() {
     uiModals.closeCreateLocation();
   }, [uiModals]);
 
+  const handleCloseCreateMetricModal = useCallback(() => {
+    uiModals.closeCreateMetric();
+  }, [uiModals]);
+
+  const handleCloseCreateObservationModal = useCallback(() => {
+    uiModals.closeCreateObservation();
+  }, [uiModals]);
+
   return (
     <>
       <CreateLocationModal
         open={uiModals.isCreateLocationOpen}
         onClose={handleCloseCreateLocationModal}
+      />
+      <CreateMetricModal
+        open={uiModals.isCreateMetricOpen}
+        onClose={handleCloseCreateMetricModal}
+      />
+      <CreateObservationModal
+        open={uiModals.isCreateObservationOpen}
+        onClose={handleCloseCreateObservationModal}
       />
       <DeletePlantModal
         open={uiModals.isDeletePlantOpen}

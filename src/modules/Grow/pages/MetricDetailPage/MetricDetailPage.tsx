@@ -1,5 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
+import { useMemo } from "react";
 
 import { Spin } from "antd";
 import type { MstMetricPlantProjectionContext } from "@growing/mst-models";
@@ -13,11 +14,14 @@ import {
   techOrganicSpacing,
 } from "@growing/ui";
 
-import { useAppRouter, useMetric } from "@/core/hooks";
+import { useAppRouter, useMetric, useMetricActivityFeed } from "@/core/hooks";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import {
   buildMetricCardSparkline,
+  buildPlantNameById,
   formatGrowRelativeTime,
   formatGrowSubtitle,
+  mapMetricActivityToTimelineItems,
 } from "@/modules/Grow/utils/growPresentationUtils";
 
 function mapProjectionItems(items: MstMetricPlantProjectionContext[]) {
@@ -30,8 +34,14 @@ function mapProjectionItems(items: MstMetricPlantProjectionContext[]) {
 
 export const MetricDetailPage = observer(() => {
   const { metricId } = useParams();
+  const store = useRootMstStore();
   const { data, projection, isLoading } = useMetric(metricId);
   const { goToGrowLocationPage, goToGrowPlantPage } = useAppRouter();
+  const activity = useMetricActivityFeed(metricId, data?.plantIds ?? [], projection);
+  const plantNameById = useMemo(
+    () => buildPlantNameById(data?.plantIds ?? [], projection, store.plants),
+    [data?.plantIds, projection, store.plants],
+  );
 
   if (isLoading && !data) {
     return (
@@ -49,7 +59,10 @@ export const MetricDetailPage = observer(() => {
     );
   }
 
-  const locations = (data as { locations?: Array<{ id: string; name: string }> }).locations ?? [];
+  const locations = data.locationIds
+    .map(id => store.locations.get(id))
+    .filter((location): location is NonNullable<typeof location> => location != null)
+    .map(location => ({ id: location.id, name: location.name ?? "" }));
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
@@ -88,9 +101,18 @@ export const MetricDetailPage = observer(() => {
         <UxEventTimeline
           title="Активность"
           maxHeight={320}
-          items={[]}
-          actionLabel="Все события"
+          items={mapMetricActivityToTimelineItems(activity.events, plantNameById)}
         />
+        {activity.isLoading ? (
+          <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.md }}>
+            <Spin size="small" />
+          </div>
+        ) : null}
+        {!activity.isLoading && activity.events.length === 0 ? (
+          <p style={{ color: techOrganicColors.onSurfaceVariant, margin: 0, fontSize: 14 }}>
+            Пока нет событий по растениям метрики.
+          </p>
+        ) : null}
       </div>
 
       {locations.length > 0 ? (

@@ -52,6 +52,7 @@ export const MetricsHubPage = observer(() => {
             key: "metric",
             label: "Добавить метрику",
             primary: true,
+            onClick: () => store.uiModals.openCreateMetric(),
           },
           {
             key: "plant",
@@ -66,6 +67,7 @@ export const MetricsHubPage = observer(() => {
           {
             key: "observation",
             label: "Записать наблюдение",
+            onClick: () => store.uiModals.openCreateObservation(),
           },
         ]}
       />

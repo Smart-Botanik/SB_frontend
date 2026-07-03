@@ -6,6 +6,9 @@ export const UiModalsStore = types
     deleteDiaryId: types.maybeNull(types.string),
     deletePlantId: types.maybeNull(types.string),
     isCreateLocationOpen: types.optional(types.boolean, false),
+    isCreateMetricOpen: types.optional(types.boolean, false),
+    isCreateObservationOpen: types.optional(types.boolean, false),
+    observationPresetPlantId: types.maybeNull(types.string),
   })
   .views(self => ({
     get isDeleteDiaryOpen() {
@@ -33,6 +36,20 @@ export const UiModalsStore = types
     },
     closeCreateLocation() {
       self.isCreateLocationOpen = false;
+    },
+    openCreateMetric() {
+      self.isCreateMetricOpen = true;
+    },
+    closeCreateMetric() {
+      self.isCreateMetricOpen = false;
+    },
+    openCreateObservation(plantId?: string | null) {
+      self.observationPresetPlantId = plantId ?? null;
+      self.isCreateObservationOpen = true;
+    },
+    closeCreateObservation() {
+      self.isCreateObservationOpen = false;
+      self.observationPresetPlantId = null;
     },
   }));
 

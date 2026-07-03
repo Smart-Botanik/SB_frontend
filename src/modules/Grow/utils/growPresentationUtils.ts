@@ -1,6 +1,123 @@
 import dayjs from "dayjs";
 
+import { PLANT_PLACEMENT_ACTION_PATHS } from "@growing/contracts";
+import type { Event } from "@growing/contracts";
+import type { UxEventTimelineItem } from "@growing/ui";
+
 import type { ILocation, IPlantPreview } from "@/interfaces";
+
+import { GROW_REGISTRY_PROFILE_ACTION_PATHS } from "../constants/growRegistryProfiles";
+
+const GROW_EVENT_TITLE_BY_ACTION_PATH: Record<string, string> = {
+  [PLANT_PLACEMENT_ACTION_PATHS.planned]: "Запланировано на локацию",
+  [PLANT_PLACEMENT_ACTION_PATHS.poolAdded]: "Добавлено в пул «на высадку»",
+  [PLANT_PLACEMENT_ACTION_PATHS.seated]: "Высажено",
+  [PLANT_PLACEMENT_ACTION_PATHS.transplant]: "Пересадка",
+  "common.plant.created": "Растение создано",
+  ...Object.fromEntries(
+    Object.entries(GROW_REGISTRY_PROFILE_ACTION_PATHS).map(([, path]) => [
+      path,
+      path.includes("climate")
+        ? "Климатическое наблюдение"
+        : path.includes("watering")
+          ? "Полив"
+          : path.includes("treatment")
+            ? "Обработка"
+            : path.includes("size")
+              ? "Измерение размера"
+              : path,
+    ]),
+  ),
+};
+
+export function formatGrowEventTitle(actionPath: string): string {
+  return GROW_EVENT_TITLE_BY_ACTION_PATH[actionPath] ?? actionPath.split(".").slice(-2).join(" · ");
+}
+
+export function mapGrowEventsToTimelineItems(events: Event[]): UxEventTimelineItem[] {
+  return events.map((event, index) => ({
+    id: event.id,
+    title: formatGrowEventTitle(event.actionPath),
+    timestamp: dayjs(event.timestamp).format("DD MMM, HH:mm"),
+    featured: index === 0,
+  }));
+}
+
+export function collectMetricPlantIds(
+  plantIds: string[],
+  projection?: {
+    planned: Array<{ plant: { id: string } }>;
+    readyToPlant: Array<{ plant: { id: string } }>;
+    seated: Array<{ plant: { id: string } }>;
+    withoutLocation: Array<{ plant: { id: string } }>;
+  } | null,
+): string[] {
+  const ids = new Set(plantIds);
+  if (projection) {
+    for (const list of [
+      projection.planned,
+      projection.readyToPlant,
+      projection.seated,
+      projection.withoutLocation,
+    ]) {
+      for (const ctx of list) {
+        ids.add(ctx.plant.id);
+      }
+    }
+  }
+  return [...ids];
+}
+
+export function buildPlantNameById(
+  plantIds: string[],
+  projection?: {
+    planned: Array<{ plant: { id: string; name: string } }>;
+    readyToPlant: Array<{ plant: { id: string; name: string } }>;
+    seated: Array<{ plant: { id: string; name: string } }>;
+    withoutLocation: Array<{ plant: { id: string; name: string } }>;
+  } | null,
+  storePlants?: Map<string, { name?: string | null }>,
+): Map<string, string> {
+  const map = new Map<string, string>();
+  if (projection) {
+    for (const list of [
+      projection.planned,
+      projection.readyToPlant,
+      projection.seated,
+      projection.withoutLocation,
+    ]) {
+      for (const ctx of list) {
+        map.set(ctx.plant.id, ctx.plant.name);
+      }
+    }
+  }
+  for (const id of plantIds) {
+    if (!map.has(id)) {
+      const fromStore = storePlants?.get(id)?.name;
+      if (fromStore) {
+        map.set(id, fromStore);
+      }
+    }
+  }
+  return map;
+}
+
+export function mapMetricActivityToTimelineItems(
+  events: Event[],
+  plantNameById: Map<string, string>,
+): UxEventTimelineItem[] {
+  return events.map((event, index) => {
+    const plantName = plantNameById.get(event.targetId);
+    return {
+      id: event.id,
+      title: plantName
+        ? `${formatGrowEventTitle(event.actionPath)} · ${plantName}`
+        : formatGrowEventTitle(event.actionPath),
+      timestamp: dayjs(event.timestamp).format("DD MMM, HH:mm"),
+      featured: index === 0,
+    };
+  });
+}
 
 export function formatGrowRelativeTime(iso?: string | null): string {
   if (!iso) {

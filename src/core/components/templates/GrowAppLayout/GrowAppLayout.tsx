@@ -41,6 +41,9 @@ export const GrowAppLayout = observer(() => {
       case UX_GROW_NAV_KEYS.profile:
         goToProfile();
         break;
+      case UX_GROW_NAV_KEYS.add:
+        store.uiModals.openCreateObservation();
+        break;
       case UX_GROW_NAV_KEYS.settings:
         goToProfile();
         break;

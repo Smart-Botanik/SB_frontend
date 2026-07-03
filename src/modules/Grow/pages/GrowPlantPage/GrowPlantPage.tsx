@@ -1,8 +1,6 @@
 import { observer } from "mobx-react-lite";
 
-import dayjs from "dayjs";
-import { Spin } from "antd";
-import type { Event } from "@growing/contracts";
+import { Button, Spin } from "antd";
 import {
   UxChartPanel,
   UxEventTimeline,
@@ -12,11 +10,17 @@ import {
 } from "@growing/ui";
 
 import { usePlant, usePlantEventsTimeline } from "@/core/hooks";
-import { formatGrowSubtitle } from "@/modules/Grow/utils/growPresentationUtils";
+import { GrowPlantCalendarSection } from "@/modules/Grow/components";
+import type { EPeriod } from "@/core/enums";
+import {
+  formatGrowSubtitle,
+  formatPlacementStageLabel,
+  mapGrowEventsToTimelineItems,
+} from "@/modules/Grow/utils/growPresentationUtils";
 
 export const GrowPlantPage = observer(() => {
   const { plantId, plant, isLoading } = usePlant();
-  const timeline = usePlantEventsTimeline(plantId ?? "");
+  const timeline = usePlantEventsTimeline(plantId ?? "", 20);
 
   if (isLoading && !plant) {
     return (
@@ -39,7 +43,7 @@ export const GrowPlantPage = observer(() => {
       <UxPageHeader
         title={plant.title ?? "Растение"}
         subtitle={formatGrowSubtitle([
-          plant.placementStage,
+          formatPlacementStageLabel(plant.placementStage),
           plant.currentLocation?.name,
           plant.current_phase ?? plant.period,
         ])}
@@ -52,16 +56,23 @@ export const GrowPlantPage = observer(() => {
           gap: techOrganicSpacing.xl,
         }}
       >
-        <UxEventTimeline
-          title="История ухода"
-          actionLabel="Все события"
-          items={timeline.events.map((event: Event) => ({
-            id: event.id,
-            title: event.actionPath,
-            timestamp: dayjs(event.timestamp).format("DD MMM, HH:mm"),
-            featured: timeline.events[0]?.id === event.id,
-          }))}
-        />
+        <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.sm }}>
+          <UxEventTimeline
+            title="История ухода"
+            actionLabel={timeline.hasMore ? "Загрузить ещё" : undefined}
+            items={mapGrowEventsToTimelineItems(timeline.events)}
+          />
+          {timeline.hasMore ? (
+            <Button
+              type="link"
+              loading={timeline.isLoadingMore}
+              onClick={() => void timeline.loadMore()}
+              style={{ alignSelf: "flex-start", padding: 0 }}
+            >
+              Показать ранние события
+            </Button>
+          ) : null}
+        </div>
         <UxChartPanel
           title="Метрики роста"
           values={[20, 35, 40, 55, 50, 65, 60]}
@@ -69,6 +80,14 @@ export const GrowPlantPage = observer(() => {
           height={140}
         />
       </div>
+
+      {plantId ? (
+        <GrowPlantCalendarSection
+          plantId={plantId}
+          startedAt={plant.startedAt}
+          period={plant.period as EPeriod | undefined}
+        />
+      ) : null}
     </div>
   );
 });

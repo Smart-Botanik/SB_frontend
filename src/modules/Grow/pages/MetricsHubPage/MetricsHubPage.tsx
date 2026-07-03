@@ -2,6 +2,7 @@ import { observer } from "mobx-react-lite";
 
 import { Spin } from "antd";
 import {
+  UxMaterialSymbol,
   UxMetricCard,
   UxPageHeader,
   UxQuickActionBar,
@@ -22,7 +23,7 @@ export const MetricsHubPage = observer(() => {
   const { userData } = useUser();
   const { metrics, isLoading } = useMetrics();
   const { locations } = useLocations();
-  const { goToMetricPage, goToDiariesPage } = useAppRouter();
+  const { goToMetricPage } = useAppRouter();
 
   const totalPlants = metrics.reduce((sum, metric) => sum + metric.plantIds.length, 0);
   const greetingName = userData?.username?.split(" ")[0] ?? "гровер";
@@ -36,7 +37,16 @@ export const MetricsHubPage = observer(() => {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        gap: techOrganicSpacing.xl,
+        flex: "0 0 auto",
+        width: "100%",
+      }}
+    >
       <UxPageHeader
         title={`Доброе утро, ${greetingName}`}
         subtitle={formatGrowSubtitle([
@@ -51,22 +61,26 @@ export const MetricsHubPage = observer(() => {
           {
             key: "metric",
             label: "Добавить метрику",
+            icon: <UxMaterialSymbol name="add_chart" fill size={16} />,
             primary: true,
             onClick: () => store.uiModals.openCreateMetric(),
           },
           {
             key: "plant",
             label: "Добавить растение",
-            onClick: () => goToDiariesPage(),
+            icon: <UxMaterialSymbol name="potted_plant" size={16} />,
+            onClick: () => store.uiModals.openCreatePlant(),
           },
           {
             key: "location",
             label: "Описать локацию",
+            icon: <UxMaterialSymbol name="location_on" size={16} />,
             onClick: () => store.uiModals.openCreateLocation(),
           },
           {
             key: "observation",
             label: "Записать наблюдение",
+            icon: <UxMaterialSymbol name="edit_note" size={16} />,
             onClick: () => store.uiModals.openCreateObservation(),
           },
         ]}

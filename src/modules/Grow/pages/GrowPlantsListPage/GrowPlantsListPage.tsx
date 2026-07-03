@@ -11,6 +11,7 @@ import {
 } from "@growing/ui";
 
 import { useAppRouter, usePlants } from "@/core/hooks";
+import { useRootMstStore } from "@/core/store-mst/provider";
 import type { IPlantPreview } from "@/interfaces";
 import {
   formatGrowSubtitle,
@@ -27,8 +28,9 @@ function mapPlantToStageItem(plant: IPlantPreview): UxPlantStageItem {
 }
 
 export const GrowPlantsListPage = observer(() => {
+  const store = useRootMstStore();
   const { plants, isLoading } = usePlants();
-  const { goToGrowPlantPage, goToDiariesPage } = useAppRouter();
+  const { goToGrowPlantPage } = useAppRouter();
 
   const grouped = groupPlantsByPlacementStage(plants);
 
@@ -53,14 +55,14 @@ export const GrowPlantsListPage = observer(() => {
             key: "plant",
             label: "Добавить растение",
             primary: true,
-            onClick: () => goToDiariesPage(),
+            onClick: () => store.uiModals.openCreatePlant(),
           },
         ]}
       />
 
       {plants.length === 0 ? (
         <p style={{ color: techOrganicColors.onSurfaceVariant, margin: 0 }}>
-          Пока нет растений. Создайте дневник и добавьте первое растение в коллекцию.
+          Пока нет растений. Добавьте первое растение в коллекцию.
         </p>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>

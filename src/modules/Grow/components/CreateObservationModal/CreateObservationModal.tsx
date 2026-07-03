@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 
 import type { RegistryValuesBuildError } from "@growing/contracts";
-import { Modal, Select, Spin, message } from "antd";
+import { ConfigProvider, Form, Modal, Select, Spin, Typography, message } from "antd";
 import {
   UxGrowThemeProvider,
-  UxObservationFormPanel,
   UxRegistryProfileValuesForm,
+  techOrganicSpacing,
 } from "@growing/ui";
 
 import { usePlants, useRegistryProfileForm } from "@/core/hooks";
@@ -20,6 +20,19 @@ import {
 export type CreateObservationModalProps = {
   open: boolean;
   onClose: () => void;
+};
+
+const compactFormTheme = {
+  components: {
+    Form: {
+      itemMarginBottom: 12,
+      labelFontSize: 12,
+      verticalLabelPadding: "0 0 4px",
+    },
+    Select: {
+      controlHeight: 32,
+    },
+  },
 };
 
 export const CreateObservationModal = observer(function CreateObservationModal({
@@ -115,51 +128,71 @@ export const CreateObservationModal = observer(function CreateObservationModal({
       onOk={() => void handleSubmit()}
       destroyOnClose
       centered
-      width={640}
+      width={520}
+      styles={{
+        header: { flex: "0 0 auto", marginBottom: 0 },
+        body: {
+          paddingTop: techOrganicSpacing.xs,
+          maxHeight: "calc(100vh - 220px)",
+          overflowY: "auto",
+        },
+      }}
     >
       {open ? (
-        <UxGrowThemeProvider>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 8 }}>
-            <div>
-              <label style={{ display: "block", marginBottom: 8, fontWeight: 600 }}>Растение</label>
-              <Select
-                showSearch
-                placeholder="Выберите растение"
-                value={plantId}
-                onChange={setPlantId}
-                optionFilterProp="label"
-                style={{ width: "100%" }}
-                options={plants.map(plant => ({
-                  value: plant.id,
-                  label: plant.title ?? plant.id,
-                }))}
-              />
-            </div>
+        <ConfigProvider theme={compactFormTheme}>
+          <UxGrowThemeProvider>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: techOrganicSpacing.sm,
+                flex: "0 0 auto",
+              }}
+            >
+              <Typography.Text type="secondary" style={{ fontSize: 12, margin: 0 }}>
+                Температура, влажность и другие параметры среды.
+              </Typography.Text>
 
-            {profileError ? (
-              <p style={{ color: "#ba1a1a", margin: 0 }}>{profileError}</p>
-            ) : null}
+              <Form layout="vertical" size="small">
+                <Form.Item label="Растение" style={{ marginBottom: techOrganicSpacing.sm }}>
+                  <Select
+                    showSearch
+                    placeholder="Выберите растение"
+                    value={plantId}
+                    onChange={setPlantId}
+                    optionFilterProp="label"
+                    options={plants.map(plant => ({
+                      value: plant.id,
+                      label: plant.title ?? plant.id,
+                    }))}
+                  />
+                </Form.Item>
+              </Form>
 
-            {isLoading && !isReady ? (
-              <div style={{ display: "flex", justifyContent: "center", padding: 24 }}>
-                <Spin />
-              </div>
-            ) : (
-              <UxObservationFormPanel
-                title="Климатическое наблюдение"
-                description="Температура, влажность и другие параметры среды."
-              >
+              {profileError ? (
+                <Typography.Text type="danger" style={{ fontSize: 12 }}>
+                  {profileError}
+                </Typography.Text>
+              ) : null}
+
+              {isLoading && !isReady ? (
+                <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.lg }}>
+                  <Spin />
+                </div>
+              ) : (
                 <UxRegistryProfileValuesForm
                   fields={formFields}
                   values={fieldInputs}
                   fieldErrors={fieldErrors}
                   onChange={setFieldValue}
                   disabled={isSubmitting || !plantId}
+                  showFieldIds={false}
+                  showFieldMetaTags={false}
                 />
-              </UxObservationFormPanel>
-            )}
-          </div>
-        </UxGrowThemeProvider>
+              )}
+            </div>
+          </UxGrowThemeProvider>
+        </ConfigProvider>
       ) : null}
     </Modal>
   );

@@ -1,18 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Event } from "@growing/contracts";
 import {
-  NEST_EVENTS_PAGE_QUERY,
+  METRIC_ACTIVITY_QUERY,
+  type MstMetricActivityQuery,
   type MstMetricPlantProjection,
   type MstNestEventFields,
-  type MstNestEventsPageQuery,
 } from "@growing/mst-models";
 
 import { useRootMstStore } from "@/core/store-mst/provider";
-import { collectMetricPlantIds } from "@/modules/Grow/utils/growPresentationUtils";
 
 const FEED_LIMIT = 40;
-const MIN_PER_PLANT = 5;
 
 function mapNestEventFieldsToEvent(row: MstNestEventFields): Event {
   return {
@@ -31,17 +29,11 @@ function mapNestEventFieldsToEvent(row: MstNestEventFields): Event {
   };
 }
 
-function sortEventsDesc(events: Event[]): Event[] {
-  return [...events].sort(
-    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
-  );
-}
-
-/** Aggregated plant events for a metric (client-side merge). Wrap in `observer()`. */
+/** Aggregated plant events for a metric via server-side metricActivity API. Wrap in `observer()`. */
 export function useMetricActivityFeed(
   metricId: string | undefined,
-  plantIds: string[],
-  projection: MstMetricPlantProjection | null | undefined,
+  _plantIds: string[],
+  _projection: MstMetricPlantProjection | null | undefined,
 ) {
   const store = useRootMstStore();
   const [isLoading, setIsLoading] = useState(false);
@@ -49,44 +41,33 @@ export function useMetricActivityFeed(
   const [events, setEvents] = useState<Event[]>([]);
   const [feedKey, setFeedKey] = useState(0);
 
-  const scopedPlantIds = useMemo(
-    () => collectMetricPlantIds(plantIds, projection),
-    [plantIds, projection],
-  );
-
-  const plantIdsKey = scopedPlantIds.join(",");
-
   useEffect(() => {
-    if (!metricId || scopedPlantIds.length === 0) {
+    if (!metricId) {
       setEvents([]);
       return;
     }
 
     let cancelled = false;
-    const limitPerPlant = Math.max(MIN_PER_PLANT, Math.ceil(FEED_LIMIT / scopedPlantIds.length));
 
     void (async () => {
       setIsLoading(true);
       setError(null);
       try {
-        const byId = new Map<string, Event>();
-        await Promise.all(
-          scopedPlantIds.map(async plantId => {
-            const result = (await store.query(NEST_EVENTS_PAGE_QUERY, {
-              limit: limitPerPlant,
-              offset: 0,
-              targetType: "Plant",
-              targetId: plantId,
-            })) as MstNestEventsPageQuery;
-            for (const row of result?.events?.items ?? []) {
-              store.events.set(row.id, row as never);
-              byId.set(row.id, mapNestEventFieldsToEvent(row));
-            }
-          }),
-        );
-        if (!cancelled) {
-          setEvents(sortEventsDesc([...byId.values()]).slice(0, FEED_LIMIT));
+        const result = (await store.query(METRIC_ACTIVITY_QUERY, {
+          metricId,
+          limit: FEED_LIMIT,
+          offset: 0,
+        })) as MstMetricActivityQuery;
+
+        if (cancelled) {
+          return;
         }
+
+        const items = result?.metricActivity?.items ?? [];
+        for (const row of items) {
+          store.events.set(row.id, row as never);
+        }
+        setEvents(items.map(mapNestEventFieldsToEvent));
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : String(err));
@@ -102,13 +83,13 @@ export function useMetricActivityFeed(
     return () => {
       cancelled = true;
     };
-  }, [metricId, plantIdsKey, feedKey, scopedPlantIds, store]);
+  }, [metricId, feedKey, store]);
 
   const refetch = () => setFeedKey(key => key + 1);
 
   return {
     events,
-    plantIds: scopedPlantIds,
+    plantIds: [...new Set(events.map(event => event.targetId))],
     isLoading,
     error,
     refetch,

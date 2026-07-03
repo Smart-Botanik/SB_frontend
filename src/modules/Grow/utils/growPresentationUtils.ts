@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-import { PLANT_PLACEMENT_ACTION_PATHS } from "@growing/contracts";
+import { PLANT_HEALTH_ACTION_PATH_STRINGS, PLANT_PLACEMENT_ACTION_PATHS } from "@growing/contracts";
 import type { Event } from "@growing/contracts";
 import type { UxEventTimelineItem } from "@growing/ui";
 
@@ -13,6 +13,8 @@ const GROW_EVENT_TITLE_BY_ACTION_PATH: Record<string, string> = {
   [PLANT_PLACEMENT_ACTION_PATHS.poolAdded]: "Добавлено в пул «на высадку»",
   [PLANT_PLACEMENT_ACTION_PATHS.seated]: "Высажено",
   [PLANT_PLACEMENT_ACTION_PATHS.transplant]: "Пересадка",
+  [PLANT_HEALTH_ACTION_PATH_STRINGS.resolve]: "Проблема закрыта",
+  [PLANT_HEALTH_ACTION_PATH_STRINGS.update]: "Обновление лечения",
   "common.plant.created": "Растение создано",
   ...Object.fromEntries(
     Object.entries(GROW_REGISTRY_PROFILE_ACTION_PATHS).map(([, path]) => [

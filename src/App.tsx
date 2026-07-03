@@ -43,7 +43,7 @@ import "./core/featureFlags";
 
 import "./App.css";
 
-function GrowUxRoutes() {
+function growUxRouteTree() {
   return (
     <Route element={<GrowAppLayout />}>
       <Route path={routePatterns.metrics} element={<MetricsHubPage />} />
@@ -59,7 +59,7 @@ function GrowUxRoutes() {
   );
 }
 
-function LegacyAppRoutes() {
+function legacyAppRoutes() {
   return (
     <>
       <Route path={routePatterns.metrics} element={<Navigate to={routes.diaries()} replace />} />
@@ -99,7 +99,7 @@ function LegacyAppRoutes() {
   );
 }
 
-function GrowAppSecondaryRoutes() {
+function growAppSecondaryRoutes() {
   return (
     <>
       <Route path={routePatterns.search} element={<SearchPage />} />
@@ -133,24 +133,26 @@ function GrowAppSecondaryRoutes() {
   );
 }
 
-function PrivateRoutes() {
+function AppRoutes() {
   const growUxEnabled = useFeatureFlag("growUxEnabled");
 
-  if (growUxEnabled) {
-    return (
-      <>
-        <GrowUxRoutes />
-        <Route element={<AppLayout />}>
-          <GrowAppSecondaryRoutes />
-        </Route>
-      </>
-    );
-  }
-
   return (
-    <Route element={<AppLayout />}>
-      <LegacyAppRoutes />
-    </Route>
+    <Routes>
+      <Route path={routePatterns.index} element={<NavigateToDiariesPage />} />
+      <Route path="/auth" element={<Navigate to="/auth/authorization" replace />} />
+      <Route path="/auth/:formType?" element={<LoginPageContainer />} />
+
+      <Route element={<PrivateRoute />}>
+        {growUxEnabled ? (
+          <>
+            {growUxRouteTree()}
+            <Route element={<AppLayout />}>{growAppSecondaryRoutes()}</Route>
+          </>
+        ) : (
+          <Route element={<AppLayout />}>{legacyAppRoutes()}</Route>
+        )}
+      </Route>
+    </Routes>
   );
 }
 
@@ -161,15 +163,7 @@ function App() {
         <RootMstProvider value={rootMstStore}>
           <UserProvider>
             <Router>
-              <Routes>
-                <Route path={routePatterns.index} element={<NavigateToDiariesPage />} />
-                <Route path="/auth" element={<Navigate to="/auth/authorization" replace />} />
-                <Route path="/auth/:formType?" element={<LoginPageContainer />} />
-
-                <Route element={<PrivateRoute />}>
-                  <PrivateRoutes />
-                </Route>
-              </Routes>
+              <AppRoutes />
             </Router>
           </UserProvider>
         </RootMstProvider>

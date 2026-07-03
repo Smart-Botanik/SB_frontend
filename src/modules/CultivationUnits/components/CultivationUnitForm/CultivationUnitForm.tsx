@@ -378,6 +378,7 @@ export const CultivationUnitForm: React.FC<CultivationUnitFormProps> = ({
                           break;
                         case "indoor_room":
                         case "indoor_shelf":
+                        case "indoor_table":
                           ensureSpaceBlock();
                           break;
                         case "outdoor_bed":

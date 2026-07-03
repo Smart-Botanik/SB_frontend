@@ -18,6 +18,7 @@ export const ELocationSubType = {
   indoor_cabinet: "indoor_cabinet",
   indoor_pc_case: "indoor_pc_case",
   indoor_shelf: "indoor_shelf",
+  indoor_table: "indoor_table",
   indoor_room: "indoor_room",
   outdoor_bed: "outdoor_bed",
   outdoor_soil: "outdoor_soil",

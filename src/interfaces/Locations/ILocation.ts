@@ -1,5 +1,5 @@
 import type { TDynamicZone } from "../DynamicZone";
-import type { IEquipmentLamp } from "../Equipment";
+import type { IEquipmentAirFilter, IEquipmentLamp, IEquipmentVentilationFan } from "../Equipment";
 import type {
   ELocationStatus,
   ELocationSubType,
@@ -45,14 +45,12 @@ export type TAirFilterType = "Carbon" | "HEPA" | "Pre-filter";
 
 export interface ILocationSpecsAirFilter {
   __typename?: "ComponentLocationSpecsAirFilter";
-  product?:
-    | string
-    | {
-        documentId: string;
-        name?: string;
-      };
-  airflowCapacity?: number;
-  filterType?: TAirFilterType;
+  filters?: IEquipmentAirFilter[];
+}
+
+export interface ILocationSpecsVentilation {
+  __typename?: "ComponentLocationSpecsVentilation";
+  fans?: IEquipmentVentilationFan[];
 }
 
 export type TLocationSpecsBlock =
@@ -60,7 +58,8 @@ export type TLocationSpecsBlock =
   | ILocationSpecsEnclosure
   | ILocationSpecsSpace
   | ILocationSpecsArea
-  | ILocationSpecsAirFilter;
+  | ILocationSpecsAirFilter
+  | ILocationSpecsVentilation;
 
 export interface ILocationDimensions {
   width?: number;

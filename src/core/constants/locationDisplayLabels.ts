@@ -16,6 +16,7 @@ const ENVIRONMENT_LABELS: Record<ELocationSubType, string> = {
   indoor_cabinet: "Шкаф",
   indoor_pc_case: "Корпус ПК",
   indoor_shelf: "Полка",
+  indoor_table: "Стол",
   indoor_room: "Комната",
   outdoor_bed: "Грядка",
   outdoor_soil: "Грунт",

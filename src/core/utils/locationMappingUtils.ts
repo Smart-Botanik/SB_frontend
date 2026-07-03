@@ -2,15 +2,19 @@ import type { LocationModelType, MstCreateLocationInput, MstUpdateLocationInput 
 
 import type { EWateringType } from "@/core/enums";
 import type {
+  IEquipmentAirFilter,
   IEquipmentLamp,
+  IEquipmentVentilationFan,
   ILocation,
   ILocationDetail,
   ILocationDimensions,
   ILocationLayoutMeta,
   ILocationSpecsArea,
+  ILocationSpecsAirFilter,
   ILocationSpecsEnclosure,
   ILocationSpecsLighting,
   ILocationSpecsSpace,
+  ILocationSpecsVentilation,
   ISeat,
   ISeatPosition,
   TLocationSpecsBlock,
@@ -25,7 +29,7 @@ import type {
 /** Вход мутаций Nest (фрагмент для RTK). */
 export type TNestSpecBlockInput = {
   position: number;
-  kind: "lighting" | "enclosure" | "space" | "area";
+  kind: "lighting" | "enclosure" | "space" | "area" | "air_filter" | "ventilation";
   lighting?: {
     vegetationLamps?: unknown;
     bloomLamps?: unknown;
@@ -44,6 +48,12 @@ export type TNestSpecBlockInput = {
   area?: {
     width?: number | null;
     depth?: number | null;
+  };
+  airFilter?: {
+    filters?: unknown;
+  };
+  ventilation?: {
+    fans?: unknown;
   };
 };
 
@@ -91,6 +101,12 @@ export interface INestSpecBlockGql {
     width?: number | null;
     depth?: number | null;
   } | null;
+  airFilter?: {
+    filters?: unknown;
+  } | null;
+  ventilation?: {
+    fans?: unknown;
+  } | null;
 }
 
 export interface INestSeatGql {
@@ -128,6 +144,12 @@ export interface INestLocationDetailGql extends INestLocationGql {
 function asLampArray(v: unknown): IEquipmentLamp[] | undefined {
   if (v == null) return undefined;
   if (Array.isArray(v)) return v as IEquipmentLamp[];
+  return undefined;
+}
+
+function asEquipmentArray<T>(v: unknown): T[] | undefined {
+  if (v == null) return undefined;
+  if (Array.isArray(v)) return v as T[];
   return undefined;
 }
 
@@ -229,6 +251,22 @@ export function mapNestSpecBlocksToLegacySpecs(
           } satisfies ILocationSpecsArea);
         }
         break;
+      case "air_filter":
+        if (b.airFilter) {
+          out.push({
+            __typename: "ComponentLocationSpecsAirFilter",
+            filters: asEquipmentArray<IEquipmentAirFilter>(b.airFilter.filters),
+          } satisfies ILocationSpecsAirFilter);
+        }
+        break;
+      case "ventilation":
+        if (b.ventilation) {
+          out.push({
+            __typename: "ComponentLocationSpecsVentilation",
+            fans: asEquipmentArray<IEquipmentVentilationFan>(b.ventilation.fans),
+          } satisfies ILocationSpecsVentilation);
+        }
+        break;
       default:
         break;
     }
@@ -325,6 +363,16 @@ function mapLocationSpecBlockModelToNest(
       ? {
           width: block.area.width ?? null,
           depth: block.area.depth ?? null,
+        }
+      : null,
+    airFilter: block.airFilter
+      ? {
+          filters: block.airFilter.filters,
+        }
+      : null,
+    ventilation: block.ventilation
+      ? {
+          fans: block.ventilation.fans,
         }
       : null,
   };
@@ -442,6 +490,30 @@ export function mapFormSpecsToNestSpecBlocks(
           depth: b.depth ?? null,
         },
       });
+      return;
+    }
+
+    if (tn === "ComponentLocationSpecsAirFilter") {
+      const b = block as ILocationSpecsAirFilter;
+      out.push({
+        position,
+        kind: "air_filter",
+        airFilter: {
+          filters: b.filters ?? [],
+        },
+      });
+      return;
+    }
+
+    if (tn === "ComponentLocationSpecsVentilation") {
+      const b = block as ILocationSpecsVentilation;
+      out.push({
+        position,
+        kind: "ventilation",
+        ventilation: {
+          fans: b.fans ?? [],
+        },
+      });
     }
   });
 
@@ -452,14 +524,22 @@ export function mapFormSpecsToNestSpecBlocks(
 export function mapLocationFormToMstCreateInput(values: {
   name: string;
   status: ELocationStatus;
+  locationType?: ELocationType;
+  environment?: ELocationSubType;
+  specs?: TLocationSpecsBlock[];
   wateringType?: EWateringType;
   description?: string;
 }): MstCreateLocationInput {
+  const specBlocks = mapFormSpecsToNestSpecBlocks(values.specs);
+
   return {
     name: values.name,
     status: values.status,
+    type: values.locationType ?? undefined,
+    subType: values.environment ?? undefined,
     wateringType: values.wateringType ?? undefined,
     description: values.description?.trim() ? values.description.trim() : undefined,
+    ...(specBlocks.length > 0 ? { specBlocks } : {}),
   };
 }
 
@@ -467,13 +547,21 @@ export function mapLocationFormToMstCreateInput(values: {
 export function mapLocationFormToMstUpdateInput(values: {
   name: string;
   status: ELocationStatus;
+  locationType?: ELocationType;
+  environment?: ELocationSubType;
+  specs?: TLocationSpecsBlock[];
   wateringType?: EWateringType;
   description?: string;
 }): MstUpdateLocationInput {
+  const specBlocks = mapFormSpecsToNestSpecBlocks(values.specs);
+
   return {
     name: values.name,
     status: values.status,
+    type: values.locationType ?? null,
+    subType: values.environment ?? null,
     wateringType: values.wateringType ?? null,
     description: values.description?.trim() ? values.description.trim() : null,
+    ...(specBlocks.length > 0 ? { specBlocks } : {}),
   };
 }

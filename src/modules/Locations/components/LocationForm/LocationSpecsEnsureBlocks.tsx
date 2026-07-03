@@ -1,7 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { AppstoreOutlined, BorderOuterOutlined, BoxPlotOutlined } from "@ant-design/icons";
-import { Button, Col, Form as AntdForm, Input, InputNumber, Row, Typography } from "antd";
+import { InputNumber, Select } from "antd";
+
+import { LocationCompactProductField } from "./LocationCompactProductField";
+import styles from "./LocationSpecsEnsureBlocks.module.scss";
 
 import type {
   ELocationSubType,
@@ -12,7 +14,6 @@ import type {
 } from "@/interfaces";
 
 import { EBrandCategory, EProductCategory } from "@/core/enums";
-import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
 
 interface LocationSpecsEnsureBlocksProps {
   subType?: ELocationSubType;
@@ -31,6 +32,12 @@ interface LocationSpecsEnsureBlocksProps {
   ensureAreaBlock: () => void;
 }
 
+function resolveProductId(product: ILocationSpecsEnclosure["product"]): string {
+  if (!product) return "";
+  if (typeof product === "string") return product.trim();
+  return product.documentId?.trim() ?? "";
+}
+
 export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps> = ({
   subType,
   isLoading,
@@ -45,12 +52,12 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
   ensureAreaBlock,
 }) => {
   const [selectedEnclosureProduct, setSelectedEnclosureProduct] = useState<IProduct | null>(null);
+  const [showEnclosureDimensions, setShowEnclosureDimensions] = useState(false);
   const [showSpaceDimensions, setShowSpaceDimensions] = useState(false);
+  const [showAreaDimensions, setShowAreaDimensions] = useState(false);
 
   useEffect(() => {
-    const productIdRaw = enclosureBlock?.product;
-    const productId =
-      typeof productIdRaw === "string" ? productIdRaw.trim() : (productIdRaw?.documentId ?? "");
+    const productId = resolveProductId(enclosureBlock?.product);
     if (!productId) {
       setSelectedEnclosureProduct(null);
       return;
@@ -69,76 +76,70 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
     });
   }, [enclosureBlock?.product]);
 
-  const enclosureProductItems = useMemo(() => {
-    if (!selectedEnclosureProduct) return [];
-
-    return [
-      <ProductsBar.Item
-        key={selectedEnclosureProduct.id}
-        item={selectedEnclosureProduct}
-        onRemove={() => {
-          setSelectedEnclosureProduct(null);
-          if (!enclosureBlock) return;
-          setEnclosureBlock({
-            ...enclosureBlock,
-            product: "",
-          });
-        }}
-      />,
-    ];
-  }, [enclosureBlock, selectedEnclosureProduct, setEnclosureBlock]);
-
   if (
     subType === "indoor_growbox" ||
     subType === "indoor_cabinet" ||
     subType === "indoor_pc_case"
   ) {
+    const hasEnclosureDimensions = !!(
+      enclosureBlock?.width ||
+      enclosureBlock?.height ||
+      enclosureBlock?.depth
+    );
+
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-          <Typography.Text strong>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <BoxPlotOutlined />
-              Корпус/Шкаф
-            </span>
-          </Typography.Text>
-          <Button danger type="link" disabled={isLoading} onClick={() => setEnclosureBlock(null)}>
-            Удалить
-          </Button>
+      <div className={styles.section}>
+        <div className={styles.header}>
+          <div className={styles.headerLabels}>
+            <span className={styles.sectionLabel}>Корпус / шкаф</span>
+            {showEnclosureDimensions || hasEnclosureDimensions ? (
+              <span className={styles.dimensionsHint}>Ш × В × Д</span>
+            ) : null}
+          </div>
+          {enclosureBlock ? (
+            <button
+              type="button"
+              className={styles.removeLink}
+              disabled={isLoading}
+              onClick={() => setEnclosureBlock(null)}
+            >
+              Удалить
+            </button>
+          ) : null}
         </div>
 
         {!enclosureBlock ? (
-          <Button disabled={isLoading} onClick={ensureEnclosureBlock}>
+          <button
+            type="button"
+            className={styles.toggleLink}
+            disabled={isLoading}
+            onClick={ensureEnclosureBlock}
+          >
             Добавить гроубокс / шкаф
-          </Button>
+          </button>
         ) : (
-          <>
-            <AntdForm.Item label="Продукт" style={{ marginBottom: 8 }}>
-              <ProductsBar
-                disabled={isLoading}
-                icon={<BoxPlotOutlined />}
-                addText={selectedEnclosureProduct ? "Заменить продукт" : "Выбрать продукт"}
-                items={enclosureProductItems}
-                limit={1}
-                onSelect={(item: IProduct) => {
-                  setSelectedEnclosureProduct(item);
-                  setEnclosureBlock({
-                    ...enclosureBlock,
-                    product: item.id,
-                  });
-                }}
-                productCategory={EProductCategory.TENT}
-                brandCategory={EBrandCategory.TENT}
-              />
-            </AntdForm.Item>
+          <div className={styles.panel}>
+            <LocationCompactProductField
+              value={selectedEnclosureProduct}
+              disabled={isLoading}
+              onChange={item => {
+                setSelectedEnclosureProduct(item);
+                setEnclosureBlock({
+                  ...enclosureBlock,
+                  product: item?.id ?? "",
+                });
+              }}
+            />
 
-            <Row gutter={8}>
-              <Col span={8}>
-                <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
+            {showEnclosureDimensions || hasEnclosureDimensions ? (
+              <div className={styles.dimensionsGrid}>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Ш, см</span>
                   <InputNumber
+                    size="small"
                     value={enclosureBlock.width}
                     disabled={isLoading}
-                    style={{ width: "100%" }}
+                    className={styles.input}
                     min={0}
                     onChange={v =>
                       setEnclosureBlock({
@@ -147,14 +148,14 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                       })
                     }
                   />
-                </AntdForm.Item>
-              </Col>
-              <Col span={8}>
-                <AntdForm.Item label="Высота, см" style={{ marginBottom: 0 }}>
+                </label>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>В, см</span>
                   <InputNumber
+                    size="small"
                     value={enclosureBlock.height}
                     disabled={isLoading}
-                    style={{ width: "100%" }}
+                    className={styles.input}
                     min={0}
                     onChange={v =>
                       setEnclosureBlock({
@@ -163,14 +164,14 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                       })
                     }
                   />
-                </AntdForm.Item>
-              </Col>
-              <Col span={8}>
-                <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
+                </label>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Г, см</span>
                   <InputNumber
+                    size="small"
                     value={enclosureBlock.depth}
                     disabled={isLoading}
-                    style={{ width: "100%" }}
+                    className={styles.input}
                     min={0}
                     onChange={v =>
                       setEnclosureBlock({
@@ -179,94 +180,121 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                       })
                     }
                   />
-                </AntdForm.Item>
-              </Col>
-            </Row>
-          </>
+                </label>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className={styles.toggleLink}
+                disabled={isLoading}
+                onClick={() => setShowEnclosureDimensions(true)}
+              >
+                Добавить габариты
+              </button>
+            )}
+          </div>
         )}
       </div>
     );
   }
 
-  if (subType === "indoor_room" || subType === "indoor_shelf") {
+  if (subType === "indoor_room" || subType === "indoor_shelf" || subType === "indoor_table") {
     const hasSpaceDimensions = !!(spaceBlock?.width || spaceBlock?.height || spaceBlock?.depth);
+
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-          <Typography.Text strong>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <AppstoreOutlined />
-              Пространство
-            </span>
-          </Typography.Text>
-          <Button danger type="link" disabled={isLoading} onClick={() => setSpaceBlock(null)}>
-            Удалить
-          </Button>
+      <div className={styles.section}>
+        <div className={styles.header}>
+          <div className={styles.headerLabels}>
+            <span className={styles.sectionLabel}>Пространство</span>
+            {showSpaceDimensions || hasSpaceDimensions ? (
+              <span className={styles.dimensionsHint}>Ш × В × Д</span>
+            ) : null}
+          </div>
+          {spaceBlock ? (
+            <button
+              type="button"
+              className={styles.removeLink}
+              disabled={isLoading}
+              onClick={() => setSpaceBlock(null)}
+            >
+              Удалить
+            </button>
+          ) : null}
         </div>
 
         {!spaceBlock ? (
-          <Button disabled={isLoading} onClick={ensureSpaceBlock}>
+          <button
+            type="button"
+            className={styles.toggleLink}
+            disabled={isLoading}
+            onClick={ensureSpaceBlock}
+          >
             Добавить характеристики
-          </Button>
+          </button>
         ) : (
-          <>
+          <div className={styles.panel}>
             {showSpaceDimensions || hasSpaceDimensions ? (
-              <Row gutter={8}>
-                <Col span={8}>
-                  <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
-                    <InputNumber
-                      value={spaceBlock.width}
-                      disabled={isLoading}
-                      style={{ width: "100%" }}
-                      min={0}
-                      onChange={v =>
-                        setSpaceBlock({
-                          ...spaceBlock,
-                          width: v == null ? undefined : Number(v),
-                        })
-                      }
-                    />
-                  </AntdForm.Item>
-                </Col>
-                <Col span={8}>
-                  <AntdForm.Item label="Высота, см" style={{ marginBottom: 0 }}>
-                    <InputNumber
-                      value={spaceBlock.height}
-                      disabled={isLoading}
-                      style={{ width: "100%" }}
-                      min={0}
-                      onChange={v =>
-                        setSpaceBlock({
-                          ...spaceBlock,
-                          height: v == null ? undefined : Number(v),
-                        })
-                      }
-                    />
-                  </AntdForm.Item>
-                </Col>
-                <Col span={8}>
-                  <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
-                    <InputNumber
-                      value={spaceBlock.depth}
-                      disabled={isLoading}
-                      style={{ width: "100%" }}
-                      min={0}
-                      onChange={v =>
-                        setSpaceBlock({
-                          ...spaceBlock,
-                          depth: v == null ? undefined : Number(v),
-                        })
-                      }
-                    />
-                  </AntdForm.Item>
-                </Col>
-              </Row>
+              <div className={styles.dimensionsGrid}>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Ш, см</span>
+                  <InputNumber
+                    size="small"
+                    value={spaceBlock.width}
+                    disabled={isLoading}
+                    className={styles.input}
+                    min={0}
+                    onChange={v =>
+                      setSpaceBlock({
+                        ...spaceBlock,
+                        width: v == null ? undefined : Number(v),
+                      })
+                    }
+                  />
+                </label>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>В, см</span>
+                  <InputNumber
+                    size="small"
+                    value={spaceBlock.height}
+                    disabled={isLoading}
+                    className={styles.input}
+                    min={0}
+                    onChange={v =>
+                      setSpaceBlock({
+                        ...spaceBlock,
+                        height: v == null ? undefined : Number(v),
+                      })
+                    }
+                  />
+                </label>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Г, см</span>
+                  <InputNumber
+                    size="small"
+                    value={spaceBlock.depth}
+                    disabled={isLoading}
+                    className={styles.input}
+                    min={0}
+                    onChange={v =>
+                      setSpaceBlock({
+                        ...spaceBlock,
+                        depth: v == null ? undefined : Number(v),
+                      })
+                    }
+                  />
+                </label>
+              </div>
             ) : (
-              <Button disabled={isLoading} onClick={() => setShowSpaceDimensions(true)}>
-                Добавить размеры
-              </Button>
+              <button
+                type="button"
+                className={styles.toggleLink}
+                disabled={isLoading}
+                onClick={() => setShowSpaceDimensions(true)}
+              >
+                Добавить габариты
+              </button>
             )}
-          </>
+          </div>
         )}
       </div>
     );
@@ -285,34 +313,49 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
       greenhouse_tunnel: "Площадь туннеля",
     };
     const areaTitle = (subType && areaTitleBySubType[subType]) ?? "Площадь";
+    const hasAreaDimensions = !!(areaBlock?.width || areaBlock?.depth);
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-          <Typography.Text strong>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <BorderOuterOutlined />
-              {areaTitle}
-            </span>
-          </Typography.Text>
-          <Button danger type="link" disabled={isLoading} onClick={() => setAreaBlock(null)}>
-            Удалить
-          </Button>
+      <div className={styles.section}>
+        <div className={styles.header}>
+          <div className={styles.headerLabels}>
+            <span className={styles.sectionLabel}>{areaTitle}</span>
+            {showAreaDimensions || hasAreaDimensions ? (
+              <span className={styles.dimensionsHint}>Ш × Д</span>
+            ) : null}
+          </div>
+          {areaBlock ? (
+            <button
+              type="button"
+              className={styles.removeLink}
+              disabled={isLoading}
+              onClick={() => setAreaBlock(null)}
+            >
+              Удалить
+            </button>
+          ) : null}
         </div>
 
         {!areaBlock ? (
-          <Button disabled={isLoading} onClick={ensureAreaBlock}>
+          <button
+            type="button"
+            className={styles.toggleLink}
+            disabled={isLoading}
+            onClick={ensureAreaBlock}
+          >
             Добавить характеристики
-          </Button>
+          </button>
         ) : (
-          <>
-            <Row gutter={8}>
-              <Col span={12}>
-                <AntdForm.Item label="Ширина, см" style={{ marginBottom: 0 }}>
+          <div className={styles.panel}>
+            {showAreaDimensions || hasAreaDimensions ? (
+              <div className={styles.dimensionsGridArea}>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Ш, см</span>
                   <InputNumber
+                    size="small"
                     value={areaBlock.width}
                     disabled={isLoading}
-                    style={{ width: "100%" }}
+                    className={styles.input}
                     min={0}
                     onChange={v =>
                       setAreaBlock({
@@ -321,14 +364,14 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                       })
                     }
                   />
-                </AntdForm.Item>
-              </Col>
-              <Col span={12}>
-                <AntdForm.Item label="Глубина, см" style={{ marginBottom: 0 }}>
+                </label>
+                <label className={styles.field}>
+                  <span className={styles.fieldLabel}>Г, см</span>
                   <InputNumber
+                    size="small"
                     value={areaBlock.depth}
                     disabled={isLoading}
-                    style={{ width: "100%" }}
+                    className={styles.input}
                     min={0}
                     onChange={v =>
                       setAreaBlock({
@@ -337,10 +380,19 @@ export const LocationSpecsEnsureBlocks: React.FC<LocationSpecsEnsureBlocksProps>
                       })
                     }
                   />
-                </AntdForm.Item>
-              </Col>
-            </Row>
-          </>
+                </label>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className={styles.toggleLink}
+                disabled={isLoading}
+                onClick={() => setShowAreaDimensions(true)}
+              >
+                Добавить габариты
+              </button>
+            )}
+          </div>
         )}
       </div>
     );

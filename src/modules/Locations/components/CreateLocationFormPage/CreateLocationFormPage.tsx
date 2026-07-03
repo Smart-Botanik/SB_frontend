@@ -1,25 +1,59 @@
 import React from "react";
 
+import { ArrowLeftOutlined } from "@ant-design/icons";
 import { observer } from "mobx-react-lite";
 
-import { Typography } from "antd";
+import { Button } from "antd";
+import { UxPageHeader, techOrganicColors, techOrganicSpacing } from "@growing/ui";
 
 import { LocationForm } from "../LocationForm";
 
-import { useCreateLocation } from "@/core/hooks";
+import { useAppRouter, useCreateLocation } from "@/core/hooks";
 
 export const CreateLocationFormPage = observer(() => {
-  const { createLocation, isCreating } = useCreateLocation();
+  const { goToLocationsPage } = useAppRouter();
+  const { createLocation, isCreating } = useCreateLocation({ navigateToDetail: true });
 
   return (
-    <div style={{ padding: 24 }}>
-      <Typography.Title level={3} style={{ marginTop: 0, marginBottom: 8 }}>
-        Новая локация
-      </Typography.Title>
-      <Typography.Paragraph type="secondary" style={{ marginBottom: 20 }}>
-        Пространственный контейнер: название, полив и описание. Среда выращивания — в разделе «Окружения».
-      </Typography.Paragraph>
-      <LocationForm isLoading={isCreating} onSubmit={createLocation} />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: techOrganicSpacing.xl,
+        maxWidth: 640,
+        margin: "0 auto",
+        width: "100%",
+      }}
+    >
+      <Button
+        type="text"
+        icon={<ArrowLeftOutlined />}
+        onClick={() => goToLocationsPage()}
+        style={{
+          alignSelf: "flex-start",
+          paddingInline: 0,
+          height: "auto",
+          color: techOrganicColors.secondary,
+        }}
+      >
+        К списку локаций
+      </Button>
+
+      <UxPageHeader
+        title="Новая локация"
+        subtitle="Тип среды, полив, габариты, освещение и вентиляция"
+      />
+
+      <div
+        style={{
+          padding: techOrganicSpacing.lg,
+          borderRadius: 16,
+          border: `1px solid ${techOrganicColors.outlineVariant}33`,
+          background: techOrganicColors.surfaceContainerLowest,
+        }}
+      >
+        <LocationForm isLoading={isCreating} onSubmit={createLocation} />
+      </div>
     </div>
   );
 });

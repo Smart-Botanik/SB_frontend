@@ -1,0 +1,27 @@
+@mixin location-form-field-label {
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: #3b4a3f;
+}
+
+@mixin location-form-antd-label {
+  @include location-form-field-label;
+
+  height: auto;
+  min-height: 0;
+  padding: 0 0 4px;
+  margin: 0;
+}
+
+@mixin location-form-submit-button {
+  height: 32px !important;
+  min-height: 32px;
+  padding-block: 0 !important;
+  padding-inline: 12px !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: none !important;
+}

@@ -23,6 +23,7 @@ interface IProductsBarProps {
   disabled?: boolean;
   limit?: number;
   addButtonId?: string;
+  addButtonVariant?: "default" | "compact";
   onAddClick?: () => void;
   onSelect: (item: IProduct) => void;
   getItemId?: (index: number, item: React.ReactElement) => string | undefined;
@@ -49,6 +50,7 @@ export const ProductsBar = ({
   disabled,
   limit = 10,
   addButtonId,
+  addButtonVariant = "default",
   onAddClick,
   onSelect,
   getItemId,
@@ -68,14 +70,20 @@ export const ProductsBar = ({
 
   return (
     <>
-      <Flex gap={16} wrap>
+      <Flex
+        gap={addButtonVariant === "compact" ? 8 : 16}
+        wrap
+        className={addButtonVariant === "compact" ? styles.compactBar : undefined}
+      >
         {items.map((item, index) => {
           const itemId = getItemId ? getItemId(index, item) : undefined;
           const onClick = getItemOnClick ? getItemOnClick(index, item) : undefined;
           return (
             <div
               key={index}
-              className={styles.itemShell}
+              className={
+                addButtonVariant === "compact" ? styles.compactItemShell : styles.itemShell
+              }
               id={itemId}
               onClick={e => {
                 const target = e.target as HTMLElement | null;
@@ -107,9 +115,10 @@ export const ProductsBar = ({
             }
             disabled={disabled}
             icon={icon}
+            variant={addButtonVariant}
             onClick={onAddClick || openModal}
           >
-            + {addText}
+            {addButtonVariant === "compact" ? addText : `+ ${addText}`}
           </AddButtonBar>
         )}
       </Flex>

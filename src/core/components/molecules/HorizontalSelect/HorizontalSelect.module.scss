@@ -11,9 +11,25 @@
   width: 100%;
 }
 
+.buttonCompact {
+  composes: button;
+  height: 56px;
+  font-size: 11px;
+  gap: 4px;
+  padding-inline: 4px;
+}
+
 .roomTypeIcon {
   width: 24px;
   height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.buttonCompact .roomTypeIcon {
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: $layout-breakpoint) {

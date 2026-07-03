@@ -8,6 +8,7 @@ interface HorizontalSelectButton extends PropsWithChildren {
   icon: React.ReactNode;
   active?: boolean;
   disabled?: boolean;
+  compact?: boolean;
   onClick?: () => void;
 }
 
@@ -24,6 +25,7 @@ HorizontalSelect.Button = function HorizontalSelectButton({
   icon,
   children,
   active,
+  compact = false,
   onClick,
   id,
 }: HorizontalSelectButton & { id?: string }) {
@@ -32,9 +34,9 @@ HorizontalSelect.Button = function HorizontalSelectButton({
       id={id}
       disabled={disabled}
       color="green"
-      className={styles.button}
+      className={compact ? styles.buttonCompact : styles.button}
       iconPosition="start"
-      size="middle"
+      size={compact ? "small" : "middle"}
       block
       type={active ? "primary" : "default"}
       onClick={onClick}

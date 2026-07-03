@@ -9,6 +9,7 @@ import {
   UX_GROW_DEFAULT_MAIN_NAV,
   UX_GROW_NAV_KEYS,
   UxGrowAppShell,
+  UxGrowThemeProvider,
   type UxGrowNavItem,
 } from "@growing/ui";
 
@@ -62,11 +63,15 @@ export const GrowAppLayout = observer(() => {
     if (!href || item.variant === "fab") {
       return children;
     }
-    return <Link to={href}>{children}</Link>;
+    return (
+      <Link to={href} style={{ textDecoration: "none", color: "inherit" }}>
+        {children}
+      </Link>
+    );
   };
 
   return (
-    <>
+    <div style={{ display: "contents" }}>
       <UxGrowAppShell
         activeKey={activeKey}
         brand={UX_GROW_DEFAULT_BRAND}
@@ -78,7 +83,9 @@ export const GrowAppLayout = observer(() => {
       >
         <Outlet />
       </UxGrowAppShell>
-      <ModalsManager />
-    </>
+      <UxGrowThemeProvider>
+        <ModalsManager />
+      </UxGrowThemeProvider>
+    </div>
   );
 });

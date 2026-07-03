@@ -7,6 +7,7 @@ export const UiModalsStore = types
     deletePlantId: types.maybeNull(types.string),
     isCreateLocationOpen: types.optional(types.boolean, false),
     isCreateMetricOpen: types.optional(types.boolean, false),
+    isCreatePlantOpen: types.optional(types.boolean, false),
     isCreateObservationOpen: types.optional(types.boolean, false),
     observationPresetPlantId: types.maybeNull(types.string),
   })
@@ -42,6 +43,12 @@ export const UiModalsStore = types
     },
     closeCreateMetric() {
       self.isCreateMetricOpen = false;
+    },
+    openCreatePlant() {
+      self.isCreatePlantOpen = true;
+    },
+    closeCreatePlant() {
+      self.isCreatePlantOpen = false;
     },
     openCreateObservation(plantId?: string | null) {
       self.observationPresetPlantId = plantId ?? null;

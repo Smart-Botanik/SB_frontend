@@ -59,6 +59,7 @@ export interface INestLocationGql {
   layoutMeta?: ILocationLayoutMeta | null;
   occupiedCount?: number | null;
   taxonomyTagIds?: string[] | null;
+  /** @deprecated removed from Location API (BK-REW-01-3); optional on input bridge only */
   type?: string | null;
   subType?: string | null;
   wateringType?: string | null;
@@ -251,6 +252,13 @@ function mapNestSeatToISeat(raw: INestSeatGql): ISeat {
   };
 }
 
+function inferCapacityFromLayoutMeta(
+  layoutMeta?: ILocationLayoutMeta | null,
+): number | undefined {
+  if (layoutMeta?.gridCols == null || layoutMeta?.gridRows == null) return undefined;
+  return layoutMeta.gridCols * layoutMeta.gridRows;
+}
+
 export function mapNestGqlLocationToILocation(raw: INestLocationGql): ILocation {
   return {
     id: raw.id,
@@ -267,7 +275,7 @@ export function mapNestGqlLocationToILocation(raw: INestLocationGql): ILocation 
     environment: (raw.subType ?? undefined) as ELocationSubType | undefined,
     wateringType: (raw.wateringType ?? undefined) as EWateringType | undefined,
     description: raw.description ?? undefined,
-    capacity: raw.capacity ?? undefined,
+    capacity: raw.capacity ?? inferCapacityFromLayoutMeta(raw.layoutMeta),
     occupied_slots: resolveOccupiedSlots(raw),
     specs: undefined,
   };
@@ -334,12 +342,8 @@ function mapLocationModelToNestGql(model: LocationModelType): INestLocationGql {
     layoutMeta: parseLayoutMeta(model.layoutMeta),
     occupiedCount: model.occupiedCount ?? null,
     taxonomyTagIds: model.taxonomyTagIds?.slice() ?? null,
-    type: model.type ?? null,
-    subType: model.subType ?? null,
     wateringType: model.wateringType ?? null,
     description: model.description ?? null,
-    capacity: model.capacity ?? null,
-    occupiedSlots: model.occupiedSlots ?? null,
   };
 }
 

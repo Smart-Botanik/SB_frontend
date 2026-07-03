@@ -1,12 +1,9 @@
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
-import { useMemo } from "react";
 
 import { Spin } from "antd";
 import type { MstMetricPlantProjectionContext } from "@growing/mst-models";
 import {
-  UxChartPanel,
-  UxEventTimeline,
   UxLocationCard,
   UxPageHeader,
   UxPlantStageSection,
@@ -14,15 +11,11 @@ import {
   techOrganicSpacing,
 } from "@growing/ui";
 
-import { useAppRouter, useMetric, useMetricActivityFeed } from "@/core/hooks";
+import { useAppRouter, useMetric } from "@/core/hooks";
 import { useRootMstStore } from "@/core/store-mst/provider";
-import {
-  buildMetricCardSparkline,
-  buildPlantNameById,
-  formatGrowRelativeTime,
-  formatGrowSubtitle,
-  mapMetricActivityToTimelineItems,
-} from "@/modules/Grow/utils/growPresentationUtils";
+import { MetricActivityWidget } from "@/modules/Grow/components/MetricActivityWidget";
+import { MetricWateringChartWidget } from "@/modules/Grow/components/MetricWateringChartWidget";
+import { formatGrowRelativeTime, formatGrowSubtitle } from "@/modules/Grow/utils/growPresentationUtils";
 
 function mapProjectionItems(items: MstMetricPlantProjectionContext[]) {
   return items.map(item => ({
@@ -37,11 +30,6 @@ export const MetricDetailPage = observer(() => {
   const store = useRootMstStore();
   const { data, projection, isLoading } = useMetric(metricId);
   const { goToGrowLocationPage, goToGrowPlantPage } = useAppRouter();
-  const activity = useMetricActivityFeed(metricId, data?.plantIds ?? [], projection);
-  const plantNameById = useMemo(
-    () => buildPlantNameById(data?.plantIds ?? [], projection, store.plants),
-    [data?.plantIds, projection, store.plants],
-  );
 
   if (isLoading && !data) {
     return (
@@ -82,37 +70,12 @@ export const MetricDetailPage = observer(() => {
           gap: techOrganicSpacing.lg,
         }}
       >
-        <UxChartPanel
-          title="Динамика сезона"
-          values={buildMetricCardSparkline(data.id)}
-          series={[
-            { key: "water", label: "Полив", color: "#3b82f6" },
-            { key: "height", label: "Высота", color: techOrganicColors.primary },
-            { key: "ph", label: "pH", color: "#059669" },
-          ]}
-          periods={[
-            { key: "7d", label: "7Д" },
-            { key: "30d", label: "30Д" },
-            { key: "season", label: "СЕЗОН" },
-          ]}
-          activePeriodKey="7d"
-          axisLabels={["ПН", "СР", "ПТ", "СЕГОДНЯ"]}
+        <MetricWateringChartWidget metricId={data.id} />
+        <MetricActivityWidget
+          metricId={data.id}
+          plantIds={data.plantIds}
+          projection={projection}
         />
-        <UxEventTimeline
-          title="Активность"
-          maxHeight={320}
-          items={mapMetricActivityToTimelineItems(activity.events, plantNameById)}
-        />
-        {activity.isLoading ? (
-          <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.md }}>
-            <Spin size="small" />
-          </div>
-        ) : null}
-        {!activity.isLoading && activity.events.length === 0 ? (
-          <p style={{ color: techOrganicColors.onSurfaceVariant, margin: 0, fontSize: 14 }}>
-            Пока нет событий по растениям метрики.
-          </p>
-        ) : null}
       </div>
 
       {locations.length > 0 ? (

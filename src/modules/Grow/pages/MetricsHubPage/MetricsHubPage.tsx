@@ -1,0 +1,104 @@
+import { observer } from "mobx-react-lite";
+
+import { Spin } from "antd";
+import {
+  UxMetricCard,
+  UxPageHeader,
+  UxQuickActionBar,
+  techOrganicColors,
+  techOrganicSpacing,
+} from "@growing/ui";
+
+import { useAppRouter, useLocations, useMetrics, useUser } from "@/core/hooks";
+import { useRootMstStore } from "@/core/store-mst/provider";
+import {
+  buildMetricCardSparkline,
+  formatGrowRelativeTime,
+  formatGrowSubtitle,
+} from "@/modules/Grow/utils/growPresentationUtils";
+
+export const MetricsHubPage = observer(() => {
+  const store = useRootMstStore();
+  const { userData } = useUser();
+  const { metrics, isLoading } = useMetrics();
+  const { locations } = useLocations();
+  const { goToMetricPage, goToDiariesPage } = useAppRouter();
+
+  const totalPlants = metrics.reduce((sum, metric) => sum + metric.plantIds.length, 0);
+  const greetingName = userData?.username?.split(" ")[0] ?? "гровер";
+
+  if (isLoading && metrics.length === 0) {
+    return (
+      <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.xl }}>
+        <Spin size="large" />
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
+      <UxPageHeader
+        title={`Доброе утро, ${greetingName}`}
+        subtitle={formatGrowSubtitle([
+          `${metrics.length} активных метрик`,
+          `${totalPlants} растений`,
+          `${locations.length} локаций`,
+        ])}
+      />
+
+      <UxQuickActionBar
+        actions={[
+          {
+            key: "metric",
+            label: "Добавить метрику",
+            primary: true,
+          },
+          {
+            key: "plant",
+            label: "Добавить растение",
+            onClick: () => goToDiariesPage(),
+          },
+          {
+            key: "location",
+            label: "Описать локацию",
+            onClick: () => store.uiModals.openCreateLocation(),
+          },
+          {
+            key: "observation",
+            label: "Записать наблюдение",
+          },
+        ]}
+      />
+
+      {metrics.length === 0 ? (
+        <p style={{ color: techOrganicColors.onSurfaceVariant, margin: 0 }}>
+          Пока нет метрик. Создайте первую аналитическую группу, чтобы собрать растения и локации в
+          одном дашборде.
+        </p>
+      ) : (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+            gap: techOrganicSpacing.lg,
+          }}
+        >
+          {metrics.map(metric => (
+            <UxMetricCard
+              key={metric.id}
+              title={metric.name}
+              subtitle={formatGrowSubtitle([
+                `${metric.locationIds.length} лок.`,
+                `${metric.plantIds.length} раст.`,
+              ])}
+              sparklineValues={buildMetricCardSparkline(metric.id)}
+              updatedAt={formatGrowRelativeTime(metric.updatedAt)}
+              onClick={() => goToMetricPage(metric.id)}
+              style={{ cursor: "pointer" }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+});

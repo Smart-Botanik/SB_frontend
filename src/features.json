@@ -4,5 +4,6 @@
   "plantCalendar": true,
   "nestPlantEventsMvp": false,
   "primitivesMstEnabled": false,
-  "adminExtraRules": false
+  "adminExtraRules": false,
+  "growUxEnabled": true
 }

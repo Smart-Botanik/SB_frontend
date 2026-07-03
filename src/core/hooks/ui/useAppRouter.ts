@@ -295,6 +295,56 @@ export const useAppRouter = () => {
 
 
 
+  const goToMetricsHub = useCallback(() => {
+
+    navigate(routes.metrics());
+
+  }, [navigate]);
+
+
+
+  const goToMetricPage = useCallback(
+
+    (metricId: string) => {
+
+      navigate(routes.metric(metricId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
+  const goToGrowLocationPage = useCallback(
+
+    (locationId: string) => {
+
+      navigate(routes.growLocation(locationId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
+  const goToGrowPlantPage = useCallback(
+
+    (plantId: string) => {
+
+      navigate(routes.growPlant(plantId));
+
+    },
+
+    [navigate],
+
+  );
+
+
+
   const goToPlantBatchesPage = useCallback(() => {
 
     navigate(routes.plants("groups"));
@@ -355,6 +405,14 @@ export const useAppRouter = () => {
 
       goToPlantsPage,
 
+      goToMetricsHub,
+
+      goToMetricPage,
+
+      goToGrowLocationPage,
+
+      goToGrowPlantPage,
+
       goToPlantBatchesPage,
 
       goToDiaryPage,
@@ -412,6 +470,14 @@ export const useAppRouter = () => {
     goToEditCultivationUnitPage,
 
     goToPlantsPage,
+
+    goToMetricsHub,
+
+    goToMetricPage,
+
+    goToGrowLocationPage,
+
+    goToGrowPlantPage,
 
     goToPlantBatchesPage,
 

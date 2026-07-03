@@ -16,6 +16,11 @@ export const routePatterns = {
   account: "/account",
   search: "/search",
 
+  metrics: "/metrics",
+  metric: "/metrics/:metricId",
+  growLocation: "/grow/locations/:locationId",
+  growPlant: "/grow/plants/:plantId",
+
   diaries: "/diaries",
   diaryCreate: "/diaries/create",
 
@@ -53,6 +58,11 @@ export const routes = {
 
   account: () => routePatterns.account,
   search: () => routePatterns.search,
+
+  metrics: () => routePatterns.metrics,
+  metric: (metricId: string) => generatePath(routePatterns.metric, { metricId }),
+  growLocation: (locationId: string) => generatePath(routePatterns.growLocation, { locationId }),
+  growPlant: (plantId: string) => generatePath(routePatterns.growPlant, { plantId }),
 
   diaries: () => routePatterns.diaries,
   diaryCreate: () => routePatterns.diaryCreate,

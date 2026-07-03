@@ -69,7 +69,9 @@ function collectTaxonomyTagsFromLocation(
 export function mapILocationToICultivationUnit(location: ILocation): ICultivationUnit {
   const environment = location.environment;
   const specs = location.specs;
-  const enclosureProduct = enclosureProductFromSpecs(specs);
+  const enclosureProduct = enclosureProductFromSpecs(
+    Array.isArray(specs) ? specs : undefined,
+  );
 
   return {
     id: location.id,

@@ -12,7 +12,7 @@ import type { MenuProps } from "antd";
 
 import { authTransport } from "@/core/api";
 import { ModalsManager } from "@/core/components/organisms";
-import { useAppRouter, useUser } from "@/core/hooks";
+import { useAppRouter, useFeatureFlag, useUser } from "@/core/hooks";
 import { routePatterns, routes } from "@/core/routing/routes";
 import {
   LOCATIONS_AREA_TAB_LABELS,
@@ -37,6 +37,7 @@ export const AppLayout = observer(() => {
     goToAuth,
   } = useAppRouter();
   const { userData, isLoggedIn } = useUser();
+  const growUxEnabled = useFeatureFlag("growUxEnabled");
   const store = useRootMstStore();
   const location = useLocation();
 
@@ -274,30 +275,34 @@ export const AppLayout = observer(() => {
                             </Flex>
                           ),
                         },
-                        {
-                          key: "locations-placement",
-                          label: (
-                            <span id="locations-main-tab-placement">
-                              {LOCATIONS_AREA_TAB_LABELS.placement}
-                            </span>
-                          ),
-                        },
-                        {
-                          key: "locations-beds",
-                          label: (
-                            <span id="locations-main-tab-beds">
-                              {LOCATIONS_AREA_TAB_LABELS.beds}
-                            </span>
-                          ),
-                        },
-                        {
-                          key: "locations-equipment",
-                          label: (
-                            <span id="locations-main-tab-equipment">
-                              {LOCATIONS_AREA_TAB_LABELS.equipment}
-                            </span>
-                          ),
-                        },
+                        ...(growUxEnabled
+                          ? []
+                          : [
+                              {
+                                key: "locations-placement",
+                                label: (
+                                  <span id="locations-main-tab-placement">
+                                    {LOCATIONS_AREA_TAB_LABELS.placement}
+                                  </span>
+                                ),
+                              },
+                              {
+                                key: "locations-beds",
+                                label: (
+                                  <span id="locations-main-tab-beds">
+                                    {LOCATIONS_AREA_TAB_LABELS.beds}
+                                  </span>
+                                ),
+                              },
+                              {
+                                key: "locations-equipment",
+                                label: (
+                                  <span id="locations-main-tab-equipment">
+                                    {LOCATIONS_AREA_TAB_LABELS.equipment}
+                                  </span>
+                                ),
+                              },
+                            ]),
                       ]}
                     />
                   );

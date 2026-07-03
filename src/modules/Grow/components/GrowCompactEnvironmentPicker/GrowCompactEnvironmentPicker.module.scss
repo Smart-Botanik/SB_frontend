@@ -1,0 +1,79 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.gridTwoCol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gridThreeCol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--grow-env-border, #b9cbbc80);
+  background: var(--grow-env-bg, transparent);
+  color: var(--grow-env-fg, #2b6954);
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease,
+    color 150ms ease;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    background: var(--grow-env-hover-bg, #2b69540d);
+    border-color: var(--grow-env-hover-border, #2b695466);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.optionActive {
+  composes: option;
+  background: var(--grow-env-active-bg, #006d4014);
+  border-color: var(--grow-env-active-border, #006d40);
+  color: var(--grow-env-active-fg, #006d40);
+  box-shadow: 0 0 0 1px var(--grow-env-active-border, #006d40) inset;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 2px;
+}

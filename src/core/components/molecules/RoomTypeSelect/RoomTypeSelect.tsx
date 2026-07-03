@@ -4,6 +4,8 @@ import { Field, type FieldProps } from "formik";
 
 import { HorizontalSelect } from "../HorizontalSelect";
 
+import styles from "./RoomTypeSelect.module.scss";
+
 import GreenHouseIcon from "@/assets/greenhouse.svg?react";
 import IndoorIcon from "@/assets/indoor.svg?react";
 import OutdoorIcon from "@/assets/outdoor.svg?react";
@@ -18,7 +20,7 @@ export const RoomTypeSelect: React.FC<IRoomTypeSelectProps> = ({ fieldName, disa
   return (
     <Field name={fieldName}>
       {({ field, form }: FieldProps) => (
-        <HorizontalSelect>
+        <div className={styles.grid}>
           <HorizontalSelect.Button
             id="room-type-indoor-btn"
             disabled={disabled}
@@ -48,7 +50,7 @@ export const RoomTypeSelect: React.FC<IRoomTypeSelectProps> = ({ fieldName, disa
           >
             Теплица
           </HorizontalSelect.Button>
-        </HorizontalSelect>
+        </div>
       )}
     </Field>
   );

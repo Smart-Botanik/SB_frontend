@@ -10,6 +10,8 @@ import WateringManualIcon from "@/assets/watering_types/watering_manual.svg?reac
 import { HorizontalSelect } from "@/core/components/molecules";
 import { EWateringType } from "@/core/enums";
 
+import styles from "./WateringTypeSelect.module.scss";
+
 interface IWateringTypeSelectProps {
   fieldName: string;
   disabled?: boolean;
@@ -19,7 +21,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
   return (
     <Field name={fieldName}>
       {({ field, form }: FieldProps) => (
-        <HorizontalSelect>
+        <div className={styles.grid}>
           <HorizontalSelect.Button
             id="watering-type-manual-btn"
             disabled={disabled}
@@ -59,7 +61,7 @@ export const WateringTypeSelect: React.FC<IWateringTypeSelectProps> = ({ fieldNa
           >
             Аэропоника
           </HorizontalSelect.Button>
-        </HorizontalSelect>
+        </div>
       )}
     </Field>
   );

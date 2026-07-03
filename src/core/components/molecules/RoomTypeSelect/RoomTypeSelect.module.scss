@@ -1,8 +1,12 @@
-.roomTypeBtn {
-  height: 86px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
 }
 
-.roomTypeIcon {
-  width: 24px;
-  height: 24px;
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }

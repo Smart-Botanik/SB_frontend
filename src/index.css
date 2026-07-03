@@ -22,43 +22,107 @@ a:hover {
   color: #535bf2;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 /* Layout is currently designed for a single format (>= 768px). Mobile/tablet layouts are not supported yet. */
 html,
 body,
 #root {
   min-width: 768px;
+  width: 100%;
+}
+
+html {
+  height: auto;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  overflow-x: auto;
   min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  background-color: #f8f9ff;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+#root,
+#root > .ant-app {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+/* Grow UX: page header must stay compact inside flex column layouts */
+.ux-page-header {
+  display: block;
+  flex: 0 0 auto !important;
+  align-self: flex-start;
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.ux-page-header__title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Native header inside grow main is the mobile top bar only — never stretch */
+main > header {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* Modal chrome: header stays compact, body scrolls when content is tall */
+.ant-modal-header {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.ant-modal-container {
+  max-height: calc(100vh - 48px);
+}
+
+.ant-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
 }
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-color-scheme: light) {
@@ -68,8 +132,5 @@ button:focus-visible {
   }
   a:hover {
     color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
   }
 }

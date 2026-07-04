@@ -1,14 +1,17 @@
 import { useCallback, useState } from "react";
 
 import { ConfigProvider, Form, Input, Modal, Segmented, Select, message } from "antd";
-import { techOrganicSpacing } from "@growing/ui";
+import { techOrganicSpacing, UxFormField } from "@growing/ui";
 
 import { getEnvironmentLabel } from "@/core/constants/locationDisplayLabels";
 import { useAppRouter, useLocations } from "@/core/hooks";
 import { useRootMstStore } from "@/core/store-mst/provider";
 import { inferLocationTypeFromEnvironment } from "@/core/utils/cultivationUnitMappingUtils";
 import { mapLocationFormToMstCreateInput } from "@/core/utils/locationMappingUtils";
-import { GrowLocationMacroPicker, getGrowLocationMacro } from "@/modules/Grow/components/GrowLocationMacroPicker";
+import {
+  GrowLocationMacroPicker,
+  getGrowLocationMacro,
+} from "@/modules/Grow/components/GrowLocationMacroPicker";
 import {
   buildCompactLocationSpecs,
   LocationCompactDimensionsFields,
@@ -94,9 +97,7 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
           return;
         }
         const locationName =
-          values.newLocationName?.trim() ||
-          getEnvironmentLabel(values.environment) ||
-          "Локация";
+          values.newLocationName?.trim() || getEnvironmentLabel(values.environment) || "Локация";
         const macro = getGrowLocationMacro(values.environment);
         const locationType =
           macro?.locationType ?? inferLocationTypeFromEnvironment(values.environment);
@@ -107,7 +108,7 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
             locationType,
             environment: values.environment,
             specs: buildCompactLocationSpecs(values.environment, values.dimensions),
-          }),
+          })
         );
         locationId = createdLocation.id;
       }
@@ -146,80 +147,85 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
       {open ? (
         <ConfigProvider theme={compactFormTheme}>
           <div style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
-          <Form
-            form={form}
-            layout="vertical"
-            size="small"
-            initialValues={{ locationMode: "new" as LocationMode }}
-            onValuesChange={(changed, all) => {
-              if ("environment" in changed) {
-                form.setFieldValue("dimensions", undefined);
-                if (changed.environment) {
-                  const macro = getGrowLocationMacro(changed.environment);
-                  form.setFieldValue("locationType", macro?.locationType);
-                  const currentName = all.newLocationName as string | undefined;
-                  if (!currentName?.trim()) {
-                    form.setFieldValue(
-                      "newLocationName",
-                      getEnvironmentLabel(changed.environment) ?? "",
-                    );
+            <Form
+              form={form}
+              layout="vertical"
+              size="small"
+              initialValues={{ locationMode: "new" as LocationMode }}
+              onValuesChange={(changed, all) => {
+                if ("environment" in changed) {
+                  form.setFieldValue("dimensions", undefined);
+                  if (changed.environment) {
+                    const macro = getGrowLocationMacro(changed.environment);
+                    form.setFieldValue("locationType", macro?.locationType);
+                    const currentName = all.newLocationName as string | undefined;
+                    if (!currentName?.trim()) {
+                      form.setFieldValue(
+                        "newLocationName",
+                        getEnvironmentLabel(changed.environment) ?? ""
+                      );
+                    }
                   }
                 }
-              }
-            }}
-          >
-            <Form.Item
-              name="name"
-              label="Название"
-              rules={[{ required: true, message: "Укажите название" }]}
+              }}
             >
-              <Input placeholder="Northern Lights #1" autoFocus />
-            </Form.Item>
+              <UxFormField
+                name="name"
+                label="Название"
+                rules={[{ required: true, message: "Укажите название" }]}
+              >
+                <Input placeholder="Томаты" autoFocus className="small-placeholder" />
+              </UxFormField>
 
-            <Form.Item name="locationMode" label="Локация" style={{ marginBottom: 8 }}>
-              <Segmented
-                block
-                options={[
-                  { label: "Новая", value: "new" },
-                  { label: "Из списка", value: "existing" },
-                ]}
-              />
-            </Form.Item>
-
-            {locationMode === "existing" ? (
-              <Form.Item name="locationId" style={{ marginBottom: 0 }}>
-                <Select
-                  allowClear
-                  showSearch
-                  placeholder="Выберите локацию"
-                  optionFilterProp="label"
-                  options={locations.map(location => ({
-                    value: location.id,
-                    label: location.name,
-                  }))}
+              <UxFormField name="locationMode" label="Локация">
+                <Segmented
+                  block
+                  options={[
+                    { label: "Новая", value: "new" },
+                    { label: "Из списка", value: "existing" },
+                  ]}
                 />
-              </Form.Item>
-            ) : (
-              <>
-                <Form.Item
-                  name="environment"
-                  label="Популярные"
-                  rules={[{ required: true, message: "Выберите тип" }]}
-                  style={{ marginBottom: 8 }}
-                >
-                  <GrowLocationMacroPicker disabled={isSubmitting} />
+              </UxFormField>
+
+              {locationMode === "existing" ? (
+                <Form.Item name="locationId" style={{ marginBottom: 0 }}>
+                  <Select
+                    allowClear
+                    showSearch
+                    placeholder="Выберите локацию"
+                    optionFilterProp="label"
+                    options={locations.map(location => ({
+                      value: location.id,
+                      label: location.name,
+                    }))}
+                  />
                 </Form.Item>
-                <Form.Item name="newLocationName" label="Название места" style={{ marginBottom: 8 }}>
-                  <Input placeholder="Например: Гроубокс 120" />
-                </Form.Item>
-                {environment ? (
-                  <Form.Item name="dimensions" style={{ marginBottom: 0 }}>
-                    <LocationCompactDimensionsFields environment={environment} disabled={isSubmitting} />
-                  </Form.Item>
-                ) : null}
-              </>
-            )}
-          </Form>
+              ) : (
+                <>
+                  <UxFormField
+                    name="environment"
+                    label="Популярные"
+                    rules={[{ required: true, message: "Выберите тип" }]}
+                  >
+                    <GrowLocationMacroPicker disabled={isSubmitting} />
+                  </UxFormField>
+                  <UxFormField
+                    name="newLocationName"
+                    label="Название места"
+                  >
+                    <Input placeholder="Например: Гроубокс 120" />
+                  </UxFormField>
+                  {environment ? (
+                    <Form.Item name="dimensions" style={{ marginBottom: 0 }}>
+                      <LocationCompactDimensionsFields
+                        environment={environment}
+                        disabled={isSubmitting}
+                      />
+                    </Form.Item>
+                  ) : null}
+                </>
+              )}
+            </Form>
           </div>
         </ConfigProvider>
       ) : null}

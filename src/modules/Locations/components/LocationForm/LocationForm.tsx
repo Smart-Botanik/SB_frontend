@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 
 import { ConfigProvider, Button, Form as AntdForm, Input } from "antd";
+import { UxFormField } from "@growing/ui";
 import { Field, Form, Formik, useFormikContext } from "formik";
 
 import {
@@ -135,14 +136,8 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
             }}
           >
             <RoomTypeSubTypeSync />
-            <AntdForm
-              layout="vertical"
-              size="small"
-              component={false}
-              className={styles.form}
-            >
-              <AntdForm.Item
-                className={styles.labeledField}
+            <AntdForm layout="vertical" size="small" component={false} className={styles.form}>
+              <UxFormField
                 label="Название"
                 required
                 validateStatus={
@@ -162,10 +157,9 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     />
                   )}
                 </Field>
-              </AntdForm.Item>
+              </UxFormField>
 
-              <AntdForm.Item
-                className={styles.labeledField}
+              <UxFormField
                 label="Расположение"
                 required
                 validateStatus={errors.locationType && submitCount > 0 ? "error" : undefined}
@@ -177,11 +171,10 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                   disabled={isLoading}
                   onChange={value => setFieldValue("locationType", value)}
                 />
-              </AntdForm.Item>
+              </UxFormField>
 
               {values.locationType ? (
-                <AntdForm.Item
-                  className={styles.labeledField}
+                <UxFormField
                   label="Тип места"
                   required
                   validateStatus={errors.environment && submitCount > 0 ? "error" : undefined}
@@ -195,11 +188,11 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                     onChange={value => {
                       setFieldValue("environment", value);
                       ensureSpecsBlockForEnvironment(value, [], next =>
-                        setFieldValue("specs", next),
+                        setFieldValue("specs", next)
                       );
                     }}
                   />
-                </AntdForm.Item>
+                </UxFormField>
               ) : null}
 
               {values.environment ? (
@@ -215,15 +208,15 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                 </div>
               ) : null}
 
-              <AntdForm.Item className={styles.labeledField} label="Способ полива">
+              <UxFormField label="Способ полива">
                 <GrowWateringTypePicker
                   value={values.wateringType}
                   disabled={isLoading}
                   onChange={value => setFieldValue("wateringType", value)}
                 />
-              </AntdForm.Item>
+              </UxFormField>
 
-              <AntdForm.Item className={styles.labeledField} label="Описание">
+              <UxFormField label="Описание">
                 <Input.TextArea
                   value={values.description}
                   onChange={e => setFieldValue("description", e.target.value)}
@@ -231,7 +224,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
                   rows={3}
                   disabled={isLoading}
                 />
-              </AntdForm.Item>
+              </UxFormField>
 
               <AntdForm.Item style={{ marginBottom: 0, marginTop: 4 }}>
                 <Button

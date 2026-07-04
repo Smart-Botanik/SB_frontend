@@ -59,6 +59,7 @@ export const GrowLocationPage = observer(() => {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
       <UxPageHeader
+        variant="detail"
         title={data.name}
         subtitle={formatGrowSubtitle([
           data.seatLayoutMode ?? "layout",

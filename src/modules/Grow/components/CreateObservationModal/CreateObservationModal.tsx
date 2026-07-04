@@ -3,9 +3,8 @@ import { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 
 import type { RegistryValuesBuildError } from "@growing/contracts";
-import { ConfigProvider, Form, Modal, Select, Spin, Typography, message } from "antd";
+import { Form, Modal, Select, Spin, Typography, message } from "antd";
 import {
-  UxGrowThemeProvider,
   UxRegistryProfileValuesForm,
   techOrganicSpacing,
 } from "@growing/ui";
@@ -20,19 +19,6 @@ import {
 export type CreateObservationModalProps = {
   open: boolean;
   onClose: () => void;
-};
-
-const compactFormTheme = {
-  components: {
-    Form: {
-      itemMarginBottom: 12,
-      labelFontSize: 12,
-      verticalLabelPadding: "0 0 4px",
-    },
-    Select: {
-      controlHeight: 32,
-    },
-  },
 };
 
 export const CreateObservationModal = observer(function CreateObservationModal({
@@ -139,60 +125,56 @@ export const CreateObservationModal = observer(function CreateObservationModal({
       }}
     >
       {open ? (
-        <ConfigProvider theme={compactFormTheme}>
-          <UxGrowThemeProvider>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: techOrganicSpacing.sm,
-                flex: "0 0 auto",
-              }}
-            >
-              <Typography.Text type="secondary" style={{ fontSize: 12, margin: 0 }}>
-                Температура, влажность и другие параметры среды.
-              </Typography.Text>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: techOrganicSpacing.sm,
+            flex: "0 0 auto",
+          }}
+        >
+          <Typography.Text type="secondary" style={{ fontSize: 12, margin: 0 }}>
+            Температура, влажность и другие параметры среды.
+          </Typography.Text>
 
-              <Form layout="vertical" size="small">
-                <Form.Item label="Растение" style={{ marginBottom: techOrganicSpacing.sm }}>
-                  <Select
-                    showSearch
-                    placeholder="Выберите растение"
-                    value={plantId}
-                    onChange={setPlantId}
-                    optionFilterProp="label"
-                    options={plants.map(plant => ({
-                      value: plant.id,
-                      label: plant.title ?? plant.id,
-                    }))}
-                  />
-                </Form.Item>
-              </Form>
+          <Form layout="vertical" size="small">
+            <Form.Item label="Растение" style={{ marginBottom: techOrganicSpacing.sm }}>
+              <Select
+                showSearch
+                placeholder="Выберите растение"
+                value={plantId}
+                onChange={setPlantId}
+                optionFilterProp="label"
+                options={plants.map(plant => ({
+                  value: plant.id,
+                  label: plant.title ?? plant.id,
+                }))}
+              />
+            </Form.Item>
+          </Form>
 
-              {profileError ? (
-                <Typography.Text type="danger" style={{ fontSize: 12 }}>
-                  {profileError}
-                </Typography.Text>
-              ) : null}
+          {profileError ? (
+            <Typography.Text type="danger" style={{ fontSize: 12 }}>
+              {profileError}
+            </Typography.Text>
+          ) : null}
 
-              {isLoading && !isReady ? (
-                <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.lg }}>
-                  <Spin />
-                </div>
-              ) : (
-                <UxRegistryProfileValuesForm
-                  fields={formFields}
-                  values={fieldInputs}
-                  fieldErrors={fieldErrors}
-                  onChange={setFieldValue}
-                  disabled={isSubmitting || !plantId}
-                  showFieldIds={false}
-                  showFieldMetaTags={false}
-                />
-              )}
+          {isLoading && !isReady ? (
+            <div style={{ display: "flex", justifyContent: "center", padding: techOrganicSpacing.lg }}>
+              <Spin />
             </div>
-          </UxGrowThemeProvider>
-        </ConfigProvider>
+          ) : (
+            <UxRegistryProfileValuesForm
+              fields={formFields}
+              values={fieldInputs}
+              fieldErrors={fieldErrors}
+              onChange={setFieldValue}
+              disabled={isSubmitting || !plantId}
+              showFieldIds={false}
+              showFieldMetaTags={false}
+            />
+          )}
+        </div>
       ) : null}
     </Modal>
   );

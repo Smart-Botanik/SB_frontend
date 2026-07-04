@@ -6,6 +6,8 @@ import { techOrganicSpacing } from "@growing/ui";
 import { LocationFormCompact, buildCompactLocationSpecs } from "../LocationForm";
 import type { ILocationFormCompactValues } from "../LocationForm";
 
+import styles from "./CreateLocationModal.module.scss";
+
 import { useAppRouter, useCreateLocation } from "@/core/hooks";
 
 export type CreateLocationModalProps = {
@@ -61,11 +63,11 @@ export const CreateLocationModal: React.FC<CreateLocationModalProps> = ({ open, 
           values.product?.id,
           values.lamps,
           values.airFilters,
-          values.ventilationFans,
+          values.ventilationFans
         ),
       });
     },
-    [createLocation],
+    [createLocation]
   );
 
   const handleOpenExtendedForm = useCallback(() => {
@@ -93,7 +95,7 @@ export const CreateLocationModal: React.FC<CreateLocationModalProps> = ({ open, 
             block
             disabled={isCreating}
             onClick={handleOpenExtendedForm}
-            style={{ marginTop: 4, paddingInline: 0, height: "auto" }}
+            className={styles.extendedFormLink}
           >
             Расширенная форма →
           </Button>

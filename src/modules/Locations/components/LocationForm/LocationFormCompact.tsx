@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import { Button, Form as AntdForm, Input } from "antd";
+import { Button, Form as AntdForm, Input, Divider } from "antd";
 import { Field, Form, Formik } from "formik";
 
 import { LocationCompactAirFilterField } from "./LocationCompactAirFilterField";
@@ -44,7 +44,10 @@ interface LocationFormCompactProps {
   onSubmit: (values: ILocationFormCompactValues) => void | Promise<void>;
 }
 
-export const LocationFormCompact: React.FC<LocationFormCompactProps> = ({ isLoading, onSubmit }) => {
+export const LocationFormCompact: React.FC<LocationFormCompactProps> = ({
+  isLoading,
+  onSubmit,
+}) => {
   const initialValues: ILocationFormCompactValues = {
     name: "",
     locationType: "indoor",
@@ -88,149 +91,144 @@ export const LocationFormCompact: React.FC<LocationFormCompactProps> = ({ isLoad
             setFieldValue("ventilationFans", []);
           }}
         >
-        <EnvironmentFieldsSync
-          environment={values.environment}
-          onReset={() => {
-            setFieldValue("dimensions", undefined);
-            setFieldValue("product", null);
-            setFieldValue("lamps", []);
-            setFieldValue("airFilters", []);
-            setFieldValue("ventilationFans", []);
-          }}
-        >
-          <Form
-            onSubmit={e => {
-              e.preventDefault();
-              handleSubmit();
+          <EnvironmentFieldsSync
+            environment={values.environment}
+            onReset={() => {
+              setFieldValue("dimensions", undefined);
+              setFieldValue("product", null);
+              setFieldValue("lamps", []);
+              setFieldValue("airFilters", []);
+              setFieldValue("ventilationFans", []);
             }}
           >
-            <AntdForm
-              layout="vertical"
-              size="small"
-              component={false}
-              className={styles.form}
-              style={{ marginTop: 4 }}
+            <Form
+              onSubmit={e => {
+                e.preventDefault();
+                handleSubmit();
+              }}
             >
-              <AntdForm.Item
-                className={styles.labeledField}
-                label="Название"
-                required
-                validateStatus={
-                  errors.name && (touched.name || submitCount > 0) ? "error" : undefined
-                }
-                help={errors.name && (touched.name || submitCount > 0) ? errors.name : undefined}
+              <AntdForm
+                layout="vertical"
+                size="small"
+                component={false}
+                className={styles.form}
+                style={{ marginTop: 4 }}
               >
-                <Field name="name">
-                  {({ field }: { field: { value: string } }) => (
-                    <Input
-                      {...field}
-                      value={field.value}
-                      onChange={e => setFieldValue("name", e.target.value)}
-                      placeholder="Например: Гроубокс 120"
-                      disabled={isLoading}
-                      autoFocus
-                    />
-                  )}
-                </Field>
-              </AntdForm.Item>
-
-              <AntdForm.Item
-                className={styles.labeledField}
-                label="Расположение"
-                required
-                validateStatus={errors.locationType && submitCount > 0 ? "error" : undefined}
-                help={errors.locationType && submitCount > 0 ? "Выберите расположение" : undefined}
-              >
-                <GrowLocationTypePicker
-                  value={values.locationType}
-                  disabled={isLoading}
-                  onChange={value => setFieldValue("locationType", value)}
-                />
-              </AntdForm.Item>
-
-              {values.locationType ? (
                 <AntdForm.Item
                   className={styles.labeledField}
-                  label="Тип места"
+                  label="Название"
                   required
-                  validateStatus={errors.environment && submitCount > 0 ? "error" : undefined}
-                  help={errors.environment && submitCount > 0 ? "Выберите тип" : undefined}
+                  validateStatus={
+                    errors.name && (touched.name || submitCount > 0) ? "error" : undefined
+                  }
+                  help={errors.name && (touched.name || submitCount > 0) ? errors.name : undefined}
                 >
-                  <GrowCompactEnvironmentPicker
-                    value={values.environment}
-                    locationType={values.locationType}
-                    disabled={isLoading}
-                    onChange={value => setFieldValue("environment", value)}
-                  />
+                  <Field name="name">
+                    {({ field }: { field: { value: string } }) => (
+                      <Input
+                        {...field}
+                        value={field.value}
+                        onChange={e => setFieldValue("name", e.target.value)}
+                        placeholder="Например: Гроубокс 120"
+                        disabled={isLoading}
+                        autoFocus
+                      />
+                    )}
+                  </Field>
                 </AntdForm.Item>
-              ) : null}
-
-              {values.environment && isEnclosureEnvironment(values.environment) ? (
-                <AntdForm.Item className={styles.labeledField} label="Продукт">
-                  <LocationCompactProductField
-                    value={values.product}
-                    disabled={isLoading}
-                    onChange={next => setFieldValue("product", next)}
-                  />
-                </AntdForm.Item>
-              ) : null}
-
-              {values.environment ? (
-                <AntdForm.Item className={styles.sectionField}>
-                  <LocationCompactDimensionsFields
-                    environment={values.environment}
-                    value={values.dimensions}
-                    disabled={isLoading}
-                    onChange={next => setFieldValue("dimensions", next)}
-                  />
-                </AntdForm.Item>
-              ) : null}
-
-              {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
-                <AntdForm.Item className={styles.sectionField}>
-                  <LocationCompactLampsField
-                    value={values.lamps}
-                    disabled={isLoading}
-                    onChange={next => setFieldValue("lamps", next)}
-                  />
-                </AntdForm.Item>
-              ) : null}
-
-              {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
-                <AntdForm.Item className={styles.sectionField}>
-                  <LocationCompactAirFilterField
-                    value={values.airFilters}
-                    disabled={isLoading}
-                    onChange={next => setFieldValue("airFilters", next)}
-                  />
-                </AntdForm.Item>
-              ) : null}
-
-              {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
-                <AntdForm.Item className={styles.sectionField}>
-                  <LocationCompactVentilationField
-                    value={values.ventilationFans}
-                    disabled={isLoading}
-                    onChange={next => setFieldValue("ventilationFans", next)}
-                  />
-                </AntdForm.Item>
-              ) : null}
-
-              <AntdForm.Item style={{ marginBottom: 0 }}>
-                <Button
-                  type="primary"
-                  size="small"
-                  htmlType="submit"
-                  loading={isLoading}
-                  block
-                  className={styles.submitButton}
+                <AntdForm.Item
+                  className={styles.labeledField}
+                  label="Расположение"
+                  required
+                  validateStatus={errors.locationType && submitCount > 0 ? "error" : undefined}
+                  help={
+                    errors.locationType && submitCount > 0 ? "Выберите расположение" : undefined
+                  }
                 >
-                  Создать
-                </Button>
-              </AntdForm.Item>
-            </AntdForm>
-          </Form>
-        </EnvironmentFieldsSync>
+                  <GrowLocationTypePicker
+                    value={values.locationType}
+                    disabled={isLoading}
+                    onChange={value => setFieldValue("locationType", value)}
+                  />
+                </AntdForm.Item>
+                {values.locationType ? (
+                  <AntdForm.Item
+                    className={styles.labeledField}
+                    label="Тип места"
+                    required
+                    validateStatus={errors.environment && submitCount > 0 ? "error" : undefined}
+                    help={errors.environment && submitCount > 0 ? "Выберите тип" : undefined}
+                  >
+                    <GrowCompactEnvironmentPicker
+                      value={values.environment}
+                      locationType={values.locationType}
+                      disabled={isLoading}
+                      onChange={value => setFieldValue("environment", value)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                {values.environment && isEnclosureEnvironment(values.environment) ? (
+                  <AntdForm.Item className={styles.labeledField} label="Продукт">
+                    <LocationCompactProductField
+                      value={values.product}
+                      disabled={isLoading}
+                      onChange={next => setFieldValue("product", next)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                {values.environment ? (
+                  <AntdForm.Item className={styles.sectionField}>
+                    <LocationCompactDimensionsFields
+                      environment={values.environment}
+                      value={values.dimensions}
+                      disabled={isLoading}
+                      onChange={next => setFieldValue("dimensions", next)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
+                  <AntdForm.Item className={styles.sectionField}>
+                    <LocationCompactLampsField
+                      value={values.lamps}
+                      disabled={isLoading}
+                      onChange={next => setFieldValue("lamps", next)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
+                  <AntdForm.Item className={styles.sectionField}>
+                    <LocationCompactAirFilterField
+                      value={values.airFilters}
+                      disabled={isLoading}
+                      onChange={next => setFieldValue("airFilters", next)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                {values.environment && shouldShowLocationClimateEquipment(values.locationType) ? (
+                  <AntdForm.Item className={styles.sectionField}>
+                    <LocationCompactVentilationField
+                      value={values.ventilationFans}
+                      disabled={isLoading}
+                      onChange={next => setFieldValue("ventilationFans", next)}
+                    />
+                  </AntdForm.Item>
+                ) : null}
+                <Divider size="middle" />
+                <AntdForm.Item className={styles.submitField}>
+                  <Button
+                    type="primary"
+                    size="small"
+                    htmlType="submit"
+                    loading={isLoading}
+                    block
+                    className={styles.submitButton}
+                  >
+                    Создать
+                  </Button>
+                </AntdForm.Item>
+              </AntdForm>
+            </Form>
+          </EnvironmentFieldsSync>
         </LocationTypeFieldsSync>
       )}
     </Formik>

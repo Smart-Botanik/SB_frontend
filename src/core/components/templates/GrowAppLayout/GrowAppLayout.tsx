@@ -79,6 +79,7 @@ export const GrowAppLayout = observer(() => {
         footerNav={withGrowNavHref(UX_GROW_DEFAULT_FOOTER_NAV)}
         bottomNav={withGrowNavHref(UX_GROW_DEFAULT_BOTTOM_NAV)}
         onNavigate={handleNavigate}
+        onBrandClick={goToMetricsHub}
         renderNavLink={renderNavLink}
       >
         <Outlet />

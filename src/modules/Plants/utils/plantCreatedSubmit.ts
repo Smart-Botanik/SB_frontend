@@ -5,6 +5,8 @@ import {
   type RegistryValuesBuildError,
 } from "@growing/contracts";
 import { registryProfileFormSessionKey } from "@growing/mst-models";
+
+import type { TRootMstStore } from "@/core/store-mst/rootStore";
 import type { UxRegistryProfileFieldRow } from "@growing/ui";
 
 import {
@@ -12,7 +14,6 @@ import {
   PLANT_CREATED_NAME_FIELD_ID,
   PLANT_CREATED_PROFILE_KEY,
 } from "@/core/constants/plantCreatedRegistry";
-import type { TRootMstStore } from "@/core/store-mst/rootStore";
 
 type BuildPlantCreatedPayloadParams = {
   plantName: string;
@@ -138,24 +139,13 @@ export async function createPlantWithCreatedEvent(
     };
   }
 
-  const created = await store.createPlant({
+  const { plant } = await store.createPlantWithInitialEvent({
     name,
     diaryId: params.diaryId?.trim() || undefined,
     groupId: params.groupId?.trim() || undefined,
+    actionPath: PLANT_CREATED_ACTION_PATH,
+    payloadJson: JSON.stringify(payload),
   });
 
-  try {
-    await store.createNestPlantEvent({
-      plantId: created.id,
-      actionPath: PLANT_CREATED_ACTION_PATH,
-      payloadJson: JSON.stringify(payload),
-    });
-    return { plantId: created.id, eventRecorded: true, previewErrors: [] };
-  } catch {
-    return {
-      plantId: created.id,
-      eventRecorded: false,
-      previewErrors: [],
-    };
-  }
+  return { plantId: plant.id, eventRecorded: true, previewErrors: [] };
 }

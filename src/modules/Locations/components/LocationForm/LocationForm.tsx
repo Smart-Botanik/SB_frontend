@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-import { ConfigProvider, Button, Form as AntdForm, Input } from "antd";
+import { Button, Form as AntdForm, Input } from "antd";
 import { UxFormField } from "@growing/ui";
 import { Field, Form, Formik, useFormikContext } from "formik";
 
@@ -39,35 +39,6 @@ interface LocationFormProps {
   isLoading?: boolean;
   onSubmit: (values: ILocationFormValues) => void | Promise<void>;
 }
-
-const compactFormTheme = {
-  components: {
-    Form: {
-      itemMarginBottom: 12,
-      labelFontSize: 12,
-      labelColor: "#3b4a3f",
-      labelFontWeight: 400,
-      verticalLabelPadding: "0 0 4px",
-    },
-    Input: {
-      controlHeight: 32,
-      paddingBlock: 4,
-      paddingInline: 11,
-    },
-    InputNumber: {
-      controlHeight: 32,
-    },
-    Select: {
-      controlHeight: 32,
-    },
-    Button: {
-      controlHeight: 32,
-      contentFontSize: 12,
-      fontWeight: 600,
-      paddingInline: 12,
-    },
-  },
-};
 
 const RoomTypeSubTypeSync: React.FC = () => {
   const { values, setFieldValue } = useFormikContext<ILocationFormValues>();
@@ -121,8 +92,7 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
   };
 
   return (
-    <ConfigProvider theme={compactFormTheme}>
-      <Formik<ILocationFormValues>
+    <Formik<ILocationFormValues>
         initialValues={initialValues}
         validate={validate}
         onSubmit={onSubmit}
@@ -242,6 +212,5 @@ export const LocationForm: React.FC<LocationFormProps> = ({ location, isLoading,
           </Form>
         )}
       </Formik>
-    </ConfigProvider>
   );
 };

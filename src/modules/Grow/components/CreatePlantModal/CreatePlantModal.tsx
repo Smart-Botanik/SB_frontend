@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { ConfigProvider, Form, Input, Modal, Segmented, Select, message } from "antd";
+import { Form, Input, Modal, Segmented, Select, message } from "antd";
 import { techOrganicSpacing, UxFormField } from "@growing/ui";
 
 import { getEnvironmentLabel } from "@/core/constants/locationDisplayLabels";
@@ -42,22 +42,6 @@ const modalBodyStyle = {
   overflowX: "hidden" as const,
   overflowY: "auto" as const,
   maxWidth: "100%",
-};
-
-const compactFormTheme = {
-  components: {
-    Input: {
-      controlHeight: 32,
-      paddingBlock: 4,
-      paddingInline: 11,
-    },
-    Select: {
-      controlHeight: 32,
-    },
-    Segmented: {
-      controlHeight: 28,
-    },
-  },
 };
 
 export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
@@ -140,9 +124,8 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
       styles={{ body: modalBodyStyle, content: { overflow: "hidden" } }}
     >
       {open ? (
-        <ConfigProvider theme={compactFormTheme}>
-          <div style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
-            <Form
+        <div style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
+          <Form
               form={form}
               layout="vertical"
               size="small"
@@ -169,7 +152,7 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
                 label="Название"
                 rules={[{ required: true, message: "Укажите название" }]}
               >
-                <Input placeholder="Томаты" autoFocus className="small-placeholder" />
+                <Input placeholder="Томаты" autoFocus />
               </UxFormField>
 
               <UxFormField name="locationMode" label="Локация">
@@ -221,8 +204,7 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
                 </>
               )}
             </Form>
-          </div>
-        </ConfigProvider>
+        </div>
       ) : null}
     </Modal>
   );

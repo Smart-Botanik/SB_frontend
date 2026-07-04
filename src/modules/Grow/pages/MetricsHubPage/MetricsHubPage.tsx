@@ -48,6 +48,7 @@ export const MetricsHubPage = observer(() => {
       }}
     >
       <UxPageHeader
+        variant="hub"
         title={`Доброе утро, ${greetingName}`}
         subtitle={formatGrowSubtitle([
           `${metrics.length} активных метрик`,

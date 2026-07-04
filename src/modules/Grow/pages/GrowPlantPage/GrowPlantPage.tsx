@@ -1,26 +1,30 @@
 import { observer } from "mobx-react-lite";
 
-import { Button, Spin } from "antd";
+import { Grid, Spin } from "antd";
 import {
   UxChartPanel,
-  UxEventTimeline,
+  UxMaterialSymbol,
   UxPageHeader,
   techOrganicColors,
   techOrganicSpacing,
+  techOrganicTypography,
 } from "@growing/ui";
 
-import { usePlant, usePlantEventsTimeline } from "@/core/hooks";
-import { GrowPlantCalendarSection } from "@/modules/Grow/components";
+import { usePlant } from "@/core/hooks";
+import { GrowPlantCareSection } from "@/modules/Grow/components";
 import type { EPeriod } from "@/core/enums";
-import {
-  formatGrowSubtitle,
-  formatPlacementStageLabel,
-  mapGrowEventsToTimelineItems,
-} from "@/modules/Grow/utils/growPresentationUtils";
+import { formatGrowSubtitle, formatPlacementStageLabel } from "@/modules/Grow/utils/growPresentationUtils";
+
+/** Placeholder chart data — будет заменено реальными метриками (полив, температура, влажность). */
+const PLACEHOLDER_CHART_VALUES = [20, 35, 40, 55, 50, 65, 60];
+const PLACEHOLDER_AXIS_LABELS = ["ПН", "СР", "ПТ", "СЕГОДНЯ"];
+
+const { useBreakpoint } = Grid;
 
 export const GrowPlantPage = observer(() => {
   const { plantId, plant, isLoading } = usePlant();
-  const timeline = usePlantEventsTimeline(plantId ?? "", 20);
+  const screens = useBreakpoint();
+  const isWide = screens.lg ?? false;
 
   if (isLoading && !plant) {
     return (
@@ -39,8 +43,19 @@ export const GrowPlantPage = observer(() => {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        gap: techOrganicSpacing.xl,
+        flex: "0 0 auto",
+        width: "100%",
+        minWidth: 0,
+      }}
+    >
       <UxPageHeader
+        variant="detail"
         title={plant.title ?? "Растение"}
         subtitle={formatGrowSubtitle([
           formatPlacementStageLabel(plant.placementStage),
@@ -52,42 +67,51 @@ export const GrowPlantPage = observer(() => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(0, 7fr) minmax(0, 5fr)",
+          gridTemplateColumns: isWide ? "minmax(0, 7fr) minmax(0, 5fr)" : "minmax(0, 1fr)",
           gap: techOrganicSpacing.xl,
+          width: "100%",
+          minWidth: 0,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.sm }}>
-          <UxEventTimeline
-            title="История ухода"
-            actionLabel={timeline.hasMore ? "Загрузить ещё" : undefined}
-            items={mapGrowEventsToTimelineItems(timeline.events)}
+        {plantId ? (
+          <GrowPlantCareSection
+            plantId={plantId}
+            startedAt={plant.startedAt}
+            period={plant.period as EPeriod | undefined}
           />
-          {timeline.hasMore ? (
-            <Button
-              type="link"
-              loading={timeline.isLoadingMore}
-              onClick={() => void timeline.loadMore()}
-              style={{ alignSelf: "flex-start", padding: 0 }}
-            >
-              Показать ранние события
-            </Button>
-          ) : null}
-        </div>
-        <UxChartPanel
-          title="Метрики роста"
-          values={[20, 35, 40, 55, 50, 65, 60]}
-          axisLabels={["ПН", "СР", "ПТ", "СЕГОДНЯ"]}
-          height={140}
-        />
-      </div>
+        ) : null}
 
-      {plantId ? (
-        <GrowPlantCalendarSection
-          plantId={plantId}
-          startedAt={plant.startedAt}
-          period={plant.period as EPeriod | undefined}
-        />
-      ) : null}
+        <section
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: techOrganicSpacing.md,
+            minWidth: 0,
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              display: "flex",
+              alignItems: "center",
+              gap: techOrganicSpacing.sm,
+              ...techOrganicTypography.headlineSm,
+              fontFamily: techOrganicTypography.fontSans,
+              color: techOrganicColors.onSurface,
+            }}
+          >
+            <UxMaterialSymbol name="monitoring" size={24} style={{ color: techOrganicColors.secondary }} />
+            Метрики роста
+          </h2>
+
+          <UxChartPanel
+            title="Динамика увлажнения"
+            values={PLACEHOLDER_CHART_VALUES}
+            axisLabels={PLACEHOLDER_AXIS_LABELS}
+            height={140}
+          />
+        </section>
+      </div>
     </div>
   );
 });

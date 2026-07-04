@@ -1,15 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import {
-  Button,
-  Col,
-  Form as AntdForm,
-  Input,
-  InputNumber,
-  Modal,
-  Row,
-  Select,
-} from "antd";
+import { Button, Col, Form as AntdForm, Input, InputNumber, Modal, Row, Select } from "antd";
 
 import type { IProduct } from "@/interfaces";
 import type { IEquipmentAirFilter, TAirFilterType } from "@/interfaces";
@@ -120,12 +111,35 @@ export const AirFilterFormModal: React.FC<AirFilterFormModalProps> = ({
       open={open}
       title="Фильтр воздуха"
       onCancel={onCancel}
+      styles={{
+        body: {
+          overflowX: "hidden",
+        },
+      }}
       footer={
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
-          <Button onClick={onCancel} disabled={isLoading}>
+          <Button
+            shape="square"
+            style={{
+              fontSize: 12,
+              fontWeight: "normal",
+            }}
+            onClick={onCancel}
+            size="small"
+            disabled={isLoading}
+          >
             Отмена
           </Button>
-          <Button type="primary" onClick={() => onSave(draft)} disabled={isLoading || !canSave}>
+          <Button
+            type="primary"
+            shape="square"
+            style={{
+              fontSize: 12,
+              fontWeight: "normal",
+            }}
+            onClick={() => onSave(draft)}
+            disabled={isLoading || !canSave}
+          >
             Сохранить
           </Button>
         </div>

@@ -1,14 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import {
-  Button,
-  Col,
-  Form as AntdForm,
-  Input,
-  InputNumber,
-  Modal,
-  Row,
-} from "antd";
+import { Button, Col, Form as AntdForm, Input, InputNumber, Modal, Row } from "antd";
 
 import type { IProduct } from "@/interfaces";
 import type { IEquipmentVentilationFan } from "@/interfaces";
@@ -16,6 +8,8 @@ import type { IEquipmentVentilationFan } from "@/interfaces";
 import VentilationIcon from "@/assets/ventilation_fan.svg?react";
 import { EBrandCategory, EProductCategory } from "@/core/enums";
 import { ProductsBar } from "@/modules/Diary/components/organisms/ProductsBar";
+
+import styles from "./VentilationFanFormModal.module.scss";
 
 interface VentilationFanFormModalProps {
   open: boolean;
@@ -32,7 +26,6 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
   onCancel,
   onSave,
 }) => {
-  const itemStyle = useMemo(() => ({ marginBottom: 8 }), []);
   const labelStyle = useMemo(() => ({ fontSize: 12, lineHeight: "16px" }), []);
 
   const [draft, setDraft] = useState<IEquipmentVentilationFan>({});
@@ -125,7 +118,10 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
       }
     >
       <AntdForm layout="vertical">
-        <AntdForm.Item label={<span style={labelStyle}>Продукт</span>} style={itemStyle}>
+        <AntdForm.Item
+          className={styles.fieldLabel}
+          label={<span style={labelStyle}>Продукт</span>}
+        >
           <ProductsBar
             disabled={isLoading}
             icon={<VentilationIcon />}
@@ -149,7 +145,10 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
         </AntdForm.Item>
 
         {!selectedProduct ? (
-          <AntdForm.Item label={<span style={labelStyle}>Название</span>} style={itemStyle}>
+          <AntdForm.Item
+            className={styles.fieldLabel}
+            label={<span style={labelStyle}>Название</span>}
+          >
             <Input
               value={draft.product?.name ?? ""}
               placeholder="Например: AC Infinity Cloudline T4"
@@ -165,7 +164,7 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
           </AntdForm.Item>
         ) : null}
 
-        <AntdForm.Item label={<span style={labelStyle}>Габариты, см</span>} style={itemStyle}>
+        <AntdForm.Item className={styles.fieldLabel} label={"Гфффабариты, см"}>
           <Row gutter={8}>
             <Col span={8}>
               <InputNumber
@@ -217,10 +216,7 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
 
         <Row gutter={8}>
           <Col span={12}>
-            <AntdForm.Item
-              label={<span style={labelStyle}>Производительность, м³/ч</span>}
-              style={itemStyle}
-            >
+            <AntdForm.Item className={styles.fieldLabel} label={"Производительность, м³/ч"}>
               <InputNumber
                 value={draft.airflowCapacity}
                 disabled={isLoading}
@@ -236,7 +232,7 @@ export const VentilationFanFormModal: React.FC<VentilationFanFormModalProps> = (
             </AntdForm.Item>
           </Col>
           <Col span={12}>
-            <AntdForm.Item label={<span style={labelStyle}>Кол-во</span>} style={itemStyle}>
+            <AntdForm.Item label={<span style={labelStyle}>Кол-во</span>}>
               <InputNumber
                 value={draft.count ?? 1}
                 disabled={isLoading}

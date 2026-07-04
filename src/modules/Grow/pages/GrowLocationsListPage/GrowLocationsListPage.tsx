@@ -37,6 +37,7 @@ export const GrowLocationsListPage = observer(() => {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: techOrganicSpacing.xl }}>
       <UxPageHeader
+        variant="section"
         title="Локации"
         subtitle={formatGrowSubtitle([
           `${locations.length} мест`,

@@ -28,6 +28,14 @@
   }
 }
 
+.submitField {
+  margin: 0;
+}
+
+.submitFieldDivider {
+  margin-block: 14px !important;
+}
+
 .submitButton {
   @include location-form-submit-button;
 }

@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { Form, Input, Modal, message } from "antd";
+import { UxFormField } from "@growing/ui";
 
 import { useAppRouter, useMetrics } from "@/core/hooks";
 
@@ -62,16 +63,16 @@ export function CreateMetricModal({ open, onClose }: CreateMetricModalProps) {
     >
       {open ? (
         <Form form={form} layout="vertical" style={{ marginTop: 8 }}>
-          <Form.Item
+          <UxFormField
             name="name"
             label="Название"
             rules={[{ required: true, message: "Укажите название" }]}
           >
             <Input placeholder="Например: Дача 2026" autoFocus />
-          </Form.Item>
-          <Form.Item name="description" label="Описание">
+          </UxFormField>
+          <UxFormField name="description" label="Описание">
             <Input.TextArea rows={3} placeholder="Необязательно" />
-          </Form.Item>
+          </UxFormField>
         </Form>
       ) : null}
     </Modal>

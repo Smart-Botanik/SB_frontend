@@ -46,11 +46,6 @@ const modalBodyStyle = {
 
 const compactFormTheme = {
   components: {
-    Form: {
-      itemMarginBottom: 12,
-      labelFontSize: 12,
-      verticalLabelPadding: "0 0 4px",
-    },
     Input: {
       controlHeight: 32,
       paddingBlock: 4,

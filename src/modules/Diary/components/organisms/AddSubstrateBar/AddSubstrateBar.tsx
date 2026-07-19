@@ -21,7 +21,7 @@ export const AddSubstrateBar: React.FC<IAddSubstrateBarProps> = ({ fieldName, di
 
   const handleRemove = useCallback(
     (item: IProduct) => {
-      const currentItems = ((formik.values[field] ?? []) as IProduct[]) ?? [];
+      const currentItems = (formik.values[field] ?? []) as IProduct[];
       const updatedItems = currentItems.filter(product => product.id !== item.id);
       formik.setFieldValue(field, updatedItems);
     },

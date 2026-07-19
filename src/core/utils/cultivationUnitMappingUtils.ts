@@ -80,7 +80,9 @@ function collectTaxonomyTags(
   };
 
   if (environment) {
-    const envKey = LOCATION_SUB_TYPE_TO_ENVIRONMENT_VARIANT_KEY[environment];
+    const envKey = (LOCATION_SUB_TYPE_TO_ENVIRONMENT_VARIANT_KEY as Partial<
+      Record<string, string>
+    >)[environment];
     const envLabel = getEnvironmentLabel(environment);
     if (envKey && envLabel) {
       pushTag({

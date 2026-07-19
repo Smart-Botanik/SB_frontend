@@ -121,7 +121,7 @@ export function CreatePlantModal({ open, onClose }: CreatePlantModalProps) {
       destroyOnClose
       centered
       width={400}
-      styles={{ body: modalBodyStyle, content: { overflow: "hidden" } }}
+      styles={{ body: { ...modalBodyStyle, overflow: "hidden" } }}
     >
       {open ? (
         <div style={{ minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
